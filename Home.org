@@ -2,6 +2,7 @@
 
 ** Topics
 - [[examples][Examples]]
+- [[objectives][Objectives]]
 - [[semantics][Semantics]]
 - [[syntax][Syntax]]
 - [[tools][Tools]]
