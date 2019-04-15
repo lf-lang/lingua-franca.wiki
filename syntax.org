@@ -16,4 +16,4 @@ The following syntax elements have been reached consensus over.
   - denotes an action (member of a reactor)
 
 ** Proposed Elements
-To make a syntax proposal, please create a ticket (and reference it below). Soon as the ticket is closed, describe the syntax above.
+To make a syntax proposal, please create a ticket (and reference it below). Soon as the discussion has been resolved and the ticket is closed, describe the syntax above.
