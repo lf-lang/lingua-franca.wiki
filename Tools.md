@@ -1,5 +1,5 @@
 # IDE integration
-The idea is to build a [language server] to facilitate the integration with a variety of editors/IDEs. See [Language Server Protocol (LSP)](https://langserver.org/) for more information.
+The idea is to build a language server to facilitate the integration with a variety of editors/IDEs. See [Language Server Protocol (LSP)](https://langserver.org/) for more information.
 
 ```
                  +-------------------------------------+
