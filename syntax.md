@@ -1,4 +1,4 @@
-* Syntax
+# Syntax
 
 The syntax of Lingua Franca is still in flux. Since LF is a very small language, it seems tenable to document it on this wiki. To make a syntax proposal, please create a ticket for it to start a discussion. Soon as the discussion has been resolved and the ticket is closed, describe the syntax below.
 
