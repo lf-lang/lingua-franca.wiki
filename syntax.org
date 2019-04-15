@@ -7,13 +7,15 @@ The following syntax elements have been reached consensus over.
 
 *** Keywords
 - ~reactor~
-  - denotes a reactor definition
+  - denotes a [[reactor_def][reactor definition]]
 - ~input~
-  - denotes an input (member of a reactor)
+  - denotes an [[input_decl][input declaration]]
 - ~output~
-  - denotes an output (member of a reactor)
+  - denotes an [[output_decl][output declaration]]
 - ~action~
-  - denotes an action (member of a reactor)
+  - denotes an [[action_decl][action declaration]]
+- ~reaction~
+  - denotes a [[reaction_def][reaction definition]]
 
 ** Proposed Elements
 To make a syntax proposal, please create a ticket (and reference it below). Soon as the discussion has been resolved and the ticket is closed, describe the syntax above.
