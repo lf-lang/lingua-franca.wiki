@@ -13,7 +13,7 @@ The following syntax elements have been reached consensus over.
   - denotes an [output decl](#output-decl)
 - `action`
   - denotes an [action decl](#action-decl)
-- [`clock`](#clock-declaration)
+- [**clock**](#clock-declaration)
 - `reaction`
   - denotes a [reaction def](#reaction-def)
 
@@ -27,6 +27,6 @@ The following syntax elements have been reached consensus over.
 
 ## Clock Declaration
 
-`clock` *name*`(`*p*`,`*t*`,`*n*`)`: Denotes a periodic action with the given name. The declaration can have zero to three parameters.
+**clock** *name*(*p*,*t*,*n*): Denotes a periodic action with the given name. The declaration can have zero to three parameters.
 If zero parameters are given, then the clock will trigger exactly once at the logical start time of the execution. If the first parameter *p* is given, then it specifies the period with which the clock will be triggered in whatever units the target language uses for advancement of time. If the second parameter *t* is given, then this specifies the offset from the logical start time of the execution at which the clock will begin executing. If the third argument *n* is given, then it specifies the number of times that the clock action will fire. This argument is required to be a positive integer, whereas *p* and *t* are numbers matching whatever data type the target language uses for time.
 
