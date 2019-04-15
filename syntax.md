@@ -13,8 +13,7 @@ The following syntax elements have been reached consensus over.
   - denotes an [output decl](#output-decl)
 - `action`
   - denotes an [action decl](#action-decl)
-- `clock`
-  - denotes a [periodic action](#clock-decl)
+- [`clock`](#clock-declaration)
 - `reaction`
   - denotes a [reaction def](#reaction-def)
 
