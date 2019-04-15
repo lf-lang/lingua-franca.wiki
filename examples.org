@@ -22,7 +22,7 @@ Given a time unit c,
 +--------+
 #+END_SRC 
 
-We can construct a dependency graph: <span style="color:red">(FIXME: Why does H1 depend on H4?)</span>
+We can construct a dependency graph: *(FIXME: Why does H1 depend on H4?)*
 
 #+BEGIN_SRC 
 H3 ---> H1 ---> H2 ---> H5
