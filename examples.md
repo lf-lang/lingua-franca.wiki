@@ -1,13 +1,13 @@
-* Examples
+# Examples
 
-** Precision-Timed Actuation (discussion Dec 2018)
+## Precision-Timed Actuation (discussion Dec 2018)
 Given a time unit c,
  - H3 reacts sporadically >= 100c (e.g., 10, 120, 230, ...)
  - H4 reacts periodically with period 50c (e.g., 0, 50, 100, ...)
  - Delay adds 100c to the timestamp of each incoming event
  - Actuate shall start executing H5 _before_ r.t. clock exceeds time stamp of incoming events
  
-#+BEGIN_SRC 
+``` 
 +--------+
 |        |          +--------+     +-------+     +---------+
 |   H3   +----------> H1     |     |       |     |         |
@@ -20,15 +20,15 @@ Given a time unit c,
 |   H4   +----+
 |        |
 +--------+
-#+END_SRC 
+```
 
 We can construct a dependency graph: *(FIXME: Why does H1 depend on H4?)*
 
-#+BEGIN_SRC 
+``` 
 H3 ---> H1 ---> H2 ---> H5
     |
 H4 -+
-#+END_SRC 
+``` 
 
 A feasible schedule requires that:
  - WCET(H3) + WCET(H1) + WCET(H2) <= 100c
