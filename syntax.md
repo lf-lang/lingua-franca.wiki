@@ -27,7 +27,7 @@ The following syntax elements have been reached consensus over.
 
 ## Clock Declaration
 
-**clock** *name*(*p*,*t*,*n*): Denotes a periodic action with the given name. The declaration can have zero to three parameters.
+**clock** *name*(*p*,*t*,*n*): Denotes a periodic action with the given *name*. The declaration can have zero to three parameters.
 If zero parameters are given, then the clock will trigger exactly once at the logical start time of the execution.
 Parameters:
 
