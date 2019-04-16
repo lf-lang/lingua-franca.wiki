@@ -22,12 +22,12 @@ Given a time unit c,
 +--------+
 ```
 
-We can construct a dependency graph: *(FIXME: Why does H1 depend on H4?)*
+We can construct a dependency graph:
 
 ``` 
 H3 ---> H1 ---> H2 ---> H5
-    |
-H4 -+
+            |
+H4 ---------+
 ``` 
 
 A feasible schedule requires that:
