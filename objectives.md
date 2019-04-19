@@ -1,7 +1,7 @@
 # Objectives
 
 ## Polyglotism
-Lingua Franca is allows for the definition and composition of [[reactors]], whose functionality, decomposed in reactions, may be treated like a black box and may be defined in an arbitrary target language. A target must provide a code generator and a [[runtime]] capable of coordinating the execution of a composition of reactors. We refer this this entity as the [[scheduler]].
+Lingua Franca allows for the definition and composition of [[reactors]], whose functionality, decomposed in reactions, may be treated like a black box and may be defined in an arbitrary target language. A target must provide a code generator and a [[runtime]] capable of coordinating the execution of a composition of reactors. We refer this this entity as the [[scheduler]].
 
 ## Determinism
 Interactions between reactors adhere to a timed discrete event semantics with a well-defined notion of simultaneity. One of the goals of target runtimes is to support parallel and distributed execution without allowing non-determinism unless it allowed explicitly by the programmer.
