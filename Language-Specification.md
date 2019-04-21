@@ -7,7 +7,7 @@ As soon as the discussion has been resolved and the ticket is closed, update the
 ## Overall Structure
 
 A Lingua Franca file, which has a .lf extension, contains the following:
-* One or more [*target* specifications](#target-specification).
+* One or more [**target** specifications](#target-specification).
 * One or more *import* statements.
 * One or more *reactor* and/or *composite* blocks.
 
