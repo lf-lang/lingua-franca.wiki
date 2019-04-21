@@ -3,8 +3,8 @@ See [DAC paper on Reactors](https://ptolemy.berkeley.edu/publications/papers/19/
 
 ## Topics
 - [[Objectives]]
+- [[Language Specification]]
 - [[Examples]]
 - [[Semantics]]
-- [[Syntax]]
 - [[Tools]]
 - [[Timing Analysis]]
