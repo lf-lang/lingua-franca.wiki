@@ -8,19 +8,35 @@ As soon as the discussion has been resolved and the ticket is closed, update the
 
 A Lingua Franca file, which has a .lf extension, contains the following:
 * One or more [**target** specifications](#target-specification).
-* One or more *import* statements.
-* One or more *reactor* and/or *composite* blocks.
+* One or more [**import** statements](#import-statement).
+* One or more [**reactor**](#reactor-block) and/or [**composite**](#composite-block) blocks.
 
 ## Target Specification
 
-- `reactor`
-  - denotes a [reactor def](#reactor-def)
-- `input`
-  - denotes an [input decl](#input-decl)
-- `output`
-  - denotes an [output decl](#output-decl)
-- `action`
-  - denotes an [action decl](#action-decl)
+A target specification has the form:
+
+   **target** *name*;
+
+where *name* gives the name of some Lingua Franca target language.
+The ones we are currently working with are:
+
+* **Accessor**: The target language is JavaScript, and the runtime framework is the [accessors framework](http://accessors.org).
+
+**FIXME**: Add to this list.
+**FIXME**: This needs to link to a page that gives target-specific documentation.
+
+## Import Statement
+
+An import statement has the form:
+
+   **import** *path*;
+
+where *path* is a period-separated path to a specification for a reactor or composite that can be instantiated in a
+[**composite**](#composite-block) block defined in this file.
+How paths are resolved is target specific.
+In the Accessor target, for example, the path can specify any accessor in the [accessors framework](http://accessors.org).
+
+**FIXME**: Only got this far.
 - [**clock**](#clock-declaration)
 - `reaction`
   - denotes a [reaction def](#reaction-def)
