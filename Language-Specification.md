@@ -36,20 +36,15 @@ where *path* is a period-separated path to a specification for a reactor or comp
 How paths are resolved is target specific.
 In the Accessor target, for example, the path can specify any accessor in the [accessors framework](http://accessors.org).
 
-**FIXME**: Only got this far.
-- [**clock**](#clock-declaration)
-- `reaction`
-  - denotes a [reaction def](#reaction-def)
 
-## Reactor Def
+## Reactor Block
 
-## Input Decl
+**FIXME** This requires updating.
 
-## Output Decl
-
-## Action Decl
-
-## Clock Declaration
+* Input Decl
+* Output Decl
+* Action Decl
+* Clock Declaration
 
 **clock** *name*(*p*,*t*,*n*): Denotes a periodic action with the given *name*. The declaration can have zero to three parameters.
 If zero parameters are given, then the clock will trigger exactly once at the logical start time of the execution.
@@ -58,4 +53,7 @@ Parameters:
 - *p*: If given, then this specifies the period with which the clock will be triggered in whatever units the target language uses for the advancement of time. This is a positive number that may be required by the target language to be an integer.
 - *t*: If given, then this specifies the offset from the logical start time of the execution at which the clock will begin executing. If this is not given, then the clock action begins firing at the logical start time. This is a non-negative number that may be required by the target language to be an integer.
 - *n*: If given, then this specifies the number of times that the clock action will fire. This argument is required to be a positive integer.
+
+
+## Composite Block
 
