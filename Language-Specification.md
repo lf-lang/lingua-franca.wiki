@@ -41,19 +41,45 @@ In the Accessor target, for example, the path can specify any accessor in the [a
 
 **FIXME** This requires updating.
 
-* Input Decl
-* Output Decl
-* Action Decl
-* Clock Declaration
+### Input Declaration
 
-**clock** *name*(*p*,*t*,*n*): Denotes a periodic action with the given *name*. The declaration can have zero to three parameters.
-If zero parameters are given, then the clock will trigger exactly once at the logical start time of the execution.
-Parameters:
+### Output Declaration
 
-- *p*: If given, then this specifies the period with which the clock will be triggered in whatever units the target language uses for the advancement of time. This is a positive number that may be required by the target language to be an integer.
-- *t*: If given, then this specifies the offset from the logical start time of the execution at which the clock will begin executing. If this is not given, then the clock action begins firing at the logical start time. This is a non-negative number that may be required by the target language to be an integer.
-- *n*: If given, then this specifies the number of times that the clock action will fire. This argument is required to be a positive integer.
+### Action Declaration
 
+An action, like an input, can cause reactions to be invoked.
+Whereas inputs are provided by other reactors, actions are triggered by this reactor itself, either in response to some observed external event or as a delayed response to some input event.
+The action is initiated by a reactor by invoking the [**schedule** function]{schedule-function} in a reaction
+or in an asynchronous callback that has been set up in a reaction.
+An action declaration has the form:
+
+   **action** *name*(*offset*, *period*);
+
+Both arguments are optional, with both having default value zero. 
+The *offset* is zero or greater and specifies the minimum time delay between when the action is requested
+and when the action is triggered.
+The *period* is zero or greater, where a value of zero specifies that the action should be triggered exactly once
+whereas a value greater than zero specifies that it should be triggered with a period no less than
+the specified amount, starting at the time of the first triggering.
+
+### Schedule Declaration
+
+A schedule, like an input and an action, causes reactions to be invoked.
+This declaration is used when you want to invoke reactions once at specific times or periodically.
+A schedule declaration has the form:
+
+   **schedule** *name*(*offset*, *period*);
+
+Both arguments are optional, with both having default value zero. 
+An *offset* of zero or greater and specifies the minimum time delay between when the action is requested
+and when the action is triggered.
+An *offset* less than zero specifies that the schedule should not be started until there is an invocation
+of the [**schedule** function]{schedule-function} in a reaction
+or in an asynchronous callback.
+The *period* is zero or greater, where a value of zero specifies that the reactions should be triggered exactly once
+whereas a value greater than zero specifies that they should be triggered with a period no less than
+the specified amount, starting at the time of the first triggering.
 
 ## Composite Block
 
+## Schedule Function
