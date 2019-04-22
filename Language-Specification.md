@@ -39,7 +39,14 @@ In the Accessor target, for example, the path can specify any accessor in the [a
 
 ## Reactor Block
 
-**FIXME** This requires updating.
+A **reactor** is a software component that reacts to input events, timed events, and asynchronous events from the environment. Its reaction can consist of altering its own state, sending events to other reactors, or affecting the
+environment through some kind of actuation or side effect.
+
+The general structure of a reactor block is as follows:
+
+  **reactor** *name* (*[parameters](#parameter-declaration)*) {
+    *[input declarations](#input-declaration)*
+  }
 
 ### Input Declaration
 
