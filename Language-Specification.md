@@ -44,9 +44,9 @@ environment through some kind of actuation or side effect.
 
 The general structure of a reactor block is as follows:
 
-> **reactor** *name* (*[parameters](#parameter-declaration)*) {
->   *[input declarations](#input-declaration)*
-> }
+    **reactor** *name* (*[parameters](#parameter-declaration)*) {
+      *[input declarations](#input-declaration)*
+    }
 
 ### Input Declaration
 
