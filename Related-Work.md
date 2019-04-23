@@ -1,0 +1,22 @@
+# Related Work
+
+Lingua Franca is focused more on using the best ideas than on being innovative.
+Here, we list most closely related work first, then other work with which it may be useful to contrast.
+
+## Most Closely Related
+
+* [Accessors](http://accessors.org), from Berkeley, a JavaScript-based framework for IoT: This framework is the most direct inspiration for Lingua Franca and provides one of the first full-featured targets. See the [paper](http://www.icyphy.org/pubs/75.html).
+
+* [I/O Automata](https://en.wikipedia.org/wiki/Input%2Foutput_automaton), from MIT, is a formalism that could be used to model the semantics of Lingua Franca. I/O Automata lack a temporal semantics, but they share with LF the notion of reactions to input messages and internal events that change the state of an actor and produce outputs.
+
+* **FIXME** Rebecca.
+
+* **FIXME** Hewitt actors.
+
+## Contrasting Work
+
+* [CAPH](http://caph.univ-bpclermont.fr/CAPH/CAPH.html) (a recursive acronym for CAPH Ain't plain HDL), a hardware description language from CNRS, is a fine-grained dataflow language for compiling into FPGAs. The language has no temporal semantics, and although it has a notion of firing rules, it is not clear which of the many variants of dataflow is realized nor whether the MoC is deterministic. The [paper](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6972018) does not cite any of the prior work on dataflow MoCs.
+
+* [Robot Operating System (ROS)]{https://en.wikipedia.org/wiki/Robot_Operating_System}, an open-source project originally from [Willow Garage](https://en.wikipedia.org/wiki/Willow_Garage): ROS provides a publish-and-subscribe server for interaction between components. Version 1 has no timing properties at all. Version 2 has some timing properties such as priorities, but it makes no effort to be deterministic.
+
+* [RADLER framework](https://sri-csl.github.io/radler/) from SRI, which is based on a publish-and-subscribe architecture similar to ROS. It introduces some timing constructs such as periodic execution and scheduling constraints, but it makes no effort to be deterministic.
