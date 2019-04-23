@@ -55,7 +55,7 @@ The general structure of a reactor block is as follows:
 ### Action Declaration
 
 An action, like an input, can cause reactions to be invoked.
-Whereas inputs are provided by other reactors, actions are triggered by this reactor itself, either in response to some observed external event or as a delayed response to some input event.
+Whereas inputs are provided by other reactors, actions are scheduled by this reactor itself, either in response to some observed external event or as a delayed response to some input event.
 The action is initiated by a reactor by invoking the [**schedule** function]{schedule-function} in a reaction
 or in an asynchronous callback that has been set up in a reaction.
 An action declaration has the form:
@@ -67,24 +67,19 @@ The *offset* is zero or greater and specifies the minimum time delay between whe
 and when the action is triggered.
 The *period* is zero or greater, where a value of zero specifies that the action should be triggered exactly once
 whereas a value greater than zero specifies that it should be triggered with a period no less than
-the specified amount, starting at the time of the first triggering.
+the specified amount, starting at the time of the first triggering. If an action is scheduled from within a reaction (as opposed to from within an asynchronous callback), the resulting event will occur one micro step 
+later. This rules out zero-delay feedback.
 
-### Schedule Declaration
+### Timer Declaration
+A timer, like an input and an action, causes reactions to be invoked. Unlike an action, it is triggered automatically by the scheduler. This declaration is used when you want to invoke reactions once at specific times or periodically.
+A timer declaration has the form:
 
-A schedule, like an input and an action, causes reactions to be invoked.
-This declaration is used when you want to invoke reactions once at specific times or periodically.
-A schedule declaration has the form:
-
-   **schedule** *name*(*offset*, *period*);
+   **timer** *name*(*offset*, *period*);
 
 Both arguments are optional, with both having default value zero. 
-An *offset* of zero or greater and specifies the minimum time delay between when the action is requested
+An *offset* of zero or greater and specifies the minimum time delay between the time at the start of execution
 and when the action is triggered.
-An *offset* less than zero specifies that the schedule should not be started until there is an invocation
-of the [**schedule** function]{schedule-function} in a reaction
-or in an asynchronous callback.
-The *period* is zero or greater, where a value of zero specifies that the reactions should be triggered exactly once
-whereas a value greater than zero specifies that they should be triggered with a period no less than
+The *period* is zero or greater, where a value of zero specifies that the reactions should be triggered exactly once whereas a value greater than zero specifies that they should be triggered with a period no less than
 the specified amount, starting at the time of the first triggering.
 
 ## Composite Block
