@@ -88,5 +88,6 @@ whereas a value greater than zero specifies that they should be triggered with a
 the specified amount, starting at the time of the first triggering.
 
 ## Composite Block
+If a composite is named `Main` or `main`, then this specifies that it should be instantiated and run by the generated code.
 
 ## Schedule Function
