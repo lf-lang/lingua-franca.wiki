@@ -85,5 +85,3 @@ later. This rules out zero-delay feedback.
 
 ## Composite Block
 If a composite is named `Main` or `main`, then this specifies that it should be instantiated and run by the generated code.
-
-## Schedule Function
