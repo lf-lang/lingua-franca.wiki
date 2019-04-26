@@ -73,15 +73,13 @@ The action is initiated by a reactor by invoking the [**schedule** function](#sc
 or in an asynchronous callback that has been set up in a reaction.
 An action declaration has the form:
 
-   **action** *name*(*offset*, *period*);
+   **action** *name*(*delay*);
 
-Both arguments are optional, with both having default value zero. 
-The *offset* is zero or greater and specifies the minimum time delay between when the action is requested
+The argument is optional, with the default value being zero. 
+The *delay* is zero or greater and specifies the minimum logical time delay between when the action is requested
 and when the action is triggered.
-The *period* is zero or greater, where a value of zero specifies that the action should be triggered exactly once
-whereas a value greater than zero specifies that it should be triggered with a period no less than
-the specified amount, starting at the time of the first triggering. If an action is scheduled from within a reaction (as opposed to from within an asynchronous callback), the resulting event will occur one microstep 
-later. This rules out zero-delay feedback.
+To trigger reactions associated with this action, use the *[schedule](#run-time-specification/schedule-function)*
+
 
 ## Composite Block
 If a composite is named `Main` or `main`, then this specifies that it should be instantiated and run by the generated code.
