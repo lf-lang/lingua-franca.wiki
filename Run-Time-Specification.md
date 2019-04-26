@@ -1,6 +1,8 @@
+# Run Time Specification
 Target language code can invoke functions provided by the Run Time Library (RTL).
 
-# Functions
-## `schedule(action, ...)`
+## Schedule Function
+
+`schedule(action, ...)`
 
 ## `unschedule(action|handle)`
