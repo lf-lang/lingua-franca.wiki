@@ -78,7 +78,7 @@ An action declaration has the form:
 The argument is optional, with the default value being zero. 
 The *delay* is zero or greater and specifies the minimum logical time delay between when the action is requested
 and when the action is triggered.
-To trigger reactions associated with this action, use the [*schedule* function](#run-time-specification).
+To trigger reactions associated with this action, use the [*schedule* function](run-time-specification).
 
 
 ## Composite Block
