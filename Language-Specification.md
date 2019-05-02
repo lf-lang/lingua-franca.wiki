@@ -1,6 +1,4 @@
-# Lingua Franca Language Specification
-
-*This is a very tentative working document that we are trying to keep consistent with current compiler efforts.
+This is a very tentative working document that we are trying to keep consistent with current compiler efforts.
 To make changes, please create a ticket for it to start a discussion.
 As soon as the discussion has been resolved and the ticket is closed, update the description below.*
 
