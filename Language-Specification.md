@@ -63,7 +63,7 @@ For example,
 
 > `timer foo(10 ms, 100 ms);`
 
-This specifies a timer named "foo" that will first trigger 10 milliseconds after the start of execution and then repeatedly tirgger at intervals of 100 ms.  The units supported are:
+This specifies a timer named "foo" that will first trigger 10 milliseconds after the start of execution and then repeatedly trigger at intervals of 100 ms.  The units supported are:
 
 * **ns**: nanoseconds
 * **us**: microseconds
