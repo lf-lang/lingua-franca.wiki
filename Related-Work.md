@@ -13,6 +13,8 @@ Here, we list most closely related work first, then other work with which it may
 
 * **FIXME** Hewitt actors.
 
+* **FIXME** http://reactors.io/
+
 ## Contrasting Work
 
 * [CAPH](http://caph.univ-bpclermont.fr/CAPH/CAPH.html) (a recursive acronym for CAPH Ain't plain HDL), a hardware description language from CNRS, is a fine-grained dataflow language for compiling into FPGAs. The language has no temporal semantics, and although it has a notion of firing rules, it is not clear which of the many variants of dataflow is realized nor whether the MoC is deterministic. The [paper](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6972018) does not cite any of the prior work on dataflow MoCs.
