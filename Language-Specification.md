@@ -57,13 +57,33 @@ The general structure of a reactor block is as follows:
 A timer, like an input and an action, causes reactions to be invoked. Unlike an action, it is triggered automatically by the scheduler. This declaration is used when you want to invoke reactions once at specific times or periodically.
 A timer declaration has the form:
 
-> **timer** *name*(*offset*, *period*);
+> **timer** *name*(*offset* *units*, *period* *units*);
+
+For example,
+
+> `timer foo(10 ms, 100 ms);`
+
+This specifies a timer named "foo" that will first trigger 10 milliseconds after the start of execution and then repeatedly tirgger at intervals of 100 ms.  The units supported are:
+
+* **ns**: nanoseconds
+* **us**: microseconds
+* **ms**: milliseconds
+* **s**: seconds
+* **minute** or **minutes**: 60 seconds
+* **hour** or **hours**: 60 minutes
+* **day** or **days**: 24 hours
+* **week** or **weeks**: 7 days
+
+The times specified are logical times. Specifically, if two timers have the same *offset* and *period*, then they are logically simultaneous.  No observer will be able to see that reactions to one of the timers have been executed without
+the reactions to the other timer also having been executed.
+Even though these are logical times, the runtime system will make an effort to align those times to physical times.
+Such alignment can never be perfect, and its accuracy will depend on the execution platform.
 
 Both arguments are optional, with both having default value zero. 
 An *offset* of zero or greater and specifies the minimum time delay between the time at the start of execution
 and when the action is triggered.
-The *period* is zero or greater, where a value of zero specifies that the reactions should be triggered exactly once whereas a value greater than zero specifies that they should be triggered with a period no less than
-the specified amount, starting at the time of the first triggering.
+The *period* is zero or greater, where a value of zero specifies that the reactions should be triggered exactly once,
+whereas a value greater than zero specifies that they should be triggered repeatedly with the period given.
 
 ### Action Declaration
 
