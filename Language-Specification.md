@@ -57,13 +57,13 @@ The general structure of a reactor block is as follows:
 A timer, like an input and an action, causes reactions to be invoked. Unlike an action, it is triggered automatically by the scheduler. This declaration is used when you want to invoke reactions once at specific times or periodically.
 A timer declaration has the form:
 
-> **timer** *name*(*offset* *units*, *period* *units*);
+> **timer** *name*(*offset*, *period*);
 
 For example,
 
 > `timer foo(10 ms, 100 ms);`
 
-This specifies a timer named "foo" that will first trigger 10 milliseconds after the start of execution and then repeatedly trigger at intervals of 100 ms.  The units supported are:
+This specifies a timer named "foo" that will first trigger 10 milliseconds after the start of execution and then repeatedly trigger at intervals of 100 ms.  The units are optional, and if they are not included, then the number will be interpreted in a target-dependent way. All targets are expected to support the following units:
 
 * **ns** or **nsec**: nanoseconds
 * **us** or **usec**: microseconds
