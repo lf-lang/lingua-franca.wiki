@@ -65,10 +65,10 @@ For example,
 
 This specifies a timer named "foo" that will first trigger 10 milliseconds after the start of execution and then repeatedly trigger at intervals of 100 ms.  The units supported are:
 
-* **ns**: nanoseconds
-* **us**: microseconds
-* **ms**: milliseconds
-* **s**: seconds
+* **ns** or **nsec**: nanoseconds
+* **us** or **usec**: microseconds
+* **ms** or **msec**: milliseconds
+* **s** or **sec**: seconds
 * **minute** or **minutes**: 60 seconds
 * **hour** or **hours**: 60 minutes
 * **day** or **days**: 24 hours
