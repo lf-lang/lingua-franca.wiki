@@ -7,6 +7,8 @@ Here, we list most closely related work first, then other work with which it may
 
 * **FIXME** Rebecca.
 
+* **[KIELER]()**: The Kiel Integrated Environment for Layout Eclipse Rich Client (KIELER) is a graphical environment for programming using [SyncCharts](http://www-sop.inria.fr/members/Charles.Andre/CA%20Publis/SYNCCHARTS/overview.html) (see the [2010 paper](10.1007/978-3-642-16145-2_14)).
+
 ### Using the Term Reactor
 
 * **[reactors.io](http://reactors.io/)**: This project, from EPFL, originally used the term "reactive isolates" in a [2015 paper](https://dl.acm.org/citation.cfm?doid=2814228.2814245). An [undated version of this paper](http://reactors.io/resources/docs/reactors.pdf) is identical except that the name "reactive isolates" has been changed to "reactors." They claim their reactors are "actors done right," but they remain nondeterministic.
@@ -22,9 +24,11 @@ Here, we list most closely related work first, then other work with which it may
 
 ## Academic Projects
 
-* [I/O Automata](https://en.wikipedia.org/wiki/Input%2Foutput_automaton), from MIT, is a formalism that could be used to model the semantics of Lingua Franca. I/O Automata lack a temporal semantics, but they share with LF the notion of reactions to input messages and internal events that change the state of an actor and produce outputs.
+* [I/O Automata](https://en.wikipedia.org/wiki/Input%2Foutput_automaton), from MIT, is a formalism that could be used to model the semantics of Lingua Franca. Timed I/O Automata FIXME: link extend I/O Automata with temporal semantics. They share with LF the notion of reactions to input messages and internal events that change the state of an actor and produce outputs. The behavior of a component is given as a state machine.
 
 * **FIXME** Hewitt actors.
+
+* **SyncCharts**: By Charles André. See the [1996 technical report](http://www-sop.inria.fr/members/Charles.Andre/CA%20Publis/SYNCCHARTS/overview.html).
 
 ## Contrasting Work
 
