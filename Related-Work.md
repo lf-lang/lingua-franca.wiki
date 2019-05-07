@@ -1,5 +1,3 @@
-# Related Work
-
 Lingua Franca is focused more on using the best ideas than on being innovative.
 Here, we list most closely related work first, then other work with which it may be useful to contrast.
 
