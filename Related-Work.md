@@ -13,9 +13,9 @@ Here, we list most closely related work first, then other work with which it may
 
 * **[reactors.io](http://reactors.io/)**: This project, from EPFL, originally used the term "reactive isolates" in a [2015 paper](https://dl.acm.org/citation.cfm?doid=2814228.2814245). An [undated version of this paper](http://reactors.io/resources/docs/reactors.pdf) is identical except that the name "reactive isolates" has been changed to "reactors." They claim their reactors are "actors done right," but they remain nondeterministic.
 
-* https://docs.racket-lang.org/reactor/index.html
+* **FIXME** https://docs.racket-lang.org/reactor/index.html
 
-* https://projectreactor.io/
+* **FIXME** https://projectreactor.io/
 
 ### Other Pointers
 
