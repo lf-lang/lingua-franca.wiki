@@ -15,7 +15,7 @@ Here, we list most closely related work first, then other work with which it may
 
 * **FIXME** https://docs.racket-lang.org/reactor/index.html
 
-* **FIXME** https://projectreactor.io/
+* **FIXME** https://projectreactor.io/ based on http://www.reactive-streams.org/
 
 ### Other Pointers
 
