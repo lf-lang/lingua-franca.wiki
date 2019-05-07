@@ -7,7 +7,7 @@ Here, we list most closely related work first, then other work with which it may
 
 * **FIXME** Rebecca.
 
-* **[KIELER]()**: The Kiel Integrated Environment for Layout Eclipse Rich Client (KIELER) is a graphical environment for programming using [SyncCharts](http://www-sop.inria.fr/members/Charles.Andre/CA%20Publis/SYNCCHARTS/overview.html) (see the [2010 paper](10.1007/978-3-642-16145-2_14)).
+* **[KIELER](https://www.rtsys.informatik.uni-kiel.de/en/research/kieler/welcome-to-the-kieler-project)**: The Kiel Integrated Environment for Layout Eclipse Rich Client (KIELER) is a graphical environment for programming using [SyncCharts](http://www-sop.inria.fr/members/Charles.Andre/CA%20Publis/SYNCCHARTS/overview.html) (see the [2010 paper](10.1007/978-3-642-16145-2_14)).
 
 ### Using the Term Reactor
 
