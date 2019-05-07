@@ -3,17 +3,30 @@
 Lingua Franca is focused more on using the best ideas than on being innovative.
 Here, we list most closely related work first, then other work with which it may be useful to contrast.
 
-## Most Closely Related
+## Software Frameworks
 
 * [Accessors](http://accessors.org), from Berkeley, a JavaScript-based framework for IoT: This framework is the most direct inspiration for Lingua Franca and provides one of the first full-featured targets. See the [paper](http://www.icyphy.org/pubs/75.html).
 
-* [I/O Automata](https://en.wikipedia.org/wiki/Input%2Foutput_automaton), from MIT, is a formalism that could be used to model the semantics of Lingua Franca. I/O Automata lack a temporal semantics, but they share with LF the notion of reactions to input messages and internal events that change the state of an actor and produce outputs.
-
 * **FIXME** Rebecca.
 
-* **FIXME** Hewitt actors.
+### Using the Term Reactor
 
-* **FIXME** http://reactors.io/
+* **[reactors.io](http://reactors.io/)**: This project, from EPFL, originally used the term "reactive isolates" in a [2015 paper](https://dl.acm.org/citation.cfm?doid=2814228.2814245). An [undated version of this paper](http://reactors.io/resources/docs/reactors.pdf) is identical except that the name "reactive isolates" has been changed to "reactors." They claim their reactors are "actors done right," but they remain nondeterministic.
+
+* https://docs.racket-lang.org/reactor/index.html
+
+* https://projectreactor.io/
+
+### Other Pointers
+
+* **[Reactive Manifesto](https://www.reactivemanifesto.org/)**: Version 2.0, Published in 2014, this position paper defines Reactive Systems as those that are Responsive, Resilient, Elastic and Message Driven.
+
+
+## Academic Projects
+
+* [I/O Automata](https://en.wikipedia.org/wiki/Input%2Foutput_automaton), from MIT, is a formalism that could be used to model the semantics of Lingua Franca. I/O Automata lack a temporal semantics, but they share with LF the notion of reactions to input messages and internal events that change the state of an actor and produce outputs.
+
+* **FIXME** Hewitt actors.
 
 ## Contrasting Work
 
