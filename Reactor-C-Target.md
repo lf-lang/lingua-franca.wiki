@@ -17,7 +17,7 @@ This target provides a `schedule(action, time)` function with two arguments, an 
 > **reactor** Test () {<br/>
 > &nbsp;&nbsp;**input** x;<br/>
 > &nbsp;&nbsp;**action** a;<br/>
-> &nbsp;&nbsp;**reaction(x) -> a {=<br/>
+> &nbsp;&nbsp;**reaction**(x) -&gt; a {=<br/>
 > &nbsp;&nbsp;&nbsp;&nbsp;**schedule**(a, MSEC(200));<br/>
 > &nbsp;&nbsp;=}</br>
 > &nbsp;&nbsp;...</br>
