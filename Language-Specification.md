@@ -44,6 +44,43 @@ The general structure of a reactor block is as follows:
 
 > **reactor** *name* (*[parameters](#parameter-declaration)*) {<br/>
 > &nbsp;&nbsp;*[input declarations](#input-declaration)*<br/>
+> &nbsp;&nbsp;*[output declarations](#output-declaration)*<br/>
+> &nbsp;&nbsp;*[timer declarations](#timer-declaration)*<br/>
+> &nbsp;&nbsp;*[action declarations](#action-declaration)*<br/>
+> &nbsp;&nbsp; ... <br/>
+> }
+
+Inputs, outputs, timers, and actions all have names, and the names are required to be distinct from one another.
+
+### Parameter Declaration
+A reactor class definition can define parameters as follows:
+
+> **reactor** *ClassName*(*paramName1*:*type*(*value*), *paramName2*:*type*(*value*)) {<br/>
+> &nbsp;&nbsp; ... <br/>
+> }
+
+The *type* of the parameter is a type in the target language, with one exception, the **time** type.
+If the type is **time**, then the *value* is either `0` or a number annotated with time units.
+For example,
+
+> **reactor** Foo(period:**time**(100 msec)) {<br/>
+> &nbsp;&nbsp; ... <br/>
+> }
+
+The following units are allowed:
+
+* **nsec**: nanoseconds
+* **usec**: microseconds
+* **msec**: milliseconds
+* **sec** or **secs**: seconds
+* **minute** or **minutes**: 60 seconds
+* **hour** or **hours**: 60 minutes
+* **day** or **days**: 24 hours
+* **week** or **weeks**: 7 days
+
+For all types other than **time**, if the type designation is a simple identifier string, like 'int' or 'double', then it can be given simply using that string. If, however, the type requires syntax special to the target language, then the type designator must be enclosed in the target-code delimiters `{= ... =}`. For example, the following can be used for the C target language to declare a parameter with a string type:
+
+> **reactor** Foo(message:{=char*=}("Hello World")) {<br/>
 > &nbsp;&nbsp; ... <br/>
 > }
 
@@ -61,16 +98,8 @@ For example,
 
 > `timer foo(10 ms, 100 ms);`
 
-This specifies a timer named "foo" that will first trigger 10 milliseconds after the start of execution and then repeatedly trigger at intervals of 100 ms.  The units are optional, and if they are not included, then the number will be interpreted in a target-dependent way. All targets are expected to support the following units:
-
-* **ns** or **nsec**: nanoseconds
-* **us** or **usec**: microseconds
-* **ms** or **msec**: milliseconds
-* **s** or **sec**: seconds
-* **minute** or **minutes**: 60 seconds
-* **hour** or **hours**: 60 minutes
-* **day** or **days**: 24 hours
-* **week** or **weeks**: 7 days
+This specifies a timer named "foo" that will first trigger 10 milliseconds after the start of execution and then repeatedly trigger at intervals of 100 ms.  The units are optional, and if they are not included, then the number will be interpreted in a target-dependent way. 
+The units supported are the same as in [parameter declarations](#parameter-declaration) described above.
 
 The times specified are logical times. Specifically, if two timers have the same *offset* and *period*, then they are logically simultaneous.  No observer will be able to see that reactions to one of the timers have been executed without
 the reactions to the other timer also having been executed.
