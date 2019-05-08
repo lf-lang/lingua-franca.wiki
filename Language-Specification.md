@@ -78,9 +78,21 @@ The following units are allowed:
 * **day** or **days**: 24 hours
 * **week** or **weeks**: 7 days
 
-For all types other than **time**, if the type designation is a simple identifier string, like 'int' or 'double', then it can be given simply using that string. If, however, the type requires syntax special to the target language, then the type designator must be enclosed in the target-code delimiters `{= ... =}`. For example, the following can be used for the C target language to declare a parameter with a string type:
+For all types other than **time**, if the type designation is a simple identifier string, like 'int' or 'double', then it can be given simply using that string. For example:
+
+> **reactor** Foo(size:int(100)) {<br/>
+> &nbsp;&nbsp; ... <br/>
+> }
+
+If, however, the type requires syntax special to the target language, then the type designator must be enclosed in the target-code delimiters `{= ... =}`. For example, the following can be used for the C target language to declare a parameter with a string type:
 
 > **reactor** Foo(message:{=char*=}("Hello World")) {<br/>
+> &nbsp;&nbsp; ... <br/>
+> }
+
+Similarly, if the value requires particular syntax from the target language, then it should also be enclosed in target-code delimiters `{= ... =}`. For example, for a target language that accepts a JSON datatype (like the Accessors target):
+
+> **reactor** Foo(param:JSON({= [1, 2, 3, 4] =})) {<br/>
 > &nbsp;&nbsp; ... <br/>
 > }
 
