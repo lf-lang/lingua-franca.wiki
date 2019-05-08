@@ -19,8 +19,8 @@ This target provides a `schedule(action, time)` function with two arguments, an 
 > &nbsp;&nbsp;**action** a;<br/>
 > &nbsp;&nbsp;**reaction**(x) -&gt; a {=<br/>
 > &nbsp;&nbsp;&nbsp;&nbsp;**schedule**(a, MSEC(200));<br/>
-> &nbsp;&nbsp;=}</br>
-> &nbsp;&nbsp;...</br>
+> &nbsp;&nbsp;=}<br/>
+> &nbsp;&nbsp;...<br/>
 > }
 
 The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`.
