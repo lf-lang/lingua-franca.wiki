@@ -106,7 +106,7 @@ For most targets, a parameter may be simply used by name in the body of a reacti
 > &nbsp;&nbsp;}<br/>
 > }
 
-This reactor, given any input event `x` will produce an output with value given by the `value` parameter.
+This reactor, given any input event `x` will produce an output `y` with value given by the `value` parameter.
 
 ### Input Declaration
 
