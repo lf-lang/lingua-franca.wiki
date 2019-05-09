@@ -13,7 +13,7 @@ Here, we list most closely related work first, then other work with which it may
 
 * **[reactors.io](http://reactors.io/)**: This project, from EPFL, originally used the term "reactive isolates" in a [2015 paper](https://dl.acm.org/citation.cfm?doid=2814228.2814245). In 2016, Prokopec changed the name "reactive isolates" to "reactors" (see [2018 paper](http://doi.org/10.1007/978-3-030-00302-9_5)). They claim their reactors are "actors done right," but they remain nondeterministic. See a [video overview](https://www.youtube.com/watch?v=7lulYWWD4Qo).
 
-* **FIXME** https://docs.racket-lang.org/reactor/index.html
+* [Racket implementation of ReactiveML](https://docs.racket-lang.org/reactor/index.html)
 
 * **FIXME** https://projectreactor.io/ based on http://www.reactive-streams.org/
 
@@ -29,6 +29,8 @@ Here, we list most closely related work first, then other work with which it may
 * **FIXME** Hewitt actors.
 
 * **SyncCharts**: By Charles André. See the [1996 technical report](http://www-sop.inria.fr/members/Charles.Andre/CA%20Publis/SYNCCHARTS/overview.html).
+
+* **ReactiveML**: [Website](http://reactiveml.org)
 
 ## Contrasting Work
 
