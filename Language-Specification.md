@@ -101,7 +101,7 @@ For most targets, a parameter may be simply used by name in the body of a reacti
 > **reactor** Const(value:int(0)) {<br/>
 > &nbsp;&nbsp;**input** x:int; <br/>
 > &nbsp;&nbsp;**output** y:int; <br/>
-> &nbsp;&nbsp;**reaction(x) -> y {<br/>
+> &nbsp;&nbsp;**reaction**(x) -> y {<br/>
 > &nbsp;&nbsp;&nbsp;&nbsp;set(y, value); <br/>
 > &nbsp;&nbsp;}<br/>
 > }
