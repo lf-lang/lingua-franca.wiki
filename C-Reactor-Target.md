@@ -1,6 +1,6 @@
-The C reactor target combines a small runtime library with a C target language.
+# Goals
 
-## Goals
+The C reactor target combines a small runtime library with a C target language.
 
 A key goal of this target is to make it clear what is the minimum required to realize this model of computation.
 For example, it looks like dynamic memory management (malloc/free) can be entirely avoided for some models,
