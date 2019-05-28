@@ -5,4 +5,4 @@ The following targets are under development:
 
 * [accessor-js](accessor-javaScript-target): Accessor JavaScript target.
 * wirewrap-flow
-* [reactor-c](Reactor-C-Target): A bare-bones target written in C.
+* [C target](C-Reactor-Target): A bare-bones target written in C.
