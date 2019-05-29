@@ -34,7 +34,7 @@ The provided macros are USEC (for microseconds), MSEC, SEC, MINUTE, HOUR, DAY, a
 
 ## Representation of Time
 
-Time is represented by a single C `long long`, which represents the number of nanoseconds that have elapsed since January 1, 1970.
+Time is represented by a single C `long long`, which represents the number of nanoseconds that have elapsed since January 1, 1970. These numbers will overflow around the year 2262, so before that time, the implementation should be changed.
 
 ## Single Threaded Implementation
 
