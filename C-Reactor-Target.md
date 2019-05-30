@@ -32,6 +32,16 @@ The provided macros are USEC (for microseconds), MSEC, SEC, MINUTE, HOUR, DAY, a
 
 # Implementation
 
+## Included Libraries
+
+The generated code includes the following standard C libraries, so there is no need for a reactor definition to explicitly include them if they are needed:
+
+* stdio.h
+* stdlib.h
+* string.h
+* time.h
+* errno.h
+
 ## Representation of Time
 
 Time is represented by a single C `long long`, which represents the number of nanoseconds that have elapsed since January 1, 1970. These numbers will overflow around the year 2262, so before that time, the implementation should be changed.
