@@ -11,17 +11,25 @@ A Lingua Franca file, which has a .lf extension, contains the following:
 
 ## Target Specification
 
-A target specification has the form:
+A basic target specification has the form:
 
 >  **target** *name*;
 
 where *name* gives the name of some Lingua Franca target language.
 The ones we are currently working with are:
 
+* [**C**](#c-reactor-target): The target language is C, and the runtime framework is provided by the code generator.
 * **Accessor**: The target language is JavaScript, and the runtime framework is the [accessors framework](http://accessors.org).
 
-**FIXME**: Add to this list.
-**FIXME**: This needs to link to a page that gives target-specific documentation.
+A target specification may optionally include a specification for the commands to compile and run the generated code. For example, for the C target, in a source file named Foo.lf, you might specify:
+
+    target C (
+        compile = "cc Foo.c pqueue.c reactor.c -o Foo",
+        run = "./Foo -fast -stop 10 secs"
+    );
+
+The code generator will produce the ```Foo.c``` file. The ```pqueue.c``` and ```rector.c``` files provide the runtime framework. The executable code will go into a file named ```Foo```.
+The run command specifies to execute the file as fast as possible, ignoring timing delays, and to stop after 10 seconds of logical time have elapsed.
 
 ## Import Statement
 
