@@ -63,6 +63,22 @@ The general structure of a reactor block is as follows:
 Inputs, outputs, timers, and actions all have names, and the names are required to be distinct from one another.
 If the reactor is named `Main` or `main`, then this reactor will be instantiated and run by the generated code.
 
+A minimal Lingua Franca file with one reactor is this (in a file called Minimal.lf):
+
+    target C; 
+    reactor Main {
+        timer t;
+        reaction(t) {=
+            printf("Hello World.\n");
+        =}
+    }
+
+This specifies that the target language is C. The one reactor has a default timer, which triggers once at the start of execution. The single reaction reacts to that time and prints "Hello World."
+To compile and run this, navigate to the directory containing the generated code (normally ```src-gen```) and type:
+
+    cc Minimal.c pqueue.c reactor.c
+    ./a.out
+
 ### Parameter Declaration
 A reactor class definition can define parameters as follows:
 
