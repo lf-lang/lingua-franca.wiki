@@ -21,7 +21,9 @@ The ones we are currently working with are:
 * [**C**](#c-reactor-target): The target language is C, and the runtime framework is provided by the code generator.
 * **Accessor**: The target language is JavaScript, and the runtime framework is the [accessors framework](http://accessors.org).
 
-A target specification may optionally include a specification for the commands to compile and run the generated code. For example, for the C target, in a source file named Foo.lf, you might specify:
+A target specification may optionally include parameters ```compile``` and ```run```, which specify
+the command-line command to compile and run the generated code.
+For example, for the C target, in a source file named Foo.lf, you might specify:
 
     target C (
         compile = "cc Foo.c pqueue.c reactor.c -o Foo",
