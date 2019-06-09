@@ -7,7 +7,7 @@ As soon as the discussion has been resolved and the ticket is closed, update the
 A Lingua Franca file, which has a .lf extension, contains the following:
 * One or more [**target** specifications](#target-specification).
 * One or more [**import** statements](#import-statement).
-* One or more [**reactor**](#reactor-block) and/or [**composite**](#composite-block) blocks.
+* One or more [**reactor**](#reactor-block) blocks.
 
 ## Target Specification
 
@@ -61,6 +61,7 @@ The general structure of a reactor block is as follows:
 > }
 
 Inputs, outputs, timers, and actions all have names, and the names are required to be distinct from one another.
+If the reactor is named `Main` or `main`, then this reactor will be instantiated and run by the generated code.
 
 ### Parameter Declaration
 A reactor class definition can define parameters as follows:
@@ -162,5 +163,5 @@ and when the action is triggered.
 To trigger reactions associated with this action, use the [*schedule* function](run-time-specification).
 
 
-## Composite Block
-If a composite is named `Main` or `main`, then this specifies that it should be instantiated and run by the generated code.
+### Contained Reactors
+
