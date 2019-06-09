@@ -6,7 +6,7 @@ See [DAC paper on Reactors](https://ptolemy.berkeley.edu/publications/papers/19/
 - [[Language Specification]]
 - [[Examples]]
 - [[Targets]]
-- [[Building]]
+- [[Downloading and Building]]
 - [[Semantics]]
 - [[Tools]]
 - [[Timing Analysis]]
