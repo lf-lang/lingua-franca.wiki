@@ -10,6 +10,41 @@ This could be a very valuable property for certifiable, safety-critical software
 This project will also clarify what is needed from an underlying OS.
 In particular, it demonstrates that threads are not needed to realize the semantics, but can be exploited to achieve parallelism, and it clarifies exactly what timing services are needed.
 
+# C Target Parameters
+
+A C target specification may optionally include the following parameters:
+
+* ```threads```: The number of threads to create to run reactions.
+* ```compile```: specifying the command to use to compile the generated code.
+* ```run```: specifying the command to use to run the compiled code.
+
+For example, for the C target, in a source file named Foo.lf, you might specify:
+
+    target C (
+        threads = 4,
+        compile = "cc Foo.c pqueue.c reactor_threaded.c -o Foo",
+        run = "./Foo -fast -stop 10 secs"
+    );
+
+The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine because, modulo dependencies, reactions may be able to execute in parallel.
+
+The ```compile``` command given above is actually the default command, so it need not be specified at all.
+But specifying a ```compile``` command may be useful if your code or execution platform require some specialization.
+The code generator will produce the ```Foo.c``` file in a target directory.
+If you are using the xtext-based IDE, the target directory is named ```src-gen```, next to the ```src``` directory containing the LF code.
+The code generator will also copy into that directory the needed ```pqueue.c``` and ```rector_threaded.c``` files.
+The ```rector_threaded.c``` provides the multithreaded runtime framework.
+If the ```threads``` option is not given, then a file called ```rector.c``` is used instead.
+In that case, everything runs in a single thread, and asynchronous callbacks are not supported.
+
+The above compile command causes the executable code to go into a file named ```Foo```.
+The run command specifies to execute the file as fast as possible, ignoring timing delays, and to stop after 10 seconds of logical time have elapsed.  The command-line options are:
+
+* ```-fast```: Do not wait for physical time to match logical time.
+* ```-stop <duration> <units>:``` Stop execution after the specified amount of logical time has elapsed.
+* ```-wait```: Do not stop execution even if there are no events to process. Just wait. This is useful if there are asynchronous callbacks that may later generate events.
+* ```-threads <n>```: Create <n> threads to run reactions. Ideally, <n> matches the number of available cores. 
+
 # Writing Reactors in C
 
 ## Schedule function
