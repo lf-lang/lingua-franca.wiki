@@ -4,6 +4,7 @@ See [DAC paper on Reactors](https://ptolemy.berkeley.edu/publications/papers/19/
 ## Topics
 - [[Objectives]]
 - [[Language Specification]]
+- [[Writing Reactors in C]]
 - [[Examples]]
 - [[Targets]]
 - [[Downloading and Building]]
