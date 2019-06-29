@@ -175,6 +175,11 @@ The *delay* is zero or greater and specifies the minimum logical time delay betw
 and when the action is triggered.
 To trigger reactions associated with this action, use the [*schedule* function](run-time-specification).
 
+### Superdense Time
+
+The temporal semantics of Lingua Franca represents time using two numbers, not one, a **metric time** and a
+**microstep**.  Two logical times can have the same metric time *t*, but they are not logically
+simultaneous if they have different microsteps.
 
 ### Contained Reactors
 
