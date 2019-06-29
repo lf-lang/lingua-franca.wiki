@@ -8,6 +8,31 @@ on a multicore machine.
 
 Note that C is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Here, we provide some guidelines for a style for writing reactors that will be safe.
 
+# A Minimal Example
+
+A "hello world" reactor for the C target looks like this:
+
+    target C; 
+    reactor Main {
+        timer t;
+        reaction(t) {=
+            printf("Hello World.\n");
+        =}
+    }
+
+The timer triggers at the start time of the execution causing the reaction to execute.
+This program can be found in a file called 
+[Minimal.lf](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/src/C/Minimal.lf)
+in the 
+[test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/src/C),
+where you can also find quite a few more interesting examples.
+If you compile this using the [Eclipse-based IDE](downloading-and-building#eclipse-instructions),
+then a generated file called Minimal.c plus supporting files will be put into a parallel directory called `src-gen`.
+In that directory, you can compile and run the code as follows:
+
+    cc Minimal.c pqueue.c reactor.c
+    ./a.out
+
 # The C Target Specification
 
 To have Lingua Franca generate C code, start your `.lf` file with the following target specification:
