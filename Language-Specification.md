@@ -73,7 +73,7 @@ A minimal Lingua Franca file with one reactor is this (in a file called Minimal.
 This specifies that the target language is C. The one reactor has a default timer, which triggers once at the start of execution. The single reaction reacts to that time and prints "Hello World."
 To compile and run this, navigate to the directory containing the generated code (normally ```src-gen```) and type:
 
-    cc Minimal.c pqueue.c reactor.c
+    cc Minimal.c
     ./a.out
 
 ### Parameter Declaration
