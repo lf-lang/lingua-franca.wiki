@@ -49,9 +49,10 @@ The run command specifies to execute the file as fast as possible, ignoring timi
 
 C is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Here, we provide some guidelines for a style for writing reactors that will be safe.
 
-## Schedule function
+## Scheduling Delayed Reactions
 
-This target provides a `schedule(action, time, payload)` function with three arguments, an action, a time, and a payload. For example:
+This target provides a `schedule(action, time, payload)` function with three arguments, an action, a time, and a payload. 
+Consider the following reactor:
 
     target C;
     reactor Schedule {
@@ -66,10 +67,41 @@ This target provides a `schedule(action, time, payload)` function with three arg
         =}
     }
 
+When this reactor receives an input `x`, it calls `schedule()`, specifying the action `a` to be triggered,
+the logical time offset (200 msec), and no payload.
 The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`.
-The time value is required to be a `long long` and specifies the time in nanoseconds.
-For convenience, macros like the `MSEC` macro above are provided to convert other time units into nanoseconds.
+This will trigger the second reaction, which will use the `get_elapsed_logical_time()` function to
+determine how much logical time has elapsed since the start of execution.
+
+## Time
+
+The time value given as the second argument to `schedule()` is a `long long`
+(aka `interval_t`, a type defined in `reactor.h`)
+that specifies a time interval in nanoseconds.
+For convenience, macros like the `MSEC` macro used above are available to the C
+programmer to convert time units into the required nanoseconds.
 The provided macros are USEC (for microseconds), MSEC, SEC, MINUTE, HOUR, DAY, and WEEK.
+
+If the specified delay is zero, then the action `a` will be triggered one **microstep** later in **superdense time**.
+The temporal semantics of Lingua Franca represents time using two numbers, not one, a **metric time** and a
+**microstep**.  Two distinct logical times can have the same metric time *t* as long as they have different microsteps.
+Hence, if the input `x` arrives at metric logical time *t*, and you call `schedule()` as follows:
+
+    schedule(a, 0, NULL);
+
+then when a reaction to `a` is triggered, the input `x` will be absent.
+The reaction to `x` and the reaction to `a` occur at the same metric time *t*, but separated by one microstep,
+so these two reactions are *not* logically simultaneous.
+
+The metric time is visible to the user and can be obtained in a reaction using either
+`get_elapsed_logical_time()`, as above, or `get_logical_time()`.
+The latter function also returns a `long long`
+(aka `instant_t`, a type defined in `reactor.h`),
+but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
+Note that this measure of time will overflow in approximately the year 2262.
+
+## Payloads on Delayed Actions
+
 
 # Implementation
 
