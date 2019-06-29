@@ -1,9 +1,3 @@
-This is a very tentative working document that we are trying to keep consistent with current compiler efforts.
-To make changes, please create a ticket for it to start a discussion.
-As soon as the discussion has been resolved and the ticket is closed, update the description below.*
-
-## Overall Structure
-
 A Lingua Franca file, which has a .lf extension, contains the following:
 * One or more [**target** specifications](#target-specification).
 * One or more [**import** statements](#import-statement).
