@@ -192,8 +192,8 @@ simultaneous if they have different microsteps.
 
 A reaction is defined within a reactor using the following syntax:
 
-> **reaction**(*triggers*) *uses* -> *produces* {= {<br/>
-> &nbsp;&nbsp; ... <br/>
+> **reaction**(*triggers*) *uses* -> *produces* {=<br/>
+> &nbsp;&nbsp; ... target language code ... <br/>
 > =}
 
 The *triggers*, *uses*, and *produces* are all optional.
@@ -227,7 +227,16 @@ The body of the reaction is code in the target language surrounded by `{=` and `
 This code is not parsed by the Lingua Franca compiler.
 It is used verbatim in the program that is generated.
 
-FIXME: Referring Inputs, Outputs, and Actions in Target Code
+The target provides language-dependent mechanisms for referring to inputs, outputs, and actions in the target code.
+These mechanisms can be different in each target language, but all target languages
+provide the same basic set of mechanisms. These mechanisms include:
+
+* Obtaining the current logical time (logical time does not advance during the execution of a reaction, so the execution of a reaction is logically instantaneous).
+* Determining whether inputs are present at the current logical time and reading their value if they are. If a reaction is triggered by exactly one input, then that input will always be present. But if there are multiple triggers, or if the input is specified in the *uses* field, then the input may not be present when the reaction is invoked.
+* Setting output values. Reactions in a reactor may set an output value more than once at any instant of logical time, but only the last of the values set will be sent on the output port.
+* Scheduling future actions.
+
+See the [C target](Writing-Reactors-in-C#Reaction-Body) for an example of how these things are specified in C.
 
 ### Schedule Function
 
