@@ -8,7 +8,7 @@ on a multicore machine.
 
 Note that C is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Here, we provide some guidelines for a style for writing reactors that will be safe.
 
-# The C Target
+# The C Target Specification
 
 To have Lingua Franca generate C code, start your `.lf` file with the following target specification:
 
@@ -40,12 +40,18 @@ If the ```threads``` option is not given, then a file called ```rector.c``` is u
 In that case, everything runs in a single thread, and asynchronous callbacks are not supported.
 
 The above compile command causes the executable code to go into a file named ```Foo```.
-The run command specifies to execute the file as fast as possible, ignoring timing delays, and to stop after 10 seconds of logical time have elapsed.  The command-line options are:
+The run command specifies to execute the file as fast as possible, ignoring timing delays, and to stop after 10 seconds of logical time have elapsed.
 
-* ```-fast```: Do not wait for physical time to match logical time.
-* ```-stop <duration> <units>:``` Stop execution after the specified amount of logical time has elapsed.
-* ```-wait```: Do not stop execution even if there are no events to process. Just wait. This is useful if there are asynchronous callbacks that may later generate events.
-* ```-threads <n>```: Create <n> threads to run reactions. Ideally, <n> matches the number of available cores. 
+# Command-Line Arguments
+
+The generated C program understands the following command-line arguments: 
+
+* `-fast`:  Do not wait for physical time to match logical time. Instead, execute as fast as possible, letting logical time faster than physical time.
+* `-stop <duration> <units>`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
+* `-wait`: Do not stop execution even if there are no events to process. Just wait.
+* `-threads <n>`: Executed in <n> threads if possible. This option is ignored in the single-threaded version.
+
+Any other command-line arguments result in printing the above information.
 
 # Timed Behavior
 
@@ -104,16 +110,7 @@ Note that this measure of time will overflow in approximately the year 2262.
 
 ## Payloads on Delayed Actions
 
-# Command-Line Arguments
-
-The generated C program understands the following command-line arguments: 
-
-* `-fast`:  Do not wait for physical time to match logical time. Instead, execute as fast as possible, letting logical time faster than physical time.
-* `-stop <duration> <units>`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
-* `-wait`: Do not stop execution even if there are no events to process. Just wait.
-* `-threads <n>`: Executed in <n> threads if possible. This option is ignored in the single-threaded version.
-
-Any other command-line arguments result in printing the above information.
+FIXME
 
 # Implementation Details
 
