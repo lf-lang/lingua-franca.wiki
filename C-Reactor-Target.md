@@ -47,18 +47,24 @@ The run command specifies to execute the file as fast as possible, ignoring timi
 
 # Writing Reactors in C
 
+C is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Here, we provide some guidelines for a style for writing reactors that will be safe.
+
 ## Schedule function
 
-This target provides a `schedule(action, time)` function with two arguments, an action and a time. For example
+This target provides a `schedule(action, time, payload)` function with three arguments, an action, a time, and a payload. For example:
 
-> **reactor** Test () {<br/>
-> &nbsp;&nbsp;**input** x;<br/>
-> &nbsp;&nbsp;**action** a;<br/>
-> &nbsp;&nbsp;**reaction**(x) -&gt; a {=<br/>
-> &nbsp;&nbsp;&nbsp;&nbsp;**schedule**(a, MSEC(200));<br/>
-> &nbsp;&nbsp;=}<br/>
-> &nbsp;&nbsp;...<br/>
-> }
+    target C;
+    reactor Schedule {
+        input x:int;
+        action a;
+        reaction(x) -> a {=
+            schedule(a, MSEC(200), NULL);
+        =}
+        reaction(a) {=
+            interval_t elapsed_time = get_elapsed_logical_time();
+            printf("Action triggered at logical time %lld nsec after start.\n", elapsed_time);
+        =}
+    }
 
 The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`.
 The time value is required to be a `long long` and specifies the time in nanoseconds.
