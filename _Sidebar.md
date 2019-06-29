@@ -1,6 +1,5 @@
 ## Contents
 ### [[Language Specification]]
-* [Overall Structure](Language-Specification#overall-structure)
 * [Target Specification](Language-Specification#Target-Specification)
 * [Import Statement](Language-Specification#Import-Statement)
 * [Reactor Block](Language-Specification#Reactor-Block)
