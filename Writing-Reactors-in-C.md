@@ -8,7 +8,7 @@ on a multicore machine.
 
 Note that C is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Here, we provide some guidelines for a style for writing reactors that will be safe.
 
-# A Minimal Example
+## A Minimal Example
 
 A "hello world" reactor for the C target looks like this:
 
@@ -41,7 +41,7 @@ The resulting output should look something like this:
     Elapsed logical time (in nsec): 0
     Elapsed physical time (in nsec): 1014000
 
-# The C Target Specification
+## The C Target Specification
 
 To have Lingua Franca generate C code, start your `.lf` file with the following target specification:
 
@@ -75,7 +75,7 @@ In that case, everything runs in a single thread, and asynchronous callbacks are
 The above compile command causes the executable code to go into a file named ```Foo```.
 The run command specifies to execute the file as fast as possible, ignoring timing delays, and to stop after 10 seconds of logical time have elapsed.
 
-# Command-Line Arguments
+## Command-Line Arguments
 
 The generated C program understands the following command-line arguments: 
 
@@ -86,16 +86,22 @@ The generated C program understands the following command-line arguments:
 
 Any other command-line arguments result in printing the above information.
 
-# Reaction Body
+## Imports
+
+FIXME: Give examples from tests.
+
+## Reaction Body
+
+
 
 FIXME: referring to inputs, outputs, and actions.
 getting logical time.
 The schedule function is described [below](#Scheduling-Delayed-Reactions).
 
-# Timed Behavior
+## Timed Behavior
 
 Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration).
-When working time in the C code, however, you will need to know a bit about its internal representation.
+When working with time in the C code body of a reaction, however, you will need to know a bit about its internal representation.
 
 The value of a time instant or interval is a nonnegative integer specifying a number of nanoseconds.
 An instant is the number of nanoseconds that have elapsed since January 1, 1970.
@@ -117,7 +123,7 @@ For example, you can specify 200 msec in C code as `MSEC(200)` or two weeks as `
 The provided macros are NSEC, USEC (for microseconds), MSEC, SEC, MINUTE, HOUR, DAY, and WEEK.
 You may also use the plural of any of these.
 
-## Scheduling Delayed Reactions
+### Scheduling Delayed Reactions
 
 This target provides a `schedule(action, time, payload)` function with three arguments, an action, a time, and a payload. 
 Consider the following reactor:
@@ -141,7 +147,7 @@ The action `a` will be triggered at a logical time 200 milliseconds after the ar
 This will trigger the second reaction, which will use the `get_elapsed_logical_time()` function to
 determine how much logical time has elapsed since the start of execution.
 
-## Zero-Delay Actions
+### Zero-Delay Actions
 
 If the specified delay in a `schedule()` call is zero,
 then the action `a` will be triggered one **microstep** later in **superdense time**
@@ -164,9 +170,9 @@ but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
 
 FIXME
 
-# Implementation Details
+## Implementation Details
 
-## Included Libraries
+### Included Libraries
 
 The generated code includes the following standard C libraries, so there is no need for a reactor definition to explicitly include them if they are needed:
 
@@ -180,7 +186,7 @@ In addition, the multithreaded implementation uses
 
 * pthread.h
 
-## Single Threaded Implementation
+### Single Threaded Implementation
 
 The runtime library for the single-threaded implementation is in the following files:
 
@@ -205,7 +211,7 @@ The strategy is to have two queues of pending accessor invocations, one that is 
 
 5. When the reaction queue is empty, go to 2.
 
-## Multithreaded Implementation
+### Multithreaded Implementation
 
 The runtime library for the multithreaded implementation is in the following files:
 
