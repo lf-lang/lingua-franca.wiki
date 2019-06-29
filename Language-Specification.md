@@ -18,7 +18,7 @@ A basic target specification has the form:
 where *name* gives the name of some Lingua Franca target language.
 The ones we are currently working with are:
 
-* [**C**](#c-reactor-target): The target language is C, and the runtime framework is provided by the code generator.
+* [**C**](writing-reactors-in-c): The target language is C, and the runtime framework is provided by the code generator.
 * **Accessor**: The target language is JavaScript, and the runtime framework is the [accessors framework](http://accessors.org).
 
 A target specification may contain optional parameters, the names and values of which depend on which
