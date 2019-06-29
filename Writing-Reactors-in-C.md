@@ -50,8 +50,8 @@ To have Lingua Franca generate C code, start your `.lf` file with the following 
 A C target specification may optionally include the following parameters:
 
 * ```threads```: The number of threads to create to run reactions.
-* ```compile```: specifying the command to use to compile the generated code.
-* ```run```: specifying the command to use to run the compiled code.
+* ```compile```: The command to use to compile the generated code.
+* ```run```: The command to use to run the compiled code.
 
 For example, for the C target, in a source file named Foo.lf, you might specify:
 
@@ -64,7 +64,7 @@ For example, for the C target, in a source file named Foo.lf, you might specify:
 The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine because, modulo dependencies, reactions may be able to execute in parallel.
 
 The ```compile``` command given above is actually the default command, so it need not be specified at all.
-But specifying a ```compile``` command may be useful if your code or execution platform require some specialization.
+But specifying a ```compile``` command may be useful if your code or execution platform requires some specialization.
 The code generator will produce the ```Foo.c``` file in a target directory.
 If you are using the xtext-based IDE, the target directory is named ```src-gen```, next to the ```src``` directory containing the LF code.
 The code generator will also copy into that directory the needed ```pqueue.c``` and ```rector_threaded.c``` files.
@@ -88,13 +88,73 @@ Any other command-line arguments result in printing the above information.
 
 ## Imports
 
-FIXME: Give examples from tests.
+The [import statement](Language-Specification#import-statement) can be used to share reactor definitions
+across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store
+this in a file called HelloWorld.lf:
+
+    target C;
+    reactor HelloWorld {
+        timer t;
+        reaction(t) {=
+            printf("Hello World.\n");
+        =}
+    }
+    reactor Main {
+        a = new HelloWorld();
+    }
+
+This can be compiled and run, and its behavior will be identical to the version above.
+But now, this can be imported into another reactor definition as follows:
+
+    target C;
+    import HelloWorld.lf;
+    reactor Main {
+        a = new HelloWorld();
+        b = new HelloWorld();
+    }
+
+This will create two instances of the HelloWorld reactor,
+and when executed, will print "Hello World" twice.
+
+Note that in the above example, the order in which the two reactions are invoked is undefined
+because there is no causal relationship between them.
+In fact, if you modify the target specification to say:
+
+    target C(threads = 2);
+
+then you might see garbled output if the implementation of `printf` on your machine is not thread safe
+(most modern implementations *are* thread safe, so you are not likely to see this behavior).
+
+A more interesting illustration of imports can be found in the ImportC.lf test case in the
+[test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/src/C).
 
 ## Reaction Body
 
+In the body of a reaction in the C target, inputs are simply referred to by name.
+To determine whether an input is present, refer to the name of the input with the suffix `_is_present`.
+For example, the Determinism.lf test case in the
+[test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/src/C)
+includes the following reactor:
 
+    reactor Destination {
+        input x:int;
+        input y:int;
+        reaction(x, y) {=
+            int sum = 0;
+            if (x_is_present) {
+                sum += x;
+            }
+            if (y_is_present) {
+                sum += y;
+            }
+            printf("Received %d.\n", sum);
+        =}
+    }
 
-FIXME: referring to inputs, outputs, and actions.
+The reaction refers to the inputs `x` and `y` by name and tests for their presence by
+referring to the variables `x_is_present` and `y_is_present`.
+
+FIXME: referring to outputs and actions.
 getting logical time.
 The schedule function is described [below](#Scheduling-Delayed-Reactions).
 
