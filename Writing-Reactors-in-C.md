@@ -6,7 +6,9 @@ The single-threaded version is the most portable, requiring only a handful of co
 The multithreaded version requires the Posix thread library pthreads and transparently executes in parallel
 on a multicore machine.
 
-## C Target Specification
+Note that C is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Here, we provide some guidelines for a style for writing reactors that will be safe.
+
+# The C Target
 
 To have Lingua Franca generate C code, start your `.lf` file with the following target specification:
 
@@ -45,9 +47,9 @@ The run command specifies to execute the file as fast as possible, ignoring timi
 * ```-wait```: Do not stop execution even if there are no events to process. Just wait. This is useful if there are asynchronous callbacks that may later generate events.
 * ```-threads <n>```: Create <n> threads to run reactions. Ideally, <n> matches the number of available cores. 
 
-# Writing Reactors in C
+# Timed Behavior
 
-C is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Here, we provide some guidelines for a style for writing reactors that will be safe.
+## Timers
 
 ## Scheduling Delayed Reactions
 
