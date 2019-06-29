@@ -88,7 +88,28 @@ Any other command-line arguments result in printing the above information.
 
 # Timed Behavior
 
-## Timers
+Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration).
+When working time in the C code, however, you will need to know a bit about its internal representation.
+
+The value of a time instant or interval is a nonnegative integer specifying a number of nanoseconds.
+An instant is the number of nanoseconds that have elapsed since January 1, 1970.
+An interval is the difference between two instants.
+When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system.
+(On some embedded platforms without real-time clocks, it will be set instead to zero.)
+
+Time in the C target is a `long long`, which is (normally) a 64 bit number.
+Since a 64-bit number has a limited range,
+this measure of time instants will overflow in approximately the year 2262. 
+For better code clarity, two types are defined in `reactor.h`,
+`instant_t` and `interval_t`, which you can use for time instants and intervals respectively.
+These are both equivalent to `long long`.
+
+Working with nanoseconds can be tedious if you are interested in longer durations.
+For convenience, a set of macros are available to the C
+programmer to convert time units into the required nanoseconds.
+For example, you can specify 200 msec in C code as `MSEC(200)` or two weeks as `WEEKS(2)`.
+The provided macros are NSEC, USEC (for microseconds), MSEC, SEC, MINUTE, HOUR, DAY, and WEEK.
+You may also use the plural of any of these.
 
 ## Scheduling Delayed Reactions
 
@@ -114,32 +135,24 @@ The action `a` will be triggered at a logical time 200 milliseconds after the ar
 This will trigger the second reaction, which will use the `get_elapsed_logical_time()` function to
 determine how much logical time has elapsed since the start of execution.
 
-## Time
+## Zero-Delay Actions
 
-The time value given as the second argument to `schedule()` is a `long long`
-(aka `interval_t`, a type defined in `reactor.h`)
-that specifies a time interval in nanoseconds.
-For convenience, macros like the `MSEC` macro used above are available to the C
-programmer to convert time units into the required nanoseconds.
-The provided macros are USEC (for microseconds), MSEC, SEC, MINUTE, HOUR, DAY, and WEEK.
-
-If the specified delay is zero, then the action `a` will be triggered one **microstep** later in **superdense time**.
-The temporal semantics of Lingua Franca represents time using two numbers, not one, a **metric time** and a
-**microstep**.  Two distinct logical times can have the same metric time *t* as long as they have different microsteps.
+If the specified delay in a `schedule()` call is zero,
+then the action `a` will be triggered one **microstep** later in **superdense time**
+(see [Superdense Time](language-specification#superdense-time)).
 Hence, if the input `x` arrives at metric logical time *t*, and you call `schedule()` as follows:
 
     schedule(a, 0, NULL);
 
-then when a reaction to `a` is triggered, the input `x` will be absent.
+then when a reaction to `a` is triggered, the input `x` will be absent (it was present at the *previous* microstep).
 The reaction to `x` and the reaction to `a` occur at the same metric time *t*, but separated by one microstep,
 so these two reactions are *not* logically simultaneous.
 
-The metric time is visible to the user and can be obtained in a reaction using either
+The metric time is visible to the C programmer and can be obtained in a reaction using either
 `get_elapsed_logical_time()`, as above, or `get_logical_time()`.
 The latter function also returns a `long long`
 (aka `instant_t`, a type defined in `reactor.h`),
 but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
-Note that this measure of time will overflow in approximately the year 2262.
 
 ## Payloads on Delayed Actions
 
