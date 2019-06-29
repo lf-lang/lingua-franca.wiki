@@ -12,6 +12,10 @@ In particular, it demonstrates that threads are not needed to realize the semant
 
 # C Target Parameters
 
+To have Lingua Franca generate C code, start your `.lf` file with the following target specification:
+
+    target C;
+
 A C target specification may optionally include the following parameters:
 
 * ```threads```: The number of threads to create to run reactions.
