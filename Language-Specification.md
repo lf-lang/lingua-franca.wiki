@@ -7,7 +7,7 @@ As soon as the discussion has been resolved and the ticket is closed, update the
 A Lingua Franca file, which has a .lf extension, contains the following:
 * One or more [**target** specifications](#target-specification).
 * One or more [**import** statements](#import-statement).
-* One or more [**reactor**](#reactor-block) blocks.
+* One or more [**reactor**](#reactor-block) blocks, which contain [**reaction** declarations](reaction-declaration).
 
 ## Target Specification
 
