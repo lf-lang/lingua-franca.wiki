@@ -1,16 +1,12 @@
-# Goals
+In the C reactor target for Lingua Franca, reactions are written in C and the code generator generates
+a standalone C program that can be compiled and run on several platforms.
+It has been tested on MacOS, Linux, Windows, and a few bare-iron embedded platforms.
+The single-threaded version is the most portable, requiring only a handful of common C libraries
+(see [Included Libraries] below).
+The multithreaded version requires the Posix thread library pthreads and transparently executes in parallel
+on a multicore machine.
 
-The C reactor target combines a small runtime library with a C target language.
-
-A key goal of this target is to make it clear what is the minimum required to realize this model of computation.
-For example, it looks like dynamic memory management (malloc/free) can be entirely avoided for some models,
-and that we may be able to statically validate the conditions for such models.
-This could be a very valuable property for certifiable, safety-critical software.
-
-This project will also clarify what is needed from an underlying OS.
-In particular, it demonstrates that threads are not needed to realize the semantics, but can be exploited to achieve parallelism, for example on multicore machines, and it clarifies exactly what timing services are needed.
-
-# C Target Parameters
+## C Target Specification
 
 To have Lingua Franca generate C code, start your `.lf` file with the following target specification:
 
