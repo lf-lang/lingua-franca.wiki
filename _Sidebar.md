@@ -11,6 +11,10 @@
   * [Action Declaration](Language-Specification#Action-Declaration)
   * [Superdense Time](Language-Specification#Superdense-Time)
   * [Contained Reactors](Language-Specification#Contained-Reactors)
+* [Reaction Declaration](Language-Specification#Reaction-Declaration)
+  * [Contained Reactors](Language-Specification#Contained-Reactors)
+  * [Schedule Function](Language-Specification#Schedule-Function)
+  * [Asynchronous Callbacks](Language-Specification#Asynchronous-Callbacks)
 
 ### [[Writing Reactors in C]]
 * [A Minimal Example](Writing-Reactors-in-C#a-minimal-example)
