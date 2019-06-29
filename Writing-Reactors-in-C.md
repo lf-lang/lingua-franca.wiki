@@ -104,8 +104,18 @@ Note that this measure of time will overflow in approximately the year 2262.
 
 ## Payloads on Delayed Actions
 
+# Command-Line Arguments
 
-# Implementation
+The generated C program understands the following command-line arguments: 
+
+* `-fast`:  Do not wait for physical time to match logical time. Instead, execute as fast as possible, letting logical time faster than physical time.
+* `-stop <duration> <units>`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
+* `-wait`: Do not stop execution even if there are no events to process. Just wait.
+* `-threads <n>`: Executed in <n> threads if possible. This option is ignored in the single-threaded version.
+
+Any other command-line arguments result in printing the above information.
+
+# Implementation Details
 
 ## Included Libraries
 
@@ -117,20 +127,56 @@ The generated code includes the following standard C libraries, so there is no n
 * time.h
 * errno.h
 
-## Representation of Time
+In addition, the multithreaded implementation uses
 
-Time is represented by a single C `long long`, which represents the number of nanoseconds that have elapsed since January 1, 1970. These numbers will overflow around the year 2262, so before that time, the implementation should be changed.
+* pthread.h
 
 ## Single Threaded Implementation
 
-The strategy is to have two queues of pending accessor invocations, one that is sorted by time stamp (queue A) and one that is sorted by priority (queue B). Execution proceeds as follows:
+The runtime library for the single-threaded implementation is in the following files:
 
-1. At initialization, some accessors May call setTimeout or setInterval, which put entries on queue A.
+* reactor.c
+* reactor_common.c (included in the above using #include)
+* pqueue.c
 
-2. Pull all items from queue A that have the same earliest time stamp and put them on queue B.
+Two header files provide the interfaces:
 
-3. Wait until real time matches or exceeds that earliest time stamp (by calling Node’s native setTimeout).
+* reactor.h
+* pqueue.h
 
-4.  Execute accessors in order of priority from queue B.  If they produce outputs, this results in more events getting put on queue B.  If they call setTimeout, that puts an event on queue A, not B.
+The strategy is to have two queues of pending accessor invocations, one that is sorted by timestamp (the event queue) and one that is sorted by priority (the reaction queue). Execution proceeds as follows:
 
-5. When queue B is empty, go to 2.
+1. At initialization, an event for each timer is put on the event queue and logical time is initialized to the current time, represented as the number of nanoseconds elapsed since January 1, 1970.
+
+2. At each logical time, pull all events from event queue that have the same earliest time stamp, find the reactions that these events trigger, and put them on the reaction queue. If there are no events on the event queue, then exit the program (unless the `-wait` command-line argument is given).
+
+3. Wait until physical time matches or exceeds that earliest timestamp (unless the `-fast` command-line argument is given). Then advance logical time to match that earliest timestamp.
+
+4.  Execute reactions in order of priority from the reaction queue.  These reactions may produce outputs, which results in more events getting put on the reaction queue.  Those reactions are assured of having lower priority than the reaction that is executing. If a reaction calls `schedule()`, an event will be put on the event queue, not the reaction queue.
+
+5. When the reaction queue is empty, go to 2.
+
+## Multithreaded Implementation
+
+The runtime library for the multithreaded implementation is in the following files:
+
+* reactor_threaded.c
+* reactor_common.c (included in the above using #include)
+* pqueue.c
+
+The same two header files provide the interfaces:
+
+* reactor.h
+* pqueue.h
+
+The default number of worker threads is given by the `threads` argument in the [target](#The-C-Target) statement.
+This can be overridden with the `-threads` [command-line argument](#command-line-arguments).
+
+Upon initialization, the main thread will create the specified number of worker threads.
+A good choice is for this number to match the number of available cores.
+Execution proceeds in a manner similar to the [single threaded implementation](single-threaded-implementation)
+except that the worker threads concurrently draw reactions from the reaction queue.
+The execution algorithm ensures that no reaction executes until all reactions that it depends on that are also
+on the reaction queue have executed at the current logical time.
+
+FIXME: Describe the algorithm exploiting parallelism.
