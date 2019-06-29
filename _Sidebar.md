@@ -13,6 +13,7 @@
   * [Contained Reactors](Language-Specification#Contained-Reactors)
 * [Reaction Declaration](Language-Specification#Reaction-Declaration)
   * [Contained Reactors](Language-Specification#Contained-Reactors)
+  * [Target Code](Language-Specification#Target-Code)
   * [Schedule Function](Language-Specification#Schedule-Function)
   * [Asynchronous Callbacks](Language-Specification#Asynchronous-Callbacks)
 
