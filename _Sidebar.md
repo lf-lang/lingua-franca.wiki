@@ -1,4 +1,12 @@
 ## Contents
+### [[Language Specification]]
+* [Overall Structure](Language-Specification#overall-structure)
+* [Target Specification](Language-Specification#Target-Specification)
+* [Import Statement](Language-Specification#Import-Statement)
+* [Reactor Block](Language-Specification#Reactor-Block)
+  * [Parameter Declaration](Language-Specification#Parameter-Declaration)
+  * [Input Declaration](Language-Specification#Input-Declaration)
+  * [Output Declaration](Language-Specification#Output-Declaration)
 
 ### [[Writing Reactors in C]]
 * [A Minimal Example](Writing-Reactors-in-C#a-minimal-example)
