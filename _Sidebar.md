@@ -7,6 +7,10 @@
   * [Parameter Declaration](Language-Specification#Parameter-Declaration)
   * [Input Declaration](Language-Specification#Input-Declaration)
   * [Output Declaration](Language-Specification#Output-Declaration)
+  * [Timer Declaration](Language-Specification#Timer-Declaration)
+  * [Action Declaration](Language-Specification#Action-Declaration)
+  * [Superdense Time](Language-Specification#Superdense-Time)
+  * [Contained Reactors](Language-Specification#Contained-Reactors)
 
 ### [[Writing Reactors in C]]
 * [A Minimal Example](Writing-Reactors-in-C#a-minimal-example)
