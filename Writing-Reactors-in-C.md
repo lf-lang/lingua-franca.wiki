@@ -4,7 +4,7 @@ It has been tested on MacOS, Linux, Windows, and a few bare-iron embedded platfo
 The single-threaded version is the most portable, requiring only a handful of common C libraries
 (see [Included Libraries](#included-libraries) below).
 The multithreaded version requires the Posix thread library (`pthreads`) and transparently executes in parallel
-on a multicore machine.
+on a multicore machine while preserving the deterministic semantics of Lingua Franca.
 
 Note that C is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Here, we provide some guidelines for a style for writing reactors that will be safe.
 
