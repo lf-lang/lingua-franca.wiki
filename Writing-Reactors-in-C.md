@@ -30,8 +30,16 @@ If you compile this using the [Eclipse-based IDE](downloading-and-building#eclip
 then a generated file called Minimal.c plus supporting files will be put into a parallel directory called `src-gen`.
 In that directory, you can compile and run the code as follows:
 
-    cc Minimal.c pqueue.c reactor.c
+    cc Minimal.c
     ./a.out
+
+The resulting output should look something like this:
+
+    Start execution at time Sat Jun 29 11:34:41 2019
+    plus 958455000 nanoseconds.
+    Hello World.
+    Elapsed logical time (in nsec): 0
+    Elapsed physical time (in nsec): 1014000
 
 # The C Target Specification
 
