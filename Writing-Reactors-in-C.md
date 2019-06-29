@@ -2,7 +2,7 @@ In the C reactor target for Lingua Franca, reactions are written in C and the co
 a standalone C program that can be compiled and run on several platforms.
 It has been tested on MacOS, Linux, Windows, and a few bare-iron embedded platforms.
 The single-threaded version is the most portable, requiring only a handful of common C libraries
-(see [Included Libraries] below).
+(see [[#Included Libraries]] below).
 The multithreaded version requires the Posix thread library pthreads and transparently executes in parallel
 on a multicore machine.
 
