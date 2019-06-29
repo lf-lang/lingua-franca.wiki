@@ -54,13 +54,14 @@ The general structure of a reactor block is as follows:
 > &nbsp;&nbsp;*[output declarations](#output-declaration)*<br/>
 > &nbsp;&nbsp;*[timer declarations](#timer-declaration)*<br/>
 > &nbsp;&nbsp;*[action declarations](#action-declaration)*<br/>
+> &nbsp;&nbsp;*[reaction declarations](#reaction-declaration)*<br/>
 > &nbsp;&nbsp; ... <br/>
 > }
 
 Inputs, outputs, timers, and actions all have names, and the names are required to be distinct from one another.
 If the reactor is named `Main` or `main`, then this reactor will be instantiated and run by the generated code.
 
-A minimal Lingua Franca file with one reactor is this (in a file called Minimal.lf):
+A minimal Lingua Franca file with one reactor is this:
 
     target C; 
     reactor Main {
@@ -70,11 +71,7 @@ A minimal Lingua Franca file with one reactor is this (in a file called Minimal.
         =}
     }
 
-This specifies that the target language is C. The one reactor has a default timer, which triggers once at the start of execution. The single reaction reacts to that time and prints "Hello World."
-To compile and run this, navigate to the directory containing the generated code (normally ```src-gen```) and type:
-
-    cc Minimal.c
-    ./a.out
+See the [C target documentation](Writing-Reactors-in-C#a-minimal-example) for details about this example.
 
 ### Parameter Declaration
 A reactor class definition can define parameters as follows:
@@ -162,18 +159,25 @@ whereas a value greater than zero specifies that they should be triggered repeat
 
 ### Action Declaration
 
-An internal action, like an input, can cause reactions to be invoked.
-Whereas inputs are provided by other reactors, internal actions are caused by this reactor itself, either in response to some observed external event or as a delayed response to some input event.
-The action is initiated by a reactor by invoking the [**schedule** function](#schedule-function) in a reaction
+An **action**, like an input, can cause reactions to be invoked.
+Whereas inputs are provided by other reactors, actions are enabled by this reactor itself,
+either in response to some observed external event or as a delayed response to some input event.
+The action can be enabled by a reactor by invoking the [**schedule** function](#schedule-function) in a reaction
 or in an asynchronous callback that has been set up in a reaction.
-An action declaration has the form:
 
-   **action** *name*(*delay*);
+An action declaration has any of the following four forms:
 
-The argument is optional, with the default value being zero. 
-The *delay* is zero or greater and specifies the minimum logical time delay between when the action is requested
-and when the action is triggered.
-To trigger reactions associated with this action, use the [*schedule* function](run-time-specification).
+   **action** *name*
+   **action** *name*(*mindelay*);
+   **action** *name*(*mindelay*):*type*;
+   **action** *name*:*type*;
+
+If a *mindelay* is given, then it specifies a *minimum delay*, the minimum time that must elapse between when the
+action is enabled and when it triggers.
+The default *mindelay* is zero (see [Superdense Time](#superdense-time) below for the meaning of this).
+
+
+To trigger reactions associated with this action, use the [**schedule** function](schedule-function).
 
 ### Superdense Time
 
@@ -183,3 +187,48 @@ simultaneous if they have different microsteps.
 
 ### Contained Reactors
 
+
+## Reaction Declaration
+
+A reaction is defined within a reactor using the following syntax:
+
+> **reaction**(*triggers*) *uses* -> *produces* {= {<br/>
+> &nbsp;&nbsp; ... <br/>
+> =}
+
+The *triggers*, *uses*, and *produces* are all optional.
+A simple example appears in the "hello world" example given above:
+
+        reaction(t) {=
+            printf("Hello World.\n");
+        =}
+
+In this example, `t` is a trigger (a timer named `t`).
+When that timer fires, the reaction will be invoked.
+Triggers can be [timers](#timer-declaration),
+[inputs](#input-declaration), or
+[actions](#action-declaration).
+A comma-separated list of triggers can be given, in which case any of the specified triggers can trigger the reaction.
+If, at any logical time instant, more than one of the triggers fires, the reaction will nevertheless be invoked only once.
+
+The *uses* field specifies [inputs](#input-declaration) that the reaction observes but that do not trigger the reaction.
+This field can also be a comma-separated list of inputs.
+
+The *produces* field, occurring after the right arrow, declares which
+[outputs](#output-declaration) and
+[actions](#action-declaration)
+the target code *may* produce.
+These declarations make it *possible* for the reaction to send outputs or enable actions,
+but they do not *require* that the reaction code do that.
+
+### Target Code
+
+The body of the reaction is code in the target language surrounded by `{=` and `=}`.
+This code is not parsed by the Lingua Franca compiler.
+It is used verbatim in the program that is generated.
+
+FIXME: Referring Inputs, Outputs, and Actions in Target Code
+
+### Schedule Function
+
+### Asynchronous Callbacks
