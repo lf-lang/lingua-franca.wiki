@@ -8,7 +8,7 @@ and that we may be able to statically validate the conditions for such models.
 This could be a very valuable property for certifiable, safety-critical software.
 
 This project will also clarify what is needed from an underlying OS.
-In particular, it demonstrates that threads are not needed to realize the semantics, but can be exploited to achieve parallelism, and it clarifies exactly what timing services are needed.
+In particular, it demonstrates that threads are not needed to realize the semantics, but can be exploited to achieve parallelism, for example on multicore machines, and it clarifies exactly what timing services are needed.
 
 # C Target Parameters
 
