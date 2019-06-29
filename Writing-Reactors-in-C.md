@@ -86,6 +86,12 @@ The generated C program understands the following command-line arguments:
 
 Any other command-line arguments result in printing the above information.
 
+# Reaction Body
+
+FIXME: referring to inputs, outputs, and actions.
+getting logical time.
+The schedule function is described [below](#Scheduling-Delayed-Reactions).
+
 # Timed Behavior
 
 Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration).
