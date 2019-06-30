@@ -166,11 +166,19 @@ of outputs. The parameter `scale` and input `x` are just referenced in the C cod
 
 ### Input Declaration
 
-FIXME
+An input declaration has the form:
+
+> **input** *name*:*type*;
+
+The `Gain` reactor given above provides an example. The *type* is just like parameter types.
 
 ### Output Declaration
 
-FIXME
+An output declaration has the form:
+
+> **output** *name*:*type*;
+
+The `Gain` reactor given above provides an example. The *type* is just like parameter types.
 
 ### Timer Declaration
 A timer, like an input and an action, causes reactions to be invoked. Unlike an action, it is triggered automatically by the scheduler. This declaration is used when you want to invoke reactions once at specific times or periodically.
