@@ -188,9 +188,9 @@ A timer declaration has the form:
 
 For example,
 
-> `timer foo(10 ms, 100 ms);`
+    timer foo(10 ms, 100 ms);
 
-This specifies a timer named "foo" that will first trigger 10 milliseconds after the start of execution and then repeatedly trigger at intervals of 100 ms.  The units are optional, and if they are not included, then the number will be interpreted in a target-dependent way. 
+This specifies a timer named `foo` that will first trigger 10 milliseconds after the start of execution and then repeatedly trigger at intervals of 100 ms.  The units are optional, and if they are not included, then the number will be interpreted in a target-dependent way. 
 The units supported are the same as in [parameter declarations](#parameter-declaration) described above.
 
 The times specified are logical times. Specifically, if two timers have the same *offset* and *period*, then they are logically simultaneous.  No observer will be able to see that one timer has triggered and the other has not.
@@ -202,6 +202,15 @@ An *offset* of zero or greater and specifies the minimum time delay between the 
 and when the action is triggered.
 The *period* is zero or greater, where a value of zero specifies that the reactions should be triggered exactly once,
 whereas a value greater than zero specifies that they should be triggered repeatedly with the period given.
+
+To cause a reaction to be invoked at the start of execution, to initialize the reactor, for example, you can use a timer as follows:
+
+    reactor Foo {
+        timer start;
+        reaction(start) {=
+            ... perform initialization ...
+        =}
+    }
 
 ### Action Declaration
 
