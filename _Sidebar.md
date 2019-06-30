@@ -9,6 +9,7 @@
   * [Output Declaration](Language-Specification#Output-Declaration)
   * [Timer Declaration](Language-Specification#Timer-Declaration)
   * [Action Declaration](Language-Specification#Action-Declaration)
+  * [Actions With Payloads](Language-Specification#Actions-With-Payloads)
   * [Superdense Time](Language-Specification#Superdense-Time)
   * [Contained Reactors](Language-Specification#Contained-Reactors)
 * [Reaction Declaration](Language-Specification#Reaction-Declaration)
