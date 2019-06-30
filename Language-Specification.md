@@ -151,15 +151,17 @@ Similarly, if the value requires particular syntax from the target language, the
         ...
     }
 
-For most targets, a parameter may be simply used by name in the body of a reaction. For example:
+How a parameter is used in the body of a reaction depends on the target. For example,
+in the [C target](writing-reactors-in-c#using-parameters), a `self` struct is provided that
+contains the parameter values. The following example illustrates this:
 
     target C;
     reactor Gain(scale:int(2)) {
         input x:int;
         output y:int;
-        reaction(x) -> y {
-            set(y, x * scale);
-        }
+        reaction(x) -> y {=
+            set(y, x * self->scale);
+        =}
     }
 
 This reactor, given any input event `x` will produce an output `y` with value equal to the input
@@ -216,6 +218,10 @@ To cause a reaction to be invoked at the start of execution, to initialize the r
             ... perform initialization ...
         =}
     }
+
+### State Declaration
+
+FIXME
 
 ### Action Declaration
 
