@@ -8,7 +8,6 @@ See [DAC paper on Reactors](https://ptolemy.berkeley.edu/publications/papers/19/
 - [[Examples]]
 - [[Targets]]
 - [[Downloading and Building]]
-- [[Semantics]]
 - [[Tools]]
 - [[Timing Analysis]]
 - [[Related Work]]
