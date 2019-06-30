@@ -158,6 +158,12 @@ FIXME: referring to outputs and actions.
 getting logical time.
 The schedule function is described [below](#Scheduling-Delayed-Reactions).
 
+### Using Parameters
+FIXME: Referring to parameters and state using self.
+
+### Using State Variables
+FIXME
+
 ## Timed Behavior
 
 Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration).
@@ -226,7 +232,36 @@ The latter function also returns a `long long`
 (aka `instant_t`, a type defined in `reactor.h`),
 but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
 
-## Payloads on Delayed Actions
+### Actions With Payloads
+
+If an action is declared with data type, then it can carry a **payload**, a data value that becomes
+available to any reaction triggered by the action.
+This is rather tricky to use, however, because they payload must be carried in dynamically allocated memory.
+It will not work for payload to refer to a state variable of the reactor because that state variable
+will likely have changed value by the time the reactions to the action are invoked.
+Hence, to send a payload on an action, the C programmer must copy the data to be sent
+into memory that is allocated using the special function `lf_malloc()`, a Lingua-Franca-specific version of `malloc()`.
+The following example implements a logical delay using an action with a payload:
+
+    reactor DelayInt(delay:time(100 msec)) {
+        input in:int;
+        output out:int;
+        action d:{=int*=};
+        reaction(in) -> d {=
+            int* payload = lf_malloc(sizeof(int));
+            *payload = in;
+            schedule(d, self->delay, payload);
+        =}
+        reaction(d) -> out {=
+            set(out, *((int*)d->payload));
+        =}
+    }
+
+The action `d` is specified with a type `int*` (the type of an action will always have to be a pointer).
+The reaction to the input `in` declares that it schedules action `d`.
+On the first line of the reaction, it uses `lf_malloc` to allocate memory.
+On the second line, it copies the input `in` into the allocated memory.
+On the third line, it schedules the action
 
 FIXME
 
