@@ -1,5 +1,6 @@
 ## Contents
 ### [[Language Specification]]
+* [Time](Language-Specification#Time)
 * [Target Specification](Language-Specification#Target-Specification)
 * [Import Statement](Language-Specification#Import-Statement)
 * [Reactor Block](Language-Specification#Reactor-Block)
