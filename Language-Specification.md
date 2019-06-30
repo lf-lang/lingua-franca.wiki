@@ -16,6 +16,11 @@ Outputs, therefore, are **logically simultaneous** with the inputs that cause th
 A reaction may also **enable** [actions](#action-declaration) which will trigger reactions
 of the same reactor at a *later* logical time.
 
+Time in Lingua Franca is [superdense time](https://ptolemy.berkeley.edu/publications/papers/05/OperationalSemantics/),
+meaning that a logical time may have the same numerical value but also be *strictly later* than another logical time.
+When an action is scheduled with a delay of zero, it occurs at such a strictly later time, one **microstep** later.
+See the [actions description](#action-declaration) below.
+
 At any logical time, if any two reactions belonging to the same reactor are triggered, they will be executed
 atomically in the order in which they are defined in the reactor.
 Dependencies across reactors will also result in sequential execution.
@@ -234,11 +239,6 @@ The default *mindelay* is zero (see [Superdense Time](#superdense-time) below fo
 
 To trigger reactions associated with this action, use the [**schedule** function](schedule-function).
 
-### Superdense Time
-
-The temporal semantics of Lingua Franca represents time using two numbers, not one, a **metric time** and a
-**microstep**.  Two logical times can have the same metric time *t*, but they are not logically
-simultaneous if they have different microsteps.
 
 ### Contained Reactors
 
