@@ -13,7 +13,7 @@ Reactions may also be triggered by [timers](#timer-declaration) or [actions](#ac
 A reaction may produce [outputs](#output-declaration), in which case, inputs to which the output is **connected**
 will become present at the same logical time instant.
 Outputs, therefore, are **logically simultaneous** with the inputs that cause them.
-A reaction may also **enable** [actions](#action-declaration) which will trigger reactions
+A reaction may also **schedule** [actions](#action-declaration) which will trigger reactions
 of the same reactor at a *later* logical time.
 
 Time in Lingua Franca is [superdense time](https://ptolemy.berkeley.edu/publications/papers/05/OperationalSemantics/),
@@ -220,28 +220,61 @@ To cause a reaction to be invoked at the start of execution, to initialize the r
 ### Action Declaration
 
 An **action**, like an input, can cause reactions to be invoked.
-Whereas inputs are provided by other reactors, actions are enabled by this reactor itself,
+Whereas inputs are provided by other reactors, actions are scheduled by this reactor itself,
 either in response to some observed external event or as a delayed response to some input event.
-The action can be enabled by a reactor by invoking the [**schedule** function](#schedule-function) in a reaction
+The action can be scheduled by a reactor by invoking the [**schedule** function](#schedule-function) in a reaction
 or in an asynchronous callback that has been set up in a reaction.
 
 An action declaration has any of the following four forms:
 
-   **action** *name*
-   **action** *name*(*mindelay*);
-   **action** *name*(*mindelay*):*type*;
-   **action** *name*:*type*;
+>   **action** *name*</br>
+>   **action** *name*(*mindelay*);</br>
+>   **action** *name*(*mindelay*):*type*;</br>
+>   **action** *name*:*type*;</br>
 
-If a *mindelay* is given, then it specifies a *minimum delay*, the minimum time that must elapse between when the
+In addition to these forms, the action declaration may have the keyword **physical** before **action**, as in
+
+>   **physical** **action** *name*</br>
+
+If the **physical** keyword is not given, then the timestamp of the action is relative to the logical time at
+which the action is scheduled.
+An action is scheduled when either a reaction or some other function calls the [**schedule** function](schedule-function).
+Recall that logical time does not elapse during the execution of a reaction, and hence, if schedule() is called
+in a reaction, the logical time of the action will be relative to the logical time of whatever triggered the reaction.
+The schedule() function, however, may be called asynchronously by any other code executing as part of the application.
+It may not be part of a reaction.
+A typical use case is that some I/O device (a network interface or a sensor, for example) raises an interrupt request,
+and as part of servicing the interrupt, calls schedule().
+This can happen during the execution of a reaction at a logical time or between logical times.
+If the **physical** keyword is not given, then the action will be timestamped relative to the most
+recent logical time.
+
+If the **physical** keyword is given, then the physical clock on the local platform is used to assign a timestamp
+to the action when it is enabled. Specifically, the assigned timestamp will be relative to the *larger* of the
+current physical time and the current logical time. (Note that most targets will normally ensure that logical
+time never exceeds physical time unless faster-than-real-time behavior is explicitly requested.)
+
+Regardless of whether the **physical** keyword is given, the logical time of the action will always be strictly
+greater than the logical time at which it is scheduled.
+How much greater depends on the *delay* parameter [**schedule** function](schedule-function) and
+the *mindelay* parameter in the action declaration.
+If a *mindelay* is given, then it specifies a *minimum delay*, the minimum logical time that must elapse between when the
 action is enabled and when it triggers.
-The default *mindelay* is zero (see [Superdense Time](#superdense-time) below for the meaning of this).
+The default *mindelay* is zero.
+If the *delay* parameter to the schedule function and the *mindelay* parameter are both zero
+and the **physical** keyword is not given, then the action is timestamped one microstep later
+(in superdense time, see the [Time](#Time) section above) than current physical time.
 
+### Actions With Payloads
 
-To trigger reactions associated with this action, use the [**schedule** function](schedule-function).
-
+If an action is declared with a *type*, then it can carry a **payload**,
+a data value passed to the [**schedule** function](schedule-function).
+This payload will be available to any reaction that is triggered by the action.
+The specific mechanism, however, is target-language dependent.
+See the [C target](Writing-reactors-in-C#actions-with-payloads) for an example.
 
 ### Contained Reactors
-
+FIXME
 
 ## Reaction Declaration
 
