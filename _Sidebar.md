@@ -8,6 +8,7 @@
   * [Input Declaration](Language-Specification#Input-Declaration)
   * [Output Declaration](Language-Specification#Output-Declaration)
   * [Timer Declaration](Language-Specification#Timer-Declaration)
+  * [State Declaration](Language-Specification#State-Declaration)
   * [Action Declaration](Language-Specification#Action-Declaration)
   * [Actions With Payloads](Language-Specification#Actions-With-Payloads)
   * [Superdense Time](Language-Specification#Superdense-Time)
