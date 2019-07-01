@@ -1,4 +1,4 @@
-# Overview of Lingua Franca
+# Overview
 
 Lingua Franca (LF) allows for the definition and composition of [reactors](#reactors), whose functionality, decomposed into [reactions](language-specification#reaction-declaration), may be defined in any of a suite of target languages. Reactors are similar to actors, software components that send each other messages, but unlike classical actors, messages are timestamped, and concurrent composition of reactors is deterministic. LF itself is just a polyglot composition language, used to wrap functionality given in a target language. It is not a complete programming language. LF describes the interfaces and composition of reactors.
 
