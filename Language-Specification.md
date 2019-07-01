@@ -40,7 +40,7 @@ of the same reactor at a *later* logical time.
 
 Time in Lingua Franca is [superdense time](https://ptolemy.berkeley.edu/publications/papers/05/OperationalSemantics/),
 meaning that a logical time may have the same numerical value but also be *strictly later* than another logical time.
-When an action is scheduled with a delay of zero, it occurs at such a strictly later time, one **microstep** later.
+When an [action](#action-declaration) is scheduled with a delay of zero, it occurs at such a strictly later time, one **microstep** later.
 See the [actions description](#action-declaration) below.
 
 At any logical time, if any two reactions belonging to the same reactor are triggered, they will be executed
@@ -102,6 +102,7 @@ environment through some kind of actuation or side effect.
 The general structure of a reactor block is as follows:
 
 > **reactor** *name* (*[parameters](#parameter-declaration)*) {<br/>
+> &nbsp;&nbsp;*[state declarations](#state-declaration)*<br/>
 > &nbsp;&nbsp;*[input declarations](#input-declaration)*<br/>
 > &nbsp;&nbsp;*[output declarations](#output-declaration)*<br/>
 > &nbsp;&nbsp;*[timer declarations](#timer-declaration)*<br/>
@@ -193,6 +194,10 @@ The default value of the `scale` parameter is 2, but this can be changed when th
 The `set()` is the mechanism provided by the [C target](Writing-Reactors-in-C#reaction-body) for setting the value
 of outputs. The parameter `scale` and input `x` are just referenced in the C code by name.
 
+### State Declaration
+
+FIXME
+
 ### Input Declaration
 
 An input declaration has the form:
@@ -240,10 +245,6 @@ To cause a reaction to be invoked at the start of execution, to initialize the r
             ... perform initialization ...
         =}
     }
-
-### State Declaration
-
-FIXME
 
 ### Action Declaration
 
