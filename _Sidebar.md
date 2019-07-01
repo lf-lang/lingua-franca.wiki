@@ -17,6 +17,7 @@
   * [Actions With Payloads](Language-Specification#Actions-With-Payloads)
   * [Superdense Time](Language-Specification#Superdense-Time)
   * [Contained Reactors](Language-Specification#Contained-Reactors)
+  * [Deadlines](Language-Specification#Deadlines)
 * [Reaction Declaration](Language-Specification#Reaction-Declaration)
   * [Contained Reactors](Language-Specification#Contained-Reactors)
   * [Target Code](Language-Specification#Target-Code)
