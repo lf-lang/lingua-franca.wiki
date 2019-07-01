@@ -35,6 +35,6 @@ Reactions may have delays and deadlines associated with them. In combination wit
 
 ## References
 
-* Marten Lohstroh, Martin Schoeberl, Andres Goens, Armin Wasicek, Christopher Gill, Marjan Sirjani, Edward A. Lee, "[Invited: Actors Revisited for Time-Critical Systems](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_Reactors_DAC_2019.pdf)," Design Automation Conference (DAC), June, 2019.
-
 * Marten Lohstroh and Edward A. Lee, "Deterministic Actors," Forum on Design Languages (FDL), Southampton, UK, September, 2019.
+
+* Marten Lohstroh, Martin Schoeberl, Andres Goens, Armin Wasicek, Christopher Gill, Marjan Sirjani, Edward A. Lee, "[Invited: Actors Revisited for Time-Critical Systems](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_Reactors_DAC_2019.pdf)," Design Automation Conference (DAC), June, 2019.
