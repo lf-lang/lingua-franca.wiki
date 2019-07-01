@@ -33,4 +33,8 @@ Reactions are given in a **target language**, whereas inputs, outputs, actions, 
 ## Real-Time Systems
 Reactions may have delays and deadlines associated with them. In combination with execution-time analysis of reactions, it should be possible to determine at compile time whether the imposed deadlines can be met, although these analysis tools have not yet been developed. Of particular interest is to deploy reactors on platforms such as [FlexPRET](https://github.com/pretis/flexpret) and [Patmos](http://patmos.compute.dtu.dk/), which are designed for predictable timing; execution-time estimates for these architectures will be much tighter than currently possible with ordinary microprocessors.
 
+## References
 
+* Marten Lohstroh, Martin Schoeberl, Andres Goens, Armin Wasicek, Christopher Gill, Marjan Sirjani, Edward A. Lee, "[Invited: Actors Revisited for Time-Critical Systems](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_Reactors_DAC_2019.pdf)," Design Automation Conference (DAC), June, 2019.
+
+* Marten Lohstroh and Edward A. Lee, "Deterministic Actors," Forum on Design Languages (FDL), Southampton, UK, September, 2019.
