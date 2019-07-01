@@ -240,6 +240,10 @@ If an action is declared with a *type*, then it can carry a **payload**, a data 
 
 FIXME
 
+### Deadlines
+
+FIXME
+
 ## Reaction Declaration
 
 A reaction is defined within a reactor using the following syntax:
