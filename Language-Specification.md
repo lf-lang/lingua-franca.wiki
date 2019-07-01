@@ -1,11 +1,33 @@
 A Lingua Franca file, which has a .lf extension, contains the following:
 * One or more [**target** specifications](#target-specification).
-* One or more [**import** statements](#import-statement).
+* Zero or more [**import** statements](#import-statement).
 * One or more [**reactor**](#reactor-block) blocks, which contain [**reaction** declarations](#reaction-declaration).
+
+If one of the reactors in the file is named `Main` or `main`, then the file defines an executable application.
+Otherwise, it defines one or more library reactors that can be imported into other LF files.
+For example, an LF file might be structured like this:
+
+    target C;
+    reactor A {
+        output y;
+        ...
+    }
+    reactor B {
+        input x;
+        ...
+    }
+    reactor Main {
+        a = new A();
+        b = new B();
+        a.y -> b.x;
+    }
+
+This specifies two reactors, one of which sends messages to the other.
 
 ## Time
 
-Lingua Franca has a notion of logical time.
+Lingua Franca has a notion of logical time, where every message occurs at a logical instant
+and reactions to messages are logically instantaneous.
 At a logical time instant, each reactor [input](#input-declaration) will either have a message
 (the input is **present**) or will not (the input is **absent**).
 [Reactions]((#reaction-declaration) belonging to the reactor may be **triggered** by a present input.
