@@ -1,3 +1,5 @@
+# Language Specification
+
 A Lingua Franca file, which has a .lf extension, contains the following:
 
 - One or more [**target** specifications](#target-specification).
@@ -23,7 +25,7 @@ reactor Main {
 }
 ```
 
-This specifies two reactors, one of which sends messages to the other. A minimal Lingua Franca file with one reactor is this:
+This specifies and instantiates two reactors, one of which sends messages to the other. A minimal but complete Lingua Franca file with one reactor is this:
 
 ```
 target C; 
@@ -36,17 +38,6 @@ reactor Main {
 ```
 
 See the [C target documentation](Writing-Reactors-in-C#a-minimal-example) for details about this example.
-
-## Time
-
-Lingua Franca has a notion of logical time, where every message occurs at a logical instant and reactions to messages are logically instantaneous. At a logical time instant, each reactor [input](#input-declaration) will either have a message (the input is **present**) or will not (the input is **absent**). [Reactions](#reaction-declaration) belonging to the reactor may be **triggered** by a present input. Reactions may also be triggered by [timers](#timer-declaration) or [actions](#action-declaration). A reaction may produce [outputs](#output-declaration), in which case, inputs to which the output is **connected** will become present at the same logical time instant. Outputs, therefore, are **logically simultaneous** with the inputs that cause them. A reaction may also **schedule** [actions](#action-declaration) which will trigger reactions of the same reactor at a *later* logical time.
-
-Time in Lingua Franca is [superdense time](https://ptolemy.berkeley.edu/publications/papers/05/OperationalSemantics/), meaning that a logical time may have the same numerical value but also be *strictly later* than another logical time. When an [action](#action-declaration) is scheduled with a delay of zero, it occurs at such a strictly later time, one **microstep** later. See the [actions description](#action-declaration) below.
-
-At any logical time, if any two reactions belonging to the same reactor are triggered, they will be executed
-atomically in the order in which they are defined in the reactor. Dependencies across reactors will also result in sequential execution. Specifically, if any reaction of reactor *A* produces an output that triggers a reaction of reactor *B*, then *B*'s reaction will execute only after *A*'s reaction has completed execution. Modulo these two ordering constraints, reactions may execute in parallel on multiple cores or even across networks.
-
-Reactions are given in a **target language**, whereas inputs, outputs, actions, and the dependencies among them are defined in Lingua Franca.  LF is, therefore, a kind of **coordination language** rather than a programming language.
 
 ## Target Specification
 
