@@ -30,7 +30,7 @@ Lingua Franca has a notion of logical time, where every message occurs at a logi
 and reactions to messages are logically instantaneous.
 At a logical time instant, each reactor [input](#input-declaration) will either have a message
 (the input is **present**) or will not (the input is **absent**).
-[Reactions]((#reaction-declaration) belonging to the reactor may be **triggered** by a present input.
+[Reactions](#reaction-declaration) belonging to the reactor may be **triggered** by a present input.
 Reactions may also be triggered by [timers](#timer-declaration) or [actions](#action-declaration).
 A reaction may produce [outputs](#output-declaration), in which case, inputs to which the output is **connected**
 will become present at the same logical time instant.
