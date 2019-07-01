@@ -23,6 +23,17 @@ For example, an LF file might be structured like this:
     }
 
 This specifies two reactors, one of which sends messages to the other.
+A minimal Lingua Franca file with one reactor is this:
+
+    target C; 
+    reactor Main {
+        timer t;
+        reaction(t) {=
+            printf("Hello World.\n");
+        =}
+    }
+
+See the [C target documentation](Writing-Reactors-in-C#a-minimal-example) for details about this example.
 
 ## Time
 
@@ -117,18 +128,6 @@ If an imported LF file contains a main reactor, that reactor is ignored.
 Only reactors that not named `Main` or `main` are imported.
 This makes it easy to create a library of reusable reactors that each come with a test case or demonstration
 in the form of a main reactor.
-
-A minimal Lingua Franca file with one reactor is this:
-
-    target C; 
-    reactor Main {
-        timer t;
-        reaction(t) {=
-            printf("Hello World.\n");
-        =}
-    }
-
-See the [C target documentation](Writing-Reactors-in-C#a-minimal-example) for details about this example.
 
 ### Parameter Declaration
 A reactor class definition can define parameters as follows:
