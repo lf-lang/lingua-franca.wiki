@@ -1,5 +1,5 @@
 ## Contents
-### [[Overview of Lingua Franca]]
+### [[Overview]]
 * [Reactors](Overview-of-Lingua-Franca#reactors)
 * [Time](Overview-of-Lingua-Franca#time)
 * [Real-Time Systems](Overview-of-Lingua-Franca#real-time-systems)
