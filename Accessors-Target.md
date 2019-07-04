@@ -1,19 +1,28 @@
 # Accessors Target
-The accessors target is designed for internet-of-things applications. Reactions are written in JavaScript and applications run in Node.js.
-## Getting Started
-* [Install Node.js](https://nodejs.org/en/download/), which should also install the `npm` (node package manager) executable.
+The accessors target is designed for internet-of-things applications. Reactions are written in JavaScript and applications run in Node.js. Applications can also be run in [CapeCode](https://capecode.org) (**FIXME:** add documentation for doing that).
+## Getting Started with Node.js
+* [Install Node.js](https://nodejs.org/en/download/), which  installs the `node` and `npm` (node package manager) executables.
 * *Optional*: Update `npm`, to the most recent version.  Typically, this is done with
+
         sudo npm install npm -g
+
 See [Installing Node](https://docs.npmjs.com/getting-started/installing-node) for details.
 * Create a directory in which you would like to work, e.g.
+
         mkdir ~/node
         cd ~/node
+
   Do not put this directory inside the Lingua Franca directory tree because the Node modules you are about to install will confuse the build system in Lingua Franca. Change to your new directory.
 * Install the Node Accessor Host module:
+
         npm install @terraswarm/accessors
+
 * *Optional*: Install various modules used by various accessors in the library:
+
         npm install @accessors-modules/text-display
+
   **FIXME**: The following remain to be checked on Node.js:
+
         npm install @accessors-modules/http-client
         npm install @accessors-modules/cameras
         npm install @accessors-modules/image-display
@@ -24,16 +33,23 @@ See [Installing Node](https://docs.npmjs.com/getting-started/installing-node) fo
         npm install @accessors-modules/http-server
         npm install @accessors-modules/web-socket-client
         npm install @accessors-modules/web-socket-server
+
   **FIXME**: All of the above that have been verified should be included as dependencies (as @accessors-modules/local-storage is) by editing the package.json file in accessors/web, and then [re-publishing the node modules](https://wiki.eecs.berkeley.edu/accessors/Main/NPMUpload)
+  
   **FIXME**: Some modules have no npm version yet (volunteers to create these?): user-interface, computer-vision, face-detector, mqtt, speech-recognition, wifi-scanner, iot-auth, geolocation.
 * Create a `.js` file such as `test.js` with the following contents:
+
         var accessors = require('@terraswarm/accessors');
         var accessor = accessors.instantiate("myAccessor", "test/auto/RampJSDisplay");
         accessor.initialize();
+
   **FIXME:** This functionality should be created in LF-generated .js files whenever there is a  Main reactor in the file.
 * In the shell, invoke `node` on that file:
+
         node accessors.js
+
   The output should look something like this:
+
         Reading accessor at: /tmp/accessors/node_modules/@terraswarm/accessors/test/auto/RampJSDisplay.js
         Reading accessor at: /tmp/accessors/node_modules/@terraswarm/accessors/test/TestDisplay.js
         Reading accessor at: /tmp/accessors/node_modules/@terraswarm/accessors/test/TestSpontaneous.js
