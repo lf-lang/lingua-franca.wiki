@@ -1,6 +1,6 @@
 # Accessors Target
 The accessors target is designed for internet-of-things applications. Reactions are written in JavaScript and applications run in Node.js. Applications can also be run in [CapeCode](https://capecode.org) (**FIXME:** add documentation for doing that).
-## Getting Started with Node.js
+## Getting Started with Node
 * [Install Node.js](https://nodejs.org/en/download/), which  installs the `node` and `npm` (node package manager) executables.
 * *Optional*: Update `npm`, to the most recent version.  Typically, this is done with
 
@@ -44,6 +44,7 @@ The [Accessors Project](https://accessors.org) includes a significant [library](
   **FIXME**: All of the above that have been verified should be included as dependencies (as @accessors-modules/local-storage is) by editing the package.json file in accessors/web, and then [re-publishing the node modules](https://wiki.eecs.berkeley.edu/accessors/Main/NPMUpload)
   
   **FIXME**: Some modules have no npm version yet (volunteers to create these?): user-interface, computer-vision, face-detector, mqtt, speech-recognition, wifi-scanner, iot-auth, geolocation.
+  
 * Create a `.js` file such as `test.js` with the following contents:
 
         var accessors = require('@terraswarm/accessors');
