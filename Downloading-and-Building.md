@@ -81,7 +81,7 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 #### 3. Build and Run the Lingua Franca IDE
 
 - In the Package Explorer, browse to src->org.icyphy->LinguaFranca.xtext
-- Right click on that file and select Run As->Generate Xtext Artifacts
+- Right click on that file and select Run As->Generate Xtext Artifacts. It will warn you that there are errors. Proceed.
 - The project will rebuild, which may take some time. Hopefully, there are no build errors.
 - To run the Lingua Franca IDE, right click on the first project in the PackageExplorer, org.icyphy.linguafranca and select Run As->Eclipse Application.
 - A new Eclipse opens.
