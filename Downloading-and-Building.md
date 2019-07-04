@@ -138,7 +138,13 @@ The source code for the compiler is in the package `org.icyphy.linguafranca`.
 
 #### Troubleshooting
 
+Eclipse is astonishingly brittle and the setup is rather complex. Many things can go wrong. Here are some hints for getting things working:
+
 - If you did not clone the repo into the recommended directory, then importing the Team Project Set from `LinguaFrancaProjectSetHTTPS.psf` will result in Eclipse cloning a fresh copy of the lingua-franca repository; the clone will be located in `~/git/lingua-franca` (it will not use the clone that you obtained the `LinguaFrancaProjectSet.psf` from!). Note that, if you already have a clone in `~/git/lingua-franca`, that will simply be reused (not overwritten).
+
+- Use `git status` to check for modified files and untracked files. Particularly suspicious are files with names like `.classpath` and `.project`. It is mysterious how these get modified, but we recommend trying `git stash` and removing all untracked files that you did not create yourself.  Alternatively, you can start with a fresh clone of the repo.
+
+- You may have files in `src-gen` directories that are interfering with the build processes. For example, if you run `npm` to install Node.js modules, you will likely get many files that the build system will then try to compile. In theory, you should be able to remove all src-gen directories and then start again by generating the xtext artifacts, as recommended above.
 
 ### Command-Line Compiler
 
@@ -178,7 +184,7 @@ In the `lingua-franca/xtext` (`$LF`) directory, do this to create a web-based Li
 ./gradlew jettyRun
 ```
 
-If you then point your browser to localhost:8080, you should get a web-based editor.
+If you then point your browser to localhost:8080, you should get a web-based editor. The above command will exit and shut down the web server when you hit return, so be sure to point your browser to localhost:8080 before typing return.
 
 ### Compiling and Running Tests Using Gradle
 
