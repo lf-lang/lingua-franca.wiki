@@ -6,7 +6,7 @@ The accessors target is designed for internet-of-things applications. Reactions 
 
         sudo npm install npm -g
 
-See [Installing Node](https://docs.npmjs.com/getting-started/installing-node) for details.
+  See [Installing Node](https://docs.npmjs.com/getting-started/installing-node) for details.
 * Create a directory in which you would like to work, e.g.
 
         mkdir ~/node
@@ -17,7 +17,14 @@ See [Installing Node](https://docs.npmjs.com/getting-started/installing-node) fo
 
         npm install @terraswarm/accessors
 
-* *Optional*: Install various modules used by various accessors in the library:
+## Using the Accessors Library
+The [Accessors Project](https://accessors.org) includes a significant [library](https://ptolemy.berkeley.edu/accessors/library/index.html) of components (called "accessors") that can be used directly in Lingua Franca by importing them and then instantiating them as reactors. Many of these accessors themselves require **modules**, and not all of those modules have (yet) implementations compatible with Node.js. **FIXME:** Create a directory of compatible accessors that have been tested in Node.js. To set up to use these accessors, first install those modules that do have Node.js implementations:
+
+* Change into the directory in which you are working:
+
+        cd ~/node
+
+* Install various modules used by various accessors in the library:
 
         npm install @accessors-modules/text-display
 
