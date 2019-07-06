@@ -58,7 +58,7 @@ For example, for the C target, in a source file named Foo.lf, you might specify:
     target C (
         threads = 4,
         compile = "cc Foo.c pqueue.c reactor_threaded.c -o Foo",
-        run = "./Foo -fast -stop 10 secs"
+        run = "./Foo -fast -timeout 10 secs"
     );
 
 The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine because, modulo dependencies, reactions may be able to execute in parallel.
@@ -80,8 +80,8 @@ The run command specifies to execute the file as fast as possible, ignoring timi
 The generated C program understands the following command-line arguments: 
 
 * `-fast`:  Do not wait for physical time to match logical time. Instead, execute as fast as possible, letting logical time faster than physical time.
-* `-stop <duration> <units>`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
-* `-wait`: Do not stop execution even if there are no events to process. Just wait.
+* `-timeout <duration> <units>`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
+* `-keepalive`: Do not stop execution even if there are no events to process. Just wait.
 * `-threads <n>`: Executed in <n> threads if possible. This option is ignored in the single-threaded version.
 
 Any other command-line arguments result in printing the above information.
@@ -298,7 +298,7 @@ The strategy is to have two queues of pending accessor invocations, one that is 
 
 1. At initialization, an event for each timer is put on the event queue and logical time is initialized to the current time, represented as the number of nanoseconds elapsed since January 1, 1970.
 
-2. At each logical time, pull all events from event queue that have the same earliest time stamp, find the reactions that these events trigger, and put them on the reaction queue. If there are no events on the event queue, then exit the program (unless the `-wait` command-line argument is given).
+2. At each logical time, pull all events from event queue that have the same earliest time stamp, find the reactions that these events trigger, and put them on the reaction queue. If there are no events on the event queue, then exit the program (unless the `-keepalive` command-line argument is given).
 
 3. Wait until physical time matches or exceeds that earliest timestamp (unless the `-fast` command-line argument is given). Then advance logical time to match that earliest timestamp.
 
