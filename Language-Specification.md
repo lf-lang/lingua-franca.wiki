@@ -156,7 +156,23 @@ This reactor, given any input event `x` will produce an output `y` with value eq
 
 ### State Declaration
 
-FIXME
+A state declaration has the form:
+
+> **state** *name*:*type*(*initial_value*);
+
+How a parameter is used in the body of a reaction depends on the target. For example, in the [C target](writing-reactors-in-c#using-state-variables), a `self` struct is provided that contains the state values. The following example illustrates this:
+
+```
+reactor Count() {
+	output c:int;
+	timer t(0, 1 sec);
+	state i:int(0);
+	reaction(t) -> c {=
+		(self->i)++;
+		set(c, self->i);
+	=}
+}
+```
 
 ### Input Declaration
 
@@ -238,7 +254,44 @@ If an action is declared with a *type*, then it can carry a **payload**, a data 
 
 ### Contained Reactors
 
-FIXME
+Reactors can contain instances of other reactors defined in the same file or in an imported file. Assuming the above [Count reactor](#state-declaration) is stored in a file `Count.lf`, then the following is an example that imports and instantiates it to test the reactor:
+```
+target C;
+import Count.lf;
+reactor Test {
+    input c:int;
+    state i:int(0);
+    reaction(c) {=
+        (self->i)++;
+        if (c != self->i) {
+            printf("ERROR: Expected %d but got %d\n.", self->i, c);
+            exit(1);
+        }
+    =}
+}
+reactor Main {
+    count = new Count();
+    test = new Test();
+    count.c -> test.c;
+}
+```
+An instance is created with the syntax:
+
+> *instance_name* = **new** *class_name*(*parameters*);
+
+The *parameters* argument has the form:
+
+> *parameter1_name* = *parameter1_value*,  *parameter2_name* = *parameter2_value*,  ...
+
+Connections between ports are specified with the syntax:
+
+> *output_port* -> *input_port*
+
+where the ports are either *instance_name.port_name* or just *port_name*, where the latter form denotes a port belonging to the reactor that contains the instances.
+
+FIXME: Example
+
+FIXME: Show a reaction sending to the input port of a contained reactor.
 
 ### Deadlines
 
@@ -281,4 +334,8 @@ See the [C target](Writing-Reactors-in-C#Reaction-Body) for an example of how th
 
 ### Schedule Function
 
+FIXME
+
 ### Asynchronous Callbacks
+
+FIXME
