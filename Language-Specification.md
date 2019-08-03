@@ -163,7 +163,7 @@ A state declaration has the form:
 How a parameter is used in the body of a reaction depends on the target. For example, in the [C target](writing-reactors-in-c#using-state-variables), a `self` struct is provided that contains the state values. The following example illustrates this:
 
 ```
-reactor Count() {
+reactor Count {
 	output c:int;
 	timer t(0, 1 sec);
 	state i:int(0);
@@ -252,47 +252,6 @@ If the *delay* parameter to the schedule function and the *mindelay* parameter a
 
 If an action is declared with a *type*, then it can carry a **payload**, a data value passed to the [**schedule** function](schedule-function). This payload will be available to any reaction that is triggered by the action. The specific mechanism, however, is target-language dependent. See the [C target](Writing-reactors-in-C#actions-with-payloads) for an example.
 
-### Contained Reactors
-
-Reactors can contain instances of other reactors defined in the same file or in an imported file. Assuming the above [Count reactor](#state-declaration) is stored in a file `Count.lf`, then the following is an example that imports and instantiates it to test the reactor:
-```
-target C;
-import Count.lf;
-reactor Test {
-    input c:int;
-    state i:int(0);
-    reaction(c) {=
-        (self->i)++;
-        if (c != self->i) {
-            printf("ERROR: Expected %d but got %d\n.", self->i, c);
-            exit(1);
-        }
-    =}
-}
-reactor Main {
-    count = new Count();
-    test = new Test();
-    count.c -> test.c;
-}
-```
-An instance is created with the syntax:
-
-> *instance_name* = **new** *class_name*(*parameters*);
-
-The *parameters* argument has the form:
-
-> *parameter1_name* = *parameter1_value*,  *parameter2_name* = *parameter2_value*,  ...
-
-Connections between ports are specified with the syntax:
-
-> *output_port* -> *input_port*
-
-where the ports are either *instance_name.port_name* or just *port_name*, where the latter form denotes a port belonging to the reactor that contains the instances.
-
-FIXME: Example
-
-FIXME: Show a reaction sending to the input port of a contained reactor.
-
 ### Deadlines
 
 FIXME
@@ -330,6 +289,21 @@ The target provides language-dependent mechanisms for referring to inputs, outpu
 - Setting output values. Reactions in a reactor may set an output value more than once at any instant of logical time, but only the last of the values set will be sent on the output port.
 - Scheduling future actions.
 
+In the [C target](Writing-Reactors-in-C#Reaction-Body), for example, the following reactor will add two inputs if they are present at the time of a reaction:
+```
+reactor Add {
+    input in1:int;
+    input in2:int;
+    output out:int;
+    reaction(in1, in2) -> out {=
+        int result = 0;
+        if (in1_is_present) result += in1;
+        if (in2_is_present) result += in2;
+        set(out, result);
+    =}
+}
+```
+
 See the [C target](Writing-Reactors-in-C#Reaction-Body) for an example of how these things are specified in C.
 
 ### Schedule Function
@@ -339,3 +313,82 @@ FIXME
 ### Asynchronous Callbacks
 
 FIXME
+
+### Superdense Time
+
+FIXME
+
+## Contained Reactors
+
+Reactors can contain instances of other reactors defined in the same file or in an imported file. Assuming the above [Count reactor](#state-declaration) is stored in a file `Count.lf`, then the following is an example that imports and instantiates it to test the reactor:
+```
+target C;
+import Count.lf;
+reactor Test {
+    input c:int;
+    state i:int(0);
+    reaction(c) {=
+        (self->i)++;
+        if (c != self->i) {
+            printf("ERROR: Expected %d but got %d\n.", self->i, c);
+            exit(1);
+        }
+    =}
+}
+reactor Main {
+    count = new Count();
+    test = new Test();
+    count.c -> test.c;
+}
+```
+An instance is created with the syntax:
+
+> *instance_name* = **new** *class_name*(*parameters*);
+
+The *parameters* argument has the form:
+
+> *parameter1_name* = *parameter1_value*,  *parameter2_name* = *parameter2_value*,  ...
+
+Connections between ports are specified with the syntax:
+
+> *output_port* -> *input_port*
+
+where the ports are either *instance_name.port_name* or just *port_name*, where the latter form denotes a port belonging to the reactor that contains the instances.
+
+The following example defines a reactor that adds a counting sequence to its input. It uses the above Count and Add reactors:
+
+```
+import Count.lf;
+import Add.lf;
+reactor AddCount {
+    input in:int;
+    output out:int;
+    count = new Count();
+    add = new Add();
+    in -> add.in1;
+    count.out -> add.in2;
+    add.out -> out;
+}
+```
+
+A reactor that contains other reactors may, within a reaction, send data to the contained reactor. The following example illustrates this:
+```
+target C;
+reactor Printer {
+	input x:int;
+	reaction(x) {=
+		printf("Inside reactor received: %d\n", x);
+	=}
+}
+reactor Main {
+	timer t;
+	p = new Printer();
+	reaction(t) -> p.x {=
+		set(p.x, 1);
+	=}
+}
+```
+Running this will print:
+```
+Inside reactor received: 1
+```
