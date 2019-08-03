@@ -15,14 +15,14 @@
   * [Timer Declaration](Language-Specification#Timer-Declaration)
   * [Action Declaration](Language-Specification#Action-Declaration)
   * [Actions With Payloads](Language-Specification#Actions-With-Payloads)
-  * [Superdense Time](Language-Specification#Superdense-Time)
-  * [Contained Reactors](Language-Specification#Contained-Reactors)
   * [Deadlines](Language-Specification#Deadlines)
 * [Reaction Declaration](Language-Specification#Reaction-Declaration)
   * [Contained Reactors](Language-Specification#Contained-Reactors)
   * [Target Code](Language-Specification#Target-Code)
   * [Schedule Function](Language-Specification#Schedule-Function)
   * [Asynchronous Callbacks](Language-Specification#Asynchronous-Callbacks)
+  * [Superdense Time](Language-Specification#Superdense-Time)
+* [Contained Reactors](Language-Specification#Contained-Reactors)
 
 ### [[Writing Reactors in C]]
 * [A Minimal Example](Writing-Reactors-in-C#a-minimal-example)
@@ -47,4 +47,3 @@
   * [Web-Based Editor](downloading-and-building#Web-Based-Editor)
   * [Compiling and Running Tests Using Gradle](downloading-and-building#Compiling-and-Running-Tests-Using-Gradle)
   * [Compiling and Running Tests Using Maven](downloading-and-building#Compiling-and-Running-Tests-Using-Maven)
-
