@@ -100,6 +100,7 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 
 - Start typing in Lingua-Franca! Try this:
 
+```
   target C;
   reactor Main {
       timer t;
@@ -107,7 +108,7 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
           printf("Hello World.\n");
       =}
   }
-
+```
 - When you save, generated code goes into `../runtime-EclipseXtext/<project_name>` relative to your Eclipse workspace directory. Compile and run that code:
   cd ~/runtime-EclipseXtext/test
   cc Minimal.c
