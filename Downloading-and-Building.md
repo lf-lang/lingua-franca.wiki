@@ -110,9 +110,11 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
   }
 ```
 - When you save, generated code goes into `../runtime-EclipseXtext/<project_name>` relative to your Eclipse workspace directory. Compile and run that code:
+```
   cd ~/runtime-EclipseXtext/test
   cc Minimal.c
   ./a.out
+```
   This should print "Hello World".
 
 #### 5. Running and Editing the Tests in Eclipse
