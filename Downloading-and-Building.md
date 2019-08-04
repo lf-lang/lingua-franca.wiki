@@ -119,6 +119,9 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 
 #### 5. Running and Editing the Tests in Eclipse
 
+The tests provide many small, simple examples of LF programs.
+Browsing them can be useful to learn the capabilities.
+
 - In the new Eclipse, select File->New->Project  (a General Project is adequate)
 - Unselect "Use default location"
 - Navigate to the test directory, e.g. for the C target, `$LF/org.icyphy.linguafranca/src/test/src/C`
