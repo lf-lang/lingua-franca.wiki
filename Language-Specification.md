@@ -254,7 +254,21 @@ If an action is declared with a *type*, then it can carry a **payload**, a data 
 
 ### Deadlines
 
-FIXME
+Lingua Franca includes a notion of a **deadline**, which is a relation between logical time and physical time. Specifically, a program may specify that the invocation of the reactions to some message must occur within some physical-time interval of the logical time of the message. If a message has timestamp 12 noon on August 8, 2019 and a deadline of one hour, then all message handlers for this message are required to be invoked before the physical-time clock of the execution platform reaches 1 PM on August 8, 2019. If the deadline is violated, then before the reactions to the message are invoked, an additional action will be triggered and reactions to that action will be invoked.  For example:
+
+```
+reactor Main {
+	action panic;
+	reaction(panic) {=
+		printf("**** Deadline miss detected.\n");
+	=}
+	s = new Source();
+	d = new Destination();
+	s.y -> d.x;
+	deadline(d.x, 100 msec, panic);
+}
+```
+The above program associates a deadline of 100 msec with the input ```x``` of reactor ```d```, an instance of reactor class Destination. If ```d```'s reactions to that input are not invoked within 100 msec of the timestamp of the input, then the action named ```panic``` will trigger and the reaction shown will be invoked (this reaction just prints a message).
 
 ## Reaction Declaration
 
@@ -272,7 +286,7 @@ The *triggers*, *uses*, and *produces* are all optional. A simple example appear
     =}
 ```
 
-In this example, `t` is a trigger (a timer named `t`). When that timer fires, the reaction will be invoked. Triggers can be [timers](#timer-declaration), [inputs](#input-declaration), or [actions](#action-declaration). A comma-separated list of triggers can be given, in which case any of the specified triggers can trigger the reaction. If, at any logical time instant, more than one of the triggers fires, the reaction will nevertheless be invoked only once. 
+In this example, `t` is a **trigger** (a timer named `t`). When that timer fires, the reaction will be invoked. Triggers can be [timers](#timer-declaration), [inputs](#input-declaration), or [actions](#action-declaration). A comma-separated list of triggers can be given, in which case any of the specified triggers can trigger the reaction. If, at any logical time instant, more than one of the triggers fires, the reaction will nevertheless be invoked only once. 
 
 The *uses* field specifies [inputs](#input-declaration) that the reaction observes but that do not trigger the reaction. This field can also be a comma-separated list of inputs.
 
@@ -306,17 +320,100 @@ reactor Add {
 
 See the [C target](Writing-Reactors-in-C#Reaction-Body) for an example of how these things are specified in C.
 
-### Schedule Function
+### Scheduling Future Reactions
 
-FIXME
+Each target language provides some mechanism for scheduling future reactions. Typically, this takes the form of a ```schedule``` function that takes as an argument an [action](#Action-Declaration), a time interval, and (perhaps optionally), a payload.  For example, in the [C target](Writing-Reactors-in-C#Reaction-Body), in the following program, each reaction to the timer ```t``` schedules another reaction to occur 100 msec later:
+
+```
+target C;
+reactor Main {
+    timer t(0, 1 sec);
+    action a;
+    reaction(t) -> a {=
+        schedule(a, MSEC(100), NULL);
+    =}
+    reaction(a) {=
+        printf("Nanoseconds since start: %lld.\n", get_elapsed_logical_time());
+    =}
+}
+```
+When executed, this will produce the following output:
+```
+Start execution at time Sun Aug 11 04:11:57 2019
+plus 919310000 nanoseconds.
+Nanoseconds since start: 100000000.
+Nanoseconds since start: 1100000000.
+Nanoseconds since start: 2100000000.
+...
+```
+The ```NULL``` argument to the ```schedule``` function indicates that no data is being passed via the action to future reactions in this example.
 
 ### Asynchronous Callbacks
 
-FIXME
+In targets that support multitasking, the ```schedule``` function, which schedules future reactions, may be safely invoked in code that is not part of a reaction. For example, in the multithreaded version of the  [C target](Writing-Reactors-in-C#Reaction-Body), ```schedule``` may be invoked in an interrupt service routine. The reaction(s) that are scheduled are guaranteed to occur at a time that is strictly larger than the current logical time of any reactions that are being interrupted.
 
 ### Superdense Time
 
-FIXME
+Lingua Franca uses a concept known as **superdense time**, where two time values that appear to be the same are not logically simultaneous. At every logical time value, for example midnight on January 1, 1970, there exist a logical sequence of **microsteps** that are not simultaneous. The following example illustrates this:
+```
+target C;
+reactor Destination {
+    input x:int;
+    input y:int;
+    reaction(x, y) {=
+        printf("Time since start: %lld.\n", get_elapsed_logical_time());
+        if (x_is_present) {
+            printf("  x is present.\n");
+        }
+        if (y_is_present) {
+            printf("  y is present.\n");
+        }
+    =}
+}
+reactor Main {
+    timer start;
+    action repeat;
+    d = new Destination();
+    reaction(start) -> d.x, repeat {=
+        set(d.x, 1);
+        schedule(repeat, 0, NULL);
+    =}
+    reaction(repeat) -> d.y {=
+        set(d.y, 1);
+    =}
+}
+```
+The ```Destination``` reactor has two inputs, ```x``` and ```y```, and it simply reports at each logical time where either is present what is the logical time and which is present.  The ```Main``` reactor initializes things with a reaction to the one-time timer event ```start``` by sending data to the ```x``` input of ```Destination```. It then schedules a ```repeat``` action.
+
+Note that time delay in the call to ```schedule``` is zero. However, any reaction scheduled by ```schedule``` is required to occur **strictly later** than current logical time. In Lingua Franca, this is handled by scheduling the ```repeat``` reaction to occur one **microstep** later. The output printed, therefore, will look like this:
+
+```
+Time since start: 0.
+  x is present.
+Time since start: 0.
+  y is present.
+```
+Note that the numerical time reported by ```get_elapsed_logical_time()``` has not advanced in the second reaction, but the fact that ```x``` is not present in the second reaction proves that the first reaction and the second are not logically simultaneous. The second occurs one microstep later.
+
+Note that it is possible to write code that will prevent logical time from advancing except by microsteps. For example, we could replace the reaction to ```repeat``` in ```Main``` with this one:
+```
+    reaction(repeat) -> d.y, repeat {=
+        set(d.y, 1);
+        schedule(repeat, 0, NULL);
+    =}
+```
+This would create what is known as a **stuttering Zeno** condition, where logical time cannot advance.  The output will be an unbounded sequence like this:
+```
+Time since start: 0.
+  x is present.
+Time since start: 0.
+  y is present.
+Time since start: 0.
+  y is present.
+Time since start: 0.
+  y is present.
+...
+```
 
 ## Contained Reactors
 
