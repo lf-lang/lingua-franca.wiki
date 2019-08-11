@@ -19,7 +19,7 @@
 * [Reaction Declaration](Language-Specification#Reaction-Declaration)
   * [Contained Reactors](Language-Specification#Contained-Reactors)
   * [Target Code](Language-Specification#Target-Code)
-  * [Schedule Function](Language-Specification#Scheduling-Future-Reactions)
+  * [Scheduling Future Reactions](Language-Specification#Scheduling-Future-Reactions)
   * [Asynchronous Callbacks](Language-Specification#Asynchronous-Callbacks)
   * [Superdense Time](Language-Specification#Superdense-Time)
 * [Contained Reactors](Language-Specification#Contained-Reactors)
