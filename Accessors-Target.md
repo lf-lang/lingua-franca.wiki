@@ -1,6 +1,8 @@
 # Accessors Target
 
-The accessors target is designed for internet-of-things applications. Reactions are written in JavaScript and applications run in Node.js. Applications can also be run in [CapeCode](https://capecode.org) (**FIXME:** add documentation for doing that).
+The accessors target is designed for internet-of-things applications. Reactions are written in JavaScript and applications run in Node.js.
+
+Applications can also be run in [CapeCode](https://capecode.org) (**FIXME:** add documentation for doing that).
 
 ## Getting Started with Node
 
@@ -21,7 +23,7 @@ The accessors target is designed for internet-of-things applications. Reactions 
   cd ~/node
   ```
 
-  Do not put this directory inside the Lingua Franca directory tree because the Node modules you are about to install will confuse the build system in Lingua Franca. Change to your new directory.
+  **Do not put this directory inside the Lingua Franca directory tree** because the Node modules you are about to install will confuse the build system in Lingua Franca. Change to your new directory.
 
 - Install the Node Accessor Host module:
 
@@ -33,7 +35,7 @@ The accessors target is designed for internet-of-things applications. Reactions 
 
 To create project in the Lingua Franca IDE, open Eclipse and your Lingua Franca project (see [Eclipse Instructions](Downloading-and-Building#eclipse-instructions). Right click on the first project in the PackageExplorer, `org.icyphy.linguafranca` and select Run As->Eclipse Application. A new Eclipse opens.
 
-- Create a General project: File->New-Project, then Project->General. Unselect `Use default location` and browse to the `~/node` directory that you created above. Do not create a Java project, because it will get confused by the node_modules directory.
+- Create a General project: File->New-Project, then Project->General. Unselect `Use default location` and browse to the `~/node` directory that you created above. **Do not create a Java project, because it will get confused by the node_modules directory.**
 
 - Create a `src` directory: File->New->Folder.
 
@@ -59,8 +61,17 @@ To create project in the Lingua Franca IDE, open Eclipse and your Lingua Franca 
 
   ```
   cd ~/node/src-gen
-  node run HelloWorld.js -timeout 0
+  node HelloWorld.js -timeout 0
   ```
+
+## Browsing and Running the Tests
+
+A number of test reactors are included in the Lingua Franca repository. Unfortunately, because Eclipse and npm do not get along very well, you cannot run these tests within the Lingua Franca directory tree (or at least we have not figured out a clean way to do that). To browse and run them, you can copy them into the project you created above.  Assuming that your clone of the Lingua Franca repository is in ~/git/lingua-franca and your project is ~/node, do this:
+
+```
+  cp ~/git/lingua-franca/xtext/org.icyphy.linguafranca/src/test/src/Accessors/*.lf ~/node/src
+```
+Then, in Eclipse, right click on the project and select Refresh. The test reactors are now in your project. You can browse them and run them in a manner similar to what you did with HelloWorld above.
 
 ## Using the Accessors Library
 
