@@ -117,7 +117,7 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 ```
   This should print "Hello World".
 
-#### 5. Running and Editing the Tests in Eclipse
+#### 5. Running and Editing the C Target Tests in Eclipse
 
 The tests provide many small, simple examples of LF programs.
 Browsing them can be useful to learn the capabilities.
@@ -129,7 +129,9 @@ Browsing them can be useful to learn the capabilities.
 This will create a directory called src-gen in the same directory, open all the test .lf files,
 and generate code from them into the src-gen directory. To run the tests manually, navigate to the src-gen directory, compile the C code with your favorite C compiler (cc or gcc, for example), and run the generated output file (./a.out, unless you specify an executable file name).
 
-#### Running the Tests in Eclipse
+To browse and run the Accessors Target tests, see the [Accessors Target] documentation.
+
+#### Running the C Target Tests in Eclipse
 
 The suite of regression tests can be run from within Eclipse as follows. Use the Navigate->Open Resource menu command to open the file `LinguaFrancaGeneratorTest.xtend`. In the navigator or package explorer, right click on this file and select Run As->JUnit Test. This will run all the regression tests in the `$LF/org.icyphy.linguafranca/src/test/src/` directory.
 
