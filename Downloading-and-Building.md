@@ -129,7 +129,7 @@ Browsing them can be useful to learn the capabilities.
 This will create a directory called src-gen in the same directory, open all the test .lf files,
 and generate code from them into the src-gen directory. To run the tests manually, navigate to the src-gen directory, compile the C code with your favorite C compiler (cc or gcc, for example), and run the generated output file (./a.out, unless you specify an executable file name).
 
-To browse and run the Accessors Target tests, see the [Accessors Target](accessors-target) documentation.
+To browse and run the Accessors Target tests, see the [Accessors Target documentation](accessors-target).
 
 #### Running the C Target Tests in Eclipse
 
