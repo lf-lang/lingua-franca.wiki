@@ -226,13 +226,10 @@ An **action**, like an input, can cause reactions to be invoked. Whereas inputs 
 
 An action declaration has any of the following four forms:
 
-> **action** *name*
-
-> **action** *name*(*mindelay*);
-
-> **action** *name*(*mindelay*):*type*;
-
-> **action** *name*:*type*;
+> **action** *name*  
+> **action** *name*(*mindelay*);  
+> **action** *name*(*mindelay*):*type*;  
+> **action** *name*:*type*;  
 
 In addition to these forms, the action declaration may have the keyword **physical** before **action**, as in
 
