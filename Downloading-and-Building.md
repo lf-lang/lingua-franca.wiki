@@ -176,10 +176,10 @@ java -jar $LF/org.icyphy.linguafranca/build/libs/org.icyphy.linguafranca-1.0.0-S
 
 ```
 
-This will create a directory called `src-gen` that has the generated file `HelloC.c` and supporting files. You can compile and run those as follows:
+This will create a directory called `src-gen` in parallel with your `src` directory that has the generated file `HelloC.c` and supporting files. You can compile and run those as follows:
 
 ```
-cd src-gen
+cd ../src-gen
 cc Minimal.c
 ./a.out
 ```
