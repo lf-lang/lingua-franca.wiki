@@ -69,7 +69,7 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 
 - [Install Eclipse](https://www.eclipse.org/downloads/)
 - Start Eclipse in a new workspace (a *new* workspace is safest because Eclipse is brittle).
-- Install xtext in that workspace by following [these instructions](https://www.eclipse.org/Xtext/download.html).
+- Install Xtext in that workspace by following [these instructions](https://www.eclipse.org/Xtext/download.html).
 
 #### 2. Set up the Project
 
@@ -152,7 +152,7 @@ Eclipse is astonishingly brittle and the setup is rather complex. Many things ca
 
 - Use `git status` to check for modified files and untracked files. Particularly suspicious are files with names like `.classpath` and `.project`. It is mysterious how these get modified, but we recommend trying `git stash` and removing all untracked files that you did not create yourself.  Alternatively, you can start with a fresh clone of the repo.
 
-- You may have files in `src-gen` directories that are interfering with the build processes. For example, if you run `npm` to install Node.js modules, you will likely get many files that the build system will then try to compile. In theory, you should be able to remove all src-gen directories and then start again by generating the xtext artifacts, as recommended above.
+- You may have files in `src-gen` directories that are interfering with the build processes. For example, if you run `npm` to install Node.js modules, you will likely get many files that the build system will then try to compile. In theory, you should be able to remove all src-gen directories and then start again by generating the Xtext artifacts, as recommended above.
 
 ### Command-Line Compiler
 
