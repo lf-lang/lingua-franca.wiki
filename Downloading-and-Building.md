@@ -153,9 +153,9 @@ Eclipse is astonishingly brittle and the setup is rather complex. Many things ca
 
 ### Command-Line Compiler
 
-The command-line compiler is an executable Java jar file that takes a .lf Lingua Franca file and generates code in the target language specified in that file. To build the command-line compiler from source code, in the `lingua-franca/xtext` (`$LF`) directory, do this:
-
+The command-line compiler is an executable Java jar file that takes a .lf Lingua Franca file and generates code in the target language specified in that file. To build the command-line compiler from source code, assuming that LF is set to the absolute path that ends with `/lingua-franca/xtext` (see above):
 ```
+cd $LF
 ./gradlew generateStandaloneCompiler
 ```
 
@@ -170,7 +170,6 @@ You can run this command-line compiler on one of the C target tests `Minimal.lf`
 ```
 cd $LF/org.icyphy.linguafranca/src/test/src/C/
 java -jar $LF/org.icyphy.linguafranca/build/libs/org.icyphy.linguafranca-1.0.0-SNAPSHOT-all.jar Minimal.lf
-
 ```
 
 This will create a directory called `src-gen` in parallel with your `src` directory that has the generated file `HelloC.c` and supporting files. You can compile and run those as follows:
@@ -183,13 +182,16 @@ cc Minimal.c
 
 ### Web-Based Editor
 
-In the `lingua-franca/xtext` (`$LF`) directory, do this to create a web-based Lingua-Franca editor:
+To create a web-based Lingua-Franca editor,
 
 ```
+cd $LF
 ./gradlew jettyRun
 ```
 
-If you then point your browser to localhost:8080, you should get a web-based editor. The above command will exit and shut down the web server when you hit return, so be sure to point your browser to localhost:8080 before typing return.
+If you then point your browser to http://localhost:8080, you should get a web-based editor. The above command will exit and shut down the web server when you hit return, so be sure to point your browser to localhost:8080 before typing return.
+
+FIXME: What can I do with the web-based Lingua-Franca editor?  If I paste in the Minimal example from above, what happens?
 
 ### Compiling and Running Tests Using Gradle
 
