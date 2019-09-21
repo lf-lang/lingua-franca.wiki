@@ -84,11 +84,11 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 - Right click on that file and select Run As->Generate Xtext Artifacts. It will warn you that there are errors. Proceed.
 - The project will rebuild, which may take some time. Hopefully, there are no build errors.
 - To run the Lingua Franca IDE, right click on the first project in the PackageExplorer, org.icyphy.linguafranca and select Run As->Eclipse Application.
-- A new Eclipse opens.
+- A new Eclipse opens.  This Eclipse is the Lingua Franca IDE
 
 #### 4. Create Lingua Franca Project
 
-- In the new Eclipse, select File->New->Project  (a General Project is adequate)
+- In the new Eclipse Lingua Franca IDE, select File->New->Project  (a General Project is adequate)
 - Give the project a name, like "test"
 - Right click on the project name and select New->File
 - Give the new a name like "Minimal.lf" (with .lf extension).
@@ -127,7 +127,10 @@ To browse and run the Accessors Target tests, see the [Accessors Target document
 
 #### Running the C Target Tests in Eclipse
 
-The suite of regression tests can be run from within Eclipse as follows. Use the Navigate->Open Resource menu command to open the file `LinguaFrancaGeneratorTest.xtend`. In the navigator or package explorer, right click on this file and select Run As->JUnit Test. This will run all the regression tests in the `$LF/org.icyphy.linguafranca/src/test/src/` directory.
+The suite of regression tests can be run from within Eclipse (the initial Eclipse that has the org.icyphy.linguafranca project) as follows: 
+- Use the Navigate->Open Type menu command and type in `LinguaFrancaGeneratorTest` and then Open.
+- Right click on this file and select Run As->JUnit Test. 
+- This will run all the regression tests in the `$LF/org.icyphy.linguafranca/src/test/src/` directory.
 
 #### Working on the Lingua-Franca Compiler
 
