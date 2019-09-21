@@ -89,17 +89,11 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 #### 4. Create Lingua Franca Project
 
 - In the new Eclipse, select File->New->Project  (a General Project is adequate)
-
 - Give the project a name, like "test"
-
 - Right click on the project name and select New->File
-
 - Give the new a name like "Minimal.lf" (with .lf extension).
-
 - **IMPORTANT:** A dialog appears: Do you want to convert 'test' to an Xtext Project? Say YES.
-
 - Start typing in Lingua-Franca! Try this:
-
 ```
   target C;
   reactor Main {
