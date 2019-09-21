@@ -126,8 +126,8 @@ Browsing them can be useful to learn the capabilities.
 - Unselect "Use default location"
 - Navigate to the test directory, e.g. for the C target, `$LF/org.icyphy.linguafranca/src/test/src/C`
 
-This will create a directory called src-gen in the same directory, open all the test .lf files,
-and generate code from them into the src-gen directory. To run the tests manually, navigate to the src-gen directory, compile the C code with your favorite C compiler (cc or gcc, for example), and run the generated output file (./a.out, unless you specify an executable file name).
+This will create a directory called src-gen in the test directory, e.g. for the C target, `$LF/src/test/src/C/src-gen`, open all the test .lf files,
+and generate code from them into the src-gen directory. To run the tests manually, in a shell navigate to the src-gen directory, compile the C code with your favorite C compiler (cc or gcc, for example), and run the generated output file (./a.out, unless you specify an executable file name).
 
 To browse and run the Accessors Target tests, see the [Accessors Target documentation](accessors-target).
 
