@@ -92,7 +92,7 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 
 - Give the project a name, like "test"
 
-- Open the project, and on the src directory, select New->File
+- Right click on the project name and select New->File
 
 - Give the new a name like "Minimal.lf" (with .lf extension).
 
