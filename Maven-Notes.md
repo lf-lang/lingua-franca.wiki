@@ -170,13 +170,14 @@ Try running
 After the above changes, it seems like the Maven build works in the example.
 
 
-==Adding pom.xml files to linguafranca==
+### Adding pom.xml files to linguafranca ###
 
 Created a branch:
+```
     git clone https://github.com/icyphy/lingua-franca.git
     cd linguafranca
     git checkout -b cxb-maven-1
-
+```
 
 Copied the updatesite directory
     cp -r ../../maven-xtext-example/my.mavenized.herolanguage.updatesite .
