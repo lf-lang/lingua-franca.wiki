@@ -7,7 +7,7 @@ Maven is a build system that is build Lingua-Franca from the command line.
 * [Implementing Domain-Specific Languages with Xtext and Xtend (2nd Ed. 2016)](https://github.com/varmaprr/books/blob/master/Implementing%20Domain%20Specific%20Languages%20with%20Xtext%20and%20Xtend%20-%20Second%20Edition.pdf) - Chapter 11 "Continuous Integration" describes how to select to use the Xtext advanced project wizard to create a Maven pom.xml file.
 
 * [Continuous Integration (with Maven)](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html) is a web page that is probably more up to date than the book above.
-** https://github.com/xtext/maven-xtext-example - example code for the above.
+  * https://github.com/xtext/maven-xtext-example - example code for the above.
 
 * [Eclipse Maven Tycho XText Archetype](https://github.com/fuinorg/emt-xtext-archetype) Use Maven to generate a Xtext project that includes support for Maven and an Eclipse p2 directory.  This could be used to generate the stub files for the preexisting Lingua-Franca structure.  However, the generated files could be out of date because the archetype was started 6 years ago and last modified 10 on Aug 9, 2018.
 
@@ -16,13 +16,16 @@ Maven is a build system that is build Lingua-Franca from the command line.
 
 The pom.xml files were created from  https://github.com/xtext/maven-xtext-example
 
-Under macOS, install Maven with:
-    https://github.com/xtext/maven-xtext-example
+Under macOS, install Maven with using [Homebrew](https://brew.sh/):
+
+    brew install maven
+
+See also https://maven.apache.org/install.html
 
 Below are various Maven commands.
 
 ## Cleaning
-   mvn clean
+    mvn clean
 
 ## Running the tests
 To run the tests, run
@@ -45,7 +48,7 @@ See [Running a Single Test](https://maven.apache.org/surefire/maven-surefire-plu
 
 Oddly, this does not work:
 
-       mvn -Dtest=LinguaFrancaGeneratorTest surefire:test
+     mvn -Dtest=LinguaFrancaGeneratorTest surefire:test
 
 
 ### Running the tests quickly
@@ -80,7 +83,9 @@ This ran in 15.923 seconds
 Eclipse uses a p2 site to provide features.  For example, there are Eclipse OSGI bundles created as part of Triquetrum at https://ptolemy.berkeley.edu/projects/chess/triq/p2/
 
 To create the p2 site:
-    mvn install
+```
+mvn install
+```
 
 See org.icyphy.linguafranca.updatesite/target/repository/ for what would be uploaded to a website.
 
@@ -91,8 +96,11 @@ The maven-xtext-example code is what was used to create the pom.xml
 files that are checked in to the lingua-franca repo.  Below are
 instructions about how to run the maven-xtext-example code.
 
-Under macOS, install Maven with:
-    https://github.com/xtext/maven-xtext-example
+Under macOS, install Maven with using [Homebrew](https://brew.sh/):
+
+    brew install maven
+
+See also https://maven.apache.org/install.html
 
 Check out the repo:
     git clone https://github.com/xtext/maven-xtext-example
@@ -103,11 +111,15 @@ cd to the directory and run mvn:
 
 Sit back and wait while the world is downloaded.  The command will end with an error because we did not specify a goal.
 
+## Problems and Solutions ##
+
 Below are various problems and their solutions.
 
 ### mvn site
 Try
-    mvn site
+```
+mvn site
+```
 
 #### java.lang.ClassNotFoundException: org.apache.maven.doxia.siterenderer.DocumentContent
 
