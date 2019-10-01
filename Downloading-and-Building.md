@@ -12,15 +12,7 @@ Only the third of these is mature at this time.
 
 FIXME: Watch this space for instructions on downloading and running the IDE. For now, you must [build the IDE from source code](#building-from-source).
 
-## Command-Line Tools
-
-FIXME: Watch this space for downloading an executable jar file that compiles Lingua Franca code. For now, you must [build the command-line tools from source code](#command-line-compiler).
-
-## Building from Source
-
-The preferred way to work with Lingua Franca is to clone the git repository and build the tools. This will ensure that you can get updates by simply pulling the latest version of the repo. The source code can be [compiled using Gradle](#Compiling-and-Running-Tests-Using-Gradle) or [Maven](#Compiling-and-Running-Tests-Using-Maven), but the preferred method is to use Eclipse. **Be forewarned:** Eclipse is an incredibly complicated system with a fair amount of brittleness. But the capabilities it provides are extensive, so it is worth the startup effort and learning curve.
-
-### To Start: Clone the Repository
+## To Start: Clone the Repository
 
 For some reason, Eclipse wants the repository to be in a directory called `git` in your home directory. We strongly recommend cloning the repository there. Otherwise, you will end up with two copies of the repository and will likely get confused about which one you are using. Make that directory if you don't already have it:
 
@@ -60,6 +52,16 @@ which returns
 ```
 /Users/eal/git/lingua-franca/xtext
 ```
+
+## Command-Line Tools
+
+The repository you have cloned has a bin directory $LF/../bin.
+FIXME: Change $LF to point to the root. Have to make changes with all uses below.
+FIXME: Watch this space for downloading an executable jar file that compiles Lingua Franca code. For now, you must [build the command-line tools from source code](#command-line-compiler).
+
+## Building from Source
+
+The preferred way to work with Lingua Franca is to clone the git repository and build the tools. This will ensure that you can get updates by simply pulling the latest version of the repo. The source code can be [compiled using Gradle](#Compiling-and-Running-Tests-Using-Gradle) or [Maven](#Compiling-and-Running-Tests-Using-Maven), but the preferred method is to use Eclipse. **Be forewarned:** Eclipse is an incredibly complicated system with a fair amount of brittleness. But the capabilities it provides are extensive, so it is worth the startup effort and learning curve.
 
 ### Eclipse Instructions
 
