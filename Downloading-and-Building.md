@@ -6,7 +6,7 @@ The Lingua Franca compiler will be made available in the following forms:
 - A command-line compiler that only requires Java.
 - Source code released under a BSD license.
 
-Only the third of these is mature at this time. A preliminary [[Diagram]] capability provides a graphical visualization of Lingua Franca programs.
+Only the third of these is mature at this time. A preliminary [[Diagrams]] capability provides graphical visualizations of Lingua Franca programs.
 
 ## Integrated Development Environment
 
