@@ -6,7 +6,7 @@ The Lingua Franca compiler will be made available in the following forms:
 - A command-line compiler that only requires Java.
 - Source code released under a BSD license.
 
-Only the third of these is mature at this time.
+Only the third of these is mature at this time. A preliminary [[Diagram]] capability provides a graphical visualization of Lingua Franca programs.
 
 ## Integrated Development Environment
 
@@ -34,10 +34,10 @@ Or, using ssh (requires [setting up your github account](https://help.github.com
 git clone git@github.com:icyphy/lingua-franca.git
 ```
 
-These will create a directory `lingua-franca` containing a copy of the repository. The compiler is in a subdirectory `xtext`. For convenience, on the rest of this page, we assume that you have set an environment variable `LF` equal to the location of this `xtext` directory. For example, you can do this in a bash shell as follows:
+These will create a directory `lingua-franca` containing a copy of the repository. The compiler is in a subdirectory `xtext`. For convenience, on the rest of this page, we assume that you have set an environment variable `LF` equal to the location of this `lingua-franca` repository. For example, you can do this in a bash shell as follows:
 
 ```
-cd lingua-franca/xtext
+cd lingua-franca
 export LF=$(pwd)
 ```
 
@@ -50,14 +50,13 @@ echo $LF
 which returns
 
 ```
-/Users/eal/git/lingua-franca/xtext
+/Users/eal/git/lingua-franca
 ```
 
 ## Command-Line Tools
 
-The repository you have cloned has a bin directory $LF/../bin.
-FIXME: Change $LF to point to the root. Have to make changes with all uses below.
-FIXME: Watch this space for downloading an executable jar file that compiles Lingua Franca code. For now, you must [build the command-line tools from source code](#command-line-compiler).
+The repository you have cloned has a bin directory $LF/bin.
+FIXME: Explain this.
 
 ## Building from Source
 
@@ -76,7 +75,7 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 #### 2. Set up the Project
 
 - In Eclipse, select File->Import->Team->Team Project Set
-- Browse to `lingua-franca/xtext` (`$LF`) and select the file `LinguaFrancaProjectSetHTTPS.psf` (if you cloned using https) or `LinguaFrancaProjectSetSSH.psf` (if you cloned using ssh).
+- Browse to `lingua-franca/xtext` (`$LF/xtext`) and select the file `LinguaFrancaProjectSetHTTPS.psf` (if you cloned using https) or `LinguaFrancaProjectSetSSH.psf` (if you cloned using ssh).
 - Close the Eclipse welcome page (which obscures the projects)
 - You should have five projects (and a lot of build errors). Open the `org.icyphy.linguafranca` project.
 
@@ -120,9 +119,9 @@ Browsing them can be useful to learn the capabilities.
 
 - In the new Eclipse, select File->New->Project  (a General Project is adequate)
 - Unselect "Use default location"
-- Navigate to the test directory, e.g. for the C target, `$LF/org.icyphy.linguafranca/src/test/src/C`
+- Navigate to the test directory, e.g. for the C target, `$LF/xtext/org.icyphy.linguafranca/src/test/src/C`
 
-This will create a directory called src-gen in the test directory, e.g. for the C target, `$LF/src/test/src/C/src-gen`, open all the test .lf files,
+This will create a directory called src-gen in the test directory, e.g. for the C target, `$LF/xtext/org.icyphy.linguafranca/src/test/src/C/src-gen`, open all the test .lf files,
 and generate code from them into the src-gen directory. To run the tests manually, in a shell navigate to the src-gen directory, compile the C code with your favorite C compiler (cc or gcc, for example), and run the generated output file (./a.out, unless you specify an executable file name).
 
 To browse and run the Accessors Target tests, see the [Accessors Target documentation](accessors-target).
@@ -132,7 +131,7 @@ To browse and run the Accessors Target tests, see the [Accessors Target document
 The suite of regression tests can be run from within Eclipse (the initial Eclipse that has the org.icyphy.linguafranca project) as follows: 
 - Use the Navigate->Open Type menu command and type in `LinguaFrancaGeneratorTest` and then Open.
 - Right click on this file and select Run As->JUnit Test. 
-- This will run all the regression tests in the `$LF/org.icyphy.linguafranca/src/test/src/` directory.
+- This will run all the regression tests in the `$LF/xtext/org.icyphy.linguafranca/src/test/src/` directory.
 
 #### Working on the Lingua-Franca Compiler
 
@@ -157,21 +156,21 @@ Eclipse is astonishingly brittle and the setup is rather complex. Many things ca
 
 The command-line compiler is an executable Java jar file that takes a .lf Lingua Franca file and generates code in the target language specified in that file. To build the command-line compiler from source code, assuming that LF is set to the absolute path that ends with `/lingua-franca/xtext` (see above):
 ```
-cd $LF
+cd $LF/xtext
 ./gradlew generateStandaloneCompiler
 ```
 
 This will create a jar file in the following directory:
 
 ```
-$LF/org.icyphy.linguafranca/build/libs/
+$LF/xtext/org.icyphy.linguafranca/build/libs/
 ```
 
 You can run this command-line compiler on one of the C target tests `Minimal.lf` as follows:
 
 ```
-cd $LF/org.icyphy.linguafranca/src/test/src/C/
-java -jar $LF/org.icyphy.linguafranca/build/libs/org.icyphy.linguafranca-1.0.0-SNAPSHOT-all.jar Minimal.lf
+cd $LF/xtext/org.icyphy.linguafranca/src/test/src/C/
+java -jar $LF/xtext/org.icyphy.linguafranca/build/libs/org.icyphy.linguafranca-1.0.0-SNAPSHOT-all.jar Minimal.lf
 ```
 
 This will create a directory called `src-gen` in parallel with your `src` directory that has the generated file `HelloC.c` and supporting files. You can compile and run those as follows:
@@ -187,7 +186,7 @@ cc Minimal.c
 To create a web-based Lingua-Franca editor,
 
 ```
-cd $LF
+cd $LF/xtext
 ./gradlew jettyRun
 ```
 
@@ -204,7 +203,7 @@ FIXME: Watch this space for instructions.
 The following uses Maven (a build system for Java-based projects) to compile LF and run the regression tests:
 
 ```
-cd $LF
+cd $LF/xtext
 mvn compile
 mvn verify
 ```
