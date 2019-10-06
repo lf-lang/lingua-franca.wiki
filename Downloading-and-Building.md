@@ -212,6 +212,8 @@ Eclipse is astonishingly brittle and the setup is rather complex. Many things ca
 
 - You may have files in `src-gen` directories that are interfering with the build processes. For example, if you run `npm` to install Node.js modules, you will likely get many files that the build system will then try to compile. In theory, you should be able to remove all src-gen directories and then start again by generating the Xtext artifacts, as recommended above.
 
+## More Tools
+
 ### Web-Based Editor
 
 To create a web-based Lingua-Franca editor,
