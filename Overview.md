@@ -23,7 +23,15 @@ Reactors are informally described via the following principles:
 ## Time
 Lingua Franca has a notion of logical time, where every message occurs at a logical instant and reactions to messages are logically instantaneous. At a logical time instant, each reactor [input](#input-declaration) will either have a message (the input is **present**) or will not (the input is **absent**). [Reactions](#reaction-declaration) belonging to the reactor may be **triggered** by a present input. Reactions may also be triggered by [timers](#timer-declaration) or [actions](#action-declaration). A reaction may produce [outputs](#output-declaration), in which case, inputs to which the output is **connected** will become present at the same logical time instant. Outputs, therefore, are **logically simultaneous** with the inputs that cause them. A reaction may also **schedule** [actions](#action-declaration) which will trigger reactions of the same reactor at a *later* logical time.
 
-Time in Lingua Franca is [superdense time](https://ptolemy.berkeley.edu/publications/papers/05/OperationalSemantics/), meaning that a logical time may have the same numerical value but also be *strictly later* than another logical time. When an [action](#action-declaration) is scheduled with a delay of zero, it occurs at such a strictly later time, one **microstep** later. See the [actions description](#action-declaration) below.
+In the C target,
+a timestamp is an unsigned 64-bit integer which, on most platforms,
+specifies the number of nanoseconds since January 1, 1970.
+Since a 64-bit number has a limited range,
+this measure of time instants will overflow in approximately the year 2554. 
+When an LF program starts executing, logical time is (normally) set to the current physical time provided by the operating system.
+(On some embedded platforms without real-time clocks, it will be set instead to zero.)
+
+Time in Lingua Franca is actually [superdense time](https://ptolemy.berkeley.edu/publications/papers/05/OperationalSemantics/), meaning that a logical time may have the same numerical value but also be *strictly later* than another logical time. When an [action](#action-declaration) is scheduled with a delay of zero, it occurs at such a strictly later time, one **microstep** later. See the [actions description](#action-declaration) below.
 
 At any logical time, if any two reactions belonging to the same reactor are triggered, they will be executed
 atomically in the order in which they are defined in the reactor. Dependencies across reactors will also result in sequential execution. Specifically, if any reaction of reactor *A* produces an output that triggers a reaction of reactor *B*, then *B*'s reaction will execute only after *A*'s reaction has completed execution. Modulo these two ordering constraints, reactions may execute in parallel on multiple cores or even across networks.
@@ -31,7 +39,7 @@ atomically in the order in which they are defined in the reactor. Dependencies a
 Reactions are given in a **target language**, whereas inputs, outputs, actions, and the dependencies among them are defined in Lingua Franca.  LF is, therefore, a kind of **coordination language** rather than a programming language.
 
 ## Real-Time Systems
-Reactions may have delays and deadlines associated with them. In combination with execution-time analysis of reactions, it should be possible to determine at compile time whether the imposed deadlines can be met, although these analysis tools have not yet been developed. Of particular interest is to deploy reactors on platforms such as [FlexPRET](https://github.com/pretis/flexpret) and [Patmos](http://patmos.compute.dtu.dk/), which are designed for predictable timing; execution-time estimates for these architectures will be much tighter than currently possible with ordinary microprocessors.
+Reactions may have delays and deadlines associated with them. This information can be used to perform earliest deadline first (EDF) scheduling. Also, in combination with execution-time analysis of reactions, it should be possible to determine at compile time whether the imposed deadlines can be met, although these analysis tools have not yet been developed. Of particular interest is to deploy reactors on platforms such as [FlexPRET](https://github.com/pretis/flexpret) and [Patmos](http://patmos.compute.dtu.dk/), which are designed for predictable timing; execution-time estimates for these architectures will be much tighter than currently possible with ordinary microprocessors.
 
 ## References
 
