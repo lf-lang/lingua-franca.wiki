@@ -38,13 +38,11 @@
 * [Using the Accessors Library](accessors-target#Using-the-Accessors-Library)
 
 ### [[Downloading and Building]]
-* [Integrated Development Environment](downloading-and-building#integrated-development-environment)
+* [Download the Integrated Development Environment](downloading-and-building#download-the-integrated-development-environment)
+* [Download the Command-Line Tools Only](downloading-and-building#Download-the-Command-Line-Tools-only)
+* [Clone the Repository](downloading-and-building#Clone-the-Repository)
 * [Command-Line Tools](downloading-and-building#Command-Line-Tools)
-* [Building from Source](downloading-and-building#Building-from-Source)
-  * [Clone the Repository](downloading-and-building#to-start-clone-the-repository)
-  * [Eclipse Instructions](downloading-and-building#Eclipse-Instructions)
-  * [Command-Line Compiler](downloading-and-building#Command-Line-Compiler)
-  * [Web-Based Editor](downloading-and-building#Web-Based-Editor)
-  * [Compiling and Running Tests Using Gradle](downloading-and-building#Compiling-and-Running-Tests-Using-Gradle)
-  * [Compiling and Running Tests Using Maven](downloading-and-building#Compiling-and-Running-Tests-Using-Maven)
-* [[Diagrams]]
+* [Building the IDE](downloading-and-building#Building-the-IDE)
+* [More Tools](downloading-and-building#More-Tools)
+
+### [[Diagrams]]
