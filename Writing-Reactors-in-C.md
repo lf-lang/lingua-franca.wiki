@@ -20,7 +20,7 @@ A "hello world" reactor for the C target looks like this:
         =}
     }
 
-The timer triggers at the start time of the execution causing the reaction to execute. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#eclipse-instructions), then a generated file called Minimal.c plus supporting files will be put into a subdirectory called `src-gen`. In addition, the compiled C code will be put into a file called `Minimal` in a subdirectory called `bin`.  If you are in the test directory, you can run this code in a shell as follows:
+The timer triggers at the start time of the execution causing the reaction to execute. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), then a generated file called Minimal.c plus supporting files will be put into a subdirectory called `src-gen`. In addition, the compiled C code will be put into a file called `Minimal` in a subdirectory called `bin`.  If you are in the test directory, you can run this code in a shell as follows:
 
     bin/Minimal
 
@@ -31,6 +31,12 @@ The resulting output should look something like this:
     Hello World.
     Elapsed logical time (in nsec): 0
     Elapsed physical time (in nsec): 1014000
+
+It is also possible to run the executable from within the Eclipse IDE.  To do this, bring up the menu on the green run button in the toolbar and select `External Tools Configurations...`.  Select `Program` and click the New Configuration button. Fill out the dialog as follows (the items are in the Variables menu, so you don't have to type them in):
+
+<img alt="External Tools Configuration dialog box" src="https://github.com/icyphy/lingua-franca/blob/master/img/ExternalToolsConfiguration.png" width=600/>
+
+You can then select the binary in the Project Explorer and, using the green Run button at the top, choose RunSelectedBinary. The output will go to the console.
 
 ## The C Target Specification
 
