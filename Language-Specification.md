@@ -18,7 +18,7 @@ reactor B {
     input x;
     ...
 }
-reactor Main {
+main reactor C {
     a = new A();
     b = new B();
     a.y -> b.x;
@@ -29,7 +29,7 @@ This specifies and instantiates two reactors, one of which sends messages to the
 
 ```
 target C; 
-reactor Main {
+main reactor HelloWorld {
     timer t;
     reaction(t) {=
         printf("Hello World.\n");
@@ -86,7 +86,7 @@ The general structure of a reactor block is as follows:
 > &nbsp;&nbsp; ... <br/>
 > }
 
-Inputs, outputs, timers, and actions all have names, and the names are required to be distinct from one another. If the reactor is named `Main` or `main`, then this reactor will be instantiated and run by the generated code. If an imported LF file contains a main reactor, that reactor is ignored. Only reactors that not named `Main` or `main` are imported. This makes it easy to create a library of reusable reactors that each come with a test case or demonstration in the form of a main reactor.
+Inputs, outputs, timers, and actions all have names, and the names are required to be distinct from one another. If the **reactor** keyword is preceded by **main**,  then this reactor will be instantiated and run by the generated code. If an imported LF file contains a main reactor, that reactor is ignored. Only reactors that not designated `main` are imported. This makes it easy to create a library of reusable reactors that each come with a test case or demonstration in the form of a main reactor.
 
 ### Parameter Declaration
 
@@ -226,25 +226,25 @@ An **action**, like an input, can cause reactions to be invoked. Whereas inputs 
 
 An action declaration has any of the following four forms:
 
-> **action** *name*  
-> **action** *name*(*mindelay*);  
-> **action** *name*(*mindelay*):*type*;  
-> **action** *name*:*type*;  
+> **action** *name*</br>
+> **action** *name*(*mindelay*);</br>
+> **action** *name*(*mindelay*):*type*;</br>
+> **action** *name*:*type*;</br>
 
-In addition to these forms, the action declaration may have the keyword **physical** before **action**, as in
+In addition to these forms, the action declaration may have the keyword **physical** or **logical** before **action**, as in
 
 > **physical** **action** *name*</br>
+> **logical** **action** *name*</br>
 
-If the **physical** keyword is not given, then the timestamp of the action is relative to the logical time at
-which the action is scheduled. An action is scheduled when either a reaction or some other function calls the [**schedule** function](schedule-function). Recall that logical time does not elapse during the execution of a reaction, and hence, if schedule() is called in a reaction, the logical time of the action will be relative to the logical time of whatever triggered the reaction. The schedule() function, however, may be called asynchronously by any other code executing as part of the application. It may not be part of a reaction. A typical use case is that some I/O device (a network interface or a sensor, for example) raises an interrupt request, and as part of servicing the interrupt, calls schedule(). This can happen during the execution of a reaction at a logical time or between logical times. If the **physical** keyword is not given, then the action will be timestamped relative to the most recent logical time.
+Giving neither keyword is equivalent to giving the the **physical** keyword.
 
-If the **physical** keyword is given, then the physical clock on the local platform is used to assign a timestamp
-to the action when it is enabled. Specifically, the assigned timestamp will be relative to the *larger* of the
-current physical time and the current logical time. (Note that most targets will normally ensure that logical
-time never exceeds physical time unless faster-than-real-time behavior is explicitly requested.)
+If the **physical** keyword is given (or neither is given), then the physical clock on the local platform is used to assign a timestamp to the action when it is enabled. Specifically, the assigned timestamp will be the *larger* of the current physical time and the current logical time (plus one microstep), where the current logical time is defined to be the logical time of the most recent reaction to be executed (or being executed) on the execution platform.
 
-Regardless of whether the **physical** keyword is given, the logical time of the action will always be strictly
-greater than the logical time at which it is scheduled. How much greater depends on the *delay* parameter [**schedule** function](schedule-function) and the *mindelay* parameter in the action declaration. If a *mindelay* is given, then it specifies a *minimum delay*, the minimum logical time that must elapse between when the action is enabled and when it triggers. The default *mindelay* is zero. 
+If the **logical** keyword is given, the current physical time is ignored and  the timestamp of the action is the current logical time (plus one microstep) or, if a minimum delay is given and is greater than zero,, the current logical time plus the minimum delay..
+
+An action is scheduled to trigger when either a reaction or some other function calls the [**schedule** function](#scheduling-future-reactions). Recall that logical time does not elapse during the execution of a reaction, and hence, if schedule() is called in a reaction, the logical time of the action will be relative to the logical time of whatever triggered the reaction. The schedule() function, however, may be called asynchronously by any other code executing as part of the application. It may not be part of a reaction. A typical use case is that some I/O device (a network interface or a sensor, for example) raises an interrupt request, and as part of servicing the interrupt, calls schedule(). This can happen during the execution of a reaction at a logical time or between logical times.
+
+Regardless of whether these keywords are given, the logical time of the action will always be strictly greater than the logical time at which it is scheduled. How much greater depends on the *delay* parameter [**schedule** function](#scheduling-future-reactions) and the *mindelay* parameter in the action declaration. If a *mindelay* is given, then it specifies a *minimum delay*, the minimum logical time that must elapse between when the action is enabled and when it triggers. The default *mindelay* is zero. 
 
 If the *delay* parameter to the schedule function and the *mindelay* parameter are both zero and the **physical** keyword is not given, then the action is timestamped one microstep later (in superdense time, see the [Time](#Time) section above) than current physical time.
 
@@ -326,9 +326,9 @@ Each target language provides some mechanism for scheduling future reactions. Ty
 
 ```
 target C;
-reactor Main {
+main reactor Schedule {
     timer t(0, 1 sec);
-    action a;
+    logical action a;
     reaction(t) -> a {=
         schedule(a, MSEC(100), NULL);
     =}
@@ -370,9 +370,9 @@ reactor Destination {
         }
     =}
 }
-reactor Main {
+main reactor Microsteps {
     timer start;
-    action repeat;
+    logical action repeat;
     d = new Destination();
     reaction(start) -> d.x, repeat {=
         set(d.x, 1);
@@ -383,7 +383,7 @@ reactor Main {
     =}
 }
 ```
-The ```Destination``` reactor has two inputs, ```x``` and ```y```, and it simply reports at each logical time where either is present what is the logical time and which is present.  The ```Main``` reactor initializes things with a reaction to the one-time timer event ```start``` by sending data to the ```x``` input of ```Destination```. It then schedules a ```repeat``` action.
+The ```Destination``` reactor has two inputs, ```x``` and ```y```, and it simply reports at each logical time where either is present what is the logical time and which is present.  The ```Microsteps``` reactor initializes things with a reaction to the one-time timer event ```start``` by sending data to the ```x``` input of ```Destination```. It then schedules a ```repeat``` action.
 
 Note that time delay in the call to ```schedule``` is zero. However, any reaction scheduled by ```schedule``` is required to occur **strictly later** than current logical time. In Lingua Franca, this is handled by scheduling the ```repeat``` reaction to occur one **microstep** later. The output printed, therefore, will look like this:
 
@@ -432,7 +432,7 @@ reactor Test {
         }
     =}
 }
-reactor Main {
+main reactor CountTest {
     count = new Count();
     test = new Test();
     count.c -> test.c;
@@ -477,7 +477,7 @@ reactor Printer {
 		printf("Inside reactor received: %d\n", x);
 	=}
 }
-reactor Main {
+main reactor SendingInside {
 	timer t;
 	p = new Printer();
 	reaction(t) -> p.x {=
