@@ -13,25 +13,16 @@ Note that C is not a safe language. There are many ways that a programmer can ci
 A "hello world" reactor for the C target looks like this:
 
     target C; 
-    reactor Main {
+    main reactor Minimal {
         timer t;
         reaction(t) {=
             printf("Hello World.\n");
         =}
     }
 
-The timer triggers at the start time of the execution causing the reaction to execute.
-This program can be found in a file called 
-[Minimal.lf](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/src/C/Minimal.lf)
-in the 
-[test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/src/C),
-where you can also find quite a few more interesting examples.
-If you compile this using the [Eclipse-based IDE](downloading-and-building#eclipse-instructions),
-then a generated file called Minimal.c plus supporting files will be put into a parallel directory called `src-gen`.
-In that directory, you can compile and run the code as follows:
+The timer triggers at the start time of the execution causing the reaction to execute. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#eclipse-instructions), then a generated file called Minimal.c plus supporting files will be put into a subdirectory called `src-gen`. In addition, the compiled C code will be put into a file called `Minimal` in a subdirectory called `bin`.  If you are in the test directory, you can run this code in a shell as follows:
 
-    cc Minimal.c
-    ./a.out
+    bin/Minimal
 
 The resulting output should look something like this:
 
@@ -57,23 +48,17 @@ For example, for the C target, in a source file named Foo.lf, you might specify:
 
     target C (
         threads = 4,
-        compile = "cc Foo.c pqueue.c reactor_threaded.c -o Foo",
-        run = "./Foo -fast -timeout 10 secs"
+        compile = "gcc -O2 Foo.c -o Foo",
+        run = "bin/Foo -fast -timeout 10 secs"
     );
 
 The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine because, modulo dependencies, reactions may be able to execute in parallel.
 
-The ```compile``` command given above is actually the default command, so it need not be specified at all.
-But specifying a ```compile``` command may be useful if your code or execution platform requires some specialization.
-The code generator will produce the ```Foo.c``` file in a target directory.
-If you are using the xtext-based IDE, the target directory is named ```src-gen```, next to the ```src``` directory containing the LF code.
-The code generator will also copy into that directory the needed ```pqueue.c``` and ```rector_threaded.c``` files.
-The ```rector_threaded.c``` provides the multithreaded runtime framework.
-If the ```threads``` option is not given, then a file called ```rector.c``` is used instead.
-In that case, everything runs in a single thread, and asynchronous callbacks are not supported.
+The ```compile``` command given above is actually the default command, so it need not be specified at all. But specifying a ```compile``` command may be useful if your code or execution platform requires some specialization.
 
-The above compile command causes the executable code to go into a file named ```Foo```.
-The run command specifies to execute the file as fast as possible, ignoring timing delays, and to stop after 10 seconds of logical time have elapsed.
+If the `threads` option is not given, then the generated C code makes no use of a thread library. In that case, everything runs in a single thread, and asynchronous calls to `schedule()` are not supported (the `schedule()` function will not be thread safe).  If the `threads` option is given, even if you request only one thread, then thread-safe code is generated and `schedule()` may be called from any thread or even from an interrupt service routine.
+
+The run command given above specifies to execute the file as fast as possible, ignoring timing delays, and to stop after 10 seconds of logical time have elapsed.
 
 ## Command-Line Arguments
 
@@ -88,9 +73,7 @@ Any other command-line arguments result in printing the above information.
 
 ## Imports
 
-The [import statement](Language-Specification#import-statement) can be used to share reactor definitions
-across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store
-this in a file called HelloWorld.lf:
+The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called HelloWorld.lf:
 
     target C;
     reactor HelloWorld {
@@ -99,7 +82,7 @@ this in a file called HelloWorld.lf:
             printf("Hello World.\n");
         =}
     }
-    reactor Main {
+    main reactor HelloWorldTest {
         a = new HelloWorld();
     }
 
@@ -108,32 +91,26 @@ But now, this can be imported into another reactor definition as follows:
 
     target C;
     import HelloWorld.lf;
-    reactor Main {
+    main reactor TwoHelloWorlds {
         a = new HelloWorld();
         b = new HelloWorld();
     }
 
-This will create two instances of the HelloWorld reactor,
-and when executed, will print "Hello World" twice.
+This will create two instances of the HelloWorld reactor, and when executed, will print "Hello World" twice.
 
 Note that in the above example, the order in which the two reactions are invoked is undefined
-because there is no causal relationship between them.
-In fact, if you modify the target specification to say:
+because there is no causal relationship between them. In fact, if you modify the target specification to say:
 
     target C(threads = 2);
 
-then you might see garbled output if the implementation of `printf` on your machine is not thread safe
-(most modern implementations *are* thread safe, so you are not likely to see this behavior).
+then you might see garbled output if the implementation of `printf` on your machine is not thread safe (most modern implementations *are* thread safe, so you are not likely to see this behavior).
 
-A more interesting illustration of imports can be found in the ImportC.lf test case in the
-[test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/src/C).
+A more interesting illustration of imports can be found in the ImportC.lf test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C).
 
 ## Reaction Body
 
 In the body of a reaction in the C target, inputs are simply referred to by name.
-To determine whether an input is present, refer to the name of the input with the suffix `_is_present`.
-For example, the Determinism.lf test case in the
-[test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/src/C)
+To determine whether an input is present, refer to the name of the input with the suffix `_is_present`. For example, the Determinism.lf test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C)
 includes the following reactor:
 
     reactor Destination {
@@ -166,15 +143,12 @@ FIXME
 
 ## Timed Behavior
 
-Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration).
-When working with time in the C code body of a reaction, however, you will need to know a bit about its internal representation.
+Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration). When working with time in the C code body of a reaction, however, you will need to know a bit about its internal representation.
 
-The value of a time instant or interval is a nonnegative integer specifying a number of nanoseconds.
-An instant is the number of nanoseconds that have elapsed since January 1, 1970.
-An interval is the difference between two instants.
-When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system.
+The value of a time instant or interval is a nonnegative integer specifying a number of nanoseconds. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system.
 (On some embedded platforms without real-time clocks, it will be set instead to zero.)
 
+FIXME: Time is now uint64?
 Time in the C target is a `long long`, which is (normally) a 64 bit number.
 Since a 64-bit number has a limited range,
 this measure of time instants will overflow in approximately the year 2262. 
@@ -207,41 +181,22 @@ Consider the following reactor:
         =}
     }
 
-When this reactor receives an input `x`, it calls `schedule()`, specifying the action `a` to be triggered,
-the logical time offset (200 msec), and no payload.
-The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`.
-This will trigger the second reaction, which will use the `get_elapsed_logical_time()` function to
-determine how much logical time has elapsed since the start of execution.
+When this reactor receives an input `x`, it calls `schedule()`, specifying the action `a` to be triggered, the logical time offset (200 msec), and no payload. The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. This will trigger the second reaction, which will use the `get_elapsed_logical_time()` function to determine how much logical time has elapsed since the start of execution.
 
 ### Zero-Delay Actions
 
-If the specified delay in a `schedule()` call is zero,
-then the action `a` will be triggered one **microstep** later in **superdense time**
-(see [Superdense Time](language-specification#superdense-time)).
-Hence, if the input `x` arrives at metric logical time *t*, and you call `schedule()` as follows:
+If the specified delay in a `schedule()` call is zero, then the action `a` will be triggered one **microstep** later in **superdense time** (see [Superdense Time](language-specification#superdense-time)). Hence, if the input `x` arrives at metric logical time *t*, and you call `schedule()` as follows:
 
     schedule(a, 0, NULL);
 
-then when a reaction to `a` is triggered, the input `x` will be absent (it was present at the *previous* microstep).
-The reaction to `x` and the reaction to `a` occur at the same metric time *t*, but separated by one microstep,
-so these two reactions are *not* logically simultaneous.
+then when a reaction to `a` is triggered, the input `x` will be absent (it was present at the *previous* microstep). The reaction to `x` and the reaction to `a` occur at the same metric time *t*, but separated by one microstep, so these two reactions are *not* logically simultaneous.
 
 The metric time is visible to the C programmer and can be obtained in a reaction using either
-`get_elapsed_logical_time()`, as above, or `get_logical_time()`.
-The latter function also returns a `long long`
-(aka `instant_t`, a type defined in `reactor.h`),
-but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
+`get_elapsed_logical_time()`, as above, or `get_logical_time()`. The latter function also returns a `long long` (aka `instant_t`, a type defined in `reactor.h`), but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
 
 ### Actions With Payloads
 
-If an action is declared with data type, then it can carry a **payload**, a data value that becomes
-available to any reaction triggered by the action.
-This is rather tricky to use, however, because they payload must be carried in dynamically allocated memory.
-It will not work for payload to refer to a state variable of the reactor because that state variable
-will likely have changed value by the time the reactions to the action are invoked.
-Hence, to send a payload on an action, the C programmer must copy the data to be sent
-into memory that is allocated using the special function `lf_malloc()`, a Lingua-Franca-specific version of `malloc()`.
-The following example implements a logical delay using an action with a payload:
+If an action is declared with data type, then it can carry a **payload**, a data value that becomes available to any reaction triggered by the action. This is rather tricky to use, however, because they payload must be carried in dynamically allocated memory. It will not work for payload to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Hence, to send a payload on an action, the C programmer must copy the data to be sent into memory that is allocated using the special function `lf_malloc()`, a Lingua-Franca-specific version of `malloc()`. The following example implements a logical delay using an action with a payload:
 
     reactor DelayInt(delay:time(100 msec)) {
         input in:int;
