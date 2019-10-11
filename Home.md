@@ -1,3 +1,4 @@
+# Lingua Franca Wiki
 
 ## Topics
 - [[Overview]]
