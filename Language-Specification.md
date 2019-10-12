@@ -254,11 +254,11 @@ If an action is declared with a *type*, then it can carry a **payload**, a data 
 
 ### Deadlines
 
-Lingua Franca includes a notion of a **deadline**, which is a relation between logical time and physical time. Specifically, a program may specify that the invocation of the reactions to some message must occur within some physical-time interval of the logical time of the message. If a message has timestamp 12 noon on August 8, 2019 and a deadline of one hour, then all message handlers for this message are required to be invoked before the physical-time clock of the execution platform reaches 1 PM on August 8, 2019. If the deadline is violated, then before the reactions to the message are invoked, an additional action will be triggered and reactions to that action will be invoked.  For example:
+Lingua Franca includes a notion of a **deadline**, which is a relation between logical time and physical time. Specifically, a program may specify that the invocation of the reactions to some message must occur within some physical-time interval of the logical time of the message. If a message has timestamp 12 noon on August 8, 2019 and a deadline of one hour, then all message handlers for this message are required to be invoked before the physical-time clock of the execution platform reaches 1 PM on August 8, 2019. If the deadline is violated, then the specified action will be triggered instead.  For example:
 
 ```
 reactor Main {
-	action panic;
+	logical action panic;
 	reaction(panic) {=
 		printf("**** Deadline miss detected.\n");
 	=}
@@ -268,7 +268,11 @@ reactor Main {
 	deadline(d.x, 100 msec, panic);
 }
 ```
-The above program associates a deadline of 100 msec with the input ```x``` of reactor ```d```, an instance of reactor class Destination. If ```d```'s reactions to that input are not invoked within 100 msec of the timestamp of the input, then the action named ```panic``` will trigger and the reaction shown will be invoked (this reaction just prints a message).
+The above program associates a deadline of 100 msec with the input ```x``` of reactor ```d```, an instance of reactor class Destination. If any of ```d```'s reactions to that input are to be invoked 100 msec or more after  the timestamp of the input (in physical time), then the action named ```panic``` will trigger and the reaction shown will be invoked (this reaction just prints a message). The late reaction(s) within ```d``` will not be invoked.
+
+It is important that the action be a *logical* action; this ensure that it is assigned the same timestamp as the event that missed the deadline. If the action is instead a *physical* action, then its time stamp will be at least as large as the timestamp of the event plus 100 msec, and the reaction handling the deadline will not be invoked until logical time reaches that value.
+
+The action may 
 
 ## Reaction Declaration
 
