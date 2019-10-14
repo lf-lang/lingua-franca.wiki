@@ -1,9 +1,9 @@
 ## Contents
 ### [[Overview]]
-* [Reactors](Overview#reactors)
-* [Time](Overview#time)
-* [Real-Time Systems](Overview#real-time-systems)
-* [References](OverviewFranca#references)
+* [Reactors](Overview-of-Lingua-Franca#reactors)
+* [Time](Overview-of-Lingua-Franca#time)
+* [Real-Time Systems](Overview-of-Lingua-Franca#real-time-systems)
+* [References](Overview-of-Lingua-Franca#references)
 ### [[Language Specification]]
 * [Target Specification](Language-Specification#Target-Specification)
 * [Import Statement](Language-Specification#Import-Statement)
@@ -19,7 +19,7 @@
 * [Reaction Declaration](Language-Specification#Reaction-Declaration)
   * [Contained Reactors](Language-Specification#Contained-Reactors)
   * [Target Code](Language-Specification#Target-Code)
-  * [Scheduling Future Reactions](Language-Specification#Scheduling-Future-Reactions)
+  * [Schedule Function](Language-Specification#Schedule-Function)
   * [Asynchronous Callbacks](Language-Specification#Asynchronous-Callbacks)
   * [Superdense Time](Language-Specification#Superdense-Time)
 * [Contained Reactors](Language-Specification#Contained-Reactors)
@@ -31,6 +31,7 @@
 * [Imports](Writing-Reactors-in-C#Imports)
 * [Reaction Body](Writing-Reactors-in-C#Reaction-Body)
 * [Timed Behavior](Writing-Reactors-in-C#timed-behavior)
+* [Actions With Payloads](Writing-Reactors-in-C#actions-with-payloads)
 * [Implementation Details](Writing-Reactors-in-C#implementation-details)
 
 ### [[Accessors Target]]
@@ -38,11 +39,12 @@
 * [Using the Accessors Library](accessors-target#Using-the-Accessors-Library)
 
 ### [[Downloading and Building]]
-* [Download the Integrated Development Environment](downloading-and-building#download-the-integrated-development-environment)
-* [Download the Command-Line Tools Only](downloading-and-building#Download-the-Command-Line-Tools-only)
-* [Clone the Repository](downloading-and-building#Clone-the-Repository)
+* [Integrated Development Environment](downloading-and-building#integrated-development-environment)
 * [Command-Line Tools](downloading-and-building#Command-Line-Tools)
-* [Building the IDE](downloading-and-building#Building-the-IDE)
-* [More Tools](downloading-and-building#More-Tools)
-
-### [[Diagrams]]
+* [Building from Source](downloading-and-building#Building-from-Source)
+  * [Clone the Repository](downloading-and-building#to-start-clone-the-repository)
+  * [Eclipse Instructions](downloading-and-building#Eclipse-Instructions)
+  * [Command-Line Compiler](downloading-and-building#Command-Line-Compiler)
+  * [Web-Based Editor](downloading-and-building#Web-Based-Editor)
+  * [Compiling and Running Tests Using Gradle](downloading-and-building#Compiling-and-Running-Tests-Using-Gradle)
+  * [Compiling and Running Tests Using Maven](downloading-and-building#Compiling-and-Running-Tests-Using-Maven)
