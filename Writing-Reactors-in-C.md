@@ -1,10 +1,4 @@
-In the C reactor target for Lingua Franca, reactions are written in C and the code generator generates
-a standalone C program that can be compiled and run on several platforms.
-It has been tested on MacOS, Linux, Windows, and a few bare-iron embedded platforms.
-The single-threaded version is the most portable, requiring only a handful of common C libraries
-(see [Included Libraries](#included-libraries) below).
-The multithreaded version requires the Posix thread library (`pthreads`) and transparently executes in parallel
-on a multicore machine while preserving the deterministic semantics of Lingua Franca.
+In the C reactor target for Lingua Franca, reactions are written in C and the code generator generates a standalone C program that can be compiled and run on several platforms. It has been tested on MacOS, Linux, Windows, and a few bare-iron embedded platforms. The single-threaded version is the most portable, requiring only a handful of common C libraries (see [Included Libraries](#included-libraries) below). The multithreaded version requires the Posix thread library (`pthreads`) and transparently executes in parallel on a multicore machine while preserving the deterministic semantics of Lingua Franca.
 
 Note that C is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Here, we provide some guidelines for a style for writing reactors that will be safe.
 
@@ -113,11 +107,67 @@ then you might see garbled output if the implementation of `printf` on your mach
 
 A more interesting illustration of imports can be found in the ImportC.lf test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C).
 
+## Preamble
+
+Reactions may contain arbitrary C code, but often it is convenient for that code to invoke external libraries or to share procedure definitions.  For either purpose, a reactor may include a **preamble** section. For example, the following reactor uses the common `stdlib` C library to convert a string to an integer:
+
+```
+main reactor Preamble {
+    preamble {=
+        #include <stdlib.h>
+    =}
+    timer t;
+    reaction(t) {=
+        char* s = "42";
+        int i = atoi(s);
+        printf("Converted string %s to int %d.\n", s, i);
+    =}
+}
+```
+
+This will print:
+
+```
+Converted string 42 to int 42.
+```
+
+By putting the `#include` in the **preamble**, the library becomes available in all reactions of this reactor.
+
+You can also use the preamble to define functions that are shared across reactions:
+
+```
+main reactor Preamble {
+    preamble {=
+        int add_42(int i) {
+            return i + 42;
+        }
+    =}
+    timer t;
+    reaction(t) {=
+        printf("42 plus 42 is %d.\n", add_42(42));
+    =}
+}
+```
+
+Not surprisingly, this will print:
+
+```
+42 plus 42 is 84.
+```
+
 ## Reaction Body
 
-In the body of a reaction in the C target, inputs are simply referred to by name.
-To determine whether an input is present, refer to the name of the input with the suffix `_is_present`. For example, the Determinism.lf test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C)
-includes the following reactor:
+Recall that a reaction is defined within a reactor using the following syntax:
+
+> **reaction**(*triggers*) *uses* -> *effects* {=<br/>
+> &nbsp;&nbsp; ... target language code ... <br/>
+> =}
+
+In this section, we explain how **triggers**, **uses**, and **effects** variables work in the C target.
+
+### Inputs and Outputs
+
+In the body of a reaction in the C target, inputs are simply referred to by name. To determine whether an input is present, refer to the name of the input with the suffix `_is_present`. For example, the `Determinism.lf` test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C) includes the following reactor:
 
     reactor Destination {
         input x:int;
@@ -134,45 +184,197 @@ includes the following reactor:
         =}
     }
 
-The reaction refers to the inputs `x` and `y` by name and tests for their presence by
-referring to the variables `x_is_present` and `y_is_present`.
+The reaction refers to the inputs `x` and `y` by name and tests for their presence by referring to the variables `x_is_present` and `y_is_present`.  If a reaction is triggered by just one input, then normally it is not necessary to test for its presence. It will always be present. But in the above example, there are two triggers, so the reaction has no assurance that both will be present.
 
-FIXME: referring to outputs and actions.
-getting logical time.
-The schedule function is described [below](#Scheduling-Delayed-Reactions).
+Inputs declared in the **uses** part of the reaction do not trigger the reaction. Consider this modification of the above reaction:
 
-### Using Parameters
-FIXME: Referring to parameters and state using self.
+```
+    reaction(x) y {=
+        int sum = x;
+        if (y_is_present) {
+            sum += y;
+        }
+        printf("Received %d.\n", sum);
+    =}
+```
+
+It is no longer necessary to test for the presence of `x` because that is the only trigger. The input `y`, however, may or may not be present at the logical time that this reaction is triggered. Hence, the code must test for its presense.
+
+The **effects** portion of the reaction specification can include outputs and actions. Actions will be described below. Outputs are set using a `set` macro (defined in a header file `reactor.h`, in case you are curious). For example, we can further modify the above example as follows:
+
+```
+    output z:int;
+    reaction(x) y -> z {=
+        int sum = x;
+        if (y_is_present) {
+            sum += y;
+        }
+        set(x, sum);
+    =}
+```
+
+If an output gets set more than once at any logical time, downstream reactors will see only the *final* value that is set. Since the order in which reactions of a reactor are invoked at a logical time is deterministic, and whether inputs are present depends only on their timestamps, the final value set for an output will also be deterministic.
 
 ### Using State Variables
-FIXME
+
+A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor will produce the output sequence 0, 1, 2, 3, ... :
+
+```
+reactor Count {
+    state count:int(0);
+    output y:int;
+    timer t(0, 100 msec);
+    reaction(t) -> y {=
+        set(y, self->count++);
+    =}
+}
+```
+
+The declaration on the second line gives the variable the name "count", declares its type to be `int`, and initializes its value to 0.  The type and initial value can be eclosed in the C-code delimitters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
+
+In the body of the reaction, the state variable is referenced using the syntax `self->count`. Here, **self** is a keyword that is provided by Lingua Franca. It refers to a struct that contains all the instance-specific data associated with an instance of the reactor. Since each instance of a reactor has its own state variables, these variables are carried in the **self** struct.
+
+It may be tempting to declare state variables in the **preamble**, as follows:
+
+```
+reactor FlawedCount {
+    preamble {=
+        int count = 0;
+    =}
+    output y:int;
+    timer t(0, 100 msec);
+    reaction(t) -> y {=
+        set(y, count++);
+    =}
+}
+```
+
+This will produce a sequence of integers, but if there is more than one instance of the reactor, those instances will share the same variable count. Hence, **don't do this**! Sharing variables across instances of reactors violates a basic principle, which is that reactors communicate only by sending messages to one another. Sharing variables will make your program nondeterministic. If you have multiple instances of the above FlawedCount reactor, the outputs produced by each instance will not be predictable, and in a multithreaded implementation, will also not be repeatable.
+
+### Using Parameters
+
+Reactor parameters are also referenced in the C code using the **self** struct. The example below modifies the above `Count` reactor so that its stride is a parameter:
+
+```
+target C;
+reactor Count(stride:int(1)) {
+    state count:int(0);
+    output y:int;
+    timer t(0, 100 msec);
+    reaction(t) -> y {=
+        set(y, self->count);
+        self->count += self->stride;
+    =}
+}
+reactor Display {
+    input x:int;
+    reaction(x) {=
+        printf("Received: %d.\n", x);
+    =}
+}
+main reactor Stride {
+    c = new Count(stride = 2);
+    d = new Display();
+    c.y -> d.x;
+}
+```
+
+The second line defines the `stride` parameter, gives its type, and gives its initial value. As with state variables, the type and initial value can be enclosed in `{= ... =}` if necessary. The parameter is referenced in the reaction with the syntax `self->stride`.
+
+When the reactor is instantiated, the default parameter value can be overridden. This is done in the above example near the bottom with the line:
+
+```
+    c = new Count(stride = 2);
+```
+
+If there is more than one parameter, use a comma separated list of assignments.
 
 ## Timed Behavior
 
 Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration). When working with time in the C code body of a reaction, however, you will need to know a bit about its internal representation.
 
-The value of a time instant or interval is a nonnegative integer specifying a number of nanoseconds. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system.
-(On some embedded platforms without real-time clocks, it will be set instead to zero.)
+The value of a time instant or interval is a nonnegative integer specifying a number of nanoseconds. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system. (On some embedded platforms without real-time clocks, it will be set instead to zero.)
 
-FIXME: Time is now uint64?
-Time in the C target is a `long long`, which is (normally) a 64 bit number.
-Since a 64-bit number has a limited range,
-this measure of time instants will overflow in approximately the year 2262. 
-For better code clarity, two types are defined in `reactor.h`,
-`instant_t` and `interval_t`, which you can use for time instants and intervals respectively.
-These are both equivalent to `long long`.
+Time in the C target is a `long long`, which is (normally) a 64 bit signed number. Since a 64-bit number has a limited range, this measure of time instants will overflow in approximately the year 2262.  For better code clarity, two types are defined in `reactor.h`, `instant_t` and `interval_t`, which you can use for time instants and intervals respectively. These are both equivalent to `long long`, but using those types will insulate your code against changes and platform-specific customizations.
 
-Working with nanoseconds can be tedious if you are interested in longer durations.
-For convenience, a set of macros are available to the C
-programmer to convert time units into the required nanoseconds.
-For example, you can specify 200 msec in C code as `MSEC(200)` or two weeks as `WEEKS(2)`.
-The provided macros are NSEC, USEC (for microseconds), MSEC, SEC, MINUTE, HOUR, DAY, and WEEK.
-You may also use the plural of any of these.
+A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider:
+
+```
+main reactor GetTime {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        instant_t logical = get_logical_time();
+        printf("Logical time is %lld.\n", logical);
+    =}
+}
+```
+
+When executed, you will get something like this:
+
+```
+Start execution at time Sun Oct 13 10:18:36 2019
+plus 353609000 nanoseconds.
+Logical time is 1570987116353609000.
+Logical time is 1570987117353609000.
+Logical time is 1570987118353609000.
+...
+```
+
+The first two lines give the current time-of-day provided by the execution platform at the start of execution. This is used to initialize logical time. Subsequent values of logical time are printed out in their raw form, rather than the friendlier form in the first two lines. If you look closely, you will see that each number is one second larger than the previous number, where one second is 1000000000 nanoseconds.
+
+You can also obtain the *elapsed* logical time since the start of execution, rather than exact logical time:
+
+```
+main reactor GetTime {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        interval_t elapsed = get_elapsed_logical_time();
+        printf("Elapsed logical time is %lld.\n", elapsed);
+    =}
+}
+```
+
+This will produce:
+
+```
+Start execution at time Sun Oct 13 10:25:22 2019
+plus 833273000 nanoseconds.
+Elapsed logical time is 0.
+Elapsed logical time is 1000000000.
+Elapsed logical time is 2000000000.
+...
+```
+
+Finally, you can get physical time, which comes from your platform's real-time clock:
+
+```
+main reactor GetTime {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        instant_t physical = get_physical_time();
+        printf("Physical time is %lld.\n", physical);
+    =}
+}
+```
+
+This will produce something like this:
+
+```
+Start execution at time Sun Oct 13 10:35:59 2019
+plus 984992000 nanoseconds.
+Physical time is 1570988159986108000.
+Physical time is 1570988160990219000.
+Physical time is 1570988161990067000.
+...
+```
+
+Notice that these numbers are increasing by *roughly* one second each time.
+
+Working with nanoseconds in C code can be tedious if you are interested in longer durations. For convenience, a set of macros are available to the C programmer to convert time units into the required nanoseconds. For example, you can specify 200 msec in C code as `MSEC(200)` or two weeks as `WEEKS(2)`. The provided macros are NSEC, USEC (for microseconds), MSEC, SEC, MINUTE, HOUR, DAY, and WEEK. You may also use the plural of any of these. Examples are given in the next section.
 
 ### Scheduling Delayed Reactions
 
-This target provides a `schedule(action, time, payload)` function with three arguments, an action, a time, and a payload. 
-Consider the following reactor:
+The C target provides a `schedule(action, time, payload)` function with three arguments, an action, a time, and a payload.  Consider the following reactor:
 
     target C;
     reactor Schedule {
@@ -187,7 +389,7 @@ Consider the following reactor:
         =}
     }
 
-When this reactor receives an input `x`, it calls `schedule()`, specifying the action `a` to be triggered, the logical time offset (200 msec), and no payload. The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. This will trigger the second reaction, which will use the `get_elapsed_logical_time()` function to determine how much logical time has elapsed since the start of execution.
+When this reactor receives an input `x`, it calls `schedule()`, specifying the action `a` to be triggered, the logical time offset (200 msec), and no payload. The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. This will trigger the second reaction, which will use the `get_elapsed_logical_time()` function to determine how much logical time has elapsed since the start of execution. The third argument to the `schedule()` function is a **payload**, data that can be carried by the action, which is explained below. In the above example, there is no payload.
 
 ### Zero-Delay Actions
 
@@ -200,31 +402,52 @@ then when a reaction to `a` is triggered, the input `x` will be absent (it was p
 The metric time is visible to the C programmer and can be obtained in a reaction using either
 `get_elapsed_logical_time()`, as above, or `get_logical_time()`. The latter function also returns a `long long` (aka `instant_t`, a type defined in `reactor.h`), but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
 
-### Actions With Payloads
+## Actions With Payloads
 
 If an action is declared with data type, then it can carry a **payload**, a data value that becomes available to any reaction triggered by the action. This is rather tricky to use, however, because they payload must be carried in dynamically allocated memory. It will not work for payload to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Hence, to send a payload on an action, the C programmer must copy the data to be sent into memory that is allocated using the special function `lf_malloc()`, a Lingua-Franca-specific version of `malloc()`. The following example implements a logical delay using an action with a payload:
 
     reactor DelayInt(delay:time(100 msec)) {
         input in:int;
         output out:int;
-        action d:{=int*=};
+        action d:int;
         reaction(in) -> d {=
             int* payload = lf_malloc(sizeof(int));
             *payload = in;
             schedule(d, self->delay, payload);
         =}
         reaction(d) -> out {=
-            set(out, *((int*)d->payload));
+            set(out, d_payload);
         =}
     }
 
-The action `d` is specified with a type `int*` (the type of an action will always have to be a pointer).
-The reaction to the input `in` declares that it schedules action `d`.
-On the first line of the reaction, it uses `lf_malloc` to allocate memory.
-On the second line, it copies the input `in` into the allocated memory.
-On the third line, it schedules the action
+The action `d` is specified with a type `int`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. On the first line of the reaction, it uses `lf_malloc` to allocate memory. On the second line, it copies the input `in` into the allocated memory. On the third line, it schedules the action, passing the pointer to the allocated memory.
 
-FIXME
+The second reaction declares that it is triggered by `d` and has effect `out`. To read the value of the payload, it uses the `d_payload` variable, which is provided by Lingua Franca. The malloc'd memory will be automatically freed at the conclusion of the logical time of the action `d`.
+
+If you are not sure whether an action carries a payload, you can test for it as follows:
+
+```
+    reaction(d) -> out {=
+        if (d_has_payload) {
+            set(out, d_payload);
+        }
+    =}
+```
+
+The reader may wonder why, unlike inputs, the payload of `d` has to be referred to using the variable `d_payload` instead of just `d`. The reason is that `d` refers to the **action**, not its payload, and it is possible to use both the action and the payload in the same reaction. For example, the following reaction will produce a counting sequence after it is triggered the first time:
+
+```
+    reaction(d) -> out, d {=
+        if (d_has_payload) {
+            set(out, d_payload);
+            int* payload = lf_malloc(sizeof(int));
+            *payload = d_payload + 1;
+            schedule(d, self->delay, payload);
+        }
+    =}
+```
+
+Of course, to produce a counting sequence, however, it would be more efficient to use a state variable because the above strategy requires repeated malloc'ing and freeing of memory.
 
 ## Implementation Details
 
