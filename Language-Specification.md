@@ -278,11 +278,11 @@ The action may
 
 A reaction is defined within a reactor using the following syntax:
 
-> **reaction**(*triggers*) *uses* -> *produces* {=<br/>
+> **reaction**(*triggers*) *uses* -> *effects* {=<br/>
 > &nbsp;&nbsp; ... target language code ... <br/>
 > =}
 
-The *triggers*, *uses*, and *produces* are all optional. A simple example appears in the "hello world" example given above:
+The *triggers*, *uses*, and *effects* are all optional. A simple example appears in the "hello world" example given above:
 
 ```
     reaction(t) {=
@@ -292,9 +292,9 @@ The *triggers*, *uses*, and *produces* are all optional. A simple example appear
 
 In this example, `t` is a **trigger** (a timer named `t`). When that timer fires, the reaction will be invoked. Triggers can be [timers](#timer-declaration), [inputs](#input-declaration), or [actions](#action-declaration). A comma-separated list of triggers can be given, in which case any of the specified triggers can trigger the reaction. If, at any logical time instant, more than one of the triggers fires, the reaction will nevertheless be invoked only once. 
 
-The *uses* field specifies [inputs](#input-declaration) that the reaction observes but that do not trigger the reaction. This field can also be a comma-separated list of inputs.
+The *uses* field specifies [inputs](#input-declaration) that the reaction observes but that do not trigger the reaction. This field can also be a comma-separated list of inputs. Since the input does not trigger the reaction, the body of the reaction will normally need to test for presence of the input before using it. How to do this is target specific. See [how this is done in the C target](Writing-Reactors-in-C#Inputs-and-Outputs).
 
-The *produces* field, occurring after the right arrow, declares which [outputs](#output-declaration) and [actions](#action-declaration) the target code *may* produce. These declarations make it *possible* for the reaction to send outputs or enable actions, but they do not *require* that the reaction code do that.
+The *effects* field, occurring after the right arrow, declares which [outputs](#output-declaration) and [actions](#action-declaration) the target code *may* produce or schedule. These declarations make it *possible* for the reaction to send outputs or enable future actions, but they do not *require* that the reaction code do that.
 
 ### Target Code
 
