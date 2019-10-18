@@ -68,7 +68,7 @@ The repository you have cloned has a bin directory $LF/bin. This contains the fo
 Running either of these will build the Lingua Franca compiler using maven. To run the regression tests for the C target, do this:
 ```
     cd $LF
-    bin/run-lf-tests
+    bin/run-lf-tests C
 ```
 This will build the compiler and run the tests. The final line should look something like this:
 ```
