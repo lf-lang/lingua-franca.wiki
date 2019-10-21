@@ -1,9 +1,9 @@
 ## Contents
 ### [[Overview]]
-* [Reactors](Overview-of-Lingua-Franca#reactors)
-* [Time](Overview-of-Lingua-Franca#time)
-* [Real-Time Systems](Overview-of-Lingua-Franca#real-time-systems)
-* [References](Overview-of-Lingua-Franca#references)
+* [Reactors](Overview#reactors)
+* [Time](Overview#time)
+* [Real-Time Systems](Overview#real-time-systems)
+* [References](Overview#references)
 ### [[Language Specification]]
 * [Target Specification](Language-Specification#Target-Specification)
 * [Import Statement](Language-Specification#Import-Statement)
