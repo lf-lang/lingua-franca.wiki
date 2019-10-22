@@ -1,3 +1,5 @@
+This page, which is horribly incomplete, should evolve into a guide to creating new targets.
+
 * Reactor Runtime
 A reactor runtime must implement the following things:
  - ...
