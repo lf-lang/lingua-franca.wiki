@@ -13,7 +13,6 @@
 - [DAC 2019 paper on Reactors](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_Reactors_DAC_2019.pdf).
 
 ## Less Developed Topics
-- [[Examples]]
 - [[Tools]]
 - [[Timing Analysis]]
 - [[Related Work]]
