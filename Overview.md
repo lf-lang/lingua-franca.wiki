@@ -41,6 +41,43 @@ Reactions are given in a **target language**, whereas inputs, outputs, actions, 
 ## Real-Time Systems
 Reactions may have delays and deadlines associated with them. This information can be used to perform earliest deadline first (EDF) scheduling. Also, in combination with execution-time analysis of reactions, it should be possible to determine at compile time whether the imposed deadlines can be met, although these analysis tools have not yet been developed. Of particular interest is to deploy reactors on platforms such as [FlexPRET](https://github.com/pretis/flexpret) and [Patmos](http://patmos.compute.dtu.dk/), which are designed for predictable timing; execution-time estimates for these architectures will be much tighter than currently possible with ordinary microprocessors.
 
+## To Do List
+
+Lingua Franca is a work in progress. There is a great deal left to do. Some of the things we are working on include:
+
+* Improvements to the C target:
+  * Make the generated code more readable.
+  * Better support for arrays and structs as messages.
+  * Distributed execution based on Ptides.
+  * Pluggable scheduler interface.
+  * Better multicore execution (exploit more of the available parallelism by encoding dependencies).
+  * EDF scheduling on multicore.
+  * Targeting PRET machines for real time.
+  * Allow ahead of time computation (introducing a realtime keyword).
+  * WCET analysis and profiling.
+  * Patmos targeting.
+
+* Applications
+  * Automotive benchmarks from EMSOFT.
+  * Machine learning inference, perhaps based on darknet for the C target.
+
+* Improvements to the language:
+  * Better syntax for pipelines, which allow parallel execution by having a logical time delay (which can be just a superdense time increment) between reactors. Currently, pipelines can be created using actions, but the syntax is awkward and pipelines are a common pattern.
+  * Support Google’s Protobufs. Input and output data types could be given in .proto files. This would enable multilingual Lingua Franca application to communicate easily with one another.
+  * Higher-order reactors (scatter/gather, map/reduce).
+Implement mutations.
+
+* New targets:
+  * C++
+  * Typescript/JavaScript
+  * RUST
+  * Python
+
+* Academic Research:
+  * Proof of determinism
+  * Formal operational semantics
+  * Verification of Lingua Franca programs
+
 ## References
 
 ### Published Papers
