@@ -91,3 +91,7 @@ Implement mutations.
 ### Presentations
 
 * Edward A. Lee, "[Actors Revisited for Predictable Systems](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lee_ActorsRevisited_CyPhy.pdf)," Model-Based Design of Cyber-Physical Systems (CyPhy), New York, Oct. 17, 2019.
+
+### Press Coverage
+
+* "[Toward A Lingua Franca For Intelligent System Design](https://semiengineering.com/toward-a-lingua-franca-for-intelligent-system-design/)," by Frank Schirrmeister, *Semiconductor Engineering*, September 26, 2019.
