@@ -1,5 +1,3 @@
-# Language Specification
-
 A Lingua Franca file, which has a .lf extension, contains the following:
 
 - One or more [**target** specifications](#target-specification).
@@ -252,28 +250,6 @@ If the *delay* parameter to the schedule function and the *mindelay* parameter a
 
 If an action is declared with a *type*, then it can carry a **payload**, a data value passed to the [**schedule** function](schedule-function). This payload will be available to any reaction that is triggered by the action. The specific mechanism, however, is target-language dependent. See the [C target](Writing-reactors-in-C#actions-with-payloads) for an example.
 
-### Deadlines
-
-Lingua Franca includes a notion of a **deadline**, which is a relation between logical time and physical time. Specifically, a program may specify that the invocation of the reactions to some message must occur within some physical-time interval of the logical time of the message. If a message has timestamp 12 noon on August 8, 2019 and a deadline of one hour, then all message handlers for this message are required to be invoked before the physical-time clock of the execution platform reaches 1 PM on August 8, 2019. If the deadline is violated, then the specified action will be triggered instead.  For example:
-
-```
-reactor Main {
-	logical action panic;
-	reaction(panic) {=
-		printf("**** Deadline miss detected.\n");
-	=}
-	s = new Source();
-	d = new Destination();
-	s.y -> d.x;
-	deadline(d.x, 100 msec, panic);
-}
-```
-The above program associates a deadline of 100 msec with the input ```x``` of reactor ```d```, an instance of reactor class Destination. If any of ```d```'s reactions to that input are to be invoked 100 msec or more after  the timestamp of the input (in physical time), then the action named ```panic``` will trigger and the reaction shown will be invoked (this reaction just prints a message). The late reaction(s) within ```d``` will not be invoked.
-
-It is important that the action be a *logical* action; this ensure that it is assigned the same timestamp as the event that missed the deadline. If the action is instead a *physical* action, then its time stamp will be at least as large as the timestamp of the event plus 100 msec, and the reaction handling the deadline will not be invoked until logical time reaches that value.
-
-The action may 
-
 ## Reaction Declaration
 
 A reaction is defined within a reactor using the following syntax:
@@ -493,3 +469,40 @@ Running this will print:
 ```
 Inside reactor received: 1
 ```
+
+## Deadlines
+
+Lingua Franca includes a notion of a **deadline**, which is a relation between logical time and physical time. Specifically, a program may specify that the invocation of a reaction must occur within some physical-time interval of the logical timestamp of the message. If a reaction is invoked at logical time 12 noon, for example, and the reaction has a deadline of one hour, then the reaction is required to be invoked before the physical-time clock of the execution platform reaches 1 PM. If the deadline is violated, then the specified deadline handler is invoked instead of the reaction.  For example:
+```
+reactor Deadline() {
+    input x:int;
+    output d:int; // Produced if the deadline is violated.
+    reaction(x) -> d {=
+        printf("Normal reaction.\n");
+    =} deadline(10 msec) {=
+        printf("Deadline violation detected.\n");
+        set(d, x);
+    =}
+```
+This reactor specifies a deadline of 10 milliseconds (this can be a parameter of the reactor). If the reaction to `x` is triggered later in physical time than 10 msec past the timestamp of `x`, then the second body of code is executed instead of the first. That second body of code has access to anything the first body of code has access to, including the input `x` and the output `d`.  The output can be used to notify the rest of the system that a deadline violation occurred.
+
+A second (experimental) deadline mechanism has been implemented, but it has significant limitations and may be removed or changed. Nevertheless, we document it here. In this second mechanism, a deadline may be specified for the input of a contained reactor, as in the following example:
+
+```
+reactor Main {
+	logical action panic;
+	reaction(panic) {=
+		printf("**** Deadline miss detected.\n");
+	=}
+	s = new Source();
+	d = new Destination();
+	s.y -> d.x;
+	deadline(d.x, 100 msec, panic);
+}
+```
+
+The above program associates a deadline of 100 msec with the input ```x``` of reactor ```d```, an instance of reactor class Destination. If any of ```d```'s reactions to that input are triggered 100 msec or more (in physical time) after  the timestamp of the input, then the action named ```panic``` will trigger and the reaction shown will be invoked (this reaction just prints a message). The late reaction(s) within ```d``` will not be invoked.
+
+It is important that the action be a *logical* action; this ensure that it is assigned the same timestamp as the event that missed the deadline. If the action is instead a *physical* action, then its time stamp will be at least as large as the timestamp of the event plus 100 msec, and the reaction handling the deadline will not be invoked until logical time reaches that value.
+
+This mechanism has significant limitations. The reaction to the deadline violation executes in the context of the container reactor, not the one suffering the deadline miss. It has no access to the data provided to the input `d.x` nor to the state variables or outputs of the contained reactor. Hence, this mechanism is probably not very useful and is likely to be removed.
