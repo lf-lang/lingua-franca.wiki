@@ -15,7 +15,6 @@
   * [Timer Declaration](Language-Specification#Timer-Declaration)
   * [Action Declaration](Language-Specification#Action-Declaration)
   * [Actions With Payloads](Language-Specification#Actions-With-Payloads)
-  * [Deadlines](Language-Specification#Deadlines)
 * [Reaction Declaration](Language-Specification#Reaction-Declaration)
   * [Contained Reactors](Language-Specification#Contained-Reactors)
   * [Target Code](Language-Specification#Target-Code)
@@ -23,6 +22,7 @@
   * [Asynchronous Callbacks](Language-Specification#Asynchronous-Callbacks)
   * [Superdense Time](Language-Specification#Superdense-Time)
 * [Contained Reactors](Language-Specification#Contained-Reactors)
+* [Deadlines](Language-Specification#Deadlines)
 
 ### [[Writing Reactors in C]]
 * [A Minimal Example](Writing-Reactors-in-C#a-minimal-example)
