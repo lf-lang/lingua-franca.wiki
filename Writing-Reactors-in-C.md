@@ -526,7 +526,7 @@ worst-case execution time (WCET).
 Patmos can run in an FPGA, but there are also two
 simulators available:
 
-1. ```patsim``` a software ISA simulator that is written in C++.
+1. ```pasim``` a software ISA simulator that is written in C++.
 2. ```patemu``` a cycle-accurate hardware emulator generated from the hardware description.
 
 To execute reactions on Patmos, the [Patmos toolchain](https://github.com/t-crest/patmos) needs
