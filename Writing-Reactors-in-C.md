@@ -563,4 +563,59 @@ of Patmos is simulated cycle-accurate.
 
 ### Worst-Case Execution Time Analysis
 
-FIXME: provide a "hello world" WCET analysis example
+Following example is a code fragment from
+[Wcet.lf](https://github.com/icyphy/lingua-franca/blob/master/xtext/org.icyphy.linguafranca/src/test/C/Wcet.lf).
+
+```
+reactor Work {
+    input in1: int;
+    input in2: int;
+    output out:int;
+    reaction(in1, in2) -> out {=
+    	int ret;
+    	if (in1 > 10) {
+    		ret = in2 * in1;
+    	} else {
+    		ret = in2 + in1;
+    	}
+        set(out, ret);
+    =}
+}
+```
+
+We want to perform WCET analysis of the one reaction of the Work reactor.
+This reaction, depending on the input data will either perform a multiplication,
+which is more expensive in Patmos, or an addition. The WCET analysis shall consider
+the multiplication path as the worst-case path. To generate the information for
+WCET analysis by the compiler we have to compile the application as follows:
+
+    patmos-clang -O2 -mserialize=wcet.pml Wcet.c
+
+When investigate the C source code ```Wcet.c``` and find that the reaction we
+are interested is named ```reaction_function1```. Therefore, we invoke WCET analysis
+as follows:
+
+    platin wcet -i wcet.pml -b a.out -e reaction_function1 --report
+
+This results in following report:
+
+```
+...
+[platin] INFO: Finished run WCET analysis (platin)          in 62 ms
+[platin] INFO: best WCET bound: 242 cycles
+---
+- analysis-entry: reaction_function1
+  source: platin
+  cycles: 242
+...
+```
+
+The analysis gives the WCET of 242 clock cycles for the reaction.
+Further details on the WCET analysis
+tool ```platin``` and e.g., how to annotate loop bounds can be found in the
+[Patmos Reference Handbook](http://patmos.compute.dtu.dk/patmos_handbook.pdf).
+
+Note, that the WCET analysis of a reaction does only include the code of the
+reaction function, but not the cache miss cost of invoking the function from
+the scheduler or the cache miss cost when returning to the scheduler.
+
