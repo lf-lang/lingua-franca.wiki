@@ -514,3 +514,53 @@ The execution algorithm ensures that no reaction executes until all reactions th
 on the reaction queue have executed at the current logical time.
 
 FIXME: Describe the algorithm exploiting parallelism.
+
+## Reactors on Patmos
+
+Reactors can be executed on [Patmos](https://github.com/t-crest/patmos), a bare-metal execution platform
+that is optimized for time-predictable execution. Well written C programs can be analyzed for their
+worst-case execution time (WCET).
+
+### Compiling and Running Reactors
+
+Patmos can run in an FPGA, but there are also two
+simulators available:
+
+1. ```patsim``` a software ISA simulator that is written in C++.
+2. ```patemu``` a cycle-accurate hardware emulator generated from the hardware description.
+
+To execute reactions on Patmos, the [Patmos toolchain](https://github.com/t-crest/patmos) needs
+to be installed. The web page contains a quick start, detailed information including how to
+perform WCET analysis is available in the
+[Patmos Reference Handbook](http://patmos.compute.dtu.dk/patmos_handbook.pdf).
+
+To execute the "hello world" reactor on Patmos use the LF compiler to generate the C code.
+Compile the reactor with the Patmos compiler (in ```src-gen```):
+
+    patmos-clang Minimal.c -o Minimal.elf
+
+The reactor can be executed on the SW simulator with:
+
+    pasim Minimal.elf
+
+As Patmos is a bare metal runtime that has no notion of calendar time its start time
+is considered the epoch and the following output will be observed:
+
+```
+Start execution at time Thu Jan  1 00:00:00 1970
+plus 640000 nanoseconds.
+Hello World.
+Elapsed logical time (in nsec): 0
+Elapsed physical time (in nsec): 3970000
+```
+
+The reactor can also be executed on the hardware emulator of Patmos:
+
+    patemu Minimal.elf
+
+This execution is considerably slower as the SW simulator, as the concrete hardware
+of Patmos is simulated cycle-accurate.
+
+### Worst-Case Execution Time Analysis
+
+FIXME: provide a "hello world" WCET analysis example
