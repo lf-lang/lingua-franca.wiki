@@ -543,7 +543,7 @@ The reactor can be executed on the SW simulator with:
 
     pasim Minimal.elf
 
-As Patmos is a bare metal runtime that has no notion of calendar time its start time
+As Patmos is a bare metal runtime that has no notion of calendar time, its start time
 is considered the epoch and the following output will be observed:
 
 ```
@@ -583,15 +583,15 @@ reactor Work {
 }
 ```
 
-We want to perform WCET analysis of the one reaction of the Work reactor.
-This reaction, depending on the input data will either perform a multiplication,
+We want to perform WCET analysis of the single reaction of the Work reactor.
+This reaction, depending on the input data, will either perform a multiplication,
 which is more expensive in Patmos, or an addition. The WCET analysis shall consider
 the multiplication path as the worst-case path. To generate the information for
 WCET analysis by the compiler we have to compile the application as follows:
 
     patmos-clang -O2 -mserialize=wcet.pml Wcet.c
 
-When investigate the C source code ```Wcet.c``` and find that the reaction we
+We investigate the C source code ```Wcet.c``` and find that the reaction we
 are interested is named ```reaction_function1```. Therefore, we invoke WCET analysis
 as follows:
 
@@ -610,12 +610,13 @@ This results in following report:
 ...
 ```
 
-The analysis gives the WCET of 242 clock cycles for the reaction.
+The analysis gives the WCET of 242 clock cycles for the reaction,
+which includes clock cycles for data cache misses.
 Further details on the WCET analysis
 tool ```platin``` and e.g., how to annotate loop bounds can be found in the
 [Patmos Reference Handbook](http://patmos.compute.dtu.dk/patmos_handbook.pdf).
 
 Note, that the WCET analysis of a reaction does only include the code of the
-reaction function, but not the cache miss cost of invoking the function from
+reaction function, not the cache miss cost of calling the function from
 the scheduler or the cache miss cost when returning to the scheduler.
 
