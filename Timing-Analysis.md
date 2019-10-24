@@ -54,5 +54,9 @@ A feasible schedule requires that:
 
 This example needs the following:
 
- * r3 needs to preempt r1
+ * r3 needs to preempt r1.
  * The event from GPS needs a delay of 300ms, probably before reactor Corr. so Ctrl. never sees an older event.
+
+If we want to avoid preemption, as this hurts WCET analysis:
+
+ * Split reactor Corr. into three (or more) reactors and add a delay of 100 ms before each one.
