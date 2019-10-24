@@ -60,3 +60,6 @@ This example needs the following:
 If we want to avoid preemption, as this hurts WCET analysis:
 
  * Split reactor Corr. into three (or more) reactors and add a delay of 100 ms after each one.
+
+For both solutions, the scheduler needs a "save to process" analysis for reaction r3 to execute while r1 is
+still executing on an older time-stamped event.
