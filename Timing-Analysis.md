@@ -39,13 +39,13 @@ A feasible schedule requires that:
 ```
           T = 1s          C = 300ms
        +---------+      +----------+
-       |         |      |  Corr.   |
+       |         |      |   Corr   |
        |   GPS   +------> r1       +----+
        |         |      |          |    |
        +---------+      +----------+    |     +----------------+         D = 100ms
                                         |     |                |        +--------+
          T = 100ms                      +-----> r2             |        |        |
-       +---------+                            |      Ctrl.     +-------->  Act.  |
+       +---------+                            |       Ctrl     +-------->  Act.  |
        |         |           +----------------> r3             |        |        |
        |  IMU    +-----------+                |                |        +--------+
        |         |                            +----------------+
@@ -55,13 +55,13 @@ A feasible schedule requires that:
 This example needs the following:
 
  * r3 needs to preempt r1.
- * The event from GPS needs a delay of 300ms between Corr and Ctrl. so Ctrl. never sees an older event.
+ * The event from GPS needs a delay of 300ms between Corr and Ctrl, so Ctrl never sees an older event.
 
 If we want to avoid preemption, as this hurts WCET analysis:
 
  * Split reactor Corr. into three (or more) reactors and add a delay of 100 ms after each one.
 
-For both solutions, the scheduler needs a "save to process" analysis for reaction r3 to execute while r1 is
-still executing on an older time-stamped event.
+For both solutions, the scheduler needs a "safe to process" analysis for reaction r3 to execute while r1 is
+still executing for an older time-stamped event.
 
-Preemption can be avoided when there are enough cores (or hardware threads in PRET) are available to execute r1 and r3 concurrently.
+Preemption can be avoided when there are enough cores (or hardware threads in PRET) available to execute r1 and r3 concurrently.
