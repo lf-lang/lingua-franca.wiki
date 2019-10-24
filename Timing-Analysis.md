@@ -63,3 +63,5 @@ If we want to avoid preemption, as this hurts WCET analysis:
 
 For both solutions, the scheduler needs a "save to process" analysis for reaction r3 to execute while r1 is
 still executing on an older time-stamped event.
+
+Preemption can be avoided when there are enough cores (or hardware threads in PRET) are available to execute r1 and r3 concurrently.
