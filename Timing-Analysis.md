@@ -33,3 +33,26 @@ H4 ---------+
 A feasible schedule requires that:
  - WCET(H3) + WCET(H1) + WCET(H2) <= 100c
  - WCET(H4) + WCET(H1) + WCET(H2) <= 100c
+
+## Preemption Example
+
+```
+          T = 1s         C = 300ms
+       +---------+      +----------+
+       |         |      |  Corr.   |
+       |   GPS   +------> r1       +----+
+       |         |      |          |    |
+       +---------+      +----------+    |     +----------------+         D = 100ms
+                                        |     |                |        +--------+
+         T = 100ms                      +-----> r2             |        |        |
+       +---------+                            |      Ctrl.     +-------->  Act.  |
+       |         |           +----------------> r3             |        |        |
+       |  IMU    +-----------+                |                |        +--------+
+       |         |                            +----------------+
+       +---------+
+```
+
+This example needs the following:
+
+ * r3 needs to preempt r1
+ * The event from GPS needs a delay of 300ms, probably before reactor Corr. so Ctrl. never sees an older event.
