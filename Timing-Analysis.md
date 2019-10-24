@@ -37,7 +37,7 @@ A feasible schedule requires that:
 ## Preemption Example
 
 ```
-          T = 1s         C = 300ms
+          T = 1s          C = 300ms
        +---------+      +----------+
        |         |      |  Corr.   |
        |   GPS   +------> r1       +----+
