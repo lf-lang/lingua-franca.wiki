@@ -485,24 +485,3 @@ reactor Deadline() {
     =}
 ```
 This reactor specifies a deadline of 10 milliseconds (this can be a parameter of the reactor). If the reaction to `x` is triggered later in physical time than 10 msec past the timestamp of `x`, then the second body of code is executed instead of the first. That second body of code has access to anything the first body of code has access to, including the input `x` and the output `d`.  The output can be used to notify the rest of the system that a deadline violation occurred.
-
-A second (experimental) deadline mechanism has been implemented, but it has significant limitations and may be removed or changed. Nevertheless, we document it here. In this second mechanism, a deadline may be specified for the input of a contained reactor, as in the following example:
-
-```
-reactor Main {
-	logical action panic;
-	reaction(panic) {=
-		printf("**** Deadline miss detected.\n");
-	=}
-	s = new Source();
-	d = new Destination();
-	s.y -> d.x;
-	deadline(d.x, 100 msec, panic);
-}
-```
-
-The above program associates a deadline of 100 msec with the input ```x``` of reactor ```d```, an instance of reactor class Destination. If any of ```d```'s reactions to that input are triggered 100 msec or more (in physical time) after  the timestamp of the input, then the action named ```panic``` will trigger and the reaction shown will be invoked (this reaction just prints a message). The late reaction(s) within ```d``` will not be invoked.
-
-It is important that the action be a *logical* action; this ensure that it is assigned the same timestamp as the event that missed the deadline. If the action is instead a *physical* action, then its time stamp will be at least as large as the timestamp of the event plus 100 msec, and the reaction handling the deadline will not be invoked until logical time reaches that value.
-
-This mechanism has significant limitations. The reaction to the deadline violation executes in the context of the container reactor, not the one suffering the deadline miss. It has no access to the data provided to the input `d.x` nor to the state variables or outputs of the contained reactor. Hence, this mechanism is probably not very useful and is likely to be removed.
