@@ -46,6 +46,7 @@ Reactions may have delays and deadlines associated with them. This information c
 Lingua Franca is a work in progress. There is a great deal left to do. Some of the things we are working on include:
 
 * Improvements to the C target:
+  * Support initialize and wrapup actions and fix tests to check in wrapup that something happened.
   * Better support for arrays and structs as messages.
   * Allow ahead of time computation (introducing a realtime keyword).
   * Distributed execution based on Ptides.
