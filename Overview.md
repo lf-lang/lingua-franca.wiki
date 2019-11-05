@@ -46,15 +46,15 @@ Reactions may have delays and deadlines associated with them. This information c
 Lingua Franca is a work in progress. There is a great deal left to do. Some of the things we are working on include:
 
 * Improvements to the C target:
-  * Make the generated code more readable.
   * Better support for arrays and structs as messages.
+  * Allow ahead of time computation (introducing a realtime keyword).
   * Distributed execution based on Ptides.
   * Pluggable scheduler interface.
   * Better multicore execution (exploit more of the available parallelism by encoding dependencies).
   * EDF scheduling on multicore.
   * Targeting PRET machines for real time.
-  * Allow ahead of time computation (introducing a realtime keyword).
   * WCET analysis and profiling.
+  * Schedulability analysis
   * Patmos targeting.
 
 * Applications
