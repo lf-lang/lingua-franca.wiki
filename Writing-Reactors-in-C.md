@@ -374,7 +374,7 @@ Working with nanoseconds in C code can be tedious if you are interested in longe
 
 ### Scheduling Delayed Reactions
 
-The C target provides a `schedule(action, time, payload)` function with three arguments, an action, a time, and a payload.  Consider the following reactor:
+The C target provides a `schedule(action, time, value)` function with three arguments, an action, a time, and a value.  Consider the following reactor:
 
     target C;
     reactor Schedule {
@@ -389,7 +389,7 @@ The C target provides a `schedule(action, time, payload)` function with three ar
         =}
     }
 
-When this reactor receives an input `x`, it calls `schedule()`, specifying the action `a` to be triggered, the logical time offset (200 msec), and no payload. The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. This will trigger the second reaction, which will use the `get_elapsed_logical_time()` function to determine how much logical time has elapsed since the start of execution. The third argument to the `schedule()` function is a **payload**, data that can be carried by the action, which is explained below. In the above example, there is no payload.
+When this reactor receives an input `x`, it calls `schedule()`, specifying the action `a` to be triggered, the logical time offset (200 msec), and no value. The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. This will trigger the second reaction, which will use the `get_elapsed_logical_time()` function to determine how much logical time has elapsed since the start of execution. The third argument to the `schedule()` function is a **value**, data that can be carried by the action, which is explained below. In the above example, there is no value.
 
 ### Zero-Delay Actions
 
@@ -402,47 +402,47 @@ then when a reaction to `a` is triggered, the input `x` will be absent (it was p
 The metric time is visible to the C programmer and can be obtained in a reaction using either
 `get_elapsed_logical_time()`, as above, or `get_logical_time()`. The latter function also returns a `long long` (aka `instant_t`, a type defined in `reactor.h`), but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
 
-## Actions With Payloads
+## Actions With Values
 
-If an action is declared with data type, then it can carry a **payload**, a data value that becomes available to any reaction triggered by the action. This is rather tricky to use, however, because they payload must be carried in dynamically allocated memory. It will not work for payload to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Hence, to send a payload on an action, the C programmer must copy the data to be sent into memory that is allocated using the special function `lf_malloc()`, a Lingua-Franca-specific version of `malloc()`. The following example implements a logical delay using an action with a payload:
+If an action is declared with data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action. This is rather tricky to use, however, because the value must be carried in dynamically allocated memory. It will not work for value to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Hence, to send a value on an action, the C programmer must copy the data to be sent into memory that is allocated using the special function `lf_malloc()`, a Lingua-Franca-specific version of `malloc()`. The following example implements a logical delay using an action with a value:
 
     reactor DelayInt(delay:time(100 msec)) {
         input in:int;
         output out:int;
         action d:int;
         reaction(in) -> d {=
-            int* payload = lf_malloc(sizeof(int));
-            *payload = in;
-            schedule(d, self->delay, payload);
+            int* value = lf_malloc(sizeof(int));
+            *value = in;
+            schedule(d, self->delay, value);
         =}
         reaction(d) -> out {=
-            set(out, d_payload);
+            set(out, d_value);
         =}
     }
 
 The action `d` is specified with a type `int`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. On the first line of the reaction, it uses `lf_malloc` to allocate memory. On the second line, it copies the input `in` into the allocated memory. On the third line, it schedules the action, passing the pointer to the allocated memory.
 
-The second reaction declares that it is triggered by `d` and has effect `out`. To read the value of the payload, it uses the `d_payload` variable, which is provided by Lingua Franca. The malloc'd memory will be automatically freed at the conclusion of the logical time of the action `d`.
+The second reaction declares that it is triggered by `d` and has effect `out`. To read the value, it uses the `d_value` variable, which is provided by Lingua Franca. The malloc'd memory will be automatically freed at the conclusion of the logical time of the action `d`.
 
-If you are not sure whether an action carries a payload, you can test for it as follows:
+If you are not sure whether an action carries a value, you can test for it as follows:
 
 ```
     reaction(d) -> out {=
-        if (d_has_payload) {
-            set(out, d_payload);
+        if (d_has_value) {
+            set(out, d_value);
         }
     =}
 ```
 
-The reader may wonder why, unlike inputs, the payload of `d` has to be referred to using the variable `d_payload` instead of just `d`. The reason is that `d` refers to the **action**, not its payload, and it is possible to use both the action and the payload in the same reaction. For example, the following reaction will produce a counting sequence after it is triggered the first time:
+The reader may wonder why, unlike inputs, the value of `d` has to be referred to using the variable `d_value` instead of just `d`. The reason is that `d` refers to the **action**, not its value, and it is possible to use both the action and the value in the same reaction. For example, the following reaction will produce a counting sequence after it is triggered the first time:
 
 ```
     reaction(d) -> out, d {=
-        if (d_has_payload) {
-            set(out, d_payload);
-            int* payload = lf_malloc(sizeof(int));
-            *payload = d_payload + 1;
-            schedule(d, self->delay, payload);
+        if (d_has_value) {
+            set(out, d_value);
+            int* value = lf_malloc(sizeof(int));
+            *value = d_value + 1;
+            schedule(d, self->delay, value);
         }
     =}
 ```
