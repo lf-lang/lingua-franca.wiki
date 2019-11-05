@@ -246,9 +246,9 @@ Regardless of whether these keywords are given, the logical time of the action w
 
 If the *delay* parameter to the schedule function and the *mindelay* parameter are both zero and the **physical** keyword is not given, then the action is timestamped one microstep later (in superdense time, see the [Time](#Time) section above) than current physical time.
 
-### Actions With Payloads
+### Actions With Values
 
-If an action is declared with a *type*, then it can carry a **payload**, a data value passed to the [**schedule** function](schedule-function). This payload will be available to any reaction that is triggered by the action. The specific mechanism, however, is target-language dependent. See the [C target](Writing-reactors-in-C#actions-with-payloads) for an example.
+If an action is declared with a *type*, then it can carry a **value**, a data value passed to the [**schedule** function](schedule-function). This value will be available to any reaction that is triggered by the action. The specific mechanism, however, is target-language dependent. See the [C target](Writing-reactors-in-C#actions-with-values) for an example.
 
 ## Reaction Declaration
 
