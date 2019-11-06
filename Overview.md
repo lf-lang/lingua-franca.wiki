@@ -46,13 +46,15 @@ Reactions may have delays and deadlines associated with them. This information c
 Lingua Franca is a work in progress. There is a great deal left to do. Some of the things we are working on include:
 
 * Improvements to the C target:
-  * Support initialize and wrapup actions and fix tests to check in wrapup that something happened.
+  * Remove alternative keywords like "react" from the grammar.
+  * Support startup and shutdown actions and fix tests to check in shutdown that something happened.
   * Better support for arrays and structs as messages.
   * Allow ahead of time computation (introducing a realtime keyword).
+  * Better multicore execution (exploit more of the available parallelism by encoding dependencies).
   * Distributed execution based on Ptides.
   * Pluggable scheduler interface.
-  * Better multicore execution (exploit more of the available parallelism by encoding dependencies).
   * EDF scheduling on multicore.
+  * Implement inheritance in the language.
   * Targeting PRET machines for real time.
   * WCET analysis and profiling.
   * Schedulability analysis
