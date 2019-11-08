@@ -397,7 +397,7 @@ Time since start: 0.
 
 ### Startup and Shutdown Reactions
 
-Two special triggers are supports, **startup** and **shutdown**. A reaction that specifies the **startup** trigger will be invoked at the start of execution of the model.  The following two syntaxes have exactly the same effect:
+Two special triggers are supported, **startup** and **shutdown**. A reaction that specifies the **startup** trigger will be invoked at the start of execution of the model.  The following two syntaxes have exactly the same effect:
 ```
     reaction(startup) {= ... =}
 ```
