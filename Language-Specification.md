@@ -258,7 +258,7 @@ A reaction is defined within a reactor using the following syntax:
 > &nbsp;&nbsp; ... target language code ... <br/>
 > =}
 
-The *triggers*, *uses*, and *effects* are all optional. A simple example appears in the "hello world" example given above:
+The *uses* and *effects* fields are optional. A simple example appears in the "hello world" example given above:
 
 ```
     reaction(t) {=
@@ -394,6 +394,25 @@ Time since start: 0.
   y is present.
 ...
 ```
+
+### Startup and Shutdown Reactions
+
+Two special triggers are supports, **startup** and **shutdown**. A reaction that specifies the **startup** trigger will be invoked at the start of execution of the model.  The following two syntaxes have exactly the same effect:
+```
+    reaction(startup) {= ... =}
+```
+and
+```
+    timer t;
+    reaction(t) {= ... =}
+```
+In other words, **startup** is a timer that triggers once at the first logical time of execution.  As with any other reaction, the reaction can also be triggered by inputs and can produce outputs or schedule actions.
+
+The **shutdown** trigger is similar, but slightly different.  A shutdown reaction is specified as follows:
+```
+   reaction(shutdown) {= ... =}
+```
+This reaction will be invoked when the program terminates normally (there are no more events, some reaction has called a `stop()` utility provided in the target language, or the execution was specified to last a finite logical time). The reaction will be invoked at a logical time one microstep *later* than the last logical time of the execution. If the reaction produces outputs, then downstream reactors will also be invoked at that later logical time. If the reaction schedules future reactions, those will be ignored. After the completion of this final logical time cycle, one microstep later than the normal termination, the program will exit.
 
 ## Contained Reactors
 
