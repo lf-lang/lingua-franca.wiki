@@ -18,10 +18,10 @@
   * [Actions With Payloads](Language-Specification#Actions-With-Payloads)
 * [Reaction Declaration](Language-Specification#Reaction-Declaration)
   * [Target Code](Language-Specification#Target-Code)
-  * [Startup and Shutdown Reactions](Language-Specification#Startup-and-Shutdown-Reactions)
   * [Scheduling Future Reactions](Language-Specification#Scheduling-Future-Reactions)
   * [Asynchronous Callbacks](Language-Specification#Asynchronous-Callbacks)
   * [Superdense Time](Language-Specification#Superdense-Time)
+  * [Startup and Shutdown Reactions](Language-Specification#Startup-and-Shutdown-Reactions)
 * [Contained Reactors](Language-Specification#Contained-Reactors)
 * [Deadlines](Language-Specification#Deadlines)
 
