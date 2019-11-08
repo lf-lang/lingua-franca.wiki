@@ -408,7 +408,7 @@ and
 ```
 In other words, **startup** is a timer that triggers once at the first logical time of execution.  As with any other reaction, the reaction can also be triggered by inputs and can produce outputs or schedule actions.
 
-The **shutdown** trigger is similar, but slightly different.  A shutdown reaction is specified as follows:
+The **shutdown** trigger is slightly different.  A shutdown reaction is specified as follows:
 ```
    reaction(shutdown) {= ... =}
 ```
