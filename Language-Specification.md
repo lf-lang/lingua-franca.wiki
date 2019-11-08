@@ -412,7 +412,9 @@ The **shutdown** trigger is slightly different.  A shutdown reaction is specifie
 ```
    reaction(shutdown) {= ... =}
 ```
-This reaction will be invoked when the program terminates normally (there are no more events, some reaction has called a `stop()` utility provided in the target language, or the execution was specified to last a finite logical time). The reaction will be invoked at a logical time one microstep *later* than the last logical time of the execution. If the reaction produces outputs, then downstream reactors will also be invoked at that later logical time. If the reaction schedules future reactions, those will be ignored. After the completion of this final logical time cycle, one microstep later than the normal termination, the program will exit.
+This reaction will be invoked when the program terminates normally (there are no more events, some reaction has called a `stop()` utility provided in the target language, or the execution was specified to last a finite logical time). The reaction will be invoked at a logical time one microstep *later* than the last logical time of the execution. In other words, the presence of this reaction means that the program will execute one extra logical time cycle beyond what it would have otherwise, and that logical time is one microstep later than what would have otherwise been the last logical time.
+
+If the reaction produces outputs, then downstream reactors will also be invoked at that later logical time. If the reaction schedules future reactions, those will be ignored. After the completion of this final logical time cycle, one microstep later than the normal termination, the program will exit.
 
 ## Contained Reactors
 
