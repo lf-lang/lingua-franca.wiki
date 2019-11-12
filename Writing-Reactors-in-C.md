@@ -558,7 +558,7 @@ The reactor can also be executed on the hardware emulator of Patmos:
 
     patemu Minimal.elf
 
-This execution is considerably slower as the SW simulator, as the concrete hardware
+This execution is considerably slower than the SW simulator, as the concrete hardware
 of Patmos is simulated cycle-accurate.
 
 ### Worst-Case Execution Time Analysis
