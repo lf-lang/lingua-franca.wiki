@@ -225,8 +225,8 @@ An **action**, like an input, can cause reactions to be invoked. Whereas inputs 
 An action declaration has any of the following four forms:
 
 > **action** *name*</br>
-> **action** *name*(*mindelay*);</br>
-> **action** *name*(*mindelay*):*type*;</br>
+> **action** *name*(*delay*);</br>
+> **action** *name*(*delay*):*type*;</br>
 > **action** *name*:*type*;</br>
 
 In addition to these forms, the action declaration may have the keyword **physical** or **logical** before **action**, as in
@@ -234,17 +234,17 @@ In addition to these forms, the action declaration may have the keyword **physic
 > **physical** **action** *name*</br>
 > **logical** **action** *name*</br>
 
-Giving neither keyword is equivalent to giving the the **physical** keyword.
+Giving neither keyword is equivalent to giving the **physical** keyword.
 
 If the **physical** keyword is given (or neither is given), then the physical clock on the local platform is used to assign a timestamp to the action when it is enabled. Specifically, the assigned timestamp will be the *larger* of the current physical time and the current logical time (plus one microstep), where the current logical time is defined to be the logical time of the most recent reaction to be executed (or being executed) on the execution platform.
 
-If the **logical** keyword is given, the current physical time is ignored and  the timestamp of the action is the current logical time (plus one microstep) or, if a minimum delay is given and is greater than zero,, the current logical time plus the minimum delay..
+If the **logical** keyword is given, the current physical time is ignored and the timestamp of the action is the current logical time (plus one microstep) or, if a minimum delay is given and is greater than zero,, the current logical time plus the minimum delay..
 
 An action is scheduled to trigger when either a reaction or some other function calls the [**schedule** function](#scheduling-future-reactions). Recall that logical time does not elapse during the execution of a reaction, and hence, if schedule() is called in a reaction, the logical time of the action will be relative to the logical time of whatever triggered the reaction. The schedule() function, however, may be called asynchronously by any other code executing as part of the application. It may not be part of a reaction. A typical use case is that some I/O device (a network interface or a sensor, for example) raises an interrupt request, and as part of servicing the interrupt, calls schedule(). This can happen during the execution of a reaction at a logical time or between logical times.
 
-Regardless of whether these keywords are given, the logical time of the action will always be strictly greater than the logical time at which it is scheduled. How much greater depends on the *delay* parameter [**schedule** function](#scheduling-future-reactions) and the *mindelay* parameter in the action declaration. If a *mindelay* is given, then it specifies a *minimum delay*, the minimum logical time that must elapse between when the action is enabled and when it triggers. The default *mindelay* is zero. 
+Regardless of whether these keywords are given, the logical time of the action will always be strictly greater than the logical time at which it is scheduled. How much greater depends on the *delay* parameter [**schedule** function](#scheduling-future-reactions) and the *delay* parameter in the action declaration. If a *delay* is given, then it specifies a *delay*, the amount logical time that must elapse between when the action is enabled and when it triggers. The default *delay* is zero. When a *delay* is specified in the action and another *delay* in the schedule call, both delays are added to the current logical time. As the action *delay* is static (set at compile time), but the schedule *delay* may be dynamically set at runtime, the action *delay* can be used as a *minimum delay* for timing analysis.
 
-If the *delay* parameter to the schedule function and the *mindelay* parameter are both zero and the **physical** keyword is not given, then the action is timestamped one microstep later (in superdense time, see the [Time](#Time) section above) than current physical time.
+If the *delay* parameter to the schedule function and the *delay* parameter are both zero and the **physical** keyword is not given, then the action is timestamped one microstep later (in superdense time, see the [Time](#Time) section above) than current physical time. FIXME: isn't it current logical time?
 
 ### Actions With Values
 
