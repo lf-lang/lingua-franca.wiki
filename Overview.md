@@ -43,7 +43,9 @@ Reactions may have delays and deadlines associated with them. This information c
 
 ### Schedulability Analysis of LF Programs
 
- * Start with classic scheduling approach: critical instant (Liu and Layland)
+ * Start with classic schedulability test: critical instant (Liu and Layland)
+   * Possible not the worst-case?
+   * Question: can not producing an output lead to a timing anomaly?
  * Classic schedulability analysis becomes messy when deadline with locks for communication (priority inversion, locking protocols to avoid it, recursive schedulability analysis)
    * We do not use shared data protected by locks +1
  * First (pessimistic) approach: all input events and timers fire at the same time, check all execution chains (reactions in actors) need to finish before the actuator deadlines.
@@ -57,7 +59,6 @@ Reactions may have delays and deadlines associated with them. This information c
 Lingua Franca is a work in progress. There is a great deal left to do. Some of the things we are working on include:
 
 * Improvements to the C target:
-  * Remove alternative keywords like "react" from the grammar.
   * Support startup and shutdown actions and fix tests to check in shutdown that something happened.
   * Better support for arrays and structs as messages.
   * Allow ahead of time computation (introducing a realtime keyword).
