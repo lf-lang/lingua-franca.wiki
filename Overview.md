@@ -41,6 +41,17 @@ Reactions are given in a **target language**, whereas inputs, outputs, actions, 
 ## Real-Time Systems
 Reactions may have delays and deadlines associated with them. This information can be used to perform earliest deadline first (EDF) scheduling. Also, in combination with execution-time analysis of reactions, it should be possible to determine at compile time whether the imposed deadlines can be met, although these analysis tools have not yet been developed. Of particular interest is to deploy reactors on platforms such as [FlexPRET](https://github.com/pretis/flexpret) and [Patmos](http://patmos.compute.dtu.dk/), which are designed for predictable timing; execution-time estimates for these architectures will be much tighter than currently possible with ordinary microprocessors.
 
+### Schedulability Analysis of LF Programs
+
+ * Start with classic scheduling approach: critical instant (Liu and Layland)
+ * Classic schedulability analysis becomes messy when deadline with locks for communication (priority inversion, locking protocols to avoid it, recursive schedulability analysis)
+   * We do not use shared data protected by locks +1
+ * First (pessimistic) approach: all input events and timers fire at the same time, check all execution chains (reactions in actors) need to finish before the actuator deadlines.
+ * Delays (timer, after, scheduled actions) break the dependency chain
+   * Schedulability analysis can be broken up into sub-chains +1
+ * For now assume no preemptions, this also enables WCET analysis of reactions
+ * We could also use a big hammer: model the LF program as timed automata and do model checking (e.g., UupAal)
+
 ## To Do List
 
 Lingua Franca is a work in progress. There is a great deal left to do. Some of the things we are working on include:
