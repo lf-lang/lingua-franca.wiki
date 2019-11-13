@@ -220,31 +220,31 @@ reactor Foo {
 
 ### Action Declaration
 
-An **action**, like an input, can cause reactions to be invoked. Whereas inputs are provided by other reactors, actions are scheduled by this reactor itself, either in response to some observed external event or as a delayed response to some input event. The action can be scheduled by a reactor by invoking the [**schedule** function](#schedule-function) in a reaction or in an asynchronous callback that has been set up in a reaction.
+An **action**, like an input, can cause reactions to be invoked. Whereas inputs are provided by other reactors, actions are scheduled by this reactor itself, either in response to some observed external event or as a delayed response to some input event. The action can be scheduled by a reactor by invoking the [**schedule** function](#scheduling-future-reactions) in a reaction or in an asynchronous callback that has been set up in a reaction.
 
-An action declaration has any of the following four forms:
+An action declaration has any of the following forms:
 
-> **action** *name*</br>
-> **action** *name*(*delay*);</br>
-> **action** *name*(*delay*):*type*;</br>
-> **action** *name*:*type*;</br>
+> **physical action** *name*</br>
+> **physical action** *name*(*delay*);</br>
+> **physical action** *name*(*delay*):*type*;</br>
+> **physical action** *name*:*type*;</br>
 
-In addition to these forms, the action declaration may have the keyword **physical** or **logical** before **action**, as in
+> **logical action** *name*</br>
+> **logical action** *name*(*delay*);</br>
+> **logical action** *name*(*delay*):*type*;</br>
+> **logical action** *name*:*type*;</br>
 
-> **physical** **action** *name*</br>
-> **logical** **action** *name*</br>
-
-Giving neither keyword is equivalent to giving the **physical** keyword.
-
-If the **physical** keyword is given (or neither is given), then the physical clock on the local platform is used to assign a timestamp to the action when it is enabled. Specifically, the assigned timestamp will be the *larger* of the current physical time and the current logical time (plus one microstep), where the current logical time is defined to be the logical time of the most recent reaction to be executed (or being executed) on the execution platform.
+If the **physical** keyword is given, then the physical clock on the local platform is used to assign a timestamp to the action when it is enabled. Specifically, the assigned timestamp will be the *larger* of the current physical time and the current logical time (plus one microstep), where the current logical time is defined to be the logical time of the most recent reaction to be executed (or being executed) on the execution platform.
 
 If the **logical** keyword is given, the current physical time is ignored and the timestamp of the action is the current logical time (plus one microstep) or, if a minimum delay is given and is greater than zero,, the current logical time plus the minimum delay..
 
-An action is scheduled to trigger when either a reaction or some other function calls the [**schedule** function](#scheduling-future-reactions). Recall that logical time does not elapse during the execution of a reaction, and hence, if schedule() is called in a reaction, the logical time of the action will be relative to the logical time of whatever triggered the reaction. The schedule() function, however, may be called asynchronously by any other code executing as part of the application. It may not be part of a reaction. A typical use case is that some I/O device (a network interface or a sensor, for example) raises an interrupt request, and as part of servicing the interrupt, calls schedule(). This can happen during the execution of a reaction at a logical time or between logical times.
+An action is scheduled to trigger when either a reaction or some other function calls the [**schedule** function](#scheduling-future-reactions). Recall that logical time does not elapse during the execution of a reaction, and hence, if schedule() is called in a reaction, the logical time of a logical action will be relative to the logical time of whatever triggered the reaction. The schedule() function, however, may be called asynchronously by any other code executing as part of the application. It may not be part of a reaction. A typical use case is that some I/O device (a network interface or a sensor, for example) raises an interrupt request, and as part of servicing the interrupt, calls schedule(). This can happen during the execution of a reaction at a logical time or between logical times. If the action is to be triggered in such an asynchronous call, then it should be a **physical** action not a **logical** action.
 
-Regardless of whether these keywords are given, the logical time of the action will always be strictly greater than the logical time at which it is scheduled. How much greater depends on the *delay* parameter [**schedule** function](#scheduling-future-reactions) and the *delay* parameter in the action declaration. If a *delay* is given, then it specifies a *delay*, the amount logical time that must elapse between when the action is enabled and when it triggers. The default *delay* is zero. When a *delay* is specified in the action and another *delay* in the schedule call, both delays are added to the current logical time. As the action *delay* is static (set at compile time), but the schedule *delay* may be dynamically set at runtime, the action *delay* can be used as a *minimum delay* for timing analysis.
+In all cases,, the logical time of the action will always be strictly greater than the logical time at which it is scheduled. How much greater depends on the *delay* parameter given to the [**schedule** function](#scheduling-future-reactions) and the *delay* parameter in the action declaration. The *total delay* is the sum of these two delays. For a logical action, the total delay is the amount logical time that must elapse between when the action is enabled and when it triggers. The default *delay* is zero. For a physical action, the total delay will be added to the physical time when the action gets scheduled to determine its timestamp.
 
-If the *delay* parameter to the schedule function and the *delay* parameter are both zero and the **physical** keyword is not given, then the action is timestamped one microstep later (in superdense time, see the [Time](#Time) section above) than current physical time. FIXME: isn't it current logical time?
+If the total delay is zero, then the action will be scheduled one microstep later than when it is scheduled  (in superdense time, see the [Time](#Time) section).
+
+The *delay* parameter in the **action** declaration is static (set at compile time), while the *delay* parameter given to the schedule function may be dynamically set at runtime. Hence, for static analysis and scheduling, the **action**'s' *delay* parameter can be assumed to be a *minimum delay* for analysis purposes.
 
 ### Actions With Values
 
@@ -266,11 +266,11 @@ The *uses* and *effects* fields are optional. A simple example appears in the "h
     =}
 ```
 
-In this example, `t` is a **trigger** (a timer named `t`). When that timer fires, the reaction will be invoked. Triggers can be [timers](#timer-declaration), [inputs](#input-declaration), or [actions](#action-declaration). A comma-separated list of triggers can be given, in which case any of the specified triggers can trigger the reaction. If, at any logical time instant, more than one of the triggers fires, the reaction will nevertheless be invoked only once. 
+In this example, `t` is a **trigger** (a timer named `t`). When that timer fires, the reaction will be invoked. Triggers can be [timers](#timer-declaration), [inputs](#input-declaration), [outputs](#output-declaration) of contained reactors, or [actions](#action-declaration). A comma-separated list of triggers can be given, in which case any of the specified triggers can trigger the reaction. If, at any logical time instant, more than one of the triggers fires, the reaction will nevertheless be invoked only once. 
 
 The *uses* field specifies [inputs](#input-declaration) that the reaction observes but that do not trigger the reaction. This field can also be a comma-separated list of inputs. Since the input does not trigger the reaction, the body of the reaction will normally need to test for presence of the input before using it. How to do this is target specific. See [how this is done in the C target](Writing-Reactors-in-C#Inputs-and-Outputs).
 
-The *effects* field, occurring after the right arrow, declares which [outputs](#output-declaration) and [actions](#action-declaration) the target code *may* produce or schedule. These declarations make it *possible* for the reaction to send outputs or enable future actions, but they do not *require* that the reaction code do that.
+The *effects* field, occurring after the right arrow, declares which [outputs](#output-declaration) and [actions](#action-declaration) the target code *may* produce or schedule. The *effects* field may also specify [inputs](#input-declaration) of contained reactors, provided that those inputs do not have any other sources of data. These declarations make it *possible* for the reaction to send outputs or enable future actions, but they do not *require* that the reaction code do that.
 
 ### Target Code
 
@@ -506,3 +506,27 @@ reactor Deadline() {
     =}
 ```
 This reactor specifies a deadline of 10 milliseconds (this can be a parameter of the reactor). If the reaction to `x` is triggered later in physical time than 10 msec past the timestamp of `x`, then the second body of code is executed instead of the first. That second body of code has access to anything the first body of code has access to, including the input `x` and the output `d`.  The output can be used to notify the rest of the system that a deadline violation occurred.
+
+The amount of the deadline, of course, can be given by a parameter.
+
+A sometimes useful pattern is when a container reactor reacts to deadline violations in a contained reactor. The following example illustrates this:
+```
+target C;
+reactor Deadline() {
+    input x:int;
+    output deadline_violation:bool;
+    reaction(x) -> deadline_violation {=
+        ... normal code to execute ...
+    =} deadline(100 msec) {=
+        printf("Deadline violation detected.\n");
+        set(deadline_violation, true);
+    =}
+}
+main reactor DeadlineHandledAbove {
+    d = new Deadline();
+    ...
+    reaction(d.deadline_violation) {=
+        ... handle the deadline violation ...
+    =}
+}
+```
