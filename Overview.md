@@ -54,6 +54,18 @@ Reactions may have delays and deadlines associated with them. This information c
  * For now assume no preemptions, this also enables WCET analysis of reactions
  * We could also use a big hammer: model the LF program as timed automata and do model checking (e.g., UupAal)
 
+### Summary of Nov 15 call
+ * Step 1: devise syntax for minimum inter-arrival time for actions (see issue # )
+ * Step 2: implement EDF scheduler
+ * Step 3: sketch out schedulability of single-threaded execution without preemption, no interrupts
+ * Step 4: sketch out schedulability of single-threaded execution without preemption, with interrupts 
+ * Step 5: sketch out schedulability of multi-threaded execution without preemption, with interrupts 
+ * Step 6: sketch out schedulability of multi-threaded execution with preemption (this means we have to implement execution with multiple timelines first), with interrupts.
+
+
+
+
+
 ## To Do List
 
 Lingua Franca is a work in progress. There is a great deal left to do. Some of the things we are working on include:
