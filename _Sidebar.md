@@ -15,7 +15,7 @@
   * [Output Declaration](Language-Specification#Output-Declaration)
   * [Timer Declaration](Language-Specification#Timer-Declaration)
   * [Action Declaration](Language-Specification#Action-Declaration)
-  * [Actions With Payloads](Language-Specification#Actions-With-Payloads)
+  * [Actions With Values](Language-Specification#Actions-With-Values)
 * [Reaction Declaration](Language-Specification#Reaction-Declaration)
   * [Target Code](Language-Specification#Target-Code)
   * [Scheduling Future Reactions](Language-Specification#Scheduling-Future-Reactions)
