@@ -248,7 +248,7 @@ The *delay* parameter in the **action** declaration is static (set at compile ti
 
 ### Actions With Values
 
-If an action is declared with a *type*, then it can carry a **value**, a data value passed to the [**schedule** function](schedule-function). This value will be available to any reaction that is triggered by the action. The specific mechanism, however, is target-language dependent. See the [C target](Writing-reactors-in-C#actions-with-values) for an example.
+If an action is declared with a *type*, then it can carry a **value**, a data value passed to the **schedule** function. This value will be available to any reaction that is triggered by the action. The specific mechanism, however, is target-language dependent. See the [C target](Writing-reactors-in-C#actions-with-values) for an example.
 
 ## Reaction Declaration
 
