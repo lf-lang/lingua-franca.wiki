@@ -197,7 +197,7 @@ A timer, like an input and an action, causes reactions to be invoked. Unlike an 
 For example,
 
 ```
-timer foo(10 ms, 100 ms);
+timer foo(10 msec, 100 msec);
 ```
 
 This specifies a timer named `foo` that will first trigger 10 milliseconds after the start of execution and then repeatedly trigger at intervals of 100 ms.  The units are optional, and if they are not included, then the number will be interpreted in a target-dependent way.  The units supported are the same as in [parameter declarations](#parameter-declaration) described above.
