@@ -42,7 +42,7 @@ A C target specification may optionally include the following parameters:
 
 * ```threads```: The number of threads to create to run reactions.
 * ```compile```: The command to use to compile the generated code.
-* ```run```: The command to use to run the compiled code.
+* ```run```: The default command to use to run the compiled code.
 
 For example, for the C target, in a source file named Foo.lf, you might specify:
 
@@ -58,7 +58,7 @@ The ```compile``` command given above is actually the default command, so it nee
 
 If the `threads` option is not given, then the generated C code makes no use of a thread library. In that case, everything runs in a single thread, and asynchronous calls to `schedule()` are not supported (the `schedule()` function will not be thread safe).  If the `threads` option is given, even if you request only one thread, then thread-safe code is generated and `schedule()` may be called from any thread or even from an interrupt service routine.
 
-The run command given above specifies to execute the file as fast as possible, ignoring timing delays, and to stop after 10 seconds of logical time have elapsed.
+The `run` command given above specifies to execute the file as fast as possible, ignoring timing delays, and to stop after 10 seconds of logical time have elapsed. This specifies the *default* behavior of the generated code, the behavior it will exhibit if you give no command-line options. The `timeout` option can be overridden by simply giving a different timeout value on the command line when invoking the program. The `-fast` option, however, cannot be overridden on the command line. If `-fast` is given in the `run` option of the target directive, all executions of the program will run as fast as possible.
 
 ## Command-Line Arguments
 
@@ -70,6 +70,8 @@ The generated C program understands the following command-line arguments:
 * `-threads <n>`: Executed in <n> threads if possible. This option is ignored in the single-threaded version.
 
 Any other command-line arguments result in printing the above information.
+
+If a `run` option is given in the target directive, then it specifies default values for the `-timeout` and `-threads` options. If the `run` option specifies `-fast` or `-keepalive`, then these options need not be specified when invoking the generated program.
 
 ## Imports
 
