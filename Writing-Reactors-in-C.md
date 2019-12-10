@@ -291,6 +291,133 @@ When the reactor is instantiated, the default parameter value can be overridden.
 
 If there is more than one parameter, use a comma separated list of assignments.
 
+### Sending and Receiving Arrays and Structs
+
+In the above examples, inputs and outputs are primitive types like `int`. For primitive types, output values are copied to the destination inputs. For larger data structures, arrays and structs, copying may be extremely inefficient. The programmer could, of course, define a reactor with an output type that is a pointer, but then the programmer would have to responsible for allocating memory at the original sending reactor and then freeing that memory at the ultimate destination reactor after all reads have occurred. Fortunately, infrastructure is provided to make this much easier.
+
+Consider the following reactor:
+```
+reactor Source {
+    output out:int[];
+    reaction(startup) -> out {=
+        // Dynamically allocate an output array of length 3.
+        int* out_value = set_new_array(out, 3);
+        // Above returns the array, which then must be populated.
+        out_value[0] = 0;
+        out_value[1] = 1;
+        out_value[2] = 2;
+    =}
+}
+```
+This declares the output datatype to be `int[]`, an array of integers of unspecified size. To produce the array in a reaction, it uses the library function `set_new_array` to allocate an array of length 3 and set the output to send that array. It then populates the array with data. The deallocation of the memory for the array will occur automatically after the last reactor that receives a pointer to the array has finished using it.
+
+A reactor receiving the array looks like this:
+```
+reactor Print {
+    input in:int[];
+    reaction(in) {=
+        printf("Received: [");
+        for (int i = 0; i < in_length; i++) {
+            if (i > 0) printf(", ");
+            printf("%d", in[i]);
+        }
+        printf("]\n");
+    =}
+}
+```
+In the body of the reaction, `in` is a pointer to the array, so it can be indexed as usual with arrays in C, `in[i]`. Moreover, a variable `in_length` is bound to the length of the array.
+
+Although it cannot be enforced in C, the receiving reactor should not modify the values stored in the array. Inputs are logically *immutable* because there may be several recipients. Any recipient that wishes to modify the array should make a copy of it. Fortunately, a utility is provided for this pattern. Consider the following example:
+```
+reactor Scale(scale:int(2)) {
+    mutable input in:int[];
+    output out:int[];
+    reaction(in) -> out {=
+        for(int i = 0; i < in_length; i++) {
+            in[i] = in[i] * self->scale;
+        }
+        set_array(out, in, in_length);
+    =}
+}
+```
+Here, the input is declared **mutable**, which means that any reaction is free to modify the input. If this reactor is the only recipient of the array or the last recipient of the array, then this will not be a copy of the array but rather will be the original array. Otherwise, it will be a copy.
+
+The above `Scale` reactor modifies the array and then forwards it to its output port using the `set_array()` utility function. Since C arrays do not carry their lengths, this function must be told the length of the array.
+
+If the above code were not to forward the array, then it is up to the programmer to free the allocated memory by calling `free(in)` after it is no longer needed..
+
+The above three reactors can be combined into a pipeline as follows:
+```
+main reactor ArrayScale {
+    s = new Source();
+    c = new Scale();
+    p = new Print();
+    s.out -> c.in;
+    c.out -> p.in;
+}
+```
+In this composite, the array is allocated by `Source`, modified by `Scale`, and deallocated (freed) after `Print` has reacted. No copy is necessary because `Scale` is the only recipient of the original array.
+
+Inputs and outputs can also be dynamically allocated structs. In fact, Lingua Franca's C target will treat any input or output datatype that ends with `[]` or `*` specially by providing utilities for allocating memory and modifying and forwarding. Deallocation of the allocated memory is automatic.  The complete set of utilities is:
+
+> **set**(*out*, *value*);
+    Set the specified output to the specified value. This version is used for primitive type such as `int`, `double`, etc. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
+
+> **set_array**(*out*, *value*, *length*);
+    This version is used for outputs with a type declaration ending with `[]`, such as `int[]`. The *value* needs to be a dynamically allocated array either directly allocated using `malloc` or a modified version of a mutable input. The allocated memory will be automatically freed when all recipients of the outputs are done with it.
+
+> **set_new**(*out*);
+   This version is used for outputs with a type declaration ending with `*` (see example below). This function returns a pointer to newly allocated memory for storing the specified output type. After calling this function, the reaction should populate that memory with the content it intends to send to downstream reactors. This function is equivalent to `set_new_array(out, 1)`.
+
+> **set_new_array**(*out*, *length*);
+    This version is used for outputs with a type declaration ending with `[]`. It returns newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors.
+
+> **set_token**(*out*, *value*);
+    This version is used for outputs with a type declaration ending with `*` (any pointer). The *value* argument should be a pointer to dynamically allocated memory either directly allocated using `malloc` or a modified version of a mutable input. The type needs to match the declared type of the output. For example, if the output type is `int*`, then the following code could be used to produce an output:
+```
+    reactor Foo {
+        output out:int*;
+        reaction(startup) {=
+            int* value = malloc(sizeof(int));
+            *value = 42;
+            set_token(out, value);
+        =}
+    }
+```
+
+The `set_new` and `set_token` functions can be used to send `structs` of arbitrary complexity. For example:
+```
+reactor Source {
+    preamble {=
+        typedef struct hello_t hello_t;
+        struct hello_t {
+            char* name;
+            int value;
+        };
+    =}
+    output out:hello_t*;
+    reaction(startup) -> out {=
+        // Dynamically allocate an output struct.
+        hello_t* out_value = set_new(out);
+        // Above returns a pointer to the struct, which then must be populated.
+        out_value->name = "Hello World";
+        out_value->value = 42;
+    =}
+}
+```
+The **preamble** declares a struct type `hello_t` with two fields, and the `set_new` function allocates memory to contain such a struct. The subsequent code populates that memory. A reactor receiving this struct might look like this:
+```
+reactor Print() {
+    input in:hello_t*;
+    reaction(in) {=
+        printf("Received: name = %s, value = %d\n",
+            in->name, in->value
+        );
+    =}
+}
+```
+Just as with arrays, an input with a pointer type can be declared **mutable**, in which case it is safe to modify the fields and forward the struct. As before, if the struct is not forwarded to an output, then it is up to the programmer to free the allocated memory.
+
 ## Timed Behavior
 
 Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration). When working with time in the C code body of a reaction, however, you will need to know a bit about its internal representation.
@@ -406,14 +533,14 @@ The metric time is visible to the C programmer and can be obtained in a reaction
 
 ## Actions With Values
 
-If an action is declared with data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action. This is rather tricky to use, however, because the value must be carried in dynamically allocated memory. It will not work for value to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Hence, to send a value on an action, the C programmer must copy the data to be sent into memory that is allocated using the special function `lf_malloc()`, a Lingua-Franca-specific version of `malloc()`. The following example implements a logical delay using an action with a value:
+If an action is declared with data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action. This is rather tricky to use, however, because the value must be carried in dynamically allocated memory. It will not work for value to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Hence, to send a value on an action, the C programmer must copy the data to be sent into memory that is allocated using  `malloc()`. The following example implements a logical delay using an action with a value:
 
     reactor DelayInt(delay:time(100 msec)) {
         input in:int;
         output out:int;
         action d:int;
         reaction(in) -> d {=
-            int* value = lf_malloc(sizeof(int));
+            int* value = malloc(sizeof(int));
             *value = in;
             schedule(d, self->delay, value);
         =}
@@ -422,7 +549,7 @@ If an action is declared with data type, then it can carry a **value**, a data v
         =}
     }
 
-The action `d` is specified with a type `int`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. On the first line of the reaction, it uses `lf_malloc` to allocate memory. On the second line, it copies the input `in` into the allocated memory. On the third line, it schedules the action, passing the pointer to the allocated memory.
+The action `d` is specified with a type `int`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. On the first line of the reaction, it uses `malloc` to allocate memory. On the second line, it copies the input `in` into the allocated memory. On the third line, it schedules the action, passing the pointer to the allocated memory.
 
 The second reaction declares that it is triggered by `d` and has effect `out`. To read the value, it uses the `d_value` variable, which is provided by Lingua Franca. The malloc'd memory will be automatically freed at the conclusion of the logical time of the action `d`.
 
@@ -442,7 +569,7 @@ The reader may wonder why, unlike inputs, the value of `d` has to be referred to
     reaction(d) -> out, d {=
         if (d_has_value) {
             set(out, d_value);
-            int* value = lf_malloc(sizeof(int));
+            int* value = malloc(sizeof(int));
             *value = d_value + 1;
             schedule(d, self->delay, value);
         }
@@ -621,4 +748,3 @@ tool ```platin``` and e.g., how to annotate loop bounds can be found in the
 Note, that the WCET analysis of a reaction does only include the code of the
 reaction function, not the cache miss cost of calling the function from
 the scheduler or the cache miss cost when returning to the scheduler.
-
