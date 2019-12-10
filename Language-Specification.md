@@ -180,6 +180,12 @@ An input declaration has the form:
 
 The `Gain` reactor given above provides an example. The *type* is just like parameter types.
 
+An input may have the modifier **mutable**, as follows:
+
+> **mutable input** *name*:*type*
+
+This is a directive to the code generator indicating that reactions that read this input will also modify the value of the input. Without this modifier, inputs are **immutable**; modifying them is disallowed.  The precise mechanism for making use of mutable inputs is target-language specific. See, for example, the [C language target](writing-reactors-in-c#Sending-and-Receiving-Arrays-and-Structs).
+
 ### Output Declaration
 
 An output declaration has the form:
