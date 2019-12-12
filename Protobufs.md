@@ -1,0 +1,78 @@
+# Using Protobufs with Lingua Franca
+
+The following has been tested on MacOS. If your platforms differs and the installation procedures differ, please update the wiki with instructions for your platform.
+
+## Install Protobufs
+
+Clone the git repository from Github:
+
+    git clone https://github.com/protocolbuffers/protobuf
+
+Then build:
+
+    cd protobuf
+    ./autogen.sh
+    ./configure
+    make
+
+If you run into this error: `autoreconf: failed to run aclocal: No such file or directory`, run this:
+
+    brew install autoconf && brew install automake. And start over from autogen.sh. If make succeeds, then:
+
+Otherwise, if `make` succeeded, continue:
+
+    make check
+    sudo make install
+
+The `make install` command installs the binary and library files in standard places, hence the need for `sudo`.
+You should now see this:
+
+    > which protoc
+    /usr/local/bin/protoc
+    > protoc --version
+    libprotoc 3.11.0
+
+(or some more recent version).
+
+It may be tempting to download binary from https://github.com/protocolbuffers/protobuf/releases/tag/v3.11.1 for your platform, but this will not give you the packages required to compile protobuf-c.
+
+## Install protobuf-c
+
+Clone protobuf-c from Github:
+
+    git clone https://github.com/protobuf-c/protobuf-c.git. Then build:
+
+Then build:
+
+    cd protobuf-c
+    ./autogen.sh
+    ./configue
+    make
+    sudo make install
+
+The last command puts files into /usr/local/include to be included in your C files, hence the need for `sudo`.
+
+## Install gRPC
+
+Clone gRPC from Github:
+
+    git clone https://github.com/grpc/grpc.git
+
+Then build:
+
+    cd grpc
+    ./autogen.sh
+    ./configure
+    make
+
+FIXME
+
+## Install protobuf-c-rpc
+
+Clone protobuf-c-rpc from Github: https://github.com/protobuf-c/protobuf-c-rpc.git. Then build:
+
+    cd protobuf-c-rpc
+    ./autogen.sh
+    ./configue
+    make
+    sudo make install
