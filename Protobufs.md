@@ -6,7 +6,8 @@ The following has been tested on MacOS. If your platforms differs and the instal
 
 Clone the git repository from Github:
 
-    git clone https://github.com/protocolbuffers/protobuf
+    git clone https://github.com/protocolbuffers/protobuf.git
+    git submodule update --init --recursive
 
 Then build:
 
@@ -40,7 +41,7 @@ It may be tempting to download binary from https://github.com/protocolbuffers/pr
 
 Clone protobuf-c from Github:
 
-    git clone https://github.com/protobuf-c/protobuf-c.git. Then build:
+    git clone https://github.com/protobuf-c/protobuf-c.git
 
 Then build:
 
@@ -54,9 +55,13 @@ The last command puts files into /usr/local/include to be included in your C fil
 
 ## Install gRPC
 
+Instructions for several platforms are here: https://github.com/grpc/grpc/blob/v1.25.0/BUILDING.md
+The following worked for me on MacOS.
+
 Clone gRPC from Github:
 
     git clone https://github.com/grpc/grpc.git
+    git submodule update --init --recursive
 
 Then build:
 
