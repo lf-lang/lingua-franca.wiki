@@ -65,12 +65,7 @@ Clone gRPC from Github:
 
 Then build:
 
-    cd grpc
-    ./autogen.sh
-    ./configure
     make
-
-FIXME
 
 ## Install protobuf-c-rpc
 
@@ -80,4 +75,12 @@ Clone protobuf-c-rpc from Github: https://github.com/protobuf-c/protobuf-c-rpc.g
     ./autogen.sh
     ./configue
     make
-    sudo make install
+
+FIXME: The above fails for me with this:
+
+    EALMAC:protobuf-c-rpc eal$ make
+    /Applications/Xcode.app/Contents/Developer/usr/bin/make  all-am
+    CCLD     protobuf-c-rpc/libprotobuf-c-rpc.la
+    Undefined symbols for architecture x86_64:
+      "_protobuf_c_buffer_simple_append", referenced from:
+          _server_connection_response_closure in protobuf-c-rpc-server.o
