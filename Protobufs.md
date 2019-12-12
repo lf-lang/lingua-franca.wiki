@@ -18,8 +18,9 @@ Then build:
 
 If you run into this error: `autoreconf: failed to run aclocal: No such file or directory`, run this:
 
-    brew install autoconf && brew install automake. And start over from autogen.sh. If make succeeds, then:
+    brew install autoconf && brew install automake
 
+and start over from autogen.sh.
 Otherwise, if `make` succeeded, continue:
 
     make check
