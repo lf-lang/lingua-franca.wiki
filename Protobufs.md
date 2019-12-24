@@ -1,14 +1,12 @@
 # Using gRPC with Lingua Franca
 
-The grpc-c git repo includes grpc, protobuf, and protobuf-c as git submodules. Download from here:
+Download from here:
 
 https://github.com/Juniper/grpc-c.git
 
-and build using instructions.  Below are installation instructions for protobufs alone, without grpc. The install instructions for the above, however, fail with:
+and build using instructions.  The grpc-c git repo includes grpc, protobuf, and protobuf-c as git submodules, however, the grpc version that this uses does not compile for me. I installed grpc, protobuf, and protobuf-c separately from source.
 
-    configure: error: Could not find grpc.h anywhere, install grpc
-
-You can cd into third_party/grpc and follow the instructions to install grpc. Presumably, you need to do the same for protobuf and protobuf-c, but I had already installed these, so I'm not sure.
+Below are installation instructions for protobufs alone, without grpc.
 
 # Using Protobufs with Lingua Franca
 
