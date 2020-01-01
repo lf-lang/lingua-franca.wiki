@@ -293,9 +293,78 @@ If there is more than one parameter, use a comma separated list of assignments.
 
 ### Sending and Receiving Arrays and Structs
 
-In the above examples, inputs and outputs are primitive types like `int`. For primitive types, output values are copied to the destination inputs. For larger data structures, arrays and structs, copying may be extremely inefficient. The programmer could, of course, define a reactor with an output type that is a pointer, but then the programmer would have to responsible for allocating memory at the original sending reactor and then freeing that memory at the ultimate destination reactor after all reads have occurred. Fortunately, infrastructure is provided to make this much easier.
+You can define your own datatypes in C and send and receive those. Consider the following example:
+```
+reactor Source {
+    preamble {=
+        typedef struct hello_t hello_t;
+        struct hello_t {
+            char* name;
+            int value;
+        };
+    =}
+    output out:hello_t;
+    reaction(startup) -> out {=
+        struct hello_t temp = {"Earth", 42};
+        set(out, temp);
+    =}
+}
+```
+The **preamble** code defines a struct datatype. In the reaction to **startup**, the reactor creates an instance of this struct on the stack (as a local variable named `temp`) and then copies that struct to the output using the `set` macro.  
 
-Consider the following reactor:
+For large structs, it may be inefficient to create a struct on the stack and copy it to the output, as done above. You can instead write directly to the fields of the struct, but you need to be aware that the variable `out` is a pointer to the struct. For example, the above reaction could be rewritten as follows:
+```
+    reaction(startup) -> out {=
+        out->name = "Earth";
+        out->value = 42;
+        set_present(out);
+    =}
+```
+The final call to `set_present` is necessary to inform downstream reactors that the struct has a new value. Note that in subsequent reactions, the values of the struct persist. Hence, this technique can be very efficient if a large struct is modified only slightly in each of a sequence of reactions.
+
+A reactor receiving the struct message uses the struct as normal in C:
+```
+reactor Print() {
+    input in:hello_t;
+    reaction(in) {=
+        printf("Received: name = %s, value = %d\n", in.name, in.value);
+    =}
+}
+```
+The preamble should not be repeated in this reactor definition if the two reactors are defined together because this will trigger an error when the compiler thinks that hello_t is being redefined.
+
+Arrays that have fixed sizes are handled similarly. Consider the following example:
+```
+reactor Source {
+    output out:int[3];
+    reaction(startup) -> out {=
+        out[0] = 0;
+        out[1] = 1;
+        out[2] = 2;
+        set_present(out);
+    =}
+}
+```
+Here, the output is declared to have type `int[3]`, an array of three integers. The startup reaction above writes to the array and then calls `set_present` to indicate an updated value. Again, the values in the array will persist across reactions.
+
+A reactor receiving this array is straightforward. It just references the array elements as usual in C, as illutrated by this example:
+```
+reactor Print() {
+    input in:int[3];
+    reaction(in) {=
+        printf("Received: [");
+        for (int i = 0; i < 3; i++) {
+            if (i > 0) printf(", ");
+            printf("%d", in[i]);
+        }
+        printf("]\n");
+    =}
+}
+```
+
+### Sending and Receiving Dynamically Allocated Arrays and Structs
+
+In the above examples, inputs and outputs are primitive types like `int` or small structs. For primitive types, output values are copied to the destination inputs. For larger data structures, arrays and structs, copying may be inefficient.  To avoid this copying, you can pass a pointer to a dynamically allocated object as illustrated in the following example:
 ```
 reactor Source {
     output out:int[];
@@ -309,7 +378,7 @@ reactor Source {
     =}
 }
 ```
-This declares the output datatype to be `int[]`, an array of integers of unspecified size. To produce the array in a reaction, it uses the library function `set_new_array` to allocate an array of length 3 and set the output to send that array. It then populates the array with data. The deallocation of the memory for the array will occur automatically after the last reactor that receives a pointer to the array has finished using it.
+This declares the output datatype to be `int[]` (or, equivalently, `int*`), an array of integers of unspecified size. To produce the array in a reaction, it uses the library function `set_new_array` to allocate an array of length 3 and set the output to send that array. It then populates the array with data. The deallocation of the memory for the array will occur automatically after the last reactor that receives a pointer to the array has finished using it.
 
 A reactor receiving the array looks like this:
 ```
