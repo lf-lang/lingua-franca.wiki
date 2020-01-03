@@ -440,6 +440,9 @@ Inputs and outputs can also be dynamically allocated structs. In fact, Lingua Fr
 
 > **set_new_array**(*out*, *length*);
     This version is used for outputs with a type declaration ending with `[]`. It returns newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors.
+    
+>**set_present**(*out*);
+    This version just sets the _is_present variable corresponding to the specified output  to true. This is normally used with array outputs with fixed sizes and statically allocated structs.  In these cases, the values in the output are normally written directly to the array or struct.
 
 > **set_token**(*out*, *value*);
     This version is used for outputs with a type declaration ending with `*` (any pointer). The *value* argument should be a pointer to dynamically allocated memory either directly allocated using `malloc` or a modified version of a mutable input. The type needs to match the declared type of the output. For example, if the output type is `int*`, then the following code could be used to produce an output:
