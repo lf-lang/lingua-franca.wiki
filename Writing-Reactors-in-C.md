@@ -291,17 +291,40 @@ When the reactor is instantiated, the default parameter value can be overridden.
 
 If there is more than one parameter, use a comma separated list of assignments.
 
+Parameters can have array values, though some care is needed. Here is an example that outputs the elements of an array as a sequence of individual messages:
+```
+reactor Source(sequence:int[]({= {0, 1, 2} =}), n_sequence:int(3)) {
+    output out:int;
+    state count:int(0);
+    logical action next;
+    reaction(startup, next) -> out, next {=
+        set(out, self->sequence[self->count]);
+        self->count++;
+        if (self->count < self->n_sequence) {
+            schedule(next, 0, NULL);
+        }
+    =}
+}
+```
+The **logical action** named `next` and the `schedule` function are explained below in [Scheduling Delayed Reactions](#Scheduling-Delayed-Reactions), but here they are used simply to repeat the reaction until all elements of the array have been sent.
+
+In C, arrays do not encode their own length, so a separate parameter is used for the array length. Obviously, there is potential here for errors, where the array length doesn't match the length parameter.
+
+Above, the parameter default value is an array with three elements, `[0, 1, 2]`. The syntax for giving this default value is that of a C static initializer, `{0, 1, 2}`. Since this is C syntax, not Lingua Franca syntax, the initial value needs to be surrouded with the target code delimiters, `{= ... =}`. The default value can be overriden when instantiating the reactor using a similar syntax:
+```
+    s = new Source(sequence={= {1, 2, 3, 4} =}, n_sequence=4);
+```
+
 ### Sending and Receiving Arrays and Structs
 
 You can define your own datatypes in C and send and receive those. Consider the following example:
 ```
 reactor Source {
     preamble {=
-        typedef struct hello_t hello_t;
-        struct hello_t {
+        typedef struct hello_t {
             char* name;
             int value;
-        };
+        } hello_t;
     =}
     output out:hello_t;
     reaction(startup) -> out {=
@@ -440,7 +463,7 @@ Inputs and outputs can also be dynamically allocated structs. In fact, Lingua Fr
 
 > **set_new_array**(*out*, *length*);
     This version is used for outputs with a type declaration ending with `[]`. It returns newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors.
-    
+
 >**set_present**(*out*);
     This version just sets the _is_present variable corresponding to the specified output  to true. This is normally used with array outputs with fixed sizes and statically allocated structs.  In these cases, the values in the output are normally written directly to the array or struct.
 
