@@ -154,9 +154,13 @@ This reactor, given any input event `x` will produce an output `y` with value eq
 
 ### State Declaration
 
-A state declaration has the form:
+A state declaration has one of the forms:
 
 > **state** *name*:*type*(*initial_value*);
+> **state** *name*(*parameter*);
+> **state** *name*:**time**(*number* *units*);
+
+In the second form, the state variable inherits its type from the specified *parameter*, which also gives the initial value of the state variable. In the third form, the state variable represents a time, and the meaning of the *number* and *units* is the same as for parameters.
 
 How a parameter is used in the body of a reaction depends on the target. For example, in the [C target](writing-reactors-in-c#using-state-variables), a `self` struct is provided that contains the state values. The following example illustrates this:
 
