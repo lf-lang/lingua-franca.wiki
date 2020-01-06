@@ -234,6 +234,8 @@ reactor Count {
 
 The declaration on the second line gives the variable the name "count", declares its type to be `int`, and initializes its value to 0.  The type and initial value can be eclosed in the C-code delimitters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
 
+**NOTE**: String types in C are `char*`, which, because of the `*` would have to be enclosed in `{= ... =}`. To avoid this awkwardness, the header files include a typedef that permits using `string` instead of `char*`.
+
 In the body of the reaction, the state variable is referenced using the syntax `self->count`. Here, **self** is a keyword that is provided by Lingua Franca. It refers to a struct that contains all the instance-specific data associated with an instance of the reactor. Since each instance of a reactor has its own state variables, these variables are carried in the **self** struct.
 
 It may be tempting to declare state variables in the **preamble**, as follows:
@@ -252,6 +254,14 @@ reactor FlawedCount {
 ```
 
 This will produce a sequence of integers, but if there is more than one instance of the reactor, those instances will share the same variable count. Hence, **don't do this**! Sharing variables across instances of reactors violates a basic principle, which is that reactors communicate only by sending messages to one another. Sharing variables will make your program nondeterministic. If you have multiple instances of the above FlawedCount reactor, the outputs produced by each instance will not be predictable, and in a multithreaded implementation, will also not be repeatable.
+
+A state variable may be a time value, declared as follows:
+
+```
+    state time_value:time(100 msec);
+```
+The `self->time_value` variable will be of type `instant_t`, which is a `long long` and the same type as `interval_t`. The value of the variable is a number in units of nanoseconds.
+
 
 ### Using Parameters
 
@@ -672,6 +682,10 @@ The reader may wonder why, unlike inputs, the value of `d` has to be referred to
 ```
 
 Of course, to produce a counting sequence, however, it would be more efficient to use a state variable because the above strategy requires repeated malloc'ing and freeing of memory.
+
+## Stopping Execution
+
+A reaction may request that the execution stop after all events with the current timestamp have been processed by calling the built-in function `stop()`, which takes no arguments.
 
 ## Implementation Details
 
