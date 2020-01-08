@@ -3,7 +3,7 @@ Here, we list most closely related work first, then other work with which it may
 
 ## Software Frameworks
 
-* [Accessors](http://accessors.org), from Berkeley, a JavaScript-based framework for IoT: This framework is the most direct inspiration for Lingua Franca and provides one of the first full-featured targets. See the [paper](http://www.icyphy.org/pubs/75.html).
+* [Accessors](http://accessors.org), from Berkeley, a JavaScript-based framework for IoT: This framework is the most direct inspiration for Lingua Franca. The idea behind accessors is to componentize IoT resources by encapsulating them in actors. As such, their interactions can be coordinated under a discrete event semantics [paper](http://www.icyphy.org/pubs/75.html).
 
 * **FIXME** Rebecca.
 
