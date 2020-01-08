@@ -2,11 +2,9 @@
 
 Lingua Franca (LF) allows for the definition and composition of [reactors](#reactors), whose functionality, decomposed into [reactions](language-specification#reaction-declaration), may be defined in any of a suite of target languages. Reactors are similar to actors, software components that send each other messages, but unlike classical actors, messages are timestamped, and concurrent composition of reactors is deterministic. LF itself is just a polyglot composition language, used to wrap functionality given in a target language. It is not a complete programming language. LF describes the interfaces and composition of reactors. See our [publications](#references) on reactors and Lingua Franca.
 
-The language and compiler infrastructure is very much under development. An IDE based on Eclipse and Xtext have been developed, and the first target languages supported are C and JavaScript, but more are planned. To support a new target language, a code generator and a [[runtime]] system capable of coordinating the execution of a composition of reactors must be developed.
+The language and compiler infrastructure is very much under development. An IDE based on Eclipse and Xtext have been developed, and the first target languages supported are C, C++, and TypeScript, but more are planned. To support a new target language, a code generator and a [[runtime]] system capable of coordinating the execution of a composition of reactors must be developed.
 
 The C runtime consists of about 1,000 lines of extensively commented code and occupies tens of kilobytes for a minimal application, making it suitable for deeply embedded platforms. It has been tested on Linux, Windows, and Mac platforms, as well as some bare-iron platforms. On POSIX-compliant platforms, it supports multithreaded execution, automatically exploiting multiple cores while preserving determinism. It includes features for real-time execution and is particularly well suited to take advantage of platforms with predictable execution times, such as [PRET machines](https://ptolemy.berkeley.edu/projects/chess/pret/).
-
-The JavaScript runtime consists of about 5,000 lines of heavily commented code and runs under Node.js and Java's Nashorn infrastructure. It is based on a legacy framework called [Accessors](https://ptolemy.berkeley.edu/accessors/) and is able to leverage an extensive library of reusable Accessors, automatically converting them to reactors.
 
 ## Reactors
 Reactors are informally described via the following principles:
@@ -94,9 +92,7 @@ Lingua Franca is a work in progress. There is a great deal left to do. Some of t
   * Higher-order reactors (scatter/gather, map/reduce).
 Implement mutations.
 
-* New targets:
-  * C++
-  * Typescript/JavaScript
+* Potential new targets:
   * RUST
   * Python
 
