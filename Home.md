@@ -18,4 +18,3 @@
 - [[Tools]]
 - [[Timing Analysis]]
 - [[Related Work]]
-- [[Diagrams]]
