@@ -4,7 +4,8 @@
 - [[Overview]]
 - [[Language Specification]]
 - [[Writing Reactors in C]]
-- [[Accessors Target]]
+- [[Writing Reactors in C++]]
+- [[Writing Reactors in TypeScript]]
 - [[Downloading and Building]]
 - [[Development]]
 
