@@ -40,3 +40,4 @@ main reactor Main {
 }
 ```
 This code the following diagram:
+![](https://github.com/icyphy/lingua-franca/blob/master/img/ScheduleDiagram.png)
