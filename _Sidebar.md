@@ -48,6 +48,7 @@
   * [Eclipse Instructions](downloading-and-building#Eclipse-Instructions)
 * [More Tools](downloading-and-building#more-tools)
   * [Web-Based Editor](downloading-and-building#Web-Based-Editor)
+  * [Interactive Diagram Synthesis](diagrams)
   * [Compiling and Running Tests Using Gradle](downloading-and-building#Compiling-and-Running-Tests-Using-Gradle)
   * [Compiling and Running Tests Using Maven](downloading-and-building#Compiling-and-Running-Tests-Using-Maven)
 
