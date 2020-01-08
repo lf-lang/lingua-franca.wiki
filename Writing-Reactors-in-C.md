@@ -523,6 +523,39 @@ reactor Print() {
 ```
 Just as with arrays, an input with a pointer type can be declared **mutable**, in which case it is safe to modify the fields and forward the struct. As before, if the struct is not forwarded to an output, then it is up to the programmer to free the allocated memory.
 
+Occassionally, you will want an input or output type to be a pointer, but you don't want the automatic memory allocation and deallocation. A simple example is a string type, which in C is `char*`. Consider the following (erroneous) reactor:
+```
+reactor Erroneous {
+    output out:char*;
+    reaction(startup) -> out {=
+        set(out, "Hello World");
+    =}
+}
+```
+The "Hello World" string is statically allocated,  so an error will occur when the last downstream reactor to use this message attempts to free the allocated memory. To avoid this for strings, you can use the `string` type, defined in `reactor.h`, as follows:
+```
+reactor Fixed {
+    output out:string;
+    reaction(startup) -> out {=
+        set(out, "Hello World");
+    =}
+}
+```
+Lingua Franca only handles allocation and deallocation for types that are specified literally with a final `*` in the type name. The same trick can be used for any type where you don't want automatic allocation and deallocation. E.g.,
+```
+reactor SendsPointer  {
+    preamble {=
+        typedef int* int_pointer;
+    =}
+    output out:int_pointer;
+    reaction(startup) -> out {=
+        static int my_constant = 42;
+        set(out, &my_constant;)
+    =}
+}
+```
+The above technique can be used to abuse the reactor model of computation by communicating pointers to shared variables. This is generally a bad idea unless those shared variables are immutable. The result will likely be nondeterministic. Also, communicating pointers across machines that do not share memory will not work at all.
+
 ## Timed Behavior
 
 Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration). When working with time in the C code body of a reaction, however, you will need to know a bit about its internal representation.
