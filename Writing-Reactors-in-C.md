@@ -214,8 +214,33 @@ The **effects** portion of the reaction specification can include outputs and ac
         set(x, sum);
     =}
 ```
+There are several variants of the `set` macro, and the one you should use depends on the type of the output. The simple version shown above works for all primitive C type (int, double, etc.) as well as the `bool` and `string` types that Lingua Franca defines. For the other variants, see [Sending and Receiving Arrays and Structs](#Sending-and-Receiving-Arrays-and-Structs) below.
 
 If an output gets set more than once at any logical time, downstream reactors will see only the *final* value that is set. Since the order in which reactions of a reactor are invoked at a logical time is deterministic, and whether inputs are present depends only on their timestamps, the final value set for an output will also be deterministic.
+
+An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can do that using a variable *name*`_is_present` that is defined within any reaction that declares that the output has been set.  For example, the following reactor will always produce the output 42:
+```
+reactor TestForPreviousOutput {
+    output out:int;
+    reaction(startup) -> out {=
+        // Set a seed for random number generation based on the current time.
+        srand(time(0));
+        // Randomly produce an output or not.
+        if (rand() % 2) {
+            set(out, 21);
+        }
+    =}
+    reaction(startup) -> out {=
+        if (out_is_present) {
+            int previous_output = *out;
+            set(out, 2 * previous_output);
+        } else {
+            set(out, 42);
+        }
+    =}
+}
+```
+The first reaction may or may not set the output to 21. The second reaction doubles the output if it has been previously produced and otherwise produces 42. Note that this code  accesses the previously produced output value by dereferencing the variable `out`; this variable is a *pointer* to the output value rather than the output value itself. This is because we wish to avoid copying the output into a local variable (in case it is a large struct).
 
 ### Using State Variables
 
@@ -329,7 +354,7 @@ Above, the parameter default value is an array with three elements, `[0, 1, 2]`.
 
 You can define your own datatypes in C and send and receive those. Consider the following example:
 ```
-reactor Source {
+reactor StructAsType {
     preamble {=
         typedef struct hello_t {
             char* name;
@@ -343,7 +368,7 @@ reactor Source {
     =}
 }
 ```
-The **preamble** code defines a struct datatype. In the reaction to **startup**, the reactor creates an instance of this struct on the stack (as a local variable named `temp`) and then copies that struct to the output using the `set` macro.  
+The **preamble** code defines a struct datatype. In the reaction to **startup**, the reactor creates an instance of this struct on the stack (as a local variable named `temp`) and then copies that struct to the output using the `set` macro.
 
 For large structs, it may be inefficient to create a struct on the stack and copy it to the output, as done above. You can instead write directly to the fields of the struct, but you need to be aware that the variable `out` is a pointer to the struct. For example, the above reaction could be rewritten as follows:
 ```
@@ -368,7 +393,7 @@ The preamble should not be repeated in this reactor definition if the two reacto
 
 Arrays that have fixed sizes are handled similarly. Consider the following example:
 ```
-reactor Source {
+reactor ArrayAsType {
     output out:int[3];
     reaction(startup) -> out {=
         out[0] = 0;
@@ -395,23 +420,23 @@ reactor Print() {
 }
 ```
 
-### Sending and Receiving Dynamically Allocated Arrays and Structs
+#### Sending and Receiving Dynamically Allocated Arrays
 
 In the above examples, inputs and outputs are primitive types like `int` or small structs. For primitive types, output values are copied to the destination inputs. For larger data structures, arrays and structs, copying may be inefficient.  To avoid this copying, you can pass a pointer to a dynamically allocated object as illustrated in the following example:
 ```
-reactor Source {
+reactor ArrayPrint {
     output out:int[];
     reaction(startup) -> out {=
         // Dynamically allocate an output array of length 3.
-        int* out_value = set_new_array(out, 3);
-        // Above returns the array, which then must be populated.
-        out_value[0] = 0;
-        out_value[1] = 1;
-        out_value[2] = 2;
+        set_new_array(out, 3);
+        // Above allocates the array, which then must be populated.
+        out[0] = 0;
+        out[1] = 1;
+        out[2] = 2;
     =}
 }
 ```
-This declares the output datatype to be `int[]` (or, equivalently, `int*`), an array of integers of unspecified size. To produce the array in a reaction, it uses the library function `set_new_array` to allocate an array of length 3 and set the output to send that array. It then populates the array with data. The deallocation of the memory for the array will occur automatically after the last reactor that receives a pointer to the array has finished using it.
+This declares the output datatype to be `int[]` (or, equivalently, `int*`), an array of integers of unspecified size. To produce the array in a reaction, it uses the library function `set_new_array` to allocate an array of length 3 and set the output to send that array. The reaction then populates the array with data. The deallocation of the memory for the array will occur automatically after the last reactor that receives a pointer to the array has finished using it.
 
 A reactor receiving the array looks like this:
 ```
@@ -431,7 +456,7 @@ In the body of the reaction, `in` is a pointer to the array, so it can be indexe
 
 Although it cannot be enforced in C, the receiving reactor should not modify the values stored in the array. Inputs are logically *immutable* because there may be several recipients. Any recipient that wishes to modify the array should make a copy of it. Fortunately, a utility is provided for this pattern. Consider the following example:
 ```
-reactor Scale(scale:int(2)) {
+reactor ArrayScale(scale:int(2)) {
     mutable input in:int[];
     output out:int[];
     reaction(in) -> out {=
@@ -444,38 +469,42 @@ reactor Scale(scale:int(2)) {
 ```
 Here, the input is declared **mutable**, which means that any reaction is free to modify the input. If this reactor is the only recipient of the array or the last recipient of the array, then this will not be a copy of the array but rather will be the original array. Otherwise, it will be a copy.
 
-The above `Scale` reactor modifies the array and then forwards it to its output port using the `set_array()` utility function. Since C arrays do not carry their lengths, this function must be told the length of the array.
+The above `ArrayScale` reactor modifies the array and then forwards it to its output port using the `set_array()` utility function. Since C arrays do not carry their lengths, this function must be told the length of the array.
 
 If the above code were not to forward the array, then it is up to the programmer to free the allocated memory by calling `free(in)` after it is no longer needed..
 
 The above three reactors can be combined into a pipeline as follows:
 ```
-main reactor ArrayScale {
-    s = new Source();
-    c = new Scale();
+main reactor ArrayScaleTest {
+    s = new ArrayPrint();
+    c = new ArrayScale();
     p = new Print();
     s.out -> c.in;
     c.out -> p.in;
 }
 ```
-In this composite, the array is allocated by `Source`, modified by `Scale`, and deallocated (freed) after `Print` has reacted. No copy is necessary because `Scale` is the only recipient of the original array.
+In this composite, the array is allocated by `ArrayPrint`, modified by `ArrayScale`, and deallocated (freed) after `Print` has reacted. No copy is necessary because `ArrayScale` is the only recipient of the original array.
 
-Inputs and outputs can also be dynamically allocated structs. In fact, Lingua Franca's C target will treat any input or output datatype that ends with `[]` or `*` specially by providing utilities for allocating memory and modifying and forwarding. Deallocation of the allocated memory is automatic.  The complete set of utilities is:
+Inputs and outputs can also be dynamically allocated structs. In fact, Lingua Franca's C target will treat any input or output datatype that ends with `[]` or `*` specially by providing utilities for allocating memory and modifying and forwarding. Deallocation of the allocated memory is automatic.  The complete set of utilities is given below.
+
+#### Macros For Setting Output Values
+
+In all of the following, *out* is the name of the output and *value* is the value to be sent.
 
 > **set**(*out*, *value*);
-    Set the specified output to the specified value. This version is used for primitive type such as `int`, `double`, etc. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
+    Set the specified output (or input of a contained reactor) to the specified value. This version is used for primitive type such as `int`, `double`, etc. as well as the built-in types `bool` and `string`. It can also be used for structs with a type defined by a `typedef`. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
 
 > **set_array**(*out*, *value*, *length*);
     This version is used for outputs with a type declaration ending with `[]`, such as `int[]`. The *value* needs to be a dynamically allocated array either directly allocated using `malloc` or a modified version of a mutable input. The allocated memory will be automatically freed when all recipients of the outputs are done with it.
 
 > **set_new**(*out*);
-   This version is used for outputs with a type declaration ending with `*` (see example below). This function returns a pointer to newly allocated memory for storing the specified output type. After calling this function, the reaction should populate that memory with the content it intends to send to downstream reactors. This function is equivalent to `set_new_array(out, 1)`.
+   This version is used for outputs with a type declaration ending with `*` (see example below). This sets the `out` variable to point to newly allocated memory for storing the specified output type. After calling this function, the reaction should populate that memory with the content it intends to send to downstream reactors. This function is equivalent to `set_new_array(out, 1)`.
 
 > **set_new_array**(*out*, *length*);
-    This version is used for outputs with a type declaration ending with `[]`. It returns newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors.
+    This version is used for outputs with a type declaration ending with `[]`. This sets the *out* variable to point to newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors.
 
 >**set_present**(*out*);
-    This version just sets the _is_present variable corresponding to the specified output  to true. This is normally used with array outputs with fixed sizes and statically allocated structs.  In these cases, the values in the output are normally written directly to the array or struct.
+    This version just sets the *out*_is_present variable corresponding to the specified output  to true. This is normally used with array outputs with fixed sizes and statically allocated structs.  In these cases, the values in the output are normally written directly to the array or struct.
 
 > **set_token**(*out*, *value*);
     This version is used for outputs with a type declaration ending with `*` (any pointer). The *value* argument should be a pointer to dynamically allocated memory either directly allocated using `malloc` or a modified version of a mutable input. The type needs to match the declared type of the output. For example, if the output type is `int*`, then the following code could be used to produce an output:
@@ -490,23 +519,26 @@ Inputs and outputs can also be dynamically allocated structs. In fact, Lingua Fr
     }
 ```
 
+All of the set macros will overwrite any output value previously set at the same logical time and will cause the final output value to be sent to all reactors connected to the output. They also all set a local *out*_is_present variable to true. This can be used to subsequently test whether the output value has been set.
+
+#### Sending and Receiving Dynamically Allocated Structs
+
 The `set_new` and `set_token` functions can be used to send `structs` of arbitrary complexity. For example:
 ```
-reactor Source {
+reactor StructPrint {
     preamble {=
-        typedef struct hello_t hello_t;
-        struct hello_t {
+        typedef struct hello_t {
             char* name;
             int value;
-        };
+        } hello_t;
     =}
     output out:hello_t*;
     reaction(startup) -> out {=
         // Dynamically allocate an output struct.
-        hello_t* out_value = set_new(out);
-        // Above returns a pointer to the struct, which then must be populated.
-        out_value->name = "Hello World";
-        out_value->value = 42;
+        set_new(out);
+        // Above allocates the struct, which then must be populated.
+        out->name = "Hello World";
+        out->value = 42;
     =}
 }
 ```
@@ -521,7 +553,7 @@ reactor Print() {
     =}
 }
 ```
-Just as with arrays, an input with a pointer type can be declared **mutable**, in which case it is safe to modify the fields and forward the struct. As before, if the struct is not forwarded to an output, then it is up to the programmer to free the allocated memory.
+Just as with arrays, an input with a pointer type can be declared **mutable**, in which case it is safe to modify the fields and forward the struct. As before, if a struct received on a mutable input is *not* forwarded to an output, then it is up to the programmer to free the allocated memory.
 
 Occassionally, you will want an input or output type to be a pointer, but you don't want the automatic memory allocation and deallocation. A simple example is a string type, which in C is `char*`. Consider the following (erroneous) reactor:
 ```
@@ -532,7 +564,7 @@ reactor Erroneous {
     =}
 }
 ```
-The "Hello World" string is statically allocated,  so an error will occur when the last downstream reactor to use this message attempts to free the allocated memory. To avoid this for strings, you can use the `string` type, defined in `reactor.h`, as follows:
+An output data type that ends with `*` signals to Lingua Franca that the message is dynamically allocated and must be freed downstream after all recipients are done with it. But the "Hello World" string here is statically allocated,  so an error will occur when the last downstream reactor to use this message attempts to free the allocated memory. To avoid this for strings, you can use the `string` type, defined in `reactor.h`, as follows:
 ```
 reactor Fixed {
     output out:string;
@@ -541,7 +573,7 @@ reactor Fixed {
     =}
 }
 ```
-Lingua Franca only handles allocation and deallocation for types that are specified literally with a final `*` in the type name. The same trick can be used for any type where you don't want automatic allocation and deallocation. E.g.,
+The `string` type is equivalent to `char*`, but since it doesn't end with `*`, it does not signal to Lingua Franca that the type is dynamically allocated. Lingua Franca only handles allocation and deallocation for types that are specified literally with a final `*` in the type name. The same trick can be used for any type where you don't want automatic allocation and deallocation. E.g.,
 ```
 reactor SendsPointer  {
     preamble {=
@@ -726,6 +758,7 @@ A reaction may request that the execution stop after all events with the current
 
 The generated code includes the following standard C libraries, so there is no need for a reactor definition to explicitly include them if they are needed:
 
+* assert.h
 * stdio.h
 * stdlib.h
 * string.h
