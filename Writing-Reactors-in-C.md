@@ -758,7 +758,6 @@ A reaction may request that the execution stop after all events with the current
 
 The generated code includes the following standard C libraries, so there is no need for a reactor definition to explicitly include them if they are needed:
 
-* assert.h
 * stdio.h
 * stdlib.h
 * string.h
