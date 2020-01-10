@@ -133,9 +133,9 @@ This will print:
 Converted string 42 to int 42.
 ```
 
-By putting the `#include` in the **preamble**, the library becomes available in all reactions of this reactor.
+By putting the `#include` in the **preamble**, the library becomes available in all reactions of this reactor. Oddly, it also becomes available in all subsequently defined reactors in the same file or in files that include this file.
 
-You can also use the preamble to define functions that are shared across reactions:
+You can also use the preamble to define functions that are shared across reactions and reactors:
 
 ```
 main reactor Preamble {
@@ -157,7 +157,7 @@ Not surprisingly, this will print:
 42 plus 42 is 84.
 ```
 
-## Reaction Body
+## Reactions
 
 Recall that a reaction is defined within a reactor using the following syntax:
 
@@ -420,7 +420,7 @@ reactor Print() {
 }
 ```
 
-#### Sending and Receiving Dynamically Allocated Arrays
+#### Dynamically Allocated Arrays
 
 In the above examples, inputs and outputs are primitive types like `int` or small structs. For primitive types, output values are copied to the destination inputs. For larger data structures, arrays and structs, copying may be inefficient.  To avoid this copying, you can pass a pointer to a dynamically allocated object as illustrated in the following example:
 ```
@@ -521,7 +521,7 @@ In all of the following, *out* is the name of the output and *value* is the valu
 
 All of the set macros will overwrite any output value previously set at the same logical time and will cause the final output value to be sent to all reactors connected to the output. They also all set a local *out*_is_present variable to true. This can be used to subsequently test whether the output value has been set.
 
-#### Sending and Receiving Dynamically Allocated Structs
+#### Dynamically Allocated Structs
 
 The `set_new` and `set_token` functions can be used to send `structs` of arbitrary complexity. For example:
 ```
