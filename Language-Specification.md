@@ -81,10 +81,13 @@ The general structure of a reactor block is as follows:
 > &nbsp;&nbsp;*[timer declarations](#timer-declaration)*<br/>
 > &nbsp;&nbsp;*[action declarations](#action-declaration)*<br/>
 > &nbsp;&nbsp;*[reaction declarations](#reaction-declaration)*<br/>
+> &nbsp;&nbsp;*[contained reactors](#contained-reactors)*<br/>
 > &nbsp;&nbsp; ... <br/>
 > }
 
-Inputs, outputs, timers, and actions all have names, and the names are required to be distinct from one another. If the **reactor** keyword is preceded by **main**,  then this reactor will be instantiated and run by the generated code. If an imported LF file contains a main reactor, that reactor is ignored. Only reactors that not designated `main` are imported. This makes it easy to create a library of reusable reactors that each come with a test case or demonstration in the form of a main reactor.
+Parameter, inputs, outputs, timers, actions, and contained reactors all have names, and the names are required to be distinct from one another. 
+
+If the **reactor** keyword is preceded by **main**,  then this reactor will be instantiated and run by the generated code. If an imported LF file contains a main reactor, that reactor is ignored. Only reactors that not designated `main` are imported. This makes it easy to create a library of reusable reactors that each come with a test case or demonstration in the form of a main reactor.
 
 ### Parameter Declaration
 
