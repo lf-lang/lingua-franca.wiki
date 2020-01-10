@@ -287,6 +287,35 @@ A state variable may be a time value, declared as follows:
 ```
 The `self->time_value` variable will be of type `instant_t`, which is a `long long` and the same type as `interval_t`. The value of the variable is a number in units of nanoseconds.
 
+A state variable can have an array value. For example, the following reactor computes the **moving average** of the last four inputs each time it receives an input:
+```
+reactor MovingAverage {
+    state delay_line:double[]({= {0.0, 0.0, 0.0} =});
+    state index:int(0);
+    input in:double;
+    output out:double;
+    reaction(in) -> out {=
+        // Calculate the output.
+        double sum = in;
+        for (int i = 0; i < 3; i++) {
+            sum += self->delay_line[i];
+        }
+        set(out, sum/4.0);
+
+        // Insert the input in the delay line.
+        self->delay_line[self->index] = in;
+
+        // Update the index for the next input.
+        self->index++;
+        if (self->index >= 3) {
+            self->index = 0;
+        }
+    =}
+}
+```
+The second line declares that the type of the state variable is an array of `double`s with the initial value of the array being a three-element array filled with zeros.
+
+States whose type are structs can similarly be initialized.
 
 ### Using Parameters
 
