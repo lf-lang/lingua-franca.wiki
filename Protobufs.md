@@ -1,13 +1,3 @@
-# Using gRPC with Lingua Franca
-
-Download from here:
-
-https://github.com/Juniper/grpc-c.git
-
-and build using instructions.  The grpc-c git repo includes grpc, protobuf, and protobuf-c as git submodules, however, the grpc version that this uses does not compile for me. I installed grpc, protobuf, and protobuf-c separately from source.
-
-Below are installation instructions for protobufs alone, without grpc.
-
 # Using Protobufs with Lingua Franca
 
 The following has been tested on MacOS. If your platforms differs and the installation procedures differ, please update the wiki with instructions for your platform.
@@ -95,3 +85,12 @@ FIXME: The above fails for me with this:
     Undefined symbols for architecture x86_64:
       "_protobuf_c_buffer_simple_append", referenced from:
           _server_connection_response_closure in protobuf-c-rpc-server.o
+
+
+# Using gRPC with Lingua Franca
+
+We are probably not going to use gRPC after all. Download from here:
+
+https://github.com/Juniper/grpc-c.git
+
+and build using instructions.  The grpc-c git repo includes grpc, protobuf, and protobuf-c as git submodules, however, the grpc version that this uses does not compile for me. I installed grpc, protobuf, and protobuf-c separately from source.
