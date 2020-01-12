@@ -76,7 +76,7 @@ The default timeout is 0. A timeout of 0 (zero) is interpreted as a directive to
 
 ## Security
 
-In addition to generating a program for each host, the code generator generates a program called **auth** designed to run on the first host that is preconfigured to provide authetication and authorization to each of the other generated programs together with encryption keys that are used for communicating between them. The auth program should be started first since non of the other generate programs will be able to authenticate without it.
+In addition to generating a program for each host, the code generator generates configuration files for a program called **auth** designed to run on the first host that is preconfigured to provide authentication and authorization to each of the other generated programs together with encryption keys that are used for communicating between them. The auth program should be started first since non of the other generate programs will be able to authenticate without it.
 
 The auth program, written by Hokeun Kim, comes from https://github.com/iotauth/iotauth and provides "locally centralized, globally distributed" authentication and authorization. Papers describing this work can be found here: [[IoTDI '17](https://dl.acm.org/citation.cfm?id=3054980)], [[FiCloud '16](http://ieeexplore.ieee.org/document/7575852/)] [[IT Professional '17'](https://ieeexplore.ieee.org/document/8057722/)].
 
