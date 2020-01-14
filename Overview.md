@@ -68,9 +68,11 @@ Reactions may have delays and deadlines associated with them. This information c
 
 Lingua Franca is a work in progress. There is a great deal left to do. Some of the things we are working on include:
 
+* All targets
+  * Support for data serialization using Protobufs.
+  * Specify mapping to a multiplicity of hosts (see [[Targets, Hosts, and Distributed Execution]]).
+
 * Improvements to the C target:
-  * Support startup and shutdown actions and fix tests to check in shutdown that something happened.
-  * Better support for arrays and structs as messages.
   * Allow ahead of time computation (introducing a realtime keyword).
   * Better multicore execution (exploit more of the available parallelism by encoding dependencies).
   * Distributed execution based on Ptides.
