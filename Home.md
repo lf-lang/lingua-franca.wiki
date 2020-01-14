@@ -6,6 +6,7 @@
 - [[Writing Reactors in C]]
 - [[Downloading and Building]]
 - [[Development]]
+- [[Publications and Presentations]]
 
 ## Papers
 - [CyPhy 2019 paper on Reactors](https://people.eecs.berkeley.edu/~marten/pdf/Lohstroh_etAl_CyPhy19.pdf)
