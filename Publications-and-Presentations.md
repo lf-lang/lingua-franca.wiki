@@ -1,10 +1,14 @@
 ## Published Papers
 
-* Marten Lohstroh, Martin Schoeberl, Mathieu Jan, Edward Wang, Edward A. Lee "[Work-in-Progress: Programs with Ironclad Timing Guarantees](https://ptolemy.berkeley.edu/publications/papers/19/index.htm)," to appear, ACM SIGBED International Conference on Embedded Software (EMSOFT), New York, NY, October 13-18.
+(In reverse chronological order)
 
-* Marten Lohstroh and Edward A. Lee, "[Deterministic Actors](https://ptolemy.berkeley.edu/publications/papers/19/Lohstroh_Lee_DeterministicActors_FDL_2019.pdf)," Forum on Design Languages (FDL), Southampton, UK, September, 2019.
+* **CyPhy'9:** Marten Lohstroh, I&ntilde;igo Incer Romeo, Andr&eacute;s Goens, Patricia Derler, Jeronimo Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli, [Reactors: A Deterministic Model for Composable Reactive Systems](https://people.eecs.berkeley.edu/~marten/pdf/Lohstroh_etAl_CyPhy19.pdf), Model-Based Design of Cyber Physical Systems (CyPhy'19), Held in conjunction with ESWEEK 2019, New York, NY, Oct. 17-18. 
 
-* Marten Lohstroh, Martin Schoeberl, Andres Goens, Armin Wasicek, Christopher Gill, Marjan Sirjani, Edward A. Lee, "[Invited: Actors Revisited for Time-Critical Systems](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_Reactors_DAC_2019.pdf)," Design Automation Conference (DAC), June, 2019.
+* **EMSOFT'19:** Marten Lohstroh, Martin Schoeberl, Mathieu Jan, Edward Wang, Edward A. Lee "[Work-in-Progress: Programs with Ironclad Timing Guarantees](https://ptolemy.berkeley.edu/publications/papers/19/index.htm)," ACM SIGBED International Conference on Embedded Software (EMSOFT), New York, NY, October 13-18.
+
+* **FDL'19:** Marten Lohstroh and Edward A. Lee, "[Deterministic Actors](https://ptolemy.berkeley.edu/publications/papers/19/Lohstroh_Lee_DeterministicActors_FDL_2019.pdf)," Forum on Design Languages (FDL), Southampton, UK, September, 2019.
+
+* **DAC'19** Marten Lohstroh, Martin Schoeberl, Andres Goens, Armin Wasicek, Christopher Gill, Marjan Sirjani, Edward A. Lee, "[Invited: Actors Revisited for Time-Critical Systems](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_Reactors_DAC_2019.pdf)," Design Automation Conference (DAC), June, 2019.
 
 ## Presentations
 
