@@ -4,7 +4,7 @@
 * [Time](Overview#time)
 * [Real-Time Systems](Overview#real-time-systems)
 * [To Do List](Overview#to-do-list)
-* [Publications and Presentations](publications-and-presentations)
+* [References](publications-and-presentations)
 ### [[Language Specification]]
 * [Target Specification](Language-Specification#Target-Specification)
 * [Import Statement](Language-Specification#Import-Statement)
