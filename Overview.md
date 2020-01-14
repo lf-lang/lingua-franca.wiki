@@ -1,6 +1,6 @@
 # Overview
 
-Lingua Franca (LF) allows for the definition and composition of [reactors](#reactors), whose functionality, decomposed into [reactions](language-specification#reaction-declaration), may be defined in any of a suite of target languages. Reactors are similar to actors, software components that send each other messages, but unlike classical actors, messages are timestamped, and concurrent composition of reactors is deterministic. LF itself is just a polyglot composition language, used to wrap functionality given in a target language. It is not a complete programming language. LF describes the interfaces and composition of reactors. See our [publications](#references) on reactors and Lingua Franca.
+Lingua Franca (LF) allows for the definition and composition of [reactors](#reactors), whose functionality, decomposed into [reactions](language-specification#reaction-declaration), may be defined in any of a suite of target languages. Reactors are similar to actors, software components that send each other messages, but unlike classical actors, messages are timestamped, and concurrent composition of reactors is deterministic. LF itself is just a polyglot composition language, used to wrap functionality given in a target language. It is not a complete programming language. LF describes the interfaces and composition of reactors. See our [publications and presentations](publications-and-presentations) on reactors and Lingua Franca.
 
 The language and compiler infrastructure is very much under development. An IDE based on Eclipse and Xtext have been developed, and the first target languages supported are C, C++, and TypeScript, but more are planned. To support a new target language, a code generator and a [[runtime]] system capable of coordinating the execution of a composition of reactors must be developed.
 
@@ -100,21 +100,3 @@ Implement mutations.
   * Proof of determinism
   * Formal operational semantics
   * Verification of Lingua Franca programs
-
-## References
-
-### Published Papers
-
-* Marten Lohstroh, Martin Schoeberl, Mathieu Jan, Edward Wang, Edward A. Lee "[Work-in-Progress: Programs with Ironclad Timing Guarantees](https://ptolemy.berkeley.edu/publications/papers/19/index.htm)," to appear, ACM SIGBED International Conference on Embedded Software (EMSOFT), New York, NY, October 13-18.
-
-* Marten Lohstroh and Edward A. Lee, "[Deterministic Actors](https://ptolemy.berkeley.edu/publications/papers/19/Lohstroh_Lee_DeterministicActors_FDL_2019.pdf)," Forum on Design Languages (FDL), Southampton, UK, September, 2019.
-
-* Marten Lohstroh, Martin Schoeberl, Andres Goens, Armin Wasicek, Christopher Gill, Marjan Sirjani, Edward A. Lee, "[Invited: Actors Revisited for Time-Critical Systems](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_Reactors_DAC_2019.pdf)," Design Automation Conference (DAC), June, 2019.
-
-### Presentations
-
-* Edward A. Lee, "[Actors Revisited for Predictable Systems](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lee_ActorsRevisited_CyPhy.pdf)," Model-Based Design of Cyber-Physical Systems (CyPhy), New York, Oct. 17, 2019.
-
-### Press Coverage
-
-* "[Toward A Lingua Franca For Intelligent System Design](https://semiengineering.com/toward-a-lingua-franca-for-intelligent-system-design/)," by Frank Schirrmeister, *Semiconductor Engineering*, September 26, 2019.
