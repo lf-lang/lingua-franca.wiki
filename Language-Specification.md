@@ -46,9 +46,10 @@ A target specification defines the target language and the runtime infrastructur
 where *name* gives the name of some Lingua Franca target language. The ones we are currently working with are:
 
 - [**C**](writing-reactors-in-c): The target language is C, and the runtime framework is provided by the code generator to be linked with the generated code.
-- **Accessor**: The target language is JavaScript, and the runtime framework is the [accessors framework](http://accessors.org).
+- [**Cpp**](writing-reactors-in-c--): The target language is C++.
+- [**TS**](Writing-Reactors-in-TypeScript): The target language is TypeScript, a typed extension of JavaScript.
 
-A target specification may have optional parameters, the names and values of which depend on which specific target you are using.  The syntax for specifying parameters is:
+A target specification may have optional parameters, the names and values of which depend on which specific target you are using.  The syntax for specifying parameters is currently:
 
 ```
 target <targetName> (
@@ -57,6 +58,8 @@ target <targetName> (
     ...
 );
 ```
+This syntax is likely to change, however, as explained in the working document [[Targets,-Hosts,-and-Distributed-Execution]].
+
 
 ## Import Statement
 
@@ -66,7 +69,9 @@ An import statement has the form:
 
 where *path* specifies either another Lingua Franca file or, if the target supports it, a foreign component that can be wrapped as a reactor an instantiated. a specification for a reactor or composite that can be [instantiated](#contained-reactors) inside a reactor defined in the local file.
 
-How paths are resolved is target specific. In the Accessor target, for example, the path can specify any accessor in the [accessors framework](http://accessors.org) by giving its fully qualified class name. In the C target, the path is a reference to a Lingua Franca file relative to the location of the current file.
+How paths are resolved is target specific. In the C target, the path is a reference to a Lingua Franca file relative to the location of the current file.
+
+Targets may also support importing non-Lingua-Franca files, for example files that define data types.
 
 ## Reactor Block
 
@@ -132,13 +137,20 @@ reactor Foo(message:{=char*=}("Hello World")) {
 }
 ```
 
-Similarly, if the value requires particular syntax from the target language, then it should also be enclosed in target-code delimiters `{= ... =}`. For example, for a target language that accepts a JSON datatype (like the Accessors target):
-
+Because of the awkwardness of this specification, however, the Lingua Franca C target defines a `string` datatype that is equivalent to `char*`, so you can write instead:
 ```
-reactor Foo(param:JSON({= [1, 2, 3, 4] =})) {
+reactor Foo(message:string("Hello World")) {
     ...
 }
 ```
+Similarly, if the value requires particular syntax from the target language, then it should also be enclosed in target-code delimiters `{= ... =}`. For example, to specify an array-valued parameter in the C target, you can write:
+
+```
+reactor Foo(param:int[]({= {1, 2, 3, 4} =})) {
+    ...
+}
+```
+The datatype here is `int[]`, an array of integers of unspecified length, and the default value `{1, 2, 3, 4}` is C syntax for a static initializer for an array of length 4.
 
 How a parameter is used in the body of a reaction depends on the target. For example, in the [C target](writing-reactors-in-c#using-parameters), a `self` struct is provided that contains the parameter values. The following example illustrates this:
 
