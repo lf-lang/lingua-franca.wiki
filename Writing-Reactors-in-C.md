@@ -259,7 +259,7 @@ reactor Count {
 
 The declaration on the second line gives the variable the name "count", declares its type to be `int`, and initializes its value to 0.  The type and initial value can be eclosed in the C-code delimitters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
 
-**NOTE**: String types in C are `char*`, which, because of the `*` would have to be enclosed in `{= ... =}`. To avoid this awkwardness, the header files include a typedef that permits using `string` instead of `char*`.
+**NOTE**: String types in C are `char*`. But, as explained below, types ending with `*` are interpreted specially to provided automatic memory management, which we generally don't want with strings (a string that is a compile-time constant must not be freed). You could enclose the type as `{= char* =}`, but to avoid this awkwardness, the header files include a typedef that permits using `string` instead of `char*`.
 
 In the body of the reaction, the state variable is referenced using the syntax `self->count`. Here, **self** is a keyword that is provided by Lingua Franca. It refers to a struct that contains all the instance-specific data associated with an instance of the reactor. Since each instance of a reactor has its own state variables, these variables are carried in the **self** struct.
 
