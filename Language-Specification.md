@@ -249,15 +249,15 @@ An **action**, like an input, can cause reactions to be invoked. Whereas inputs 
 
 An action declaration has any of the following forms:
 
-> **physical action** *name*</br>
-> **physical action** *name*(*delay*);</br>
-> **physical action** *name*(*delay*):*type*;</br>
-> **physical action** *name*:*type*;</br>
+> **physical action** *name*<br>
+> **physical action** *name*(*delay*);<br>
+> **physical action** *name*(*delay*):*type*;<br>
+> **physical action** *name*:*type*;<br>
 
-> **logical action** *name*</br>
-> **logical action** *name*(*delay*);</br>
-> **logical action** *name*(*delay*):*type*;</br>
-> **logical action** *name*:*type*;</br>
+> **logical action** *name*<br>
+> **logical action** *name*(*delay*);<br>
+> **logical action** *name*(*delay*):*type*;<br>
+> **logical action** *name*:*type*;<br>
 
 If the **physical** keyword is given, then the physical clock on the local platform is used to assign a timestamp to the action when it is enabled. Specifically, the assigned timestamp will be the *larger* of the current physical time and the current logical time (plus one microstep), where the current logical time is defined to be the logical time of the most recent reaction to be executed (or being executed) on the execution platform.
 
