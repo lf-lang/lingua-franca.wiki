@@ -80,9 +80,7 @@ git pull
 git submodule update --init --recursive
 ```
 
-Note. The --init flag and --recursive flag respectively protect you from new submodules being added to the lingua-franca project and nested submodules being added into reactor-ts.
-
-This will clone reactor-ts into your existing repository. Note. The --recursive flag protects you in the event of nested submodules being added to reactor-ts in the future, but at the time of this writing the flag can be safely ignored.
+This will clone reactor-ts into your existing repository. Be sure to use --init the first time you checkout a repo. Note. The --init flag protects you from new submodules being added to the lingua-franca project and the --recursive flag protects you in the event of nested submodules being added to reactor-ts in the future.
 
 Once you have cloned reactor-ts using one of the previous commands, unfortunately you must continue to use these commands to pull changes in the submodule. Recall that a submodule is really a pointer to a commit in another repository. If the reactor-ts pointer has been changed, running `git pull` from lingua franca will get the new pointer, but somewhat counter-intuitively it will not _update_ the contents of the submodule. So again, to both pull the changes to the pointer and update your submodule directory with those changes run:
 
