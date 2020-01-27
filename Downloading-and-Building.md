@@ -79,9 +79,30 @@ If you already cloned the lingua-franca repository and don't have the reactor-ts
 git submodule update --init
 ```
 
-This will clone reactor-ts.
+This will clone reactor-ts into your existing repository.
+
+### Pulling Changes to the reactor-ts Submodule
+Once you have cloned reactor-ts using one of the previous commands, you must also unfortunately use a special command to pull changes. From the lingua-franca project root, run.
+
+```
+git pull --recurse-submodules
+```
+
+### Working with different versions of reactor-ts
+
+
+
 
 ### Updating lingua-franca with changes to reactor-ts
+
+Note the origin master.
+
+```
+git pull origin master
+cd ..
+git commit reactor-ts/
+git push
+```
 
 ## Command-Line Tools
 
