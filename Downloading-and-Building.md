@@ -20,7 +20,7 @@ FIXME: Watch this space for instructions on downloading and running the command-
 
 The preferred way to work with Lingua Franca is to clone the git repository and build the tools. This will ensure that you can get updates by simply pulling the latest version of the repo.
 
-_If you intend to use the TypeScript target, be sure to read the slightly different instructions for setting up your repository at [Clone the reactor-ts Submodule](#Clone-the-reactor-ts-Submodule) below._
+_If you intend to use the TypeScript target, be sure to read the slightly different instructions for setting up your repository at [Clone the reactor-ts Submodule](#Clone-the-reactor-ts-Submodule)._
 
 For some reason, Eclipse wants the repository to be in a directory called `git` in your home directory. We strongly recommend cloning the repository there. Otherwise, you will end up with two copies of the repository and will likely get confused about which one you are using. Make that directory if you don't already have it:
 
@@ -66,8 +66,16 @@ which returns
 Lingua Franca uses libraries from the [reactor-ts repository](https://github.com/icyphy/reactor-ts) to generate code for the TypeScript target. These libraries are included in the Lingua Franca repository as a [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules), a pointer to a particular commit in another repository. Git submodules are _not_ automatically loaded by the usual `git clone` or `git pull` commands. To get the libraries for the TypeScript target, follow these instructions.
 
 ### Cloning fresh with reactor-ts
+The easiest way to get the reactor-ts libraries is to clone them with the rest of the lingua-franca repository. Add the argument `--recursive` to your http or ssh clone command from [Clone the Lingua Franca Repository](#Clone-the-reactor-ts-Submodule). For example with http:
+
+```
+git clone --recursive https://github.com/icyphy/lingua-franca.git
+```
 
 ### Adding reactor-ts to an existing lingua franca repository
+If you already cloned the lingua-franca repository and didn't 
+
+### Updating lingua-franca with changes to reactor-ts
 
 ## Command-Line Tools
 
