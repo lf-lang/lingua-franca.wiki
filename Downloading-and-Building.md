@@ -63,6 +63,11 @@ which returns
 
 ## Clone the reactor-ts Submodule
 
+Lingua Franca uses libraries from the [reactor-ts repository](https://github.com/icyphy/reactor-ts) to generate code for the TypeScript target. These libraries are included in the Lingua Franca repository as a [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules), a pointer to a particular commit in another repository. Git submodules are _not_ automatically loaded by the usual `git clone` or `git pull` commands. To get the libraries for the TypeScript target, follow these instructions.
+
+### Cloning fresh with reactor-ts
+
+### Adding reactor-ts to an existing lingua franca repository
 
 ## Command-Line Tools
 
