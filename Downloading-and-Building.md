@@ -65,15 +65,21 @@ which returns
 
 Lingua Franca uses libraries from the [reactor-ts repository](https://github.com/icyphy/reactor-ts) to generate code for the TypeScript target. These libraries are included in the Lingua Franca repository as a [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules), a pointer to a particular commit in another repository. Git submodules are _not_ automatically loaded by the usual `git clone` or `git pull` commands. To get the libraries for the TypeScript target, follow these instructions.
 
-### Cloning fresh with reactor-ts
-The easiest way to get the reactor-ts libraries is to clone them with the rest of the lingua-franca repository. Add the argument `--recursive` to your http or ssh clone command from [Clone the Lingua Franca Repository](#Clone-the-reactor-ts-Submodule). For example with http:
+### Cloning Fresh with reactor-ts
+The easiest way to get the reactor-ts libraries is to clone them with the rest of the lingua-franca repository. Add the argument `--recursive` to your http or ssh clone command from [Clone the Lingua Franca Repository](#Clone-the-lingua-franca-repository). For example using http:
 
 ```
 git clone --recursive https://github.com/icyphy/lingua-franca.git
 ```
 
-### Adding reactor-ts to an existing lingua franca repository
-If you already cloned the lingua-franca repository and didn't 
+### Adding reactor-ts to an Existing Lingua Franca Repository
+If you already cloned the lingua-franca repository and don't have the reactor-ts submodule, run from inside the lingua-franca repository:
+
+```
+git submodule update --init
+```
+
+This will clone reactor-ts.
 
 ### Updating lingua-franca with changes to reactor-ts
 
