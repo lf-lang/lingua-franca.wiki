@@ -72,17 +72,8 @@ The easiest way to get the reactor-ts libraries is to clone them with the rest o
 git clone --recursive https://github.com/icyphy/lingua-franca.git
 ```
 
-### Adding reactor-ts to an Existing Lingua Franca Repository
+### Adding/Updating reactor-ts in an Existing Lingua Franca Repository 
 If you already cloned the lingua-franca repository and don't have the reactor-ts submodule, run from inside the lingua-franca repository:
-
-```
-git submodule update --init --recursive
-```
-
-This will clone reactor-ts into your existing repository. Note. The --recursive flag protects you in the event of nested submodules being added to reactor-ts in the future, but at the time of this writing the flag can be safely ignored.
-
-### Pulling Changes to the reactor-ts Submodule
-Once you have cloned reactor-ts using one of the previous commands, unfortunately you must also use a special command to pull changes in the submodule. Recall that a submodule is really a pointer to a commit in another repository. If the reactor-ts pointer has been changed, running `git pull` from lingua franca will get the new pointer, but somewhat counter-intuitively it will not _update_ the contents of the submodule. To both pull the changes to the pointer and update your submodule directory with those changes run:
 
 ```
 git pull
@@ -90,6 +81,15 @@ git submodule update --init --recursive
 ```
 
 Note. The --init flag and --recursive flag respectively protect you from new submodules being added to the lingua-franca project and nested submodules being added into reactor-ts.
+
+This will clone reactor-ts into your existing repository. Note. The --recursive flag protects you in the event of nested submodules being added to reactor-ts in the future, but at the time of this writing the flag can be safely ignored.
+
+Once you have cloned reactor-ts using one of the previous commands, unfortunately you must continue to use these commands to pull changes in the submodule. Recall that a submodule is really a pointer to a commit in another repository. If the reactor-ts pointer has been changed, running `git pull` from lingua franca will get the new pointer, but somewhat counter-intuitively it will not _update_ the contents of the submodule. So again, to both pull the changes to the pointer and update your submodule directory with those changes run:
+
+```
+git pull
+git submodule update --init --recursive
+```
 
 ### Updating lingua-franca with changes to reactor-ts
 
