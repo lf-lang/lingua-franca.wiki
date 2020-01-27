@@ -76,20 +76,27 @@ git clone --recursive https://github.com/icyphy/lingua-franca.git
 If you already cloned the lingua-franca repository and don't have the reactor-ts submodule, run from inside the lingua-franca repository:
 
 ```
-git submodule update --init
-```
-
-This will clone reactor-ts into your existing repository.
-
-### Pulling Changes to the reactor-ts Submodule
-Once you have cloned reactor-ts using one of the previous commands, you must also unfortunately use a special command to pull changes. Recall that a submodule is really a pointer to a commit in another repository. If the reactor-ts pointer has been changed, running `git pull` from lingua franca will get the new pointer, but somewhat counter-intuitively it will not _update_ the contents of the submodule. To both pull the changes to the pointer and update those changes run:
-
-```
-git pull --recurse-submodules
 git submodule update --init --recursive
 ```
 
-Note. The --init flag and --recursive flag protect you in the event of new submodules being added to the lingua-franca project and nested submodules inside reactor-ts respectively
+This will clone reactor-ts into your existing repository. Note. The --recursive flag protects you in the event of nested submodules being added to reactor-ts in the future, but at the time of this writing the flag can be safely ignored.
+
+### Pulling Changes to the reactor-ts Submodule
+Once you have cloned reactor-ts using one of the previous commands, you must also unfortunately use a special command to pull changes in the submodule. Recall that a submodule is really a pointer to a commit in another repository. If the reactor-ts pointer has been changed, running `git pull` from lingua franca will get the new pointer, but somewhat counter-intuitively it will not _update_ the contents of the submodule. To both pull the changes to the pointer and update those changes run:
+
+```
+git pull
+git submodule update --init --recursive
+```
+
+Or to both pull and update at once:
+
+```
+git pull --recurse-submodules
+```
+
+Note. The --init flag and --recursive flag respectively protect you from new submodules being added to the lingua-franca project and nested submodules being added into reactor-ts.
+
 
 ### Working with different versions of reactor-ts
 
