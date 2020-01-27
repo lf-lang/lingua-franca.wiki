@@ -16,7 +16,7 @@ FIXME: Watch this space for instructions on downloading and running the IDE. For
 
 FIXME: Watch this space for instructions on downloading and running the command-line tools. For now, you must  [clone the repository](#Clone-the-Repository). You can then [run the command-line tools](#command-line-tools), which build themselves.
 
-## Clone the Repository
+## Clone the Lingua Franca Repository
 
 The preferred way to work with Lingua Franca is to clone the git repository and build the tools. This will ensure that you can get updates by simply pulling the latest version of the repo.
 
@@ -58,6 +58,9 @@ which returns
 ```
 /Users/eal/git/lingua-franca
 ```
+
+## Cloning the reactor-ts Submodule
+
 
 ## Command-Line Tools
 
