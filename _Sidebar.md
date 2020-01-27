@@ -55,7 +55,7 @@
 * [Download the Integrated Development Environment](downloading-and-building#Download-the-Integrated-Development-Environment)
 * [Downloading the Command-Line Tools Only](Downloading-and-Building#download-the-command-line-tools-only)
 * [Clone the Repository](downloading-and-building#clone-the-repository)
-* [Clone the reactor-ts Submodule](downloading-and-building#clone-the-repository)
+* [Clone the reactor-ts Submodule](downloading-and-building#Clone-the-reactor-ts Submodule)
 * [Command-Line Tools](downloading-and-building#command-line-tools)
 * [Building the IDE](downloading-and-building#Building-the-IDE)
   * [Eclipse Instructions](downloading-and-building#Eclipse-Instructions)
