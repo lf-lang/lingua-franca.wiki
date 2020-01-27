@@ -82,37 +82,28 @@ git submodule update --init --recursive
 This will clone reactor-ts into your existing repository. Note. The --recursive flag protects you in the event of nested submodules being added to reactor-ts in the future, but at the time of this writing the flag can be safely ignored.
 
 ### Pulling Changes to the reactor-ts Submodule
-Once you have cloned reactor-ts using one of the previous commands, you must also unfortunately use a special command to pull changes in the submodule. Recall that a submodule is really a pointer to a commit in another repository. If the reactor-ts pointer has been changed, running `git pull` from lingua franca will get the new pointer, but somewhat counter-intuitively it will not _update_ the contents of the submodule. To both pull the changes to the pointer and update those changes run:
+Once you have cloned reactor-ts using one of the previous commands, unfortunately you must also use a special command to pull changes in the submodule. Recall that a submodule is really a pointer to a commit in another repository. If the reactor-ts pointer has been changed, running `git pull` from lingua franca will get the new pointer, but somewhat counter-intuitively it will not _update_ the contents of the submodule. To both pull the changes to the pointer and update your submodule directory with those changes run:
 
 ```
 git pull
 git submodule update --init --recursive
 ```
 
-Or to both pull and update at once:
-
-```
-git pull --recurse-submodules
-```
-
 Note. The --init flag and --recursive flag respectively protect you from new submodules being added to the lingua-franca project and nested submodules being added into reactor-ts.
-
-
-### Working with different versions of reactor-ts
-
-
-
 
 ### Updating lingua-franca with changes to reactor-ts
 
-Note the origin master.
+The instructions above for pulling changes assumed Lingua Franca's pointer to a commit in reactor-ts had already been updated. So how do you update that pointer? Assuming you want the latest changes from the main branch of reactor-ts run: 
 
 ```
+cd xtext/org.icyphy.linguafranca/src/lib/TS/reactor-ts
 git pull origin master
 cd ..
 git commit reactor-ts/
 git push
 ```
+
+You can change up the `git pull <remote> <branch>` command as desired, but notably `git pull` without an explicit remote and branch won't work.
 
 ## Command-Line Tools
 
