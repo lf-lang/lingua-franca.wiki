@@ -20,7 +20,7 @@ FIXME: Watch this space for instructions on downloading and running the command-
 
 The preferred way to work with Lingua Franca is to clone the git repository and build the tools. This will ensure that you can get updates by simply pulling the latest version of the repo.
 
-_If you intend to use the TypeScript target, be sure to read the slightly different instructions for setting up your repository at._
+_If you intend to use the TypeScript target, be sure to read the slightly different instructions for setting up your repository at [Clone the reactor-ts Submodule](#Clone-the-reactor-ts-Submodule) below._
 
 For some reason, Eclipse wants the repository to be in a directory called `git` in your home directory. We strongly recommend cloning the repository there. Otherwise, you will end up with two copies of the repository and will likely get confused about which one you are using. Make that directory if you don't already have it:
 
