@@ -89,7 +89,7 @@ git pull
 git submodule update --init --recursive
 ```
 
-### Updating lingua-franca with changes to reactor-ts
+### Updating lingua-franca with Changes to reactor-ts
 
 The instructions above for pulling changes assumed Lingua Franca's pointer to a commit in reactor-ts had already been updated. So how do you update that pointer? Assuming you want the latest changes from the main branch of reactor-ts run: 
 
