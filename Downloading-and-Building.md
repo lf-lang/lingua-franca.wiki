@@ -20,8 +20,6 @@ FIXME: Watch this space for instructions on downloading and running the command-
 
 The preferred way to work with Lingua Franca is to clone the git repository and build the tools. This will ensure that you can get updates by simply pulling the latest version of the repo.
 
-_If you intend to use the TypeScript target, be sure to read the slightly different instructions for setting up your repository at [Clone the reactor-ts Submodule](#Clone-the-reactor-ts-Submodule)._
-
 For some reason, Eclipse wants the repository to be in a directory called `git` in your home directory. We strongly recommend cloning the repository there. Otherwise, you will end up with two copies of the repository and will likely get confused about which one you are using. Make that directory if you don't already have it:
 
 ```
@@ -33,16 +31,25 @@ Sadly, there two ways to clone a repo, using https or ssh, and many people are d
 
 ```
 cd ~/git
-git clone https://github.com/icyphy/lingua-franca.git
+git clone --recursive https://github.com/icyphy/lingua-franca.git
 ```
 
 Or, using ssh (requires [setting up your github account](https://help.github.com/en/articles/connecting-to-github-with-ssh)):
 
 ```
-git clone git@github.com:icyphy/lingua-franca.git
+git clone --recursive git@github.com:icyphy/lingua-franca.git
 ```
 
-These will create a directory `lingua-franca` containing a copy of the repository. For convenience, on the rest of this page, we assume that you have set an environment variable `LF` equal to the location of this `lingua-franca` repository. For example, you can do this in a bash shell as follows:
+These will create a directory `lingua-franca` containing a copy of the repository. 
+
+The `--recursive` argument ensures that  [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules) are also cloned. See [[Creating and Managing Submodules]] for more details. If you omit the `--recursive` argument, then some features, including the TypeScript target, will not work. If you previously cloned the lingua-franca repository without `--recursive` or you need to update the repository with changes in the submodules, run from inside the lingua-franca repository:
+
+```
+git pull
+git submodule update --init --recursive
+```
+
+For convenience, on the rest of this page, we assume that you have set an environment variable `LF` equal to the location of this `lingua-franca` repository. For example, you can do this in a bash shell as follows:
 
 ```
 cd lingua-franca
@@ -60,48 +67,6 @@ which returns
 ```
 /Users/eal/git/lingua-franca
 ```
-
-## Clone the reactor-ts Submodule
-
-Lingua Franca uses libraries from the [reactor-ts repository](https://github.com/icyphy/reactor-ts) to generate code for the TypeScript target. These libraries are included in the Lingua Franca repository as a [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules), a pointer to a particular commit in another repository. Git submodules are _not_ automatically loaded by the usual `git clone` or `git pull` commands. To get the libraries for the TypeScript target, follow these instructions.
-
-### Cloning Fresh with reactor-ts
-The easiest way to get the reactor-ts libraries is to clone them with the rest of the lingua-franca repository. Add the argument `--recursive` to your http or ssh clone command from [Clone the Lingua Franca Repository](#Clone-the-lingua-franca-repository). For example using http:
-
-```
-git clone --recursive https://github.com/icyphy/lingua-franca.git
-```
-
-### Adding/Updating reactor-ts in an Existing Lingua Franca Repository 
-If you already cloned the lingua-franca repository and don't have the reactor-ts submodule, run from inside the lingua-franca repository:
-
-```
-git pull
-git submodule update --init --recursive
-```
-
-This will clone reactor-ts into your existing repository. Be sure to use --init the first time you checkout a repo. Note. The --init flag protects you from new submodules being added to the lingua-franca project and the --recursive flag protects you in the event of nested submodules being added to reactor-ts in the future.
-
-Once you have cloned reactor-ts using one of the previous commands, unfortunately you must continue to use these commands to pull changes in the submodule. Recall that a submodule is really a pointer to a commit in another repository. If the reactor-ts pointer has been changed, running `git pull` from lingua franca will get the new pointer, but somewhat counter-intuitively it will not _update_ the contents of the submodule. So again, to both pull the changes to the pointer and update your submodule directory with those changes run:
-
-```
-git pull
-git submodule update --init --recursive
-```
-
-### Updating lingua-franca with Changes to reactor-ts
-
-The instructions above for pulling changes assumed Lingua Franca's pointer to a commit in reactor-ts had already been updated. So how do you update that pointer? Assuming you want the latest changes from the main branch of reactor-ts run: 
-
-```
-cd xtext/org.icyphy.linguafranca/src/lib/TS/reactor-ts
-git pull origin master
-cd ..
-git commit reactor-ts/
-git push
-```
-
-You can change up the `git pull <remote> <branch>` command as desired, but notably `git pull` without an explicit remote and branch won't work the first time you try it.
 
 ## Command-Line Tools
 
