@@ -101,7 +101,7 @@ git commit reactor-ts/
 git push
 ```
 
-You can change up the `git pull <remote> <branch>` command as desired, but notably `git pull` without an explicit remote and branch won't work.
+You can change up the `git pull <remote> <branch>` command as desired, but notably `git pull` without an explicit remote and branch won't work the first time you try it.
 
 ## Command-Line Tools
 
