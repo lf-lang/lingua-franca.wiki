@@ -18,7 +18,14 @@ git submodule update --init --recursive
 
 ## Adding a Submodule to Lingua Franca
 
-FIXME: Explain how to do this.
+To add a submodule, navigate to the directory where you want the submodule to be located and run.
+
+```
+git submodule add <submodule_repository_URL>
+```
+
+This command will clone your desired submodule into your file system. It will also modify Lingua Franca's .gitmodules and add a new file to git tracking with the name of the submodule. Your next commit to Lingua Franca will add the submodule.
+
 
 ## Updating Lingua Franca with Changes to a Submodule
 
