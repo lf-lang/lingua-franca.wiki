@@ -9,7 +9,7 @@ git clone --recursive https://github.com/icyphy/lingua-franca.git
 
 ## Pulling a New or Updated Submodule
 
-If a new submodule has been added to the Lingua Franca repository or an existing module has been updated, then all users have to explicitly pull the new or updated module. Sadly, `git pull` alone does not work. A submodule is really a pointer to a *commit* in another repository, not a pointer the repository. Hence, every user has to do this:
+If a new submodule has been added to the Lingua Franca repository or an existing module has been updated, then all users have to explicitly pull the new or updated module. Sadly, `git pull` alone does not work. A submodule is really a pointer to a *commit* in another repository, not a pointer to the repository. Hence, every user has to do this:
 
 ```
 git pull
