@@ -40,7 +40,7 @@ git push
 
 The above assumes that your Lingua Franca repository is in `~/git/lingua-franca`.
 
-You can change up the `git pull <remote> <branch>` command as desired to get a different branch, but notably `git pull` without an explicit remote and branch won't work the first time you try it because the submodule is locked to a particular commit.
+Notably `git pull` without an explicit remote and branch won't work the first time you try it because the submodule is locked to a particular commit.
 
 Sadly, all users of the Lingua Franca repository need to do the following to get your updates:
 
