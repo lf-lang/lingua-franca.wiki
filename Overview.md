@@ -96,7 +96,7 @@ Lingua Franca is a work in progress. There is a great deal left to do. Some of t
 Implement mutations.
 
 * Optimization
-  * Reduce or eliminate the overhead of timestamps.  E.g., if you are sending messages with regularly spaced time stamps, as you would be for a sampled-data stream, then you could eliminate the transmitting of the time stamps altogether because the compiler could generate code that reconstructs them at the receiving end.  Also, the number of bits transmitted for timestamps could be varied based on the required precision and time horizons.
+  * Reduce or eliminate the overhead of timestamps.  E.g., if you are sending messages with regularly spaced time stamps, as you would be for a sampled-data stream, then you could eliminate the transmitting of the time stamps altogether because the compiler could generate code that reconstructs them at the receiving end.  Also, the number of bits transmitted for timestamps could be varied based on the required precision and time horizons. More generally, develop a clock calculus as in TESL or SIGNAL (or perhaps Modelica).
 
 * Potential new targets:
   * RUST
