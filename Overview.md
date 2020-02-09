@@ -71,6 +71,7 @@ Lingua Franca is a work in progress. There is a great deal left to do. Some of t
 * All targets
   * Support for data serialization using Protobufs.
   * Specify mapping to a multiplicity of hosts (see [[Targets, Hosts, and Distributed Execution]]).
+  * Devise synchronization to start with a common timestamp origin on multiple hosts.
 
 * Improvements to the C target:
   * Allow ahead of time computation (introducing a realtime keyword).
@@ -94,9 +95,13 @@ Lingua Franca is a work in progress. There is a great deal left to do. Some of t
   * Higher-order reactors (scatter/gather, map/reduce).
 Implement mutations.
 
+* Optimization
+  * Reduce or eliminate the overhead of timestamps.  E.g., if you are sending messages with regularly spaced time stamps, as you would be for a sampled-data stream, then you could eliminate the transmitting of the time stamps altogether because the compiler could generate code that reconstructs them at the receiving end.  Also, the number of bits transmitted for timestamps could be varied based on the required precision and time horizons.
+
 * Potential new targets:
   * RUST
   * Python
+  * Java (import Ptolemy II actor library)
 
 * Academic Research:
   * Proof of determinism
