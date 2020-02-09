@@ -104,6 +104,7 @@ Implement mutations.
   * Java (import Ptolemy II actor library)
 
 * Academic Research:
+  * Develop clock operations as in TESL, Lustre (e.g. when), and SIGNAL. leverage clock calculus.
   * Proof of determinism
   * Formal operational semantics
   * Verification of Lingua Franca programs
