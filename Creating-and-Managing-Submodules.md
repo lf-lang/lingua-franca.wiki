@@ -16,6 +16,8 @@ git pull
 git submodule update --init --recursive
 ```
 
+Oddly, git reports to users that a submodule has been updated by indicating that the user him/herself has modified a file, such as `reactor-ts`, that contains the key of the submodule commit. To clear this, the user must execute the commands above.
+
 ## Adding a Submodule to Lingua Franca
 
 To add a submodule, navigate to the directory where you want the submodule to be located and run:
