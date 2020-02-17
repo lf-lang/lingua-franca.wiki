@@ -40,17 +40,20 @@ To have Lingua Franca generate C code, start your `.lf` file with the following 
 
 A C target specification may optionally include the following parameters:
 
-* ```threads```: The number of threads to create to run reactions.
-* ```compile```: The command to use to compile the generated code.
-* ```run```: The default command to use to run the compiled code.
+* ```compile "command"```: The *command* to use to compile the generated code. The default compiler uses `gcc` with a `-O2` option, which sets a moderate level of optimization.
+* ```fast [true|false]```: Whether to execute as fast as possible ignoring real time. This defaults to false.
+* ```keepalive [true|false]```: Whether to continue executing even when there are no events on the event queue. The default is false. Usually, you will want to set this to true when you have **physical action**s.
+* ```threads <n>```: The number of threads *n* to create to run reactions. This is required to be a positive integer. If this is not specified (the default), then a single thread is used, no thread library is included, and the `schedule()` function is not thread safe. Hence, unless you specify this, you cannot asynchronously schedule any actions.
+* ```timeout <n> <units>```: The amount of logical time to run before exiting. By default, the program will run forever or until forcibly stopped, with control-C, for example.
 
 For example, for the C target, in a source file named Foo.lf, you might specify:
 
-    target C (
-        threads = 4,
-        compile = "gcc -O2 Foo.c -o Foo",
-        run = "bin/Foo -fast -timeout 10 secs"
-    );
+    target C {
+        threads: 4,
+        compile: "gcc -O2 src-gen/Foo.c -o bin/Foo",
+        fast: true,
+        timeout: 10 secs
+    };
 
 The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine because, modulo dependencies, reactions may be able to execute in parallel.
 
@@ -58,20 +61,22 @@ The ```compile``` command given above is actually the default command, so it nee
 
 If the `threads` option is not given, then the generated C code makes no use of a thread library. In that case, everything runs in a single thread, and asynchronous calls to `schedule()` are not supported (the `schedule()` function will not be thread safe).  If the `threads` option is given, even if you request only one thread, then thread-safe code is generated and `schedule()` may be called from any thread or even from an interrupt service routine.
 
-The `run` command given above specifies to execute the file as fast as possible, ignoring timing delays, and to stop after 10 seconds of logical time have elapsed. This specifies the *default* behavior of the generated code, the behavior it will exhibit if you give no command-line options. The `timeout` option can be overridden by simply giving a different timeout value on the command line when invoking the program. The `-fast` option, however, cannot be overridden on the command line. If `-fast` is given in the `run` option of the target directive, all executions of the program will run as fast as possible.
+The `fast` option given above specifies to execute the file as fast as possible, ignoring timing delays.
+
+The `timeout` option specifies to stop after 10 seconds of logical time have elapsed.
+
+These specify the *default* behavior of the generated code, the behavior it will exhibit if you give no command-line options. The `timeout`, `fast`, and `threads` options can be overridden on the command line when invoking the program as explained next.
 
 ## Command-Line Arguments
 
-The generated C program understands the following command-line arguments: 
+The generated C program understands the following command-line arguments, each of which has a short form (one character) and a long form:
 
-* `-fast`:  Do not wait for physical time to match logical time. Instead, execute as fast as possible, letting logical time faster than physical time.
-* `-timeout <duration> <units>`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
-* `-keepalive`: Do not stop execution even if there are no events to process. Just wait.
-* `-threads <n>`: Executed in <n> threads if possible. This option is ignored in the single-threaded version.
+* `-f, --fast [true | false]`:  Specifies whether to wait for physical time to match logical time. The default is `false`. If this is `true`, then the program will execute as fast as possible, letting logical time advance faster than physical time.
+* `-o, --timeout <duration> <units>`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
+* `-k, --keepalive [true | false]`: Specifies whether to stop execution if there are no events to process. This defaults to `false`, meaning that the program will stop executing when there are no more events on the event queue. If you set this to `true`, then the program will keep executing until either the `timeout` logical time is reached or the program is externally killed. If you have `physical action`s, it usually makes sense to set this to `true`.
+* `-t, --threads <n>`: Executed in <n> threads if possible. This option is ignored in the single-threaded version.
 
 Any other command-line arguments result in printing the above information.
-
-If a `run` option is given in the target directive, then it specifies default values for the `-timeout` and `-threads` options. If the `run` option specifies `-fast` or `-keepalive`, then these options need not be specified when invoking the generated program.
 
 ## Imports
 
@@ -103,7 +108,7 @@ This will create two instances of the HelloWorld reactor, and when executed, wil
 Note that in the above example, the order in which the two reactions are invoked is undefined
 because there is no causal relationship between them. In fact, if you modify the target specification to say:
 
-    target C(threads = 2);
+    target C {threads: 2};
 
 then you might see garbled output if the implementation of `printf` on your machine is not thread safe (most modern implementations *are* thread safe, so you are not likely to see this behavior).
 
@@ -814,9 +819,9 @@ The strategy is to have two queues of pending accessor invocations, one that is 
 
 1. At initialization, an event for each timer is put on the event queue and logical time is initialized to the current time, represented as the number of nanoseconds elapsed since January 1, 1970.
 
-2. At each logical time, pull all events from event queue that have the same earliest time stamp, find the reactions that these events trigger, and put them on the reaction queue. If there are no events on the event queue, then exit the program (unless the `-keepalive` command-line argument is given).
+2. At each logical time, pull all events from event queue that have the same earliest time stamp, find the reactions that these events trigger, and put them on the reaction queue. If there are no events on the event queue, then exit the program (unless the `--keepalive true` command-line argument is given).
 
-3. Wait until physical time matches or exceeds that earliest timestamp (unless the `-fast` command-line argument is given). Then advance logical time to match that earliest timestamp.
+3. Wait until physical time matches or exceeds that earliest timestamp (unless the `--fast true` command-line argument is given). Then advance logical time to match that earliest timestamp.
 
 4.  Execute reactions in order of priority from the reaction queue.  These reactions may produce outputs, which results in more events getting put on the reaction queue.  Those reactions are assured of having lower priority than the reaction that is executing. If a reaction calls `schedule()`, an event will be put on the event queue, not the reaction queue.
 
@@ -836,7 +841,7 @@ The same two header files provide the interfaces:
 * pqueue.h
 
 The default number of worker threads is given by the `threads` argument in the [target](#The-C-Target) statement.
-This can be overridden with the `-threads` [command-line argument](#command-line-arguments).
+This can be overridden with the `--threads` [command-line argument](#command-line-arguments).
 
 Upon initialization, the main thread will create the specified number of worker threads.
 A good choice is for this number to match the number of available cores.
