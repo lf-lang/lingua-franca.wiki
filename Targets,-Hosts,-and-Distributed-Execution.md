@@ -4,45 +4,47 @@ An example target specification looks like this:
 
 ```
 target C {
-	compile: "-O2",
+	compile: "gcc -O2",
 	fast: true,
-	hosts: [
-		{name: X, address: localhost, ports: 15050, reactors: [a, b], timeout: 10 secs},
-		{name: Y, address: localhost, ports: 15050, reactors: [c], threads: 1}
+	federates: [
+	  {name: RTI, host: localhost, port: 15045},
+		{name: X, reactors: [a, b], host: localhost, port: 15050, timeout: 10 secs},
+		{name: Y, reactors: [c], host: localhost, port: 15055, threads: 1}
 	],
+	import: file.yml,
 	keepalive: true,
 	threads: 4,
 	timeout: 10 secs
 }
 ```
 
-The syntax here is essentially JSON, but without JSON's obsessive use of quotation marks. That is, `{ ... }` denotes a **map**, comma-separated key-value pairs, where the key is an identifier, and the **value** is either an **identifier**, a **string** (surrounded by quotation marks), a **number**, a **time**, a **map**, or an **array**. An array is delimited with square brackets `[ ... ]` and is a comma-separated list of values.
+The syntax here is a subset of (YAML)[https://en.wikipedia.org/wiki/YAML] (Yet Another Markup Language). Braces `{ ... }` denote a **map**, comma-separated key-value pairs, where the key is an identifier, and the **value** is either an **identifier**, a **string** (surrounded by quotation marks), a **number**, a **time**, a **map**, or an **array**. An array is delimited with square brackets `[ ... ]` and is a comma-separated list of values. Using the `import` directive, the fields can be specified in an external file. 
 
 The meaning of each of these options is given below.
 
 ### compile
 
-This option specifies options that should be used when compiling the generated program using the target language compiler. In the above example, `-O2` specifies to the compiler to use a moderate level of optimization.  The default compile option is to specify no options.
+This option specifies the command that should be used when compiling the generated program using the target language compiler. The name of the generated program will be appended to the end of the command. The above example gives the default compile command for the C target, `gcc -O2`, which specifies to use the compiler `gcc` with a moderate level of optimization.
 
 ### fast
 
 By default, a Lingua Franca program will not advance to the next logical time until physical time elapses to match or exceed that logical time. To prevent this slowing of execution, specify a **fast** value of true. Note that this option will likely become obsolete as Lingua Franca acquires the notion of **realtime** reactions.
 
-### hosts
+### federates
 
-This option gives an array of hosts on which to execute the program. If there are *n* hosts, then the code generator will generate *n*+1 programs with names of the form *Name_Host*, where *Name* is the name of the **main reactor** in the file and *Host* is the name of the host given in the hosts option. The *n*+1 programs must be started on each of the hosts, and no host will begin executing until all hosts with which it communciates have started their corresponding program. That is, there is a synchronization at the start of execution that ensures that a host does not start executing until all the hosts it communicates with have also started. The +1 program is **auth**, an authentication and authorization server that ensures that only the generated programs can establish connections with each other and that their communciation is encrypted, as explained in the [Security](#Security) section below.
+A Lingua Franca program can be separated into separate programs called **federates** that communicate with one another.  This option names the federates and specifies which reactors should be mapped to which federates. There is always one federate named **RTI**, for **runtime infrastructure**, that has no reactors mapped to it. This federate coordinates startup and shutdown and may, if the implementation is centralized, mediate communication. If there are *n* federates, then the code generator will generate *n* separate programs with names of the form *Name_Federate*, where *Name* is the name of the **main reactor** (the top level reactor) and *Federate* is the name of the federate or the RTI.  The *n* programs must be started on each of the hosts. The RTI will specify the starting logical time for each of the federates and will delay the start of execution of all federates until all federates are ready to start. The RTI can also play the role of **auth**, an authentication and authorization server that ensures that only the generated programs can establish connections with each other and that their communciation is encrypted, as explained in the [Security](#Security) section below.
 
-The code generator will produce code that makes no more than 2*n*<sup>2</sup> socket connections between hosts. A socket connection between hosts *X* and *Y* is made only if there is a reactor mapped to *X* sends messages to a reactor mapped to *Y*. The sending side is the **server** and the receiving side is the **client**. If there are messages flowing in both directions between two hosts, then two socket connections will be established, one for each direction of message flow.
+The code generator will produce code that makes no more than 2*n*<sup>2</sup> socket connections between hosts. In a centralized implementation, all communication is mediated by the RTI. In a decentralized implementation, the federates communicate with one another directly. In the latter case, a socket connection between hosts *X* and *Y* is made only if there is a reactor mapped to *X* sends messages to a reactor mapped to *Y*. The sending side is the **server** and the receiving side is the **client**. If there are messages flowing in both directions between two hosts, then two socket connections will be established, one for each direction of message flow.
 
 In the above example, two hosts are specified with names X and Y. The host options are as follows:
 
-* **address**: The network address of the host. This should be an IPv4 address (e.g. `93.184.216.34`), IPv6 address (e.g. `2606:2800:220:1:248:1893:25c8:1946`), or a domain name (e.g. ` www.example.com`). It can also be `localhost` or `0.0.0.0`.  These addresses are used in the generated code to establish socket connections between hosts for messages to traverse. The addresses can be overridden on the command line when invoking each of the generated programs. Addresses may be reused for different host names, in which case the (logical) hosts will be mapped to the same physical host.
+* **host**: The network address of the host. This should be an IPv4 address (e.g. `93.184.216.34`), IPv6 address (e.g. `2606:2800:220:1:248:1893:25c8:1946`), or a domain name (e.g. `www.example.com`). It can also be `localhost` or `0.0.0.0`.  These addresses are used in the generated code to establish socket connections between hosts for messages to traverse. The addresses can be overridden on the command line when invoking each of the generated programs. Addresses may be reused for different host names, in which case the (logical) hosts will be mapped to the same physical host.
 
   In the above example, `localhost` is used. This is the default if no address is specified. Using `localhost` specifies that the generated programs should establish connections only with processes running on the local machine. This is ideal for testing. If you use `0.0.0.0`, then you are also specifying that the local machine (the one performing the code generation) will be the host, but now the process(es) running on this local machine can establish connections with processes on remote machines. The code generator will determine the IP address of the local machine, and any other hosts that need to communicate with reactors on the local host will use the current IP address of that local host at the time of code generation. Note that if the machine uses DHCP to obtain its address, then the generated code may not work in the future since the address of the machine may change in the future.
 
-* **name**: A name to assign to the host. This must be an identifier with no spaces.
+* **name**: A name to assign to the federate. This must be an identifier with no spaces.
 
-* **ports**: This option specifies the *starting* port number for sockets established on this host. If there are *n* hosts, then the generated program for each host will need no more than 2*n* ports. These will be numbered sequentially starting at the specified port number. If when the generated programs begin to run a required port is not available, then the program will fail and any programs with which it communciates will time out. The port numbers cannot be dynamically reassigned because the remote programs need to know what port is being used.
+* **port**: This option specifies the *starting* port number for sockets established on this host. If there are *n* hosts, then the generated program for each host will need no more than 2*n* ports. These will be numbered sequentially starting at the specified port number. If when the generated programs begin to run a required port is not available, then the program will fail and any programs with which it communciates will time out. The port numbers cannot be dynamically reassigned because the remote programs need to know what port is being used.
 
 * **reactors**: This option is an array of instance names for reactors in the **main reactor**. Any reactors that are not mentioned in any such array will be mapped to the first host. Hence, the default is that all reactors get mapped to the first host. When a reactor's output is connected to an input of a reactor on a different host, the generated code for each of the two hosts will include a **proxy** reactor that manages the communication. Each generated program, therefore, has a reactor for each reactor in the original source, but some of those reactors are proxies. If a host does not directly communicate with a particular proxy reactor, then the proxy will be empty and will never execute on that host. 
 
@@ -94,13 +96,13 @@ For a deterministic communication channel,
 
 ## Command Line
 
-Normally, any target can be overridden on the command line when invoking a program. For example, suppose you have a Lingua Franca program `Foo.lf` with the above target specification and a `main reactor Foo`. Then you can override the above default `fast` as follows
+Many target parameters can be overridden on the command line when invoking a program. For example, suppose you have a Lingua Franca program `Foo.lf` with the above target specification and a `main reactor Foo`. Then you can override the above default `fast` as follows
 
 ```
 bin/Foo --fast false
 ```
 
-The convention is that each command-line option takes one argument, which appears next on the command line. The target options all begin with a different letter, so the command line can be abreviated using only the first letter as follows:
+The convention is that each command-line option takes one argument, which appears next on the command line. Each command-line argument has a one-letter abbreviation:
 
 ```
 bin/Foo -f false
@@ -109,10 +111,6 @@ bin/Foo -f false
 If the argument includes spaces or commas, then it must be surrounded by quotation marks on the command line, as follows:
 ```
 bin/Foo --timeout "1 sec"
+bin/Foo -o "1 sec"
 ```
-The convention is that each command-line option overrides defaults specified in the target specification. So for the above example, to put host `Y` on a different address without changing anything else from the default, you could do this:
-
-```
-bin/Foo --hosts "{{name: Y, address: 128.32.64.101}}"
-```
-
+The convention is that each command-line option overrides defaults specified in the target specification.
