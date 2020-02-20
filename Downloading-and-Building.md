@@ -77,20 +77,38 @@ which returns
 ## Command-Line Tools
 
 The repository you have cloned has a bin directory $LF/bin. This contains the following files:
+* `build-lfc`: Script to build the compiler.
 * `lfc`: A command-line compiler.
 * `run-lf-tests`: A command to run all the Lingua Franca tests.
 
-Running either of these will build the Lingua Franca compiler using maven. To run the regression tests for the C target, do this:
+Running `$LF/bin/build-lfc` will build the Lingua Franca compiler using maven. The command-line options are:
+
+    -c | --clean:          Build entirely from scratch.
+    -h | --help:           Display this information.
+    -o | --offline:        Use cached libraries.
+    -s | --stacktrace:     Provide stacktrace of build errors.
+
+The first time you run this, you will need a network connection because a certain amount of infrastructure gets downloaded. After that, you can specify the `--offline` option to build using local files only.
+
+You can then invoke the compiler on a Lingua Franca file as follows:
+```
+    $LF/bin/lfc filename.lf
+```
+This will generate subdirectories `src-gen` and `bin` containing the generated and compiled code, respectively.  You can give a `-r` or `--rebuild` option to `lfc`, in which case it will rebuild the compiler (using the offline mode) before invoking it.
+
+To run the regression tests for the C target, do this:
 ```
     cd $LF
     bin/run-lf-tests C
 ```
-This will build the compiler and run the tests. The final line should look something like this:
+This will build the compiler and run the C target tests.
+The argument `C` specifies to run all the tests for the C target. You can alternatively specify `Cpp` to run the C++ tests or `TS` to run the TypeScript tests.
+The final line should look something like this:
 ```
-    Number of tests passed: (34/34)
+    Number of tests passed: (66/66)
 ```
 
-If you are using a version of Java more recent than version 8, you will likely get warnings like this:
+When building, you will likely get warnings like this:
 ```
     WARNING: An illegal reflective access operation has occurred
 ```
