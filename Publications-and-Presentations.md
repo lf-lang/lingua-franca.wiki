@@ -1,6 +1,8 @@
 ## Published Papers
 
-(In reverse chronological order)
+**NOTE:** Lingua Franca is an evolving language, and the older papers below use a syntax that does not match the final syntax. Nevertheless, these papers are useful for understanding the principles. The definitive language reference is [on the wiki](https://github.com/icyphy/lingua-franca/wiki).
+
+In reverse chronological order:
 
 * **CyPhy'9:** Marten Lohstroh, I&ntilde;igo Incer Romeo, Andr&eacute;s Goens, Patricia Derler, Jeronimo Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli, [Reactors: A Deterministic Model for Composable Reactive Systems](https://people.eecs.berkeley.edu/~marten/pdf/Lohstroh_etAl_CyPhy19.pdf), Model-Based Design of Cyber Physical Systems (CyPhy'19), Held in conjunction with ESWEEK 2019, New York, NY, Oct. 17-18. 
 
