@@ -8,6 +8,12 @@ The Lingua Franca compiler will be made available in the following forms:
 
 Only the third of these is mature at this time. A preliminary [[Diagrams]] capability provides graphical visualizations of Lingua Franca programs.
 
+## Prerequisites
+
+- Java, at least version 1.9.
+
+We have tested the installation on some versions of Linux, Mac, and Windows. Please let us know if you encounter problems so that we can update this document.
+
 ## Download the Integrated Development Environment
 
 FIXME: Watch this space for instructions on downloading and running the IDE. For now, you must [clone the repository](#Clone-the-Repository) and [build the IDE from source code](#building-the-ide).
