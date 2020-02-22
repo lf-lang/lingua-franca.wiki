@@ -8,8 +8,8 @@ target C {
 	fast: true,
 	federates: [
 	  {name: RTI, host: localhost, port: 15045},
-		{name: X, reactors: [a, b], host: localhost, port: 15050, timeout: 10 secs},
-		{name: Y, reactors: [c], host: localhost, port: 15055, threads: 1}
+	  {name: X, reactors: [a, b], host: localhost, port: 15050, timeout: 10 secs},
+	  {name: Y, reactors: [c], host: localhost, port: 15055, threads: 1}
 	],
 	import: file.yml,
 	keepalive: true,
