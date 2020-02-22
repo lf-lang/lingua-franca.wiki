@@ -13,6 +13,7 @@ target C {
 	],
 	import: file.yml,
 	keepalive: true,
+        logging: DEBUG,
 	threads: 4,
 	timeout: 10 secs
 }
@@ -57,6 +58,10 @@ In the above example, two hosts are specified with names X and Y. The host optio
 By default, a Lingua Franca program will terminate when there are no more events to process anywhere in the program. To prevent this, specify *true* for the value of keepalive.
 
 **NOTE**: For a distributed program, this requires a distributed consensus to halt all programs due to lack of events.
+
+### logging
+
+The logging level. This regulates how verbose output to the logs is. The valid values are ERROR, WARN, INFO, LOG, and DEBUG, with ERROR being the default (least verbose).
 
 ### threads
 
