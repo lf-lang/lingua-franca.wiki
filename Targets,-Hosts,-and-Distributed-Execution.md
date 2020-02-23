@@ -6,11 +6,11 @@ An example target specification looks like this:
 target C {
 	compile: "gcc -O2",
 	fast: true,
-	federates: [
-	  {name: RTI, host: localhost, port: 15045},
-	  {name: X, reactors: [a, b], host: localhost, port: 15050, timeout: 10 secs},
-	  {name: Y, reactors: [c], host: localhost, port: 15055, threads: 1}
-	],
+	federates: {
+	  RTI: {host: localhost, port: 15045},
+	  X: {reactors: [a, b], host: localhost, port: 15050, timeout: 10 secs},
+	  Y: {reactors: [c], host: localhost, port: 15055, threads: 1}
+	},
 	import: file.yml,
 	keepalive: true,
         logging: DEBUG,
