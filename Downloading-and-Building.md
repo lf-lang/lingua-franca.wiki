@@ -81,7 +81,10 @@ The repository you have cloned has a bin directory $LF/bin. This contains the fo
 * `lfc`: A command-line compiler.
 * `run-lf-tests`: A command to run all the Lingua Franca tests.
 
-Running `$LF/bin/build-lfc` will build the Lingua Franca compiler using maven. The command-line options are:
+**It is recommended to add `$LF/bin` to the `PATH` environment variable.**
+On the rest of this page, we assume that `$LF/bin` is on the `PATH`.
+
+Running `build-lfc` will build the Lingua Franca compiler using Gradle. The command-line options are:
 
     -c | --clean:          Build entirely from scratch.
     -h | --help:           Display this information.
@@ -92,14 +95,13 @@ The first time you run this, you will need a network connection because a certai
 
 You can then invoke the compiler on a Lingua Franca file as follows:
 ```
-    $LF/bin/lfc filename.lf
+    lfc filename.lf
 ```
 This will generate subdirectories `src-gen` and `bin` containing the generated and compiled code, respectively.  You can give a `-r` or `--rebuild` option to `lfc`, in which case it will rebuild the compiler (using the offline mode) before invoking it.
 
 To run the regression tests for the C target, do this:
 ```
-    cd $LF
-    bin/run-lf-tests C
+    run-lf-tests C
 ```
 This will build the compiler and run the C target tests.
 The argument `C` specifies to run all the tests for the C target. You can alternatively specify `Cpp` to run the C++ tests or `TS` to run the TypeScript tests.
@@ -107,12 +109,6 @@ The final line should look something like this:
 ```
     Number of tests passed: (66/66)
 ```
-
-When building, you will likely get warnings like this:
-```
-    WARNING: An illegal reflective access operation has occurred
-```
-These are harmless (for now). XText, on which the compiler is built, extensively uses Java reflection features that have since been deprecated.
 
 To use the compiler, first create a directory in which you would like to work and create a file in that directory called `HelloWorld.lf` containing the following:
 ```
@@ -126,7 +122,7 @@ To use the compiler, first create a directory in which you would like to work an
 ```
 Then, in that directory, invoke the compiler:
 ```
-    $LF/bin/lfc HelloWorld.lf
+    $lfc HelloWorld.lf
 ```
 This will create two directories inside your working directory, `src-gen` and `bin`. The first contains the generated C code and the second contains the resulting executable program. Run the program:
 ```
