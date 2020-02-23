@@ -10,7 +10,7 @@ Only the third of these is mature at this time. A preliminary [[Diagrams]] capab
 
 ## Prerequisites
 
-- Java, at least version 1.9.
+- Java, at least version 1.8.
 
 We have tested the installation on some versions of Linux, Mac, and Windows. Please let us know if you encounter problems so that we can update this document.
 
