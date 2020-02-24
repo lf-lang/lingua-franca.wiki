@@ -103,7 +103,7 @@ To run the regression tests for the C target, do this:
 ```
     run-lf-tests C
 ```
-This will build the compiler and run the C target tests.
+This will (re)build the compiler (with the --offline flag enabled) and run the C target tests.
 The argument `C` specifies to run all the tests for the C target. You can alternatively specify `Cpp` to run the C++ tests or `TS` to run the TypeScript tests.
 The final line should look something like this:
 ```
