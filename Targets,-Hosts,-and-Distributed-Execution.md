@@ -7,7 +7,7 @@ target C {
 	compile: "gcc -O2",
 	fast: true,
 	federates: {
-	  RTI: {host: localhost, port: 15045},
+	  RTI: {host: "localhost", port: 15045},
 	  X: {reactors: [a, b], host: localhost, port: 15050, timeout: 10 secs},
 	  Y: {reactors: [c], host: localhost, port: 15055, threads: 1}
 	},
@@ -39,7 +39,7 @@ The code generator will produce code that makes no more than 2*n*<sup>2</sup> so
 
 In the above example, two hosts are specified with names X and Y. The host options are as follows:
 
-* **host**: The network address of the host. This should be an IPv4 address (e.g. `93.184.216.34`), IPv6 address (e.g. `2606:2800:220:1:248:1893:25c8:1946`), or a domain name (e.g. `www.example.com`). It can also be `localhost` or `0.0.0.0`.  These addresses are used in the generated code to establish socket connections between hosts for messages to traverse. The addresses can be overridden on the command line when invoking each of the generated programs. Addresses may be reused for different host names, in which case the (logical) hosts will be mapped to the same physical host.
+* **host**: The network address of the host. This should be an IPv4 address (e.g. `"93.184.216.34"`), IPv6 address (e.g. `"2606:2800:220:1:248:1893:25c8:1946"`), or a domain name (e.g. `"www.example.com"`). It can also be `"localhost"` (the default if it is not given) or `"0.0.0.0"`.  These addresses are used in the generated code to establish socket connections between hosts for messages to traverse. The addresses can be overridden on the command line when invoking each of the generated programs. Addresses may be reused for different host names, in which case the (logical) hosts will be mapped to the same physical host.
 
   In the above example, `localhost` is used. This is the default if no address is specified. Using `localhost` specifies that the generated programs should establish connections only with processes running on the local machine. This is ideal for testing. If you use `0.0.0.0`, then you are also specifying that the local machine (the one performing the code generation) will be the host, but now the process(es) running on this local machine can establish connections with processes on remote machines. The code generator will determine the IP address of the local machine, and any other hosts that need to communicate with reactors on the local host will use the current IP address of that local host at the time of code generation. Note that if the machine uses DHCP to obtain its address, then the generated code may not work in the future since the address of the machine may change in the future.
 
