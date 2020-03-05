@@ -555,3 +555,17 @@ main reactor DeadlineHandledAbove {
     =}
 }
 ```
+
+## Comments
+
+Lingua Franca files can have C/C++/Java-style comments and/or Python-style comments. All of the following are valid comments:
+```
+    // Single-line C-style comment.
+    /*
+       Multi-line C-style comment.
+     */
+    # Single-line Python-style comment.
+    '''
+       Multi-line Python-style comment.
+    '''
+```
