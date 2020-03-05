@@ -24,6 +24,7 @@
   * [Startup and Shutdown Reactions](Language-Specification#Startup-and-Shutdown-Reactions)
 * [Contained Reactors](Language-Specification#Contained-Reactors)
 * [Deadlines](Language-Specification#Deadlines)
+* [Comments](Language-Specification#Comments)
 
 ### [[Writing Reactors in C]]
 * [A Minimal Example](Writing-Reactors-in-C#a-minimal-example)
