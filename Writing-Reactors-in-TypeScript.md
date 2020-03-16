@@ -79,8 +79,8 @@ But now, this can be imported into another reactor definition as follows:
 target TypeScript;
 import HelloWorld.lf;
 main reactor TwoHelloWorlds {
-    a = new HelloWorld();
-    b = new HelloWorld();
+    a = new HelloWorldInside();
+    b = new HelloWorldInside();
 }
 ```
 
