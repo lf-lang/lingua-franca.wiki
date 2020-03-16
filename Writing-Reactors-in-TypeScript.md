@@ -57,7 +57,36 @@ FIXME
 
 ## Imports
 
-FIXME
+The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called HelloWorld.lf:
+
+```
+target TypeScript;
+reactor HelloWorldInside {
+    timer t;
+    reaction(t) {=
+        console.log("Hello World.");
+    =}
+}
+main reactor HelloWorld {
+    a = new HelloWorldInside();
+}
+```
+
+This can be compiled and run, and its behavior will be identical to the version above.
+But now, this can be imported into another reactor definition as follows:
+
+```
+target TypeScript;
+import HelloWorld.lf;
+main reactor TwoHelloWorlds {
+    a = new HelloWorld();
+    b = new HelloWorld();
+}
+```
+
+This will create two instances of the HelloWorld reactor, and when executed, will print "Hello World" twice.
+
+A more interesting illustration of imports can be found in the Import.lf test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS).
 
 ## Preamble
 
