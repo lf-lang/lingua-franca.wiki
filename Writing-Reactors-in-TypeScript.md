@@ -4,7 +4,17 @@ FIXME
 
 ## A Minimal Example
 
-FIXME
+A "hello world" reactor for the TypeScript target looks like this:
+
+```
+target TypeScript;
+main reactor Minimal {
+    timer t;
+    reaction(t) {=
+        console.log("Hello World.");
+    =}
+}
+```
 
 ## The TypeScript Target Specification
 
