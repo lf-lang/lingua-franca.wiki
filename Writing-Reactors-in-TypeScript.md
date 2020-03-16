@@ -16,7 +16,38 @@ main reactor Minimal {
 }
 ```
 
+FIXME
+
 ## The TypeScript Target Specification
+
+
+To have Lingua Franca generate TypeScript code, start your `.lf` file with the following target specification:
+
+    target TypeScript;
+
+A TypeScript target specification may optionally include the following parameters:
+
+* ```fast [true|false]```: Whether to execute as fast as possible ignoring real time. This defaults to false.
+* ```keepalive [true|false]```: Whether to continue executing even when there are no events on the event queue. The default is false. Usually, you will want to set this to true when you have **physical action**s.
+* ```logging [ERROR|WARN|INFO|LOG|DEBUG]```: The level of diagnostic messages about execution to print to the console. A message will print if this parameter is greater than or equal to the level of the message (`ERROR` < `WARN` < `INFO` < `LOG` < `DEBUG`). Internally this is handled by the [ulog module](https://www.npmjs.com/package/ulog). 
+* ```timeout <n> <units>```: The amount of logical time to run before exiting. By default, the program will run forever or until forcibly stopped, with control-C, for example.
+
+For example, for the TypeScript target, in a source file named Foo.lf, you might specify:
+
+    target TypeScript {
+        fast: true,
+        timeout: 10 secs,
+        logging: INFO,
+
+    };
+
+The `fast` option given above specifies to execute the file as fast as possible, ignoring timing delays.
+
+The `logging` option indicates diagnostic messages tagged as `ERROR`, `WARN`, and `INFO` should print to the console. Messages tagged `LOG` or `DEBUG` will not print.
+
+The `timeout` option specifies to stop after 10 seconds of logical time have elapsed.
+
+FIXME: let these options be overriden by command-line options.
 
 FIXME
 
