@@ -143,11 +143,101 @@ Converted string 42 to number 42
 
 ## Reactions
 
-FIXME
+
+Recall that a reaction is defined within a reactor using the following syntax:
+
+> **reaction**(*triggers*) *uses* -> *effects* {=<br/>
+> &nbsp;&nbsp; ... target language code ... <br/>
+> =}
+
+In this section, we explain how **triggers**, **uses**, and **effects** variables work in the TypeScript target.
+
+### Types
+
+`undefined` is not a valid type for an input, output, or action.
+
+FIXME 
 
 ### Inputs and Outputs
 
-FIXME
+In the body of a reaction in the TypeScript target, inputs are simply referred to by name. An input of type `t` will be available within the body of a reaction as a local variable of type `t | undefined`. To determine whether an input is present, test the value of the input against `undefined`. An `undefined` input is not present. **WARNING** Be sure to use the `===` or `!==` operator and not `==` or `!=` to test against `undefined`. In JavaScript (so also in TypeScript) the comparison `undefined == null` yields the value `true`. It may also be tempting to rely upon the falsy evaluation of `undefined` within an `if` statement, for example `if (x) {}` to test for the presence of input `x`, but beware the falsy evaluation of other potentially present values such as `0`, `false`, or `""` on an input. **END WARNING**  For example, the `Determinism.lf` test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS) includes the following reactor:
+
+```
+reactor Destination {
+    input x:number;
+    input y:number;
+    reaction(x, y) {=
+        let sum = 0;
+        if (x !== undefined) {
+            sum += x;
+        }
+        if (y !== undefined) {
+            sum += y;
+        }
+        console.log("Received " + sum);
+        if (sum != 2) {
+            console.log("FAILURE: Expected 2.");
+            util.failure();
+        }
+    =}
+}
+```
+
+
+The reaction refers to the inputs `x` and `y` by name and tests for their presence by testing `x` and `y` against `undefined`.  If a reaction is triggered by just one input, then normally it is not necessary to test for its presence. It will always be present. However TypeScript's type system is not smart enough to know such an input will never have type `undefined` if there's no test for it within the reaction, so an explicit type annotation (for example `x = x as t;` where `t` is the type of the input) may be necessary to avoid type errors. In the above example, there are two triggers, so the reaction has no assurance that both will be present.
+
+Inputs declared in the **uses** part of the reaction do not trigger the reaction. Consider this modification of the above reaction:
+
+```
+reaction(x) y {=
+    let sum = x as number;
+    if (y !== undefined) {
+        sum += y;
+    }
+    console.log("Received " + sum + ".");
+=}
+```
+
+It is no longer necessary to test for the presence of `x` because that is the only trigger. The input `y`, however, may or may not be present at the logical time that this reaction is triggered. Hence, the code must test for its presence.
+
+The **effects** portion of the reaction specification can include outputs and actions. Actions will be described below. Like inputs, an output of type `t` is available within the body of a reaction as a local variable of type `t | undefined`. The local variable for each output is initialized to the output's current value. Outputs are set by assigning a (non-`undefined`) value to its local variable. Whatever value an output's local variable has at the end of the reaction will be set to that output. If an output's local variable has the value `undefined` at the end of the reaction, that output will not be set and connected downstream inputs will be absent. For example, we can further modify the above example as follows:
+
+```
+output z:number;
+reaction(x) y -> z {=
+    let sum = x as number;
+    if (y !== undefined) {
+        sum += y;
+    }
+    x = sum;
+=}
+```
+
+
+If an output gets set more than once at any logical time, downstream reactors will see only the *final* value that is set. Since the order in which reactions of a reactor are invoked at a logical time is deterministic, and whether inputs are present depends only on their timestamps, the final value set for an output will also be deterministic.
+
+An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can do that using a `!== undefined` test for that output. For example, the following reactor will always produce the output 42:
+
+```
+reactor TestForPreviousOutput {
+    output out:number;
+    reaction(startup) -> out {=
+        if (Math.random() > 0.5) {
+            out = 21;
+        }
+    =}
+    reaction(startup) -> out {=
+        let previous_output = out;
+        if (previous_output) {
+            out = 2 * previous_output;
+        } else {
+            out = 42;
+        }
+    =}
+}
+```
+
+The first reaction may or may not set the output to 21. The second reaction doubles the output if it has been previously produced and otherwise produces 42. 
 
 ### Using State Variables
 
