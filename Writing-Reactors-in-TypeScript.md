@@ -1,5 +1,7 @@
 In the TypeScript reactor target for Lingua Franca, reactions are written in TypeScript and the code generator generates a standalone TypeScript program that can be compiled to JavaScript and run on Node.js.
 
+FIXME: Instructions on debugging type errors.
+
 FIXME
 
 ## A Minimal Example
