@@ -737,14 +737,14 @@ The metric time is visible to the C programmer and can be obtained in a reaction
 
 ## Actions With Values
 
-If an action is declared with data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action. The most common use of this is to implement a logical delay, where a value provided at an input is produced on an output with a larger logical timestamp. To accomplish that, it is much easier using the **after** keyword on a connection between reactors. Neverytheless, in this section, we explain how to directly use actions with value. In fact, the **after** keyword is implemented as described below.
+If an action is declared with data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action. The most common use of this is to implement a logical delay, where a value provided at an input is produced on an output with a larger logical timestamp. To accomplish that, it is much easier using the **after** keyword on a connection between reactors. Nevertheless, in this section, we explain how to directly use actions with value. In fact, the **after** keyword is implemented as described below.
 
 Actions with values are rather tricky to use because the value must usually be carried in dynamically allocated memory. It will not work for value to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Hence, to send a value on an action, the C programmer must copy the data to be sent into memory that is allocated using  `malloc()`. The following example implements a logical delay using an action with a value. 
 
     reactor DelayInt(delay:time(100 msec)) {
         input in:int;
         output out:int;
-        action d:int*;
+        logical action d:int*;
         reaction(in) -> d {=
             int* value = malloc(sizeof(int));
             *value = in;
