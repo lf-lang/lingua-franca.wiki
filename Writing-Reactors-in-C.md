@@ -737,25 +737,28 @@ The metric time is visible to the C programmer and can be obtained in a reaction
 
 ## Actions With Values
 
-If an action is declared with data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action. This is rather tricky to use, however, because the value must be carried in dynamically allocated memory. It will not work for value to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Hence, to send a value on an action, the C programmer must copy the data to be sent into memory that is allocated using  `malloc()`. The following example implements a logical delay using an action with a value:
+If an action is declared with data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action. The most common use of this is to implement a logical delay, where a value provided at an input is produced on an output with a larger logical timestamp. To accomplish that, it is much easier using the **after** keyword on a connection between reactors. Neverytheless, in this section, we explain how to directly use actions with value. In fact, the **after** keyword is implemented as described below.
+
+Actions with values are rather tricky to use because the value must usually be carried in dynamically allocated memory. It will not work for value to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Hence, to send a value on an action, the C programmer must copy the data to be sent into memory that is allocated using  `malloc()`. The following example implements a logical delay using an action with a value. 
 
     reactor DelayInt(delay:time(100 msec)) {
         input in:int;
         output out:int;
-        action d:int;
+        action d:int*;
         reaction(in) -> d {=
             int* value = malloc(sizeof(int));
             *value = in;
             schedule(d, self->delay, value);
         =}
         reaction(d) -> out {=
-            set(out, d_value);
+            set(out, *d_value);
+            free(d_value);
         =}
     }
 
-The action `d` is specified with a type `int`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. On the first line of the reaction, it uses `malloc` to allocate memory. On the second line, it copies the input `in` into the allocated memory. On the third line, it schedules the action, passing the pointer to the allocated memory.
+The action `d` is specified with a type `int*`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. On the first line of the reaction, it uses `malloc` to allocate memory. On the second line, it copies the input `in` into the allocated memory. On the third line, it schedules the action, passing the pointer to the allocated memory.
 
-The second reaction declares that it is triggered by `d` and has effect `out`. To read the value, it uses the `d_value` variable, which is provided by Lingua Franca. The malloc'd memory will be automatically freed at the conclusion of the logical time of the action `d`.
+The second reaction declares that it is triggered by `d` and has effect `out`. To read the value, it dereferences the `d_value` variable. The memory then needs to be freed.
 
 If you are not sure whether an action carries a value, you can test for it as follows:
 
@@ -772,15 +775,58 @@ The reader may wonder why, unlike inputs, the value of `d` has to be referred to
 ```
     reaction(d) -> out, d {=
         if (d_has_value) {
-            set(out, d_value);
+            set(out, *d_value);
             int* value = malloc(sizeof(int));
-            *value = d_value + 1;
+            *value = *d_value + 1;
             schedule(d, self->delay, value);
+            free(d_value);
         }
     =}
 ```
 
 Of course, to produce a counting sequence, however, it would be more efficient to use a state variable because the above strategy requires repeated malloc'ing and freeing of memory.
+
+Occassionally, an action payload may not be dynamically allocated nor freed. For example, it could be a pointer to a statically allocated string. If you know this to be the case, the following reactor will realize a logical time delay on such a string:
+
+```
+reactor Delay(delay:time(100 msec)) {
+    input in:string;
+    output out:string;
+    logical action a:string;
+    reaction(in) -> a {=
+        schedule(a, self->delay, in);
+    =}
+    reaction(a) -> out {=
+        set(out, a_value);
+    =}
+}
+```
+
+Suppose that the input to be delayed is a `struct` as described above in section [Dynamically Allocated Structs](#Dynamically-Allocated-Structs) above. The following reactor can be used to realize a logical time delay on any such struct:
+```
+reactor DelayPointer(delay:time(100 msec)) {
+    mutable input in:void*;
+    output out:void*;
+    logical action a:void*;
+    reaction(in) -> a {=
+        schedule(a, self->delay, in);
+    =}
+    reaction(a) -> out {=
+        if (a_has_value) {
+            set_token(out, a_value);
+        }
+    =}
+}
+```
+The input is declared **mutable** so that the reaction to the input gains ownership of the dynamically allocated memory for the struct. This prevents that memory from being freed prematurely. When the second reaction triggers, it uses `set_token()` to delegate responsibility to downstream reactors to free the allocated memory.  This strategy is used to realize the **after** keyword.
+
+Arrays are still trickier to use as payloads for actions, but it is still possible. You need to know the length of the array, however, because array lengths are not carried with the array in C.  A `DelayPointer` reactor just like the one above can be modified by, instead of calling `set_token()`, calling `set_array()` as follows:
+
+```
+            set_array(out, a_value, 3);
+```
+
+Unfortunately, you need to know the length of the array to do this.
 
 ## Stopping Execution
 
