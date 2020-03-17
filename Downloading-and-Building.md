@@ -150,13 +150,14 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 - [Install Eclipse](https://www.eclipse.org/downloads/)
 - Start Eclipse in a new workspace (a *new* workspace is safest because Eclipse is brittle).
 - Install Xtext in that workspace by following [these instructions](https://www.eclipse.org/Xtext/download.html).
+- Install Kieler, which is used to render diagrams of reactor programs.
 
 #### 2. Set up the Project
 
 - In Eclipse, select File->Import->Team->Team Project Set
 - Browse to `lingua-franca/xtext` (`$LF/xtext`) and select the file `LinguaFrancaProjectSetHTTPS.psf` (if you cloned using https) or `LinguaFrancaProjectSetSSH.psf` (if you cloned using ssh).
 - Close the Eclipse welcome page (which obscures the projects)
-- You should have five projects (and a lot of build errors). Open the `org.icyphy.linguafranca` project.
+- You should have six projects (and a lot of build errors). Open the `org.icyphy.linguafranca` project.
 
 #### 3. Build the Lingua Franca IDE
 
