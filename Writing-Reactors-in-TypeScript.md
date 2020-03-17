@@ -90,7 +90,56 @@ A more interesting illustration of imports can be found in the Import.lf test ca
 
 ## Preamble
 
-FIXME
+Reactions may contain arbitrary TypeScript code, but often it is convenient for that code to invoke node modules or to share function/type definitions.  For either purpose, a reactor may include a **preamble** section. For example, the following reactor uses Node's built in path module to extract the base name from a path:
+
+```
+target TypeScript;
+main reactor Preamble {
+    preamble {=
+        import * as path from 'path';
+    =}
+    reaction (startup) {=
+        var filename = path.basename('/Users/Refsnes/demo_path.js');
+        console.log(filename);
+    =}
+}
+```
+
+This will print:
+
+```
+demo_path.js
+```
+
+By putting the `import` in the **preamble**, the library becomes available in all reactions of this reactor. Oddly, it also becomes available in all subsequently defined reactors in the same file or in files that include this file.
+
+You can also use the preamble to define functions that are shared across reactions and reactors:
+
+```
+main reactor Preamble {
+    preamble {=
+        function add42( i:number) {
+            return i + 42;
+        }
+    =}
+    timer t;
+    reaction(t) {=
+        let s = "42";
+        let radix = 10;
+        let i = parseInt(s, radix);
+        console.log("Converted string " + s + " to number " + i);
+        console.log("42 plus 42 is " + add42(42));
+    =}
+}
+```
+
+Not surprisingly, this will print:
+
+```
+Converted string 42 to number 42
+42 plus 42 is 84
+```
+
 
 ## Reactions
 
