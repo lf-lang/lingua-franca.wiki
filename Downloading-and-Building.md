@@ -150,7 +150,7 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 - [Install Eclipse](https://www.eclipse.org/downloads/)
 - Start Eclipse in a new workspace (a *new* workspace is safest because Eclipse is brittle).
 - Install Xtext in that workspace by following [these instructions](https://www.eclipse.org/Xtext/download.html).
-- Install Kieler, which is used to render diagrams of reactor programs.
+- Install Kieler, which is used to render diagrams of reactor programs. Instructions are [here](https://github.com/icyphy/lingua-franca/wiki/diagrams#enabling-diagram-synthesis).
 
 #### 2. Set up the Project
 
