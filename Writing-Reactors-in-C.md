@@ -439,7 +439,7 @@ reactor ArrayAsType {
 ```
 Here, the output is declared to have type `int[3]`, an array of three integers. The startup reaction above writes to the array and then calls `set_present` to indicate an updated value. Again, the values in the array will persist across reactions.
 
-A reactor receiving this array is straightforward. It just references the array elements as usual in C, as illutrated by this example:
+A reactor receiving this array is straightforward. It just references the array elements as usual in C, as illustrated by this example:
 ```
 reactor Print() {
     input in:int[3];
