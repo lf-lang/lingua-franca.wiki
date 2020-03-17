@@ -162,7 +162,11 @@ FIXME
 
 ### Inputs and Outputs
 
-In the body of a reaction in the TypeScript target, inputs are simply referred to by name. An input of type `t` will be available within the body of a reaction as a local variable of type `t | undefined`. To determine whether an input is present, test the value of the input against `undefined`. An `undefined` input is not present. **WARNING** Be sure to use the `===` or `!==` operator and not `==` or `!=` to test against `undefined`. In JavaScript (so also in TypeScript) the comparison `undefined == null` yields the value `true`. It may also be tempting to rely upon the falsy evaluation of `undefined` within an `if` statement, for example `if (x) {}` to test for the presence of input `x`, but beware the falsy evaluation of other potentially present values such as `0`, `false`, or `""` on an input. **END WARNING**  For example, the `Determinism.lf` test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS) includes the following reactor:
+In the body of a reaction in the TypeScript target, inputs are simply referred to by name. An input of type `t` will be available within the body of a reaction as a local variable of type `t | undefined`. To determine whether an input is present, test the value of the input against `undefined`. An `undefined` input is not present. 
+
+**WARNING** Be sure to use the `===` or `!==` operator and not `==` or `!=` to test against `undefined`. In JavaScript/TypeScript the comparison `undefined == null` yields the value `true`. It may also be tempting to rely upon the falsy evaluation of `undefined` within an `if` statement, for example `if (x) {}` to test for the presence of input `x`, but beware the falsy evaluation of other potentially present values such as `0`, `false`, or `""` on an input.
+
+For example, the `Determinism.lf` test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS) includes the following reactor:
 
 ```
 reactor Destination {
@@ -186,7 +190,7 @@ reactor Destination {
 ```
 
 
-The reaction refers to the inputs `x` and `y` by name and tests for their presence by testing `x` and `y` against `undefined`.  If a reaction is triggered by just one input, then normally it is not necessary to test for its presence. It will always be present. However TypeScript's type system is not smart enough to know such an input will never have type `undefined` if there's no test for it within the reaction, so an explicit type annotation (for example `x = x as t;` where `t` is the type of the input) may be necessary to avoid type errors. In the above example, there are two triggers, so the reaction has no assurance that both will be present.
+The reaction refers to the inputs `x` and `y` by name and tests for their presence by testing `x` and `y` against `undefined`.  If a reaction is triggered by just one input, then normally it is not necessary to test for its presence. It will always be present. However TypeScript's type system is not smart enough to know such an input will never have type `undefined` if there's no test against `undefined` within the reaction. An explicit type annotation (for example `x = x as t;` where `t` is the type of the input) may be necessary to avoid type errors from the compiler. In the above example, there are two triggers, so the reaction has no assurance that both will be present.
 
 Inputs declared in the **uses** part of the reaction do not trigger the reaction. Consider this modification of the above reaction:
 
