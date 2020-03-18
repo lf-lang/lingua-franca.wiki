@@ -335,8 +335,9 @@ state myLiteral:{= {foo: number, bar: string} =}({= {foo: 42, bar: "baz"} =});
 
 or use `new`:
 
+```
 state mySet:{=Set<number>=}({= new Set<number>() =});
-
+```
 
 
 
