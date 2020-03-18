@@ -160,6 +160,14 @@ In this section, we explain how **triggers**, **uses**, and **effects** variable
 
 FIXME 
 
+### Time
+
+FIXME
+
+### Util
+
+FIXME
+
 ### Inputs and Outputs
 
 In the body of a reaction in the TypeScript target, inputs are simply referred to by name. An input of type `t` will be available within the body of a reaction as a local variable of type `t | undefined`. To determine whether an input is present, test the value of the input against `undefined`. An `undefined` input is not present. 
@@ -247,7 +255,90 @@ The first reaction may or may not set the output to 21. The second reaction doub
 
 ### Using State Variables
 
-FIXME
+A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor will produce the output sequence 0, 1, 2, 3, ... :
+
+```
+reactor Count {
+    state count:number(0);
+    output y:number;
+    timer t(0, 100 msec);
+    reaction(t) -> y {=
+        count++;
+        y = count;
+    =}
+}
+```
+
+The declaration on the second line gives the variable the name "count", declares its type to be `number`, and initializes its value to 0.  The type and initial value can be enclosed in the Typescript-code delimitters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
+
+In the body of the reaction, the reactor's state variable is referenced by way of a local variable of the same name. The local variable will contain the current value of the state at the beginning of the reaction. The final value of the local variable will be used to update the state at the end of the reaction.
+
+It may be tempting to declare state variables in the **preamble**, as follows:
+
+```
+reactor FlawedCount {
+    preamble {=
+        let count = 0;
+    =}
+    output y:number;
+    timer t(0, 100 msec);
+    reaction(t) -> y {=
+        count++;
+        y = count;
+    =}
+}
+```
+
+This will produce a sequence of integers, but if there is more than one instance of the reactor, those instances will share the same variable count. Hence, **don't do this**! Sharing variables across instances of reactors violates a basic principle, which is that reactors communicate only by sending messages to one another. Sharing variables will make your program nondeterministic. If you have multiple instances of the above FlawedCount reactor, the outputs produced by each instance will not be predictable, and in a multithreaded implementation, will also not be repeatable.
+
+A state variable may be a time value, declared as follows:
+
+```
+    state time_value:time(100 msec);
+```
+The `time_value` variable will be of type `TimeValue`, which is an object used to represent a time in the TypeScript Target. Refer to the section on [time](#time) for more information.
+
+A state variable can have an array or object value. For example, the following reactor computes the **moving average** of the last four inputs each time it receives an input:
+```
+reactor MovingAverage {
+    state delay_line:{=Array<number>=}({= [0.0, 0.0, 0.0] =});
+    state index:number(0);
+    input x:number;
+    output out:number;
+    reaction(x) -> out {=
+        x = x as number;
+        // Calculate the output.
+        let sum = x;
+        for (let i = 0; i < 3; i++) {
+            sum += delay_line[i];
+        }
+        out = sum/4.0;
+
+        // Insert the input in the delay line.
+        delay_line[index] = x;
+
+        // Update the index for the next input.
+        index++;
+        if (index >= 3) {
+            index = 0;
+        }
+    =}
+}
+```
+The second line declares that the type of the state variable is an array of `number`s with the initial value of the array being a three-element array filled with zeros.
+
+States whose type are objects can similarly be initialized. Declarations can take an object literal as the initial value:
+
+```
+state myLiteral:{= {foo: number, bar: string} =}({= {foo: 42, bar: "baz"} =});
+```
+
+or use `new`:
+
+state mySet:{=Set<number>=}({= new Set<number>() =});
+
+
+
 
 ### Using Parameters
 
