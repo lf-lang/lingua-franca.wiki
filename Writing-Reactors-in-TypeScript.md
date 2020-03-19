@@ -343,7 +343,90 @@ state mySet:{=Set<number>=}({= new Set<number>() =});
 
 ### Using Parameters
 
-FIXME
+Reactor parameters are also referenced in the TypeScript code as local variables. The example below modifies the above `Count` reactor so that its stride is a parameter:
+
+```
+target TypeScript;
+reactor Count(stride:number(1)) {
+    state count:number(0);
+    output y:number;
+    timer t(0, 100 msec);
+    reaction(t) -> y {=
+        y = count;
+        count += stride;
+    =}
+}
+reactor Display {
+    input x:number;
+    reaction(x) {=
+        console.log("Received: " + x + ".");
+    =}
+}
+main reactor Stride {
+    c = new Count(stride = 2);
+    d = new Display();
+    c.y -> d.x;
+}
+```
+
+The second line defines the `stride` parameter, gives its type, and gives its initial value. As with state variables, the type and initial value can be enclosed in `{= ... =}` if necessary. The parameter is referenced in the reaction  by referring to the local variable `stride`.
+
+When the reactor is instantiated, the default parameter value can be overridden. This is done in the above example near the bottom with the line:
+
+```
+    c = new Count(stride = 2);
+```
+
+If there is more than one parameter, use a comma separated list of assignments.
+
+Parameters in Lingua Franca are immutable. To encourage correct usage, a parameter variables within a reaction are  `const`s. If you feel tempted to use a mutable parameter, instead try using the parameter to initialize state and modify the state variable instead. This is illustrated below by a further modification to the Stride example where it takes an initial "start" value for count as a second parameter: 
+
+```
+target TypeScript;
+reactor Count(stride:number(1), start:number(5)) {
+    state count:number(start);
+    output y:number;
+    timer t(0, 100 msec);
+    reaction(t) -> y {=
+        y = count;
+        count += stride;
+    =}
+}
+reactor Display {
+    input x:number;
+    reaction(x) {=
+        console.log("Received: " + x + ".");
+    =}
+}
+main reactor Stride {
+    c = new Count(stride = 2, start = 10);
+    d = new Display();
+    c.y -> d.x;
+}
+```
+
+Parameters can have array or object values. Here is an example that outputs the elements of an array as a sequence of individual messages:
+
+```
+reactor Source(sequence:{=Array<number>=}({= [0, 1, 2] =})) {
+    output out:number;
+    state count:number(0);
+    logical action next;
+    reaction(startup, next) -> out, next {=
+        out = sequence[count];
+        count++;
+        if (count < sequence.length) {
+            actions.next.schedule(0);
+        }
+    =}
+}
+```
+The **logical action** named `next` and the `schedule` function are explained below in [Scheduling Delayed Reactions](#Scheduling-Delayed-Reactions), but here they are used simply to repeat the reaction until all elements of the array have been sent.
+
+Above, the parameter default value is an array with three elements, `[0, 1, 2]`. The syntax for giving this default value is a TypeScript array literal. Since this is TypeScript syntax, not Lingua Franca syntax, the initial value needs to be surrounded with the target code delimiters, `{= ... =}`. The default value can be overridden when instantiating the reactor using a similar syntax:
+```
+    s = new Source(sequence={= [1, 2, 3, 4] =});
+```
 
 ### Sending and Receiving Arrays and Structs
 
