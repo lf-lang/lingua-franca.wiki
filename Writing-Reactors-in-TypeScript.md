@@ -428,6 +428,19 @@ Above, the parameter default value is an array with three elements, `[0, 1, 2]`.
     s = new Source(sequence={= [1, 2, 3, 4] =});
 ```
 
+Both default and overridden values for parameters can also be created with the `new` keyword:
+
+```
+reactor Source(sequence:{=Array<number>=}({= new Array<number>() =})) {
+```
+
+and
+
+```
+    s = new Source(sequence={= new Array<number() =});
+```
+
+
 ### Sending and Receiving Arrays and Structs
 
 FIXME
