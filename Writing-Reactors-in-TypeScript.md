@@ -92,6 +92,8 @@ A more interesting illustration of imports can be found in the Import.lf test ca
 
 ## Preamble
 
+FIXME: npm instructions should go here.
+
 Reactions may contain arbitrary TypeScript code, but often it is convenient for that code to invoke node modules or to share function/type definitions.  For either purpose, a reactor may include a **preamble** section. For example, the following reactor uses Node's built in path module to extract the base name from a path:
 
 ```
