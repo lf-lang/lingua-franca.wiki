@@ -425,7 +425,7 @@ The **logical action** named `next` and the `schedule` function are explained be
 
 Above, the parameter default value is an array with three elements, `[0, 1, 2]`. The syntax for giving this default value is a TypeScript array literal. Since this is TypeScript syntax, not Lingua Franca syntax, the initial value needs to be surrounded with the target code delimiters, `{= ... =}`. The default value can be overridden when instantiating the reactor using a similar syntax:
 ```
-    s = new Source(sequence={= [1, 2, 3, 4] =});
+s = new Source(sequence={= [1, 2, 3, 4] =});
 ```
 
 Both default and overridden values for parameters can also be created with the `new` keyword:
@@ -437,7 +437,7 @@ reactor Source(sequence:{=Array<number>=}({= new Array<number>() =})) {
 and
 
 ```
-    s = new Source(sequence={= new Array<number() =});
+s = new Source(sequence={= new Array<number() =});
 ```
 
 
