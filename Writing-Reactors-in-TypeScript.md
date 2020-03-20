@@ -664,7 +664,7 @@ then when a reaction to `a` is triggered, the input `x` will be absent (it was p
 
 If an action is declared with a data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action. The most common use of this is to implement a logical delay, where a value provided at an input is produced on an output with a larger logical timestamp. To accomplish that, it is much easier to use the **after** keyword on a connection between reactors. Nevertheless, in this section, we explain how to directly use actions with value. In fact, the **after** keyword is implemented as described below.
 
-It is much easier to schedule actions with values in TypeScript than in other targets (like C) because of TypeScript/JavaScript's garbage collected memory management. The following example implements a logical delay using an action with a value. 
+If you are familiar with other targets (like C) you may notice it is much easier to schedule actions with values in TypeScript because of TypeScript/JavaScript's garbage collected memory management. The following example implements a logical delay using an action with a value. 
 
 ```
 reactor Delay(delay:time(100 msec)) {
