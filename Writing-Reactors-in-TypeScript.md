@@ -379,7 +379,7 @@ When the reactor is instantiated, the default parameter value can be overridden.
 
 If there is more than one parameter, use a comma separated list of assignments.
 
-Parameters in Lingua Franca are immutable. To encourage correct usage, a parameter variables within a reaction are  `const`s. If you feel tempted to use a mutable parameter, instead try using the parameter to initialize state and modify the state variable instead. This is illustrated below by a further modification to the Stride example where it takes an initial "start" value for count as a second parameter: 
+Parameters in Lingua Franca are immutable. To encourage correct usage, parameter variables within a reaction are  `const`s. If you feel tempted to use a mutable parameter, instead try using the parameter to initialize state and modify the state variable instead. This is illustrated below by a further modification to the Stride example where it takes an initial "start" value for count as a second parameter: 
 
 ```
 target TypeScript;
@@ -461,7 +461,7 @@ The **preamble** code defines a custom union type of `string` and `null`.
 
 Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration). When working with time in the TypeScript code body of a reaction, however, you will need to know a bit about its internal representation.
 
-A `TimeValue` is an class defined in the TypeScript target library file "time.ts" to represent a time instant or interval. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system. (On some embedded platforms without real-time clocks, it will be set instead to zero.) For your convenience `TimeValue` and other classes from the "time.ts" library mentioned in these instructions are automatically imported into scope of your reactions.
+A `TimeValue` is an class defined in the TypeScript target library file "time.ts" to represent a time instant or interval. For your convenience `TimeValue` and other classes from the "time.ts" library mentioned in these instructions are automatically imported into scope of your reactions. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system. (On some embedded platforms without real-time clocks, it will be set instead to zero.)
 
 Internally a `TimeValue` uses two numbers to represent the time. To prevent overflow (which would occur for time intervals spanning more than 0.29 years if a single JavaScript number, which has 2^53 bits of precision, were to be used), we use _two_ numbers to store a time value. The first number denotes the number of whole seconds in the interval or instant; the second number denotes the remaining number of nanoseconds in the interval or instant. The first number represents the number of seconds, the second number represents the number of nanoseconds. These fields are not accessible to the programmer, instead `TimeValue`s may be manipulated by an API with functions for addition, subtraction, and comparison.
 
@@ -579,11 +579,13 @@ My custom time value is 200 msec.
 ...
 ```
 
+### Tags
+
 Finally, the TypeScript target provides a utility to get the current `Tag` of a reaction. Recall that time in Lingua Franca is superdense and each `TimeValue `is paired with an integer "microstep" index to track the number of iterations at a particular `TimeValue`. A `Tag` is this combination of a TimeValue and a "microstep". The "time.ts" library provides functions for adding, subtracting, and comparing `Tag`s.
 
 FIXME: ADD TIME API link
 
-You can get the current `Tag` in your reactions:
+You can get the current `Tag` in your reactions. This example illustrates tags with a [Zero-Delay Action](#zero-delay-actions):
 
 ```
 main reactor GetTime {
@@ -619,11 +621,44 @@ Second iteration - the microstep part of the tag is:  1.
 ...
 ```
 
-The first reaction prints the "First iteration" part of the output at microstep 0. The second reaction occurs one microstep later (explained in [Scheduling Delayed Reactions](#scheduling-delayed-reactions)) and illustrates how to split a `Tag` into its constituent `TimeVaulue` and microstep.
+The first reaction prints the "First iteration" part of the output at microstep 0. The second reaction occurs one microstep later (explained in [Scheduling Delayed Reactions](#scheduling-delayed-reactions)) and illustrates how to split a `Tag` into its constituent `TimeValue` and microstep.
 
 ### Scheduling Delayed Reactions
 
-FIXME
+Each action listed as an **effect** for a reaction is available as a schedulable object in the reaction body via the `actions` object. The TypeScript target provides a special `actions` object with a property for each schedulable action. Schedulable actions (of type `t`) have the object method:
+
+```
+schedule: (extraDelay: TimeValue | 0, value?: T) => void;
+```
+
+The first argument can either be the literal 0 (shorthand for 0 seconds) or a `TimeValue`/`UnitBasedTimeValue`. The second argument is an optional value for the action. Consider the following reactor:
+
+```
+target TypeScript;
+reactor Schedule {
+    input x:number;
+    logical action a;
+    reaction(x) -> a {=
+        actions.a.schedule(new UnitBasedTimeValue(200, TimeUnit.msec));
+    =}
+    reaction(a) {=
+        let elapsedTime = util.getElapsedLogicalTime();
+        console.log("Action triggered at logical time " + elapsedTime + " after start.");
+    =}
+}
+```
+
+When this reactor receives an input `x`, it calls `schedule()` on the action `a`, so it will be triggered at the logical time offset (200 msec) with no value. The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. This will trigger the second reaction, which will use the `util.getElapsedLogicalTime()` function to determine how much logical time has elapsed since the start of execution. The third argument to the `schedule()` function is a **value**, data that can be carried by the action, which is explained below. In the above example, there is no value.
+
+### Zero-Delay Actions
+
+If the specified delay in a `schedule()` call is zero, then the action `a` will be triggered one **microstep** later in **superdense time** (see [Superdense Time](language-specification#superdense-time)). Hence, if the input `x` arrives at metric logical time *t*, and you call `schedule()` as follows:
+
+```
+actions.a.schedule(0);
+```
+
+then when a reaction to `a` is triggered, the input `x` will be absent (it was present at the *previous* microstep). The reaction to `x` and the reaction to `a` occur at the same metric time *t*, but separated by one microstep, so these two reactions are *not* logically simultaneous. These reactions execute with different [Tags](#tags).
 
 ## Actions With Values
 
