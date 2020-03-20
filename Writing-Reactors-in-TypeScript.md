@@ -662,7 +662,56 @@ then when a reaction to `a` is triggered, the input `x` will be absent (it was p
 
 ## Actions With Values
 
-FIXME
+If an action is declared with a data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action. The most common use of this is to implement a logical delay, where a value provided at an input is produced on an output with a larger logical timestamp. To accomplish that, it is much easier to use the **after** keyword on a connection between reactors. Nevertheless, in this section, we explain how to directly use actions with value. In fact, the **after** keyword is implemented as described below.
+
+It is much easier to schedule actions with values in TypeScript than in other targets (like C) because of TypeScript/JavaScript's garbage collected memory management. The following example implements a logical delay using an action with a value. 
+
+```
+reactor Delay(delay:time(100 msec)) {
+    input x:number;
+    output out:number;
+    logical action a:number;
+    reaction(x) -> a {=
+        actions.a.schedule(delay, x as number);
+    =}
+    reaction(a) -> out {=
+        if (a !== null){
+            out = a as number
+        }
+    =}
+}
+```
+
+The action `a` is specified with a type `number`. The first reaction declares `a` as its effect. This declaration makes it possible for the reaction to schedule a future triggering of `a`. It's necessary to explicitly annotate the type of `x` as a number in the schedule function because TypeScript doesn't know the only trigger of a reaction must be present in that reaction.
+
+The second reaction declares that it is triggered by `a` and has effect `out`. When a reaction triggers or uses an action the value of that action is made available within the reaction as a local variable with the name of the action. This variable will take on the value of the action if it was was scheduled with one, it will have the value `null` if it was scheduled without a value, and it will have the value `undefined` if that action is absent because it was not scheduled for this reaction.
+
+The local variable cannot be used directly to schedule an action. As described above, an action `a` can be scheduled in a reaction when it is declared as an effect and accessed through the `actions` object.
+
+If you are not sure whether an action has a value, you can test for it as follows:
+
+```
+reaction(a) -> out {=
+    if (a !== null ) {
+        out = a;
+    }
+=}
+```
+
+Be sure to test against `null` using `!===` as discussed in [Inputs and Outputs](#inputs-and-outputs).
+
+The reader may wonder why, unlike inputs, the value of `a` has to be referred to using a separate schedulable object `actions.a` when it is scheduled. The reason is that `actions.a` refers to the **action**, not its value, and it is possible to use both the action and the value in the same reaction. For example, the following reaction will produce a counting sequence after it is triggered the first time:
+
+```
+reaction(a) -> out, a {=
+    if (a !== null) {
+        a = a as number;
+        out = a;
+        let newValue = a++;
+        actions.a.schedule(delay, newValue);
+    }
+=}
+```
 
 ## Stopping Execution
 
