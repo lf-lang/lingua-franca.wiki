@@ -1,5 +1,7 @@
 In the TypeScript reactor target for Lingua Franca, reactions are written in TypeScript and the code generator generates a standalone TypeScript program that can be compiled to JavaScript and run on Node.js.
 
+FIXME: The TS target will warn you at compile time if you connect incorrectly typed ports, or attempt to write or read from unavailable ports or actions.
+
 FIXME: Instructions on debugging type errors.
 
 FIXME
@@ -162,10 +164,6 @@ In this section, we explain how **triggers**, **uses**, and **effects** variable
 
 FIXME 
 
-### Time
-
-FIXME
-
 ### Util
 
 FIXME
@@ -298,7 +296,7 @@ A state variable may be a time value, declared as follows:
 ```
     state time_value:time(100 msec);
 ```
-The `time_value` variable will be of type `TimeValue`, which is an object used to represent a time in the TypeScript Target. Refer to the section on [time](#time) for more information.
+The `time_value` variable will be of type `TimeValue`, which is an object used to represent a time in the TypeScript Target. Refer to the section on [timed behavior](#timed-behavior) for more information.
 
 A state variable can have an array or object value. For example, the following reactor computes the **moving average** of the last four inputs each time it receives an input:
 ```
@@ -461,7 +459,167 @@ The **preamble** code defines a custom union type of `string` and `null`.
 
 ## Timed Behavior
 
-FIXME
+Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration). When working with time in the TypeScript code body of a reaction, however, you will need to know a bit about its internal representation.
+
+A `TimeValue` is an class defined in the TypeScript target library file "time.ts" to represent a time instant or interval. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system. (On some embedded platforms without real-time clocks, it will be set instead to zero.) For your convenience `TimeValue` and other classes from the "time.ts" library mentioned in these instructions are automatically imported into scope of your reactions.
+
+Internally a `TimeValue` uses two numbers to represent the time. To prevent overflow (which would occur for time intervals spanning more than 0.29 years if a single JavaScript number, which has 2^53 bits of precision, were to be used), we use _two_ numbers to store a time value. The first number denotes the number of whole seconds in the interval or instant; the second number denotes the remaining number of nanoseconds in the interval or instant. The first number represents the number of seconds, the second number represents the number of nanoseconds. These fields are not accessible to the programmer, instead `TimeValue`s may be manipulated by an API with functions for addition, subtraction, and comparison.
+
+FIXME: Link to TimeValue API.
+
+A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider:
+
+```
+target TypeScript;
+main reactor GetTime {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        let logical:TimeValue = util.getCurrentLogicalTime()
+        console.log("Logical time is " + logical + ".");
+    =}
+}
+```
+
+When executed, you will get something like this:
+
+```
+Logical time is (1584666585 secs; 805146880 nsecs).
+Logical time is (1584666586 secs; 805146880 nsecs).
+Logical time is (1584666587 secs; 805146880 nsecs).
+...
+```
+
+Subsequent values of logical time are printed out in their raw form, of seconds and nanoseconds. If you look closely, you will see that each number is one second larger than the previous number.
+
+You can also obtain the *elapsed* logical time since the start of execution, rather than exact logical time:
+
+```
+main reactor GetTime {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        let logical:TimeValue = util.getElapsedLogicalTime()
+        console.log("Logical time is " + logical + ".");
+    =}
+}
+```
+
+This will produce:
+
+```
+Logical time is (0 secs; 0 nsecs).
+Logical time is (1 secs; 0 nsecs).
+Logical time is (2 secs; 0 nsecs).
+...
+```
+
+You can get physical time, which comes from your platform's real-time clock:
+
+```
+main reactor GetTime {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        let physical:TimeValue = util.getCurrentPhysicalTime()
+        console.log("Physical time is " + physical + ".");
+    =}
+}
+```
+
+This will produce something like this:
+
+```
+Physical time is (1584666801 secs; 644171008 nsecs).
+Physical time is (1584666802 secs; 642269952 nsecs).
+Physical time is (1584666803 secs; 642278912 nsecs).
+...
+```
+
+Notice that these numbers are increasing by *roughly* one second each time.
+
+You can also get *elapsed* physical time from the start of execution:
+
+```
+main reactor GetTime {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        let physical:TimeValue = util.getElapsedPhysicalTime()
+        console.log("Physical time is " + physical + ".");
+    =}
+}
+```
+
+This will produce something like: 
+
+```
+Physical time is (0 secs; 2260992 nsecs).
+Physical time is (1 secs; 166912 nsecs).
+Physical time is (2 secs; 136960 nsecs).
+...
+```
+
+You can create a `TimeValue` yourself with the `UnitBasedTimeValue` class. `UnitBasedTimeValue`s are a subclass of `TimeValue`s and can be used wherever you could also use a `TimeValue` directly obtained from one of the `util` functions. A `UnitBasedTimeValue` is constructed with a whole number and a `TimeUnit`. A `TimeUnit` is an enum from the time.ts library with convenient labels for common time units. These are nsec, usec, msec, sec (or secs), minute (or minutes), hour (or hours), day (or days), and week (or weeks).
+
+This reactor has an example of a UnitBasedTimeValue.
+
+```
+main reactor GetTime {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        let myTimeValue:TimeValue = new UnitBasedTimeValue(200, TimeUnit.msec);
+        let logical:TimeValue = util.getCurrentLogicalTime()
+        console.log("My custom time value is " + myTimeValue + ".");
+    =}
+```
+
+This will produce:
+
+```
+My custom time value is 200 msec.
+My custom time value is 200 msec.
+My custom time value is 200 msec.
+...
+```
+
+Finally, the TypeScript target provides a utility to get the current `Tag` of a reaction. Recall that time in Lingua Franca is superdense and each `TimeValue `is paired with an integer "microstep" index to track the number of iterations at a particular `TimeValue`. A `Tag` is this combination of a TimeValue and a "microstep". The "time.ts" library provides functions for adding, subtracting, and comparing `Tag`s.
+
+FIXME: ADD TIME API link
+
+You can get the current `Tag` in your reactions:
+
+```
+main reactor GetTime {
+    timer t(0, 1 sec);
+    logical action a;
+    reaction(t) -> a {=
+        let superdense:Tag = util.getCurrentTag();
+        console.log("First iteration - the tag is: " + superdense + ".");
+        actions.a.schedule(0);
+    =}
+    reaction(a) {=
+        let superdense:Tag = util.getCurrentTag();
+        let timePart:TimeValue = superdense.time;
+        let microstepPart:number = superdense.microstep;
+        console.log("Second iteration - the time part of the tag is:  " + timePart + ".");
+        console.log("Second iteration - the microstep part of the tag is:  " + microstepPart + ".");
+    =} 
+}
+```
+
+This will produce:
+
+```
+First iteration - the tag is: ((1584669987 secs; 740464896 nsecs), 0).
+Second iteration - the time part of the tag is:  (1584669987 secs; 740464896 nsecs).
+Second iteration - the microstep part of the tag is:  1.
+First iteration - the tag is: ((1584669988 secs; 740464896 nsecs), 0).
+Second iteration - the time part of the tag is:  (1584669988 secs; 740464896 nsecs).
+Second iteration - the microstep part of the tag is:  1.
+First iteration - the tag is: ((1584669989 secs; 740464896 nsecs), 0).
+Second iteration - the time part of the tag is:  (1584669989 secs; 740464896 nsecs).
+Second iteration - the microstep part of the tag is:  1.
+...
+```
+
+The first reaction prints the "First iteration" part of the output at microstep 0. The second reaction occurs one microstep later (explained in [Scheduling Delayed Reactions](#scheduling-delayed-reactions)) and illustrates how to split a `Tag` into its constituent `TimeVaulue` and microstep.
 
 ### Scheduling Delayed Reactions
 
