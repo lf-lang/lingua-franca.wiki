@@ -443,21 +443,21 @@ s = new Source(sequence={= new Array<number() =});
 ```
 
 
-### Sending and Receiving Arrays and Structs
+### Sending and Receiving Custom Types
 
-FIXME
-
-#### Dynamically Allocated Arrays
-
-FIXME
-
-#### Macros For Setting Output Values
-
-FIXME
-
-#### Dynamically Allocated Structs
-
-FIXME
+You can define your own datatypes in TypeScript and send and receive those. Consider the following example:
+```
+reactor CustomType {
+    preamble {=
+        type custom = string | null;
+    =}
+    output out:custom;
+    reaction(startup) -> out {=
+        out = null;
+    =}
+}
+```
+The **preamble** code defines a custom union type of `string` and `null`. 
 
 ## Timed Behavior
 
