@@ -666,7 +666,7 @@ FIXME
 
 ## Stopping Execution
 
-FIXME
+A reaction may request that the execution stop by calling the function `util.requestShutdown()` which takes no arguments. Execution will not stop immediately when this function is called; all events with the current tag will finish processing and execution will continue for one more microstep to give shutdown triggers a chance to execute. After this additional step, execution will terminate.
 
 ## Implementation Details
 
