@@ -84,14 +84,18 @@ The repository you have cloned has a bin directory $LF/bin. This contains the fo
 **It is recommended to add `$LF/bin` to the `PATH` environment variable.**
 On the rest of this page, we assume that `$LF/bin` is on the `PATH`.
 
-Running `build-lfc` will build the Lingua Franca compiler using Gradle. The command-line options are:
 
+### `build-lfc`
+Running `build-lfc` will build the Lingua Franca compiler using Gradle. The command-line options are:
+```
     -c | --clean:          Build entirely from scratch.
     -h | --help:           Display this information.
     -o | --offline:        Use cached libraries.
     -s | --stacktrace:     Provide stacktrace of build errors.
-
+```
 The first time you run this, you will need a network connection because a certain amount of infrastructure gets downloaded. After that, you can specify the `--offline` option to build using local files only.
+
+### `lfc`
 
 You can then invoke the compiler on a Lingua Franca file as follows:
 ```
@@ -99,6 +103,15 @@ You can then invoke the compiler on a Lingua Franca file as follows:
 ```
 This will generate subdirectories `src-gen` and `bin` containing the generated and compiled code, respectively.  You can give a `-r` or `--rebuild` option to `lfc`, in which case it will rebuild the compiler (using the offline mode) before invoking it.
 
+```
+    Usage: lfc [options] file... [target-options]
+    Options:
+      -c | --target-compiler  Target compiler to invoke.
+      -h | --help             Display this information.
+      -n | --no-compile       Do not invoke target compiler.
+      -r | --rebuild          Rebuild the compiler first.
+```
+### `run-lf-tests`
 To run the regression tests for the C target, do this:
 ```
     run-lf-tests C
@@ -122,7 +135,7 @@ To use the compiler, first create a directory in which you would like to work an
 ```
 Then, in that directory, invoke the compiler:
 ```
-    $lfc HelloWorld.lf
+    lfc HelloWorld.lf
 ```
 This will create two directories inside your working directory, `src-gen` and `bin`. The first contains the generated C code and the second contains the resulting executable program. Run the program:
 ```
