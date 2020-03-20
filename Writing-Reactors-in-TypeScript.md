@@ -170,9 +170,9 @@ FIXME
 
 ### Inputs and Outputs
 
-In the body of a reaction in the TypeScript target, inputs are simply referred to by name. An input of type `t` will be available within the body of a reaction as a local variable of type `t | undefined`. To determine whether an input is present, test the value of the input against `undefined`. An `undefined` input is not present. 
+In the body of a reaction in the TypeScript target, inputs are simply referred to by name. An input of type `t` is  available within the body of a reaction as a local variable of type `t | undefined`. To determine whether an input is present, test the value of the input against `undefined`. An `undefined` input is not present. 
 
-**WARNING** Be sure to use the `===` or `!==` operator and not `==` or `!=` to test against `undefined`. In JavaScript/TypeScript the comparison `undefined == null` yields the value `true`. It may also be tempting to rely upon the falsy evaluation of `undefined` within an `if` statement, for example `if (x) {}` to test for the presence of input `x`, but beware the falsy evaluation of other potentially present values such as `0`, `false`, or `""` on an input.
+**WARNING** Be sure to use the `===` or `!==` operator and not `==` or `!=` to test against `undefined`. In JavaScript/TypeScript the comparison `undefined == null` yields the value `true`. It may also be tempting to rely upon the falsy evaluation of `undefined` within an `if` statement, but this may introduce bugs. For example a reaction that tests the presence of input `x` with `if (x) { ... }` will not correctly identify potentially valid present values such as `0`, `false`, or `""`.
 
 For example, the `Determinism.lf` test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS) includes the following reactor:
 
@@ -223,7 +223,7 @@ reaction(x) y -> z {=
     if (y !== undefined) {
         sum += y;
     }
-    x = sum;
+    z = sum;
 =}
 ```
 
