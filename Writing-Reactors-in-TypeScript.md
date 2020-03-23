@@ -2,7 +2,7 @@ In the TypeScript reactor target for Lingua Franca, reactions are written in Typ
 
 FIXME: The TS target will warn you at compile time if you connect incorrectly typed ports, or attempt to write or read from unavailable ports or actions.
 
-FIXME: Instructions on debugging type errors.
+FIXME: Instructions on debugging type errors. Look at generated code.
 
 FIXME
 
@@ -161,6 +161,8 @@ In this section, we explain how **triggers**, **uses**, and **effects** variable
 ### Types
 
 `undefined` is not a valid type for an input, output, or action.
+
+FIXME: if a type isn't given for an entity its type is `unknown`
 
 FIXME 
 
@@ -581,7 +583,7 @@ My custom time value is 200 msec.
 
 ### Tags
 
-Finally, the TypeScript target provides a utility to get the current `Tag` of a reaction. Recall that time in Lingua Franca is superdense and each `TimeValue `is paired with an integer "microstep" index to track the number of iterations at a particular `TimeValue`. A `Tag` is this combination of a TimeValue and a "microstep". The "time.ts" library provides functions for adding, subtracting, and comparing `Tag`s.
+The TypeScript target provides a utility to get the current `Tag` of a reaction. Recall that time in Lingua Franca is superdense and each `TimeValue `is paired with an integer "microstep" index to track the number of iterations at a particular `TimeValue`. A `Tag` is this combination of a TimeValue and a "microstep". The "time.ts" library provides functions for adding, subtracting, and comparing `Tag`s.
 
 FIXME: ADD TIME API link
 
@@ -632,7 +634,7 @@ Each action listed as an **effect** for a reaction is available as a schedulable
 schedule: (extraDelay: TimeValue | 0, value?: T) => void;
 ```
 
-The first argument can either be the literal 0 (shorthand for 0 seconds) or a `TimeValue`/`UnitBasedTimeValue`. The second argument is an optional value for the action. Consider the following reactor:
+The first argument can either be the literal 0 (shorthand for 0 seconds) or a `TimeValue`/`UnitBasedTimeValue`. The second argument is the value for the action. Consider the following reactor:
 
 ```
 target TypeScript;
@@ -649,7 +651,7 @@ reactor Schedule {
 }
 ```
 
-When this reactor receives an input `x`, it calls `schedule()` on the action `a`, so it will be triggered at the logical time offset (200 msec) with no value. The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. This will trigger the second reaction, which will use the `util.getElapsedLogicalTime()` function to determine how much logical time has elapsed since the start of execution. The third argument to the `schedule()` function is a **value**, data that can be carried by the action, which is explained below. In the above example, there is no value.
+When this reactor receives an input `x`, it calls `schedule()` on the action `a`, so it will be triggered at the logical time offset (200 msec) with a null value. The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. This will trigger the second reaction, which will use the `util.getElapsedLogicalTime()` function to determine how much logical time has elapsed since the start of execution. The third argument to the `schedule()` function is a **value**, data that can be carried by the action, which is explained below. In the above example, there is no value.
 
 ### Zero-Delay Actions
 
