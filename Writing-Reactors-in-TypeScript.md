@@ -416,7 +416,7 @@ reactor Source(sequence:{=Array<number>=}({= [0, 1, 2] =})) {
         out = sequence[count];
         count++;
         if (count < sequence.length) {
-            actions.next.schedule(0);
+            actions.next.schedule(0, null);
         }
     =}
 }
@@ -588,13 +588,14 @@ FIXME: ADD TIME API link
 You can get the current `Tag` in your reactions. This example illustrates tags with a [Zero-Delay Action](#zero-delay-actions):
 
 ```
+target TypeScript;
 main reactor GetTime {
     timer t(0, 1 sec);
     logical action a;
     reaction(t) -> a {=
         let superdense:Tag = util.getCurrentTag();
         console.log("First iteration - the tag is: " + superdense + ".");
-        actions.a.schedule(0);
+        actions.a.schedule(0, null);
     =}
     reaction(a) {=
         let superdense:Tag = util.getCurrentTag();
@@ -602,7 +603,7 @@ main reactor GetTime {
         let microstepPart:number = superdense.microstep;
         console.log("Second iteration - the time part of the tag is:  " + timePart + ".");
         console.log("Second iteration - the microstep part of the tag is:  " + microstepPart + ".");
-    =} 
+    =}
 }
 ```
 
@@ -639,7 +640,7 @@ reactor Schedule {
     input x:number;
     logical action a;
     reaction(x) -> a {=
-        actions.a.schedule(new UnitBasedTimeValue(200, TimeUnit.msec));
+        actions.a.schedule(new UnitBasedTimeValue(200, TimeUnit.msec), null);
     =}
     reaction(a) {=
         let elapsedTime = util.getElapsedLogicalTime();
