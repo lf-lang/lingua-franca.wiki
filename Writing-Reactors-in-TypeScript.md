@@ -28,17 +28,47 @@ The timer triggers at the start time of the execution causing the reaction to ex
 $ node Minimal/dist/Minimal.js 
 ```
 
-Notice the compiler generates a project directory with the name of the .lf file. In this example the .lf file's name is "Minimal" but more generally, for `<LF_file_name>.lf` the command to run the program is below. Refer to the [Implementation Details](implementation-details) section for further information on why the command looks like this.
-
-```
-$ node <LF_file_name>/dist/<LF_file_name>.js
-```
-
 The resulting output should look something like this:
 
 ```
 Hello World.
 ```
+
+Notice the compiler generates a project directory with the name of the .lf file. In this example the .lf file's name is "Minimal" but more generally, for <LF_file_name>.lf the command to run the program is: 
+
+```
+$ node <LF_file_name>/dist/<LF_file_name>.js
+```
+
+Refer to the [TypeScript Project Structure](typescript-project-structure) section to learn why the command looks like this.
+
+## TypeScript Project Structure
+
+When a TypeScript reactor is compiled, the generated code is placed inside a project directory. This is because there are two steps of compilation. First, the Lingua Franca compiler generates a TypeScript project from the TypeScript reactor code. Second, the Lingua Franca compiler runs a TypeScript compiler on the generated TypeScript project to produce executable JavaScript. This is illustrated below:
+
+```
+Lingua Franca Code (.lf) ==> TypeScript (.ts) ==> JavaScript (.js)
+``` 
+
+Assuming the directory containing our Lingua Franca file Foo.lf is named `TS`, the compiler will generate the following:
+
+1. TS/package.json
+2. TS/node_modules
+3. TS/Foo/tsconfig.json
+4. TS/Foo/babel.config.js
+5. TS/Foo/src/
+6. TS/Foo/dist/
+
+Items 1, 3, and 4 are configuration files for the generated project. Item 2 is a node_modules directory with contents specified by item 1. Item 5 is the directory for generated TypeScript code. Item 6 is the directory for compiled JavaScript code. 
+
+The Lingua Franca compiler automatically invokes other programs as it compiles a Lingua Franca (.lf) file to a Node.js executable JavaScript (.js) file. The files package.json, babel.config.js, and tsconfig.json are used to configure the behavior of those other programs. Whenever you compile a .lf file for the first time, the Lingua Franca compiler will copy default versions of these configurations files into the new project so the other programs can run. **The Lingua Franca compiler will only copy a default configuration file into a project if that file is not already present in the generated project.** This means you, the reactor programmer, may safely modify these configuration files to control the finer points of compilation. (Of course other generated files in the project may be overwritten by the compiler.)
+
+### package.json
+
+Node.js uses a [package.json](https://nodejs.org/en/knowledge/getting-started/npm/what-is-the-file-package-json/) file to describe metadata relevant to a Node project. This includes a list of project dependencies (i.e. modules) used by the project. When the Lingua Franca compiler copies a default package.json file into a Lingua Franca project that doesn't already have a package.json, the compiler runs the command `npm install` to create a node_modules directory. The default package.json only lists dependencies for the [reactor-ts submodule](https://github.com/icyphy/reactor-ts). [Follow these instructions](#using-node.js-modules) to modify package.json if you want to use other Node modules in your reactors.
+
+### tsconfig.json
+
 
 ## The TypeScript Target Specification
 
@@ -740,25 +770,17 @@ A reaction may request that the execution stop by calling the function `util.req
 
 # Implementation Details
 
-FIXME: change the name of this section
 
-The generated code is placed inside a project directory because there are two steps of compilation. First, the Lingua Franca compiler generates a TypeScript project from the TypeScript reactor code. Second, the Lingua Franca compiler runs a TypeScript compiler on the generated TypeScript project to produce executable JavaScript. This is illustrated below:
+The Lingua Franca compiler performs the following steps to compile a TypeScript reactor Foo.lf in the TS directory:
 
-```
-Lingua Franca Code (.lf) ==> TypeScript (.ts) ==> JavaScript (.js)
-``` 
+1. Copy libraries from the [reactor-ts submodule](https://github.com/icyphy/reactor-ts) into TS/Foo/src/.
+2. Generate an intermediate Foo.ts TypeScript file into TS/Foo/src.
+3. 
 
-Assuming the directory containing Minimal.lf is named `TS`, the compiler will generate the following:
 
-1. TS/package.json
-2. TS/Minimal/babel.config.js
-3. TS/Minimal/tsconfig.json
-4. TS/Minimal/src/
-5. TS/Minimal/dist/
+FIXME
 
-Items 1,2, and 3 are default configuration files for the generated project. Item 4 is the directory for generated TypeScript code. Item 5 is the directory for compiled JavaScript code.
-
-### Included Libraries
+### Using Node.js Modules
 
 FIXME
 
