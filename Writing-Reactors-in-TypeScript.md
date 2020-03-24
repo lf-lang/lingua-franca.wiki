@@ -104,10 +104,6 @@ The `logging` option indicates diagnostic messages tagged as `ERROR`, `WARN`, an
 
 The `timeout` option specifies to stop after 10 seconds of logical time have elapsed.
 
-FIXME: let these options be overriden by command-line options.
-
-FIXME
-
 ## Command-Line Arguments
 
 FIXME
