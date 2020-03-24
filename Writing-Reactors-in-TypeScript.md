@@ -1,8 +1,10 @@
-In the TypeScript reactor target for Lingua Franca, reactions are written in TypeScript and the code generator generates a standalone TypeScript program that can be compiled to JavaScript and run on Node.js.
+In the TypeScript reactor target for Lingua Franca, reactions are written in [TypeScript](https://www.typescriptlang.org/) and the code generator generates a standalone TypeScript program that can be compiled to JavaScript and run on [Node.js](https://nodejs.org).
 
 FIXME: The TS target will warn you at compile time if you connect incorrectly typed ports, or attempt to write or read from unavailable ports or actions.
 
 FIXME: Instructions on debugging type errors. Look at generated code.
+
+FIXME: Add to table of contents on the right side.
 
 FIXME
 
@@ -20,7 +22,23 @@ main reactor Minimal {
 }
 ```
 
-FIXME
+The timer triggers at the start time of the execution causing the reaction to execute. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), a number of files and directories will be generated. You can run the compiled JavaScript program (from Minimal.lf's directory) with the command:
+
+```
+$ node Minimal/dist/Minimal.js 
+```
+
+Notice the compiler generates a project directory with the name of the .lf file. In this example the .lf file's name is "Minimal" but more generally, for `<LF_file_name>.lf` the command to run the program is below. Refer to the [Implementation Details](implementation-details) section for further information on why the command looks like this.
+
+```
+$ node <LF_file_name>/dist/<LF_file_name>.js
+```
+
+The resulting output should look something like this:
+
+```
+Hello World.
+```
 
 ## The TypeScript Target Specification
 
@@ -720,7 +738,25 @@ reaction(a) -> out, a {=
 
 A reaction may request that the execution stop by calling the function `util.requestShutdown()` which takes no arguments. Execution will not stop immediately when this function is called; all events with the current tag will finish processing and execution will continue for one more microstep to give shutdown triggers a chance to execute. After this additional step, execution will terminate.
 
-## Implementation Details
+# Implementation Details
+
+FIXME: change the name of this section
+
+The generated code is placed inside a project directory because there are two steps of compilation. First, the Lingua Franca compiler generates a TypeScript project from the TypeScript reactor code. Second, the Lingua Franca compiler runs a TypeScript compiler on the generated TypeScript project to produce executable JavaScript. This is illustrated below:
+
+```
+Lingua Franca Code (.lf) ==> TypeScript (.ts) ==> JavaScript (.js)
+``` 
+
+Assuming the directory containing Minimal.lf is named `TS`, the compiler will generate the following:
+
+1. TS/package.json
+2. TS/Minimal/babel.config.js
+3. TS/Minimal/tsconfig.json
+4. TS/Minimal/src/
+5. TS/Minimal/dist/
+
+Items 1,2, and 3 are default configuration files for the generated project. Item 4 is the directory for generated TypeScript code. Item 5 is the directory for compiled JavaScript code.
 
 ### Included Libraries
 
