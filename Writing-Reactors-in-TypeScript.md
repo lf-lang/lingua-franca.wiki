@@ -1,12 +1,25 @@
 In the TypeScript reactor target for Lingua Franca, reactions are written in [TypeScript](https://www.typescriptlang.org/) and the code generator generates a standalone TypeScript program that can be compiled to JavaScript and run on [Node.js](https://nodejs.org).
 
-FIXME: The TS target will warn you at compile time if you connect incorrectly typed ports, or attempt to write or read from unavailable ports or actions.
+TypeScript reactors bring the strengths of TypeScript and Node.js to Lingua Franca programming. The TypeScript language and its associated tools enable static type checking for both reaction code and Lingua Franca elements like ports and actions. The Node.js JavaScript runtime provides an execution environment for asynchronous network applications. With Node.js comes Node Package Manager ([npm](https://www.npmjs.com/)) and its large library of supporting modules. 
+
+In terms of raw performance on CPU intensive operations, TypeScript reactors are about two orders of magnitude slower than C reactors. But excelling at CPU intensive operations isn't really the point of Node.js (or by extension TypeScript reactors). Node.js is about achieving high throughput on network applications by efficiently handling asynchronous I/O operations. Keep this in mind when choosing the right Lingua Franca target for your application.
 
 FIXME: Instructions on debugging type errors. Look at generated code.
 
 FIXME: Add to table of contents on the right side.
 
-FIXME
+## Setup
+
+First, make sure Node.js is installed on your machine. You can [download Node.js here](https://nodejs.org/en/download/). The npm package manager comes along with Node. 
+
+After installing Node, you may optionally install the TypeScript compiler.
+
+```
+npm install -g typescript
+```
+
+TypeScript reactor projects are created with a local copy of the TypeScript compiler, but having the TypeScript compiler globally installed can be useful for [debugging type errors](#debugging-type-errors) and type checking on the command line. 
+
 
 ## A Minimal Example
 
@@ -75,8 +88,11 @@ After generating a TypeScript program from a .lf file, the Lingua Franca compile
 
 If the `tsc` type check was successful, the Lingua Franca compiler uses `babel` to compile the generated TypeScript code into JavaScript. (This [blog post](https://iamturns.com/typescript-babel/) articulates the advantages of using `babel` over `tsc` to generate JavaScript.) There are many different flavors of JavaScript and the [babel.config.js](https://babeljs.io/docs/en/configuration) file specifies exactly what `babel` should generate. This is the file to edit if you want the Lingua Franca compiler to produce a different version of JavaScript as its final output.
 
-## The TypeScript Target Specification
+## Debugging Type Errors
 
+FIXME: Discuss the methodology (with some examples for fixing errors in your program). Give some example reactors.
+
+## The TypeScript Target Specification
 
 To have Lingua Franca generate TypeScript code, start your `.lf` file with the following target specification:
 
