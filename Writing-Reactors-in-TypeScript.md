@@ -47,7 +47,7 @@ Refer to the [TypeScript Project Structure](typescript-project-structure) sectio
 When a TypeScript reactor is compiled, the generated code is placed inside a project directory. This is because there are two steps of compilation. First, the Lingua Franca compiler generates a TypeScript project from the TypeScript reactor code. Second, the Lingua Franca compiler runs a TypeScript compiler on the generated TypeScript project to produce executable JavaScript. This is illustrated below:
 
 ```
-Lingua Franca Code (.lf) ==> TypeScript (.ts) ==> JavaScript (.js)
+Lingua Franca (.lf) ==> TypeScript (.ts) ==> JavaScript (.js)
 ``` 
 
 Assuming the directory containing our Lingua Franca file Foo.lf is named `TS`, the compiler will generate the following:
