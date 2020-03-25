@@ -51,7 +51,7 @@ Notice the compiler generates a project directory with the name of the .lf file.
 $ node <LF_file_name>/dist/<LF_file_name>.js
 ```
 
-Refer to the [TypeScript Project Structure](typescript-project-structure) section to learn why the command looks like this.
+Refer to the [TypeScript Project Structure](#typescript-project-structure) section to learn why the command looks like this.
 
 ## TypeScript Project Structure
 
