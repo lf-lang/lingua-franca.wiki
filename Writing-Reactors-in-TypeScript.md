@@ -1,6 +1,6 @@
 In the TypeScript reactor target for Lingua Franca, reactions are written in [TypeScript](https://www.typescriptlang.org/) and the code generator generates a standalone TypeScript program that can be compiled to JavaScript and run on [Node.js](https://nodejs.org).
 
-TypeScript reactors bring the strengths of TypeScript and Node.js to Lingua Franca programming. The TypeScript language and its associated tools enable static type checking for both reaction code and Lingua Franca elements like ports and actions. The Node.js JavaScript runtime provides an execution environment for asynchronous network applications. With Node.js comes Node Package Manager ([npm](https://www.npmjs.com/)) and its large library of supporting modules. 
+TypeScript reactors bring the strengths of TypeScript and Node.js to Lingua Franca programming. The TypeScript language and its associated tools enable static type checking for both reaction code and Lingua Franca elements like ports and actions. The Node.js JavaScript runtime provides an execution environment for asynchronous network applications. And with Node.js comes Node Package Manager ([npm](https://www.npmjs.com/)) and its large library of supporting modules. 
 
 In terms of raw performance on CPU intensive operations, TypeScript reactors are about two orders of magnitude slower than C reactors. But excelling at CPU intensive operations isn't really the point of Node.js (or by extension TypeScript reactors). Node.js is about achieving high throughput on network applications by efficiently handling asynchronous I/O operations. Keep this in mind when choosing the right Lingua Franca target for your application.
 
@@ -72,7 +72,7 @@ Assuming the directory containing our Lingua Franca file Foo.lf is named `TS`, t
 
 Items 1, 3, and 4 are configuration files for the generated project. Item 2 is a node_modules directory with contents specified by item 1. Item 5 is the directory for generated TypeScript code. Item 6 is the directory for compiled JavaScript code. 
 
-The Lingua Franca compiler automatically invokes other programs as it compiles a Lingua Franca (.lf) file to a Node.js executable JavaScript (.js) file. The files package.json, babel.config.js, and tsconfig.json are used to configure the behavior of those other programs. Whenever you compile a .lf file for the first time, the Lingua Franca compiler will copy default versions of these configurations files into the new project so the other programs can run. **The Lingua Franca compiler will only copy a default configuration file into a project if that file is not already present in the generated project.** This means you, the reactor programmer, may safely modify these configuration files to control the finer points of compilation. Beware, other generated files in the project may be overwritten by the compiler.
+The Lingua Franca compiler automatically invokes other programs as it compiles a Lingua Franca (.lf) file to a Node.js executable JavaScript (.js) file. The files package.json, babel.config.js, and tsconfig.json are used to configure the behavior of those other programs. Whenever you compile a .lf file for the first time, the Lingua Franca compiler will copy default versions of these configuration files into the new project so the other programs can run. **The Lingua Franca compiler will only copy a default configuration file into a project if that file is not already present in the generated project.** This means you, the reactor programmer, may safely modify these configuration files to control the finer points of compilation. Beware, other generated files in the project may be overwritten by the compiler.
 
 ### package.json
 
@@ -173,7 +173,7 @@ src/InputTypeError.ts(36,23): error TS2345: Argument of type 'OutPort<number>' i
 
 The key message being `Argument of type 'OutPort<number>' is not assignable to parameter of type 'Port<string>'`.
 
-One last tip: if you attempt to reference a port, action, timer etc. named `foo` that isn't declared as part of the reaction you will get the error `Cannot find name 'foo'` in the reaction body.
+One last tip: if you attempt to reference a port, action, timer etc. named `foo` that isn't declared in the triggers, uses, or effects declaration of the reaction, you will get the error `Cannot find name 'foo'` in the reaction body.
 
 ## The TypeScript Target Specification
 
@@ -205,7 +205,7 @@ The `timeout` option specifies to stop after 10 seconds of logical time have ela
 
 ## Command-Line Arguments
 
-FIXME
+FIXME: Command-line arguments are a work in progress.
 
 ## Imports
 
@@ -242,9 +242,7 @@ A more interesting illustration of imports can be found in the Import.lf test ca
 
 ## Preamble
 
-FIXME: npm instructions should go here.
-
-Reactions may contain arbitrary TypeScript code, but often it is convenient for that code to invoke node modules or to share function/type definitions.  For either purpose, a reactor may include a **preamble** section. For example, the following reactor uses Node's built in path module to extract the base name from a path:
+Reactions may contain arbitrary TypeScript code, but often it is convenient for that code to invoke node modules or to share function/type/class definitions. For these purposes, a reactor may include a **preamble** section. For example, the following reactor uses Node's built-in path module to extract the base name from a path:
 
 ```
 target TypeScript;
@@ -265,7 +263,7 @@ This will print:
 demo_path.js
 ```
 
-By putting the `import` in the **preamble**, the library becomes available in all reactions of this reactor. Oddly, it also becomes available in all subsequently defined reactors in the same file or in files that include this file.
+By putting the `import` in the **preamble**, the library becomes available in all reactions of this reactor. Oddly, it also becomes available in all subsequently defined reactors in the same file or in files that include this file. It's a bit more complicated to [set up node.js modules from npm](#using-node.js-modules) that aren't built-in, but the reaction code to `import` them is the same as what you see here.
 
 You can also use the preamble to define functions that are shared across reactions and reactors:
 
@@ -293,7 +291,6 @@ Not surprisingly, this will print:
 Converted string 42 to number 42
 42 plus 42 is 84
 ```
-
 
 ## Reactions
 
@@ -884,7 +881,9 @@ FIXME
 
 ### Using Node.js Modules
 
-FIXME
+Installing Node.js modules for TypeScript reactors with `npm` is essentially the same as installing modules for an ordinary Node.js program. First, write a Lingua Franca program (Foo.lf) and compile it. Compilation will probably fail if you're [importing modules in the preamble](#preamble) because you haven't installed the modules yet, but compiling your program will cause the TypeScript code generator to [produce a project](#typescript-project-structure) for your program. There should now be a package.json file in the same directory as your .lf file. Open a terminal and navigate to that directory. You can use the standard [`npm install`](https://docs.npmjs.com/cli/install) command to install modules for your TypeScript reactors. 
+
+The important takeaway here is with the package.json file and the compiled JavaScript in the Foo/dist/ directory, you have a standard Node.js program that executes as such. You can debug it just as you would a Node.js program.
 
 ### Single Threaded Implementation
 
