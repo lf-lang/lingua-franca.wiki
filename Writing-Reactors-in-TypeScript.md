@@ -108,14 +108,6 @@ This reactor will not compile, and should you attempt to compile it you will get
 src/ReactionTypeError.ts(23,25): error TS2322: Type '"THIS IS NOT A NUMBER"' is not assignable to type 'number'.
 
 --- End of standard output.
---- Exception: java.lang.Exception: Command returns error code 1
---- Attempting instead to run: bash --login -c /Users/matt.weber/runtime-EclipseXtext/Workspace/node_modules/typescript/bin/tsc
---- Standard output from bash command:
-src/ReactionTypeError.ts(23,25): error TS2322: Type '"THIS IS NOT A NUMBER"' is not assignable to type 'number'.
-ERROR: Bash command returns error code 1
-ERROR: Type checking failed.
-
---- End of standard output.
 ```
 
 In particular the output
@@ -149,6 +141,39 @@ identifies the problem: the string `"THIS IS NOT A NUMBER"` is not a number. How
 ```
 
 There (inside the try block) we can find the problematic reaction code. _Reaction code is copied verbatim into generated .ts files_.
+
+It can be a bit harder to interpret type errors outside of reaction code, but most type error messages are still relatively clear. For example if you attempt to connect a reactor output to an incompatibly typed input like:
+
+```
+target TypeScript;
+main reactor ConnectionError {
+    s = new Sender();
+    r = new Receiver();
+    s.foo -> r.bar;
+}
+reactor Sender {
+    output foo:number;
+}
+reactor Receiver {
+    input bar:string;
+}
+```
+
+you should get an error like
+
+```
+--- Standard output from command:
+src/InputTypeError.ts(36,23): error TS2345: Argument of type 'OutPort<number>' is not assignable to parameter of type 'Port<string>'.
+  Types of property 'value' are incompatible.
+    Type 'number | undefined' is not assignable to type 'string | undefined'.
+      Type 'number' is not assignable to type 'string | undefined'.
+
+--- End of standard output.
+```
+
+The key message being `Argument of type 'OutPort<number>' is not assignable to parameter of type 'Port<string>'`.
+
+One last tip: if you attempt to reference a port, action, timer etc. named `foo` that isn't declared as part of the reaction you will get the error `Cannot find name 'foo'` in the reaction body.
 
 ## The TypeScript Target Specification
 
