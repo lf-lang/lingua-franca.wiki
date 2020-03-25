@@ -51,9 +51,9 @@ Notice the compiler generates a project directory with the name of the .lf file.
 $ node <LF_file_name>/dist/<LF_file_name>.js
 ```
 
-Refer to the [TypeScript Project Structure](#typescript-project-structure) section to learn why the command looks like this.
+Refer to the [TypeScript Project Structure](#implementation-details) section to learn why the command looks like this.
 
-## TypeScript Project Structure
+## Implementation Details
 
 When a TypeScript reactor is compiled, the generated code is placed inside a project directory. This is because there are two steps of compilation. First, the Lingua Franca compiler generates a TypeScript project from the TypeScript reactor code. Second, the Lingua Franca compiler runs a TypeScript compiler on the generated TypeScript project to produce executable JavaScript. This is illustrated below:
 
@@ -867,28 +867,8 @@ reaction(a) -> out, a {=
 
 A reaction may request that the execution stop by calling the function `util.requestShutdown()` which takes no arguments. Execution will not stop immediately when this function is called; all events with the current tag will finish processing and execution will continue for one more microstep to give shutdown triggers a chance to execute. After this additional step, execution will terminate.
 
-# Implementation Details
-
-
-The Lingua Franca compiler performs the following steps to compile a TypeScript reactor Foo.lf in the TS directory:
-
-1. Copy libraries from the [reactor-ts submodule](https://github.com/icyphy/reactor-ts) into TS/Foo/src/.
-2. Generate an intermediate Foo.ts TypeScript file into TS/Foo/src.
-3. 
-
-
-FIXME
-
 ### Using Node.js Modules
 
-Installing Node.js modules for TypeScript reactors with `npm` is essentially the same as installing modules for an ordinary Node.js program. First, write a Lingua Franca program (Foo.lf) and compile it. Compilation will probably fail if you're [importing modules in the preamble](#preamble) because you haven't installed the modules yet, but compiling your program will cause the TypeScript code generator to [produce a project](#typescript-project-structure) for your program. There should now be a package.json file in the same directory as your .lf file. Open a terminal and navigate to that directory. You can use the standard [`npm install`](https://docs.npmjs.com/cli/install) command to install modules for your TypeScript reactors. 
+Installing Node.js modules for TypeScript reactors with `npm` is essentially the same as installing modules for an ordinary Node.js program. First, write a Lingua Franca program (Foo.lf) and compile it. Compilation will probably fail if you're [importing modules in the preamble](#preamble) because you haven't installed the modules yet, but compiling your program will cause the TypeScript code generator to [produce a project](#implementation-details) for your program. There should now be a package.json file in the same directory as your .lf file. Open a terminal and navigate to that directory. You can use the standard [`npm install`](https://docs.npmjs.com/cli/install) command to install modules for your TypeScript reactors. 
 
 The important takeaway here is with the package.json file and the compiled JavaScript in the Foo/dist/ directory, you have a standard Node.js program that executes as such. You can debug it just as you would a Node.js program.
-
-### Single Threaded Implementation
-
-FIXME
-
-### Multithreaded Implementation
-
-FIXME
