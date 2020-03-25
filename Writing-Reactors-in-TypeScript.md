@@ -4,8 +4,6 @@ TypeScript reactors bring the strengths of TypeScript and Node.js to Lingua Fran
 
 In terms of raw performance on CPU intensive operations, TypeScript reactors are about two orders of magnitude slower than C reactors. But excelling at CPU intensive operations isn't really the point of Node.js (or by extension TypeScript reactors). Node.js is about achieving high throughput on network applications by efficiently handling asynchronous I/O operations. Keep this in mind when choosing the right Lingua Franca target for your application.
 
-FIXME: Instructions on debugging type errors. Look at generated code.
-
 FIXME: Add to table of contents on the right side.
 
 ## Setup
@@ -90,7 +88,67 @@ If the `tsc` type check was successful, the Lingua Franca compiler uses `babel` 
 
 ## Debugging Type Errors
 
-FIXME: Discuss the methodology (with some examples for fixing errors in your program). Give some example reactors.
+Let's take the minimal reactor example from before, and intentionally break it by adding a type error into the reaction.
+
+```
+target TypeScript;
+main reactor ReactionTypeError {
+    timer t;
+    reaction(t) {=
+        let foo:number = "THIS IS NOT A NUMBER";
+        console.log("Hello World.");
+    =}
+}
+```
+
+This reactor will not compile, and should you attempt to compile it you will get an output from the compiler which looks something like this:
+
+```
+--- Standard output from command:
+src/ReactionTypeError.ts(23,25): error TS2322: Type '"THIS IS NOT A NUMBER"' is not assignable to type 'number'.
+
+--- End of standard output.
+--- Exception: java.lang.Exception: Command returns error code 1
+--- Attempting instead to run: bash --login -c /Users/matt.weber/runtime-EclipseXtext/Workspace/node_modules/typescript/bin/tsc
+--- Standard output from bash command:
+src/ReactionTypeError.ts(23,25): error TS2322: Type '"THIS IS NOT A NUMBER"' is not assignable to type 'number'.
+ERROR: Bash command returns error code 1
+ERROR: Type checking failed.
+
+--- End of standard output.
+```
+
+In particular the output
+
+```
+src/ReactionTypeError.ts(23,25): error TS2322: Type '"THIS IS NOT A NUMBER"' is not assignable to type 'number'.
+```
+
+identifies the problem: the string `"THIS IS NOT A NUMBER"` is not a number. However the line information `(23,25)` is a little confusing because it points to the location of the type error _in the generated .ts file_ ReactionTypeError/src/ReactionTypeError.ts not in the original .lf file ReactionTypeError.lf. The .ts files produced by the TypeScript code generator are quite readable if you are familiar with the [reactor-ts](https://github.com/icyphy/reactor-ts) submodule, but even if you aren't familiar it is not too difficult to track down the problem. Just open ReactionTypeError/src/ReactionTypeError.ts in your favorite text editor (we recommend [Visual Studio](https://code.visualstudio.com/docs/languages/typescript) for its excellent TypeScript integration) and look at line 23.
+
+
+```
+14        this.addReaction(
+15            new Triggers(this.t),
+16            new Args(this.t),
+17            function (this, __t: Readable<Tag>) {
+18                // =============== START react prologue
+19                const util = this.util;
+20                let t = __t.get();
+21                // =============== END react prologue
+22                try {
+23                    let foo:number = "THIS IS NOT A NUMBER";
+24                    console.log("Hello World.");
+25                } finally {
+26                    // =============== START react epilogue
+27                    
+28                    // =============== END react epilogue
+29                }
+30            }
+31        );
+```
+
+There (inside the try block) we can find the problematic reaction code. _Reaction code is copied verbatim into generated .ts files_.
 
 ## The TypeScript Target Specification
 
