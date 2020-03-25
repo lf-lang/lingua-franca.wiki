@@ -1,6 +1,6 @@
 In the TypeScript reactor target for Lingua Franca, reactions are written in [TypeScript](https://www.typescriptlang.org/) and the code generator generates a standalone TypeScript program that can be compiled to JavaScript and run on [Node.js](https://nodejs.org).
 
-TypeScript reactors bring the strengths of TypeScript and Node.js to Lingua Franca programming. The TypeScript language and its associated tools enable static type checking for both reaction code and Lingua Franca elements like ports and actions. The Node.js JavaScript runtime provides an execution environment for asynchronous network applications. And with Node.js comes Node Package Manager ([npm](https://www.npmjs.com/)) and its large library of supporting modules. 
+TypeScript reactors bring the strengths of TypeScript and Node.js to Lingua Franca programming. The TypeScript language and its associated tools enable static type checking for both reaction code and Lingua Franca elements like ports and actions. The Node.js JavaScript runtime provides an execution environment for asynchronous network applications. With Node.js comes Node Package Manager ([npm](https://www.npmjs.com/)) and its large library of supporting modules. 
 
 In terms of raw performance on CPU intensive operations, TypeScript reactors are about two orders of magnitude slower than C reactors. But excelling at CPU intensive operations isn't really the point of Node.js (or by extension TypeScript reactors). Node.js is about achieving high throughput on network applications by efficiently handling asynchronous I/O operations. Keep this in mind when choosing the right Lingua Franca target for your application.
 
@@ -52,39 +52,6 @@ $ node <LF_file_name>/dist/<LF_file_name>.js
 ```
 
 Refer to the [TypeScript Project Structure](#implementation-details) section to learn why the command looks like this.
-
-## Implementation Details
-
-When a TypeScript reactor is compiled, the generated code is placed inside a project directory. This is because there are two steps of compilation. First, the Lingua Franca compiler generates a TypeScript project from the TypeScript reactor code. Second, the Lingua Franca compiler runs a TypeScript compiler on the generated TypeScript project to produce executable JavaScript. This is illustrated below:
-
-```
-Lingua Franca (.lf) ==> TypeScript (.ts) ==> JavaScript (.js)
-``` 
-
-Assuming the directory containing our Lingua Franca file Foo.lf is named `TS`, the compiler will generate the following:
-
-1. TS/package.json
-2. TS/node_modules
-3. TS/Foo/tsconfig.json
-4. TS/Foo/babel.config.js
-5. TS/Foo/src/
-6. TS/Foo/dist/
-
-Items 1, 3, and 4 are configuration files for the generated project. Item 2 is a node_modules directory with contents specified by item 1. Item 5 is the directory for generated TypeScript code. Item 6 is the directory for compiled JavaScript code. 
-
-The Lingua Franca compiler automatically invokes other programs as it compiles a Lingua Franca (.lf) file to a Node.js executable JavaScript (.js) file. The files package.json, babel.config.js, and tsconfig.json are used to configure the behavior of those other programs. Whenever you compile a .lf file for the first time, the Lingua Franca compiler will copy default versions of these configuration files into the new project so the other programs can run. **The Lingua Franca compiler will only copy a default configuration file into a project if that file is not already present in the generated project.** This means you, the reactor programmer, may safely modify these configuration files to control the finer points of compilation. Beware, other generated files in the project may be overwritten by the compiler.
-
-### package.json
-
-Node.js uses a [package.json](https://nodejs.org/en/knowledge/getting-started/npm/what-is-the-file-package-json/) file to describe metadata relevant to a Node project. This includes a list of project dependencies (i.e. modules) used by the project. When the Lingua Franca compiler copies a default package.json file into a Lingua Franca project that doesn't already have a package.json, the compiler runs the command `npm install` to create a node_modules directory. The default package.json only lists dependencies for the [reactor-ts](https://github.com/icyphy/reactor-ts) submodule. [Follow these instructions](#using-node.js-modules) to modify package.json if you want to use other Node modules in your reactors.
-
-### tsconfig.json
-
-After generating a TypeScript program from a .lf file, the Lingua Franca compiler uses the TypeScript compiler `tsc` to run a type check. The behavior of `tsc` is configured by the [tsconfig.json](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file. You probably won't need to modify tsconfig.json, but you can if you know what you're doing.
-
-### babel.config.js
-
-If the `tsc` type check was successful, the Lingua Franca compiler uses `babel` to compile the generated TypeScript code into JavaScript. (This [blog post](https://iamturns.com/typescript-babel/) articulates the advantages of using `babel` over `tsc` to generate JavaScript.) There are many different flavors of JavaScript and the [babel.config.js](https://babeljs.io/docs/en/configuration) file specifies exactly what `babel` should generate. This is the file to edit if you want the Lingua Franca compiler to produce a different version of JavaScript as its final output.
 
 ## Debugging Type Errors
 
@@ -263,7 +230,7 @@ This will print:
 demo_path.js
 ```
 
-By putting the `import` in the **preamble**, the library becomes available in all reactions of this reactor. Oddly, it also becomes available in all subsequently defined reactors in the same file or in files that include this file. It's a bit more complicated to [set up node.js modules from npm](#using-node.js-modules) that aren't built-in, but the reaction code to `import` them is the same as what you see here.
+By putting the `import` in the **preamble**, the library becomes available in all reactions of this reactor. Oddly, it also becomes available in all subsequently defined reactors in the same file or in files that include this file. It's a bit more complicated to [set up node.js modules from npm](#using-node-modules) that aren't built-in, but the reaction code to `import` them is the same as what you see here.
 
 You can also use the preamble to define functions that are shared across reactions and reactors:
 
@@ -291,6 +258,12 @@ Not surprisingly, this will print:
 Converted string 42 to number 42
 42 plus 42 is 84
 ```
+
+### Using Node Modules
+
+Installing Node.js modules for TypeScript reactors with `npm` is essentially the same as installing modules for an ordinary Node.js program. First, write a Lingua Franca program (Foo.lf) and compile it. It may not type check if if you're [importing modules in the preamble](#preamble) and you haven't installed the modules yet, but compiling your program will cause the TypeScript code generator to [produce a project](#implementation-details) for your program. There should now be a package.json file in the same directory as your .lf file. Open a terminal and navigate to that directory. You can use the standard [`npm install`](https://docs.npmjs.com/cli/install) command to install modules for your TypeScript reactors. 
+
+The important takeaway here is with the package.json file and the compiled JavaScript in the Foo/dist/ directory, you have a standard Node.js program that executes as such. You can debug it just as you would a Node.js program.
 
 ## Reactions
 
@@ -867,8 +840,59 @@ reaction(a) -> out, a {=
 
 A reaction may request that the execution stop by calling the function `util.requestShutdown()` which takes no arguments. Execution will not stop immediately when this function is called; all events with the current tag will finish processing and execution will continue for one more microstep to give shutdown triggers a chance to execute. After this additional step, execution will terminate.
 
-### Using Node.js Modules
+## Implementation Details
 
-Installing Node.js modules for TypeScript reactors with `npm` is essentially the same as installing modules for an ordinary Node.js program. First, write a Lingua Franca program (Foo.lf) and compile it. Compilation will probably fail if you're [importing modules in the preamble](#preamble) because you haven't installed the modules yet, but compiling your program will cause the TypeScript code generator to [produce a project](#implementation-details) for your program. There should now be a package.json file in the same directory as your .lf file. Open a terminal and navigate to that directory. You can use the standard [`npm install`](https://docs.npmjs.com/cli/install) command to install modules for your TypeScript reactors. 
+When a TypeScript reactor is compiled, the generated code is placed inside a project directory. This is because there are two steps of compilation. First, the Lingua Franca compiler generates a TypeScript project from the TypeScript reactor code. Second, the Lingua Franca compiler runs a TypeScript compiler on the generated TypeScript project to produce executable JavaScript. This is illustrated below:
 
-The important takeaway here is with the package.json file and the compiled JavaScript in the Foo/dist/ directory, you have a standard Node.js program that executes as such. You can debug it just as you would a Node.js program.
+```
+Lingua Franca (.lf) ==> TypeScript (.ts) ==> JavaScript (.js)
+``` 
+
+Assuming the directory containing our Lingua Franca file Foo.lf is named `TS`, the compiler will generate the following:
+
+1. TS/package.json
+2. TS/node_modules
+3. TS/Foo/tsconfig.json
+4. TS/Foo/babel.config.js
+5. TS/Foo/src/
+6. TS/Foo/dist/
+
+Items 1, 3, and 4 are configuration files for the generated project. Item 2 is a node_modules directory with contents specified by item 1. Item 5 is the directory for generated TypeScript code. Item 6 is the directory for compiled JavaScript code. In addition to the generated code for your Lingua Franca program, items 5 and 6 include libraries from the [reactor-ts](https://github.com/icyphy/reactor-ts) submodule.
+
+The Lingua Franca compiler automatically invokes other programs as it compiles a Lingua Franca (.lf) file to a Node.js executable JavaScript (.js) file. The files package.json, babel.config.js, and tsconfig.json are used to configure the behavior of those other programs. Whenever you compile a .lf file for the first time, the Lingua Franca compiler will copy default versions of these configuration files into the new project so the other programs can run. **The Lingua Franca compiler will only copy a default configuration file into a project if that file is not already present in the generated project.** This means you, the reactor programmer, may safely modify these configuration files to control the finer points of compilation. Beware, other generated files in the project may be overwritten by the compiler.
+
+### package.json
+
+Node.js uses a [package.json](https://nodejs.org/en/knowledge/getting-started/npm/what-is-the-file-package-json/) file to describe metadata relevant to a Node project. This includes a list of project dependencies (i.e. modules) used by the project. When the Lingua Franca compiler copies a default package.json file into a Lingua Franca project that doesn't already have a package.json, the compiler runs the command `npm install` to create a node_modules directory. The default package.json only lists dependencies for the [reactor-ts](https://github.com/icyphy/reactor-ts) submodule. [Follow these instructions](#using-node-modules) to modify package.json if you want to use other Node modules in your reactors.
+
+### tsconfig.json
+
+After generating a TypeScript program from a .lf file, the Lingua Franca compiler uses the TypeScript compiler `tsc` to run a type check. The behavior of `tsc` is configured by the [tsconfig.json](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file. You probably won't need to modify tsconfig.json, but you can if you know what you're doing.
+
+### babel.config.js
+
+If the `tsc` type check was successful, the Lingua Franca compiler uses `babel` to compile the generated TypeScript code into JavaScript. (This [blog post](https://iamturns.com/typescript-babel/) articulates the advantages of using `babel` over `tsc` to generate JavaScript.) There are many different flavors of JavaScript and the [babel.config.js](https://babeljs.io/docs/en/configuration) file specifies exactly what `babel` should generate. This is the file to edit if you want the Lingua Franca compiler to produce a different version of JavaScript as its final output.
+
+## Utility Function Reference
+
+These utility functions may be called within a TypeScript reaction:
+
+`util.requestShutdown(): void` Ends execution after one microstep. See [Stopping Execution](#stopping-execution).
+
+`util.getCurrentTag(): Tag` Gets the current (logical) tag. See [Tags](#tags).
+
+`util.getCurrentLogicalTime(): TimeValue` Gets the current logical TimeValue. See [Time](#timed-behavior).
+
+`util.getCurrentPhysicalTime(): TimeValue` Gets the current physical TimeValue. See [Time](#timed-behavior).
+
+`util.getElapsedLogicalTime(): TimeValue` Gets the elapsed logical TimeValue from execution start. See [Time](#timed-behavior).
+
+`util.getElapsedPhysicalTime(): TimeValue` Gets the elapsed physical TimeValue from execution start. See [Time](#timed-behavior).
+
+`util.success(): void` Invokes the [reactor-ts](https://github.com/icyphy/reactor-ts) App's default success callback. FIXME: Currently doesn't do anything in Lingua Franca
+ 
+`util.failure(): void` Invokes the [reactor-ts](https://github.com/icyphy/reactor-ts) App's default failure callback. Throws an error.
+
+## Summary of Time Functions
+
+
