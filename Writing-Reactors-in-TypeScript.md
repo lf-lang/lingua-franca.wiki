@@ -53,95 +53,6 @@ $ node <LF_file_name>/dist/<LF_file_name>.js
 
 Refer to the [TypeScript Project Structure](#implementation-details) section to learn why the command looks like this.
 
-## Debugging Type Errors
-
-Let's take the minimal reactor example from before, and intentionally break it by adding a type error into the reaction.
-
-```
-target TypeScript;
-main reactor ReactionTypeError {
-    timer t;
-    reaction(t) {=
-        let foo:number = "THIS IS NOT A NUMBER";
-        console.log("Hello World.");
-    =}
-}
-```
-
-This reactor will not compile, and should you attempt to compile it you will get an output from the compiler which looks something like this:
-
-```
---- Standard output from command:
-src/ReactionTypeError.ts(23,25): error TS2322: Type '"THIS IS NOT A NUMBER"' is not assignable to type 'number'.
-
---- End of standard output.
-```
-
-In particular the output
-
-```
-src/ReactionTypeError.ts(23,25): error TS2322: Type '"THIS IS NOT A NUMBER"' is not assignable to type 'number'.
-```
-
-identifies the problem: the string `"THIS IS NOT A NUMBER"` is not a number. However the line information `(23,25)` is a little confusing because it points to the location of the type error _in the generated .ts file_ ReactionTypeError/src/ReactionTypeError.ts not in the original .lf file ReactionTypeError.lf. The .ts files produced by the TypeScript code generator are quite readable if you are familiar with the [reactor-ts](https://github.com/icyphy/reactor-ts) submodule, but even if you aren't familiar it is not too difficult to track down the problem. Just open ReactionTypeError/src/ReactionTypeError.ts in your favorite text editor (we recommend [Visual Studio](https://code.visualstudio.com/docs/languages/typescript) for its excellent TypeScript integration) and look at line 23.
-
-
-```
-14        this.addReaction(
-15            new Triggers(this.t),
-16            new Args(this.t),
-17            function (this, __t: Readable<Tag>) {
-18                // =============== START react prologue
-19                const util = this.util;
-20                let t = __t.get();
-21                // =============== END react prologue
-22                try {
-23                    let foo:number = "THIS IS NOT A NUMBER";
-24                    console.log("Hello World.");
-25                } finally {
-26                    // =============== START react epilogue
-27                    
-28                    // =============== END react epilogue
-29                }
-30            }
-31        );
-```
-
-There (inside the try block) we can find the problematic reaction code. _Reaction code is copied verbatim into generated .ts files_.
-
-It can be a bit harder to interpret type errors outside of reaction code, but most type error messages are still relatively clear. For example if you attempt to connect a reactor output to an incompatibly typed input like:
-
-```
-target TypeScript;
-main reactor ConnectionError {
-    s = new Sender();
-    r = new Receiver();
-    s.foo -> r.bar;
-}
-reactor Sender {
-    output foo:number;
-}
-reactor Receiver {
-    input bar:string;
-}
-```
-
-you should get an error like
-
-```
---- Standard output from command:
-src/InputTypeError.ts(36,23): error TS2345: Argument of type 'OutPort<number>' is not assignable to parameter of type 'Port<string>'.
-  Types of property 'value' are incompatible.
-    Type 'number | undefined' is not assignable to type 'string | undefined'.
-      Type 'number' is not assignable to type 'string | undefined'.
-
---- End of standard output.
-```
-
-The key message being `Argument of type 'OutPort<number>' is not assignable to parameter of type 'Port<string>'`.
-
-One last tip: if you attempt to reference a port, action, timer etc. named `foo` that isn't declared in the triggers, uses, or effects declaration of the reaction, you will get the error `Cannot find name 'foo'` in the reaction body.
-
 ## The TypeScript Target Specification
 
 To have Lingua Franca generate TypeScript code, start your `.lf` file with the following target specification:
@@ -869,6 +780,96 @@ After generating a TypeScript program from a .lf file, the Lingua Franca compile
 ### babel.config.js
 
 If the `tsc` type check was successful, the Lingua Franca compiler uses `babel` to compile the generated TypeScript code into JavaScript. (This [blog post](https://iamturns.com/typescript-babel/) articulates the advantages of using `babel` over `tsc` to generate JavaScript.) There are many different flavors of JavaScript and the [babel.config.js](https://babeljs.io/docs/en/configuration) file specifies exactly what `babel` should generate. This is the file to edit if you want the Lingua Franca compiler to produce a different version of JavaScript as its final output.
+
+
+## Debugging Type Errors
+
+Let's take the [minimal reactor example](#a-minimal-example), and intentionally break it by adding a type error into the reaction.
+
+```
+target TypeScript;
+main reactor ReactionTypeError {
+    timer t;
+    reaction(t) {=
+        let foo:number = "THIS IS NOT A NUMBER";
+        console.log("Hello World.");
+    =}
+}
+```
+
+This reactor will not compile, and should you attempt to compile it you will get an output from the compiler which looks something like this:
+
+```
+--- Standard output from command:
+src/ReactionTypeError.ts(23,25): error TS2322: Type '"THIS IS NOT A NUMBER"' is not assignable to type 'number'.
+
+--- End of standard output.
+```
+
+In particular the output
+
+```
+src/ReactionTypeError.ts(23,25): error TS2322: Type '"THIS IS NOT A NUMBER"' is not assignable to type 'number'.
+```
+
+identifies the problem: surprisingly, the string `"THIS IS NOT A NUMBER"` is not a number. However the line information `(23,25)` is a little confusing because it points to the location of the type error _in the generated .ts file_ ReactionTypeError/src/ReactionTypeError.ts not in the original .lf file ReactionTypeError.lf. The .ts files produced by the TypeScript code generator are quite readable if you are familiar with the [reactor-ts](https://github.com/icyphy/reactor-ts) submodule, but even if you aren't familiar it is not too difficult to track down the problem. Just open ReactionTypeError/src/ReactionTypeError.ts in your favorite text editor (we recommend [Visual Studio](https://code.visualstudio.com/docs/languages/typescript) for its excellent TypeScript integration) and look at line 23.
+
+
+```
+14        this.addReaction(
+15            new Triggers(this.t),
+16            new Args(this.t),
+17            function (this, __t: Readable<Tag>) {
+18                // =============== START react prologue
+19                const util = this.util;
+20                let t = __t.get();
+21                // =============== END react prologue
+22                try {
+23                    let foo:number = "THIS IS NOT A NUMBER";
+24                    console.log("Hello World.");
+25                } finally {
+26                    // =============== START react epilogue
+27                    
+28                    // =============== END react epilogue
+29                }
+30            }
+31        );
+```
+
+There (inside the try block) we can find the problematic reaction code. _Reaction code is copied verbatim into generated .ts files_.
+
+It can be a bit harder to interpret type errors outside of reaction code, but most type error messages are still relatively clear. For example if you attempt to connect a reactor output to an incompatibly typed input like:
+
+```
+target TypeScript;
+main reactor ConnectionError {
+    s = new Sender();
+    r = new Receiver();
+    s.foo -> r.bar;
+}
+reactor Sender {
+    output foo:number;
+}
+reactor Receiver {
+    input bar:string;
+}
+```
+
+you should get an error like
+
+```
+--- Standard output from command:
+src/InputTypeError.ts(36,23): error TS2345: Argument of type 'OutPort<number>' is not assignable to parameter of type 'Port<string>'.
+  Types of property 'value' are incompatible.
+    Type 'number | undefined' is not assignable to type 'string | undefined'.
+      Type 'number' is not assignable to type 'string | undefined'.
+
+--- End of standard output.
+```
+
+The key message being `Argument of type 'OutPort<number>' is not assignable to parameter of type 'Port<string>'`.
+
+One last tip: if you attempt to reference a port, action, timer etc. named `foo` that isn't declared in the triggers, uses, or effects declaration of the reaction, you will get the error `Cannot find name 'foo'` in the reaction body.
 
 ## Utility Function Reference
 
