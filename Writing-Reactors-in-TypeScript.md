@@ -895,24 +895,9 @@ These utility functions may be called within a TypeScript reaction:
 
 ## Summary of Time Functions
 
-See See [Time](#timed-behavior). These time functions are defined in the [time.ts](https://github.com/icyphy/reactor-ts/blob/master/src/core/time.ts) library of [reactor-ts](https://github.com/icyphy/reactor-ts).
+See [Time](#timed-behavior). These time functions are defined in the [time.ts](https://github.com/icyphy/reactor-ts/blob/master/src/core/time.ts) library of [reactor-ts](https://github.com/icyphy/reactor-ts).
 
-`UnitBased
-
-`TimeValue.add(other: TimeValue): TimeValue` Adds `this` to `other`.
-
-`TimeValue.subtract(other: TimeValue): TimeValue` Subtracts `other` from `this`. A negative result is an error.
-
-`TimeValue.difference(other: TimeValue): TimeValue` Obtain absolute value of `other` minus `this`.
-
-`TimeValue.isEqualTo(other: TimeValue): boolean` Returns true if `this` and `other` represents the same TimeValue. Otherwise false.
-
-`TimeValue.isZero(): boolean` Returns true if `this` represents a 0 TimeValue.
-
-`TimeValue.isEarlierThan(other: TimeValue): boolean` Returns true if `this` < `other'. Otherwise false.
-
-`Tag.isSmallerThan(other: Tag): boolean` 
-
+`UnitBasedTimeValue(value: number, unit:TimeUnit)` Constructor for `UnitBasedTimeValue`, a programmer-friendly subclass of TimeValue. Use a number and a `TimeUnit` enum.
 
 ```
 enum TimeUnit {
@@ -932,11 +917,33 @@ enum TimeUnit {
 }
 ```
 
-## Reactor-ts Documentation
+`TimeValue.add(other: TimeValue): TimeValue` Adds `this` to `other`.
+
+`TimeValue.subtract(other: TimeValue): TimeValue` Subtracts `other` from `this`. A negative result is an error.
+
+`TimeValue.difference(other: TimeValue): TimeValue` Obtain absolute value of `other` minus `this`.
+
+`TimeValue.isEqualTo(other: TimeValue): boolean` Returns true if `this` and `other` represents the same TimeValue. Otherwise false.
+
+`TimeValue.isZero(): boolean` Returns true if `this` represents a 0 TimeValue.
+
+`TimeValue.isEarlierThan(other: TimeValue): boolean` Returns true if `this` < `other'. Otherwise false.
+
+`Tag.isSmallerThan(other: Tag): boolean` Returns true if `this` < `other`. Otherwise false.
+
+`Tag.isSimultaneousWith(other: Tag): boolean` Returns true if `this` and `other` represents the same Tag. Otherwise false.
+
+`Tag.getLaterTag(delay: TimeValue): Tag` Returns a tag with the time part of this TimeValue incremented by delay.
+
+`Tag.getMicroStepLater(): Tag` Returns a tag with the microstep part of this TimeValue incremented by 1.
+
+`getTimeDifference(other: Tag): TimeValue` Returns a TimeValue  that represents the absolute (i.e., positive) time difference between `this` and `other`.
+
+## Building Reactor-ts Documentation
 
 FIXME: Host these docs somewhere.
 
-To build and view proper documentation for time.ts, install [typedoc](https://typedoc.org/) and run
+To build and view proper documentation for time.ts (and other reactor-ts libraries), install [typedoc](https://typedoc.org/) and run
 
 ```
 typedoc --out docs src
