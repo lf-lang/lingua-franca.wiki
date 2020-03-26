@@ -50,6 +50,15 @@
 
 ### [[Writing Reactors in TypeScript]]
 * [Setup](Writing-Reactors-in-TypeScript#setup)
+* [A Minimal Example](Writing-Reactors-in-TypeScript#a-minimal-example)
+* [The TypeScript Target Specification](Writing-Reactors-in-TypeScript#the-typescript-target-specification)
+* [Command-Line Arguments](Writing-Reactors-in-TypeScript#command-line-arguments)
+* [Imports](Writing-Reactors-in-TypeScript#imports)
+* [Preamble](Writing-Reactors-in-TypeScript#preamble)
+  * [Using Node Modules](Writing-Reactors-in-TypeScript#using-node-modules)
+* [Reactions](Writing-Reactors-in-TypeScript#reactions)
+  * [Types](Writing-Reactors-in-TypeScript#types)
+  * [Inputs and Outputs](Writing-Reactors-in-TypeScript#inputs-and-outputs)
 
 ### [[Accessors Target]]
 * [Getting Started with Node](accessors-target#Getting-Started-with-Node)
