@@ -871,7 +871,7 @@ These utility functions may be called within a TypeScript reaction:
 
 `util.getElapsedPhysicalTime(): TimeValue` Gets the elapsed physical TimeValue from execution start. See [Time](#timed-behavior).
 
-`util.success(): void` Invokes the [reactor-ts](https://github.com/icyphy/reactor-ts) App's default success callback. FIXME: Currently doesn't do anything in Lingua Franca
+`util.success(): void` Invokes the [reactor-ts](https://github.com/icyphy/reactor-ts) App's default success callback. FIXME: Currently doesn't do anything in Lingua Franca.
  
 `util.failure(): void` Invokes the [reactor-ts](https://github.com/icyphy/reactor-ts) App's default failure callback. Throws an error.
 
