@@ -267,7 +267,6 @@ The important takeaway here is with the package.json file and the compiled JavaS
 
 ## Reactions
 
-
 Recall that a reaction is defined within a reactor using the following syntax:
 
 > **reaction**(*triggers*) *uses* -> *effects* {=<br/>
@@ -278,15 +277,17 @@ In this section, we explain how **triggers**, **uses**, and **effects** variable
 
 ### Types
 
-`undefined` is not a valid type for an input, output, or action.
+In Lingua Franca, reactor elements like inputs, outputs, actions, parameters, and state are typed using target language types. For the TypeScript target, [TypeScript types](https://www.typescriptlang.org/docs/handbook/basic-types.html) are generally acceptable with two notable exceptions:
 
-FIXME: if a type isn't given for an entity its type is `unknown`
+* Custom types (and classes) must be defined in the [preamble](#preamble) before they may be used.
+* `undefined` is not a valid type for an input, output, or action. This is because `undefined` is used to designate the absence of an input, output, or action during a reaction.
 
-FIXME 
+**To benefit from type checking, you should declare types for your reactor elements.** If a type isn't declared for a state variable, it is assigned the type [`unknown`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#new-unknown-top-type). If a type isn't declared for an input, output, or action, it is assigned the [reactor-ts](https://github.com/icyphy/reactor-ts) type `Present` which is defined as
 
-### Util
+```
+export type Present = (number | string | boolean | symbol | object | null);
+```
 
-FIXME
 
 ### Inputs and Outputs
 
@@ -459,8 +460,6 @@ or use `new`:
 state mySet:{=Set<number>=}({= new Set<number>() =});
 ```
 
-
-
 ### Using Parameters
 
 Reactor parameters are also referenced in the TypeScript code as local variables. The example below modifies the above `Count` reactor so that its stride is a parameter:
@@ -579,6 +578,8 @@ The **preamble** code defines a custom union type of `string` and `null`.
 
 ## Timed Behavior
 
+See [Summary of Time Functions](#summary-of-time-functions) and [Utility Function Reference](#utility-function-reference) for a quick API reference.
+
 FIXME: default timeunits
 
 Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration). When working with time in the TypeScript code body of a reaction, however, you will need to know a bit about its internal representation.
@@ -586,8 +587,6 @@ Timers are specified exactly as in the [Lingua Franca language specification](La
 A `TimeValue` is an class defined in the TypeScript target library file "time.ts" to represent a time instant or interval. For your convenience `TimeValue` and other classes from the "time.ts" library mentioned in these instructions are automatically imported into scope of your reactions. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system. (On some embedded platforms without real-time clocks, it will be set instead to zero.)
 
 Internally a `TimeValue` uses two numbers to represent the time. To prevent overflow (which would occur for time intervals spanning more than 0.29 years if a single JavaScript number, which has 2^53 bits of precision, were to be used), we use _two_ numbers to store a time value. The first number denotes the number of whole seconds in the interval or instant; the second number denotes the remaining number of nanoseconds in the interval or instant. The first number represents the number of seconds, the second number represents the number of nanoseconds. These fields are not accessible to the programmer, instead `TimeValue`s may be manipulated by an API with functions for addition, subtraction, and comparison.
-
-FIXME: Link to TimeValue API.
 
 A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider:
 
@@ -704,8 +703,6 @@ My custom time value is 200 msec.
 ### Tags
 
 The TypeScript target provides a utility to get the current `Tag` of a reaction. Recall that time in Lingua Franca is superdense and each `TimeValue `is paired with an integer "microstep" index to track the number of iterations at a particular `TimeValue`. A `Tag` is this combination of a TimeValue and a "microstep". The "time.ts" library provides functions for adding, subtracting, and comparing `Tag`s.
-
-FIXME: ADD TIME API link
 
 You can get the current `Tag` in your reactions. This example illustrates tags with a [Zero-Delay Action](#zero-delay-actions):
 
@@ -927,7 +924,7 @@ enum TimeUnit {
 
 `TimeValue.isZero(): boolean` Returns true if `this` represents a 0 TimeValue.
 
-`TimeValue.isEarlierThan(other: TimeValue): boolean` Returns true if `this` < `other'. Otherwise false.
+`TimeValue.isEarlierThan(other: TimeValue): boolean` Returns true if `this` < `other`. Otherwise false.
 
 `Tag.isSmallerThan(other: Tag): boolean` Returns true if `this` < `other`. Otherwise false.
 
