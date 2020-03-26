@@ -49,7 +49,7 @@
 * [Reactors on Patmos](Writing-Reactors-in-C#Reactors-on-Patmos)
 
 ### [[Writing Reactors in TypeScript]]
-* [Setup](Writing Reactors in TypeScript#setup)
+* [Setup](Writing-Reactors-in-TypeScript#setup)
 
 ### [[Accessors Target]]
 * [Getting Started with Node](accessors-target#Getting-Started-with-Node)
