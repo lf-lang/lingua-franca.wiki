@@ -713,7 +713,7 @@ reactor Delay(delay:time(100 msec)) {
 
 The action `a` is specified with a type `number`. The first reaction declares `a` as its effect. This declaration makes it possible for the reaction to schedule a future triggering of `a`. It's necessary to explicitly annotate the type of `x` as a number in the schedule function because TypeScript doesn't know the only trigger of a reaction must be present in that reaction.
 
-The second reaction declares that it is triggered by `a` and has effect `out`. When a reaction triggers or uses an action the value of that action is made available within the reaction as a local variable with the name of the action. This variable will take on the value of the action if it was was scheduled with one, it will have the value `null` if it was scheduled without a value, and it will have the value `undefined` if that action is absent because it was not scheduled for this reaction.
+The second reaction declares that it is triggered by `a` and has effect `out`. When a reaction triggers or uses an action the value of that action is made available within the reaction as a local variable with the name of the action. This variable will take on the value of the action and it will have the value `undefined` if that action is absent because it was not scheduled for this reaction.
 
 The local variable cannot be used directly to schedule an action. As described above, an action `a` can be scheduled in a reaction when it is declared as an effect and accessed through the `actions` object.
 
