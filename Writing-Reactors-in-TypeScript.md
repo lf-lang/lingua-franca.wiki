@@ -33,7 +33,7 @@ main reactor Minimal {
 }
 ```
 
-The timer triggers at the start time of the execution causing the reaction to execute. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), a number of files and directories will be generated. You can run the compiled JavaScript program (from Minimal.lf's directory) with the command:
+The timer triggers at the start time of the execution causing the reaction to execute. This program can be found in a file called [`Minimal.lf`](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), a number of files and directories will be generated. You can run the compiled JavaScript program (from `Minimal.lf`'s directory) with the command:
 
 ```
 $ node Minimal/dist/Minimal.js 
@@ -45,7 +45,7 @@ The resulting output should look something like this:
 Hello World.
 ```
 
-Notice the compiler generates a project directory with the name of the .lf file. In this example the .lf file's name is "Minimal" but more generally, for <LF_file_name>.lf the command to run the program is: 
+Notice the compiler generates a project directory with the name of the .lf file. In this example the .lf file's name is "Minimal" but more generally, for `<LF_file_name>.lf` the command to run the program is: 
 
 ```
 $ node <LF_file_name>/dist/<LF_file_name>.js
@@ -66,7 +66,7 @@ A TypeScript target specification may optionally include the following parameter
 * ```logging [ERROR|WARN|INFO|LOG|DEBUG]```: The level of diagnostic messages about execution to print to the console. A message will print if this parameter is greater than or equal to the level of the message (`ERROR` < `WARN` < `INFO` < `LOG` < `DEBUG`). Internally this is handled by the [ulog module](https://www.npmjs.com/package/ulog). 
 * ```timeout <n> <units>```: The amount of logical time to run before exiting. By default, the program will run forever or until forcibly stopped, with control-C, for example.
 
-For example, for the TypeScript target, in a source file named Foo.lf, you might specify:
+For example, for the TypeScript target, in a source file named `Foo.lf`, you might specify:
 
     target TypeScript {
         fast: true,
@@ -87,7 +87,7 @@ FIXME: Command-line arguments are a work in progress.
 
 ## Imports
 
-The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called HelloWorld.lf:
+The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above `Minimal.lf` program as follows and store this in a file called `HelloWorld.lf`:
 
 ```
 target TypeScript;
@@ -116,7 +116,7 @@ main reactor TwoHelloWorlds {
 
 This will create two instances of the HelloWorld reactor, and when executed, will print "Hello World" twice.
 
-A more interesting illustration of imports can be found in the Import.lf test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS).
+A more interesting illustration of imports can be found in the `Import.lf` test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/TS).
 
 ## Preamble
 
@@ -172,7 +172,7 @@ Converted string 42 to number 42
 
 ### Using Node Modules
 
-Installing Node.js modules for TypeScript reactors with `npm` is essentially the same as installing modules for an ordinary Node.js program. First, write a Lingua Franca program (Foo.lf) and compile it. It may not type check if if you're [importing modules in the preamble](#preamble) and you haven't installed the modules yet, but compiling your program will cause the TypeScript code generator to [produce a project](#implementation-details) for your program. There should now be a package.json file in the same directory as your .lf file. Open a terminal and navigate to that directory. You can use the standard [`npm install`](https://docs.npmjs.com/cli/install) command to install modules for your TypeScript reactors. 
+Installing Node.js modules for TypeScript reactors with `npm` is essentially the same as installing modules for an ordinary Node.js program. First, write a Lingua Franca program (`Foo.lf`) and compile it. It may not type check if if you're [importing modules in the preamble](#preamble) and you haven't installed the modules yet, but compiling your program will cause the TypeScript code generator to [produce a project](#implementation-details) for your program. There should now be a package.json file in the same directory as your .lf file. Open a terminal and navigate to that directory. You can use the standard [`npm install`](https://docs.npmjs.com/cli/install) command to install modules for your TypeScript reactors. 
 
 The important takeaway here is with the package.json file and the compiled JavaScript in the Foo/dist/ directory, you have a standard Node.js program that executes as such. You can modify and debug it just as you would a Node.js program.
 
@@ -756,7 +756,7 @@ When a TypeScript reactor is compiled, the generated code is placed inside a pro
 Lingua Franca (.lf) ==> TypeScript (.ts) ==> JavaScript (.js)
 ``` 
 
-Assuming the directory containing our Lingua Franca file Foo.lf is named `TS`, the compiler will generate the following:
+Assuming the directory containing our Lingua Franca file `Foo.lf` is named `TS`, the compiler will generate the following:
 
 1. TS/package.json
 2. TS/node_modules
@@ -812,7 +812,7 @@ In particular the output
 src/ReactionTypeError.ts(23,25): error TS2322: Type '"THIS IS NOT A NUMBER"' is not assignable to type 'number'.
 ```
 
-identifies the problem: surprisingly, the string `"THIS IS NOT A NUMBER"` is not a number. However the line information `(23,25)` is a little confusing because it points to the location of the type error _in the generated .ts file_ ReactionTypeError/src/ReactionTypeError.ts not in the original .lf file ReactionTypeError.lf. The .ts files produced by the TypeScript code generator are quite readable if you are familiar with the [reactor-ts](https://github.com/icyphy/reactor-ts) submodule, but even if you aren't familiar it is not too difficult to track down the problem. Just open ReactionTypeError/src/ReactionTypeError.ts in your favorite text editor (we recommend [Visual Studio](https://code.visualstudio.com/docs/languages/typescript) for its excellent TypeScript integration) and look at line 23.
+identifies the problem: surprisingly, the string `"THIS IS NOT A NUMBER"` is not a number. However the line information `(23,25)` is a little confusing because it points to the location of the type error _in the generated .ts file_ ReactionTypeError/src/ReactionTypeError.ts not in the original .lf file `ReactionTypeError.lf`. The .ts files produced by the TypeScript code generator are quite readable if you are familiar with the [reactor-ts](https://github.com/icyphy/reactor-ts) submodule, but even if you aren't familiar it is not too difficult to track down the problem. Just open ReactionTypeError/src/ReactionTypeError.ts in your favorite text editor (we recommend [Visual Studio](https://code.visualstudio.com/docs/languages/typescript) for its excellent TypeScript integration) and look at line 23.
 
 
 ```
