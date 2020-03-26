@@ -895,4 +895,72 @@ These utility functions may be called within a TypeScript reaction:
 
 ## Summary of Time Functions
 
+See See [Time](#timed-behavior). These time functions are defined in the [time.ts](https://github.com/icyphy/reactor-ts/blob/master/src/core/time.ts) library of [reactor-ts](https://github.com/icyphy/reactor-ts).
 
+`UnitBased
+
+`TimeValue.add(other: TimeValue): TimeValue` Adds `this` to `other`.
+
+`TimeValue.subtract(other: TimeValue): TimeValue` Subtracts `other` from `this`. A negative result is an error.
+
+`TimeValue.difference(other: TimeValue): TimeValue` Obtain absolute value of `other` minus `this`.
+
+`TimeValue.isEqualTo(other: TimeValue): boolean` Returns true if `this` and `other` represents the same TimeValue. Otherwise false.
+
+`TimeValue.isZero(): boolean` Returns true if `this` represents a 0 TimeValue.
+
+`TimeValue.isEarlierThan(other: TimeValue): boolean` Returns true if `this` < `other'. Otherwise false.
+
+`Tag.isSmallerThan(other: Tag): boolean` 
+
+
+```
+enum TimeUnit {
+    nsec,
+    usec,
+    msec,
+    sec,
+    secs,
+    minute,
+    minutes,
+    hour,
+    hours,
+    day,
+    days,
+    week,
+    weeks
+}
+```
+
+## Reactor-ts Documentation
+
+FIXME: Host these docs somewhere.
+
+To build and view proper documentation for time.ts, install [typedoc](https://typedoc.org/) and run
+
+```
+typedoc --out docs src
+```
+
+from the root of the [reactor-ts](https://github.com/icyphy/reactor-ts). You probably already have the reactor-ts submodule at 
+
+```
+lingua-franca/xtext/org.icyphy.linguafranca/src/lib/TS/reactor-ts/
+```
+
+You should see an output like.
+
+```
+Using TypeScript 3.8.3 from /usr/local/lib/node_modules/typescript/lib
+Rendering [========================================] 100%
+
+Documentation generated at /Users/<username>/git/lingua-franca/xtext/org.icyphy.linguafranca/src/lib/TS/reactor-ts/docs
+```
+
+Open that path in a browser with `/index.html` appended to the end like
+
+```
+/Users/<username>/git/lingua-franca/xtext/org.icyphy.linguafranca/src/lib/TS/reactor-ts/docs/index.html
+```
+
+to navigate the docs.
