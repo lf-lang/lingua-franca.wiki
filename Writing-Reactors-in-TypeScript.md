@@ -4,8 +4,6 @@ TypeScript reactors bring the strengths of TypeScript and Node.js to Lingua Fran
 
 In terms of raw performance on CPU intensive operations, TypeScript reactors are about two orders of magnitude slower than C reactors. But excelling at CPU intensive operations isn't really the point of Node.js (or by extension TypeScript reactors). Node.js is about achieving high throughput on network applications by efficiently handling asynchronous I/O operations. Keep this in mind when choosing the right Lingua Franca target for your application.
 
-FIXME: Add to table of contents on the right side.
-
 ## Setup
 
 First, make sure Node.js is installed on your machine. You can [download Node.js here](https://nodejs.org/en/download/). The npm package manager comes along with Node. 
