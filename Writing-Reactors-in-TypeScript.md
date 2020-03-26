@@ -409,7 +409,7 @@ When the reactor is instantiated, the default parameter value can be overridden.
 
 If there is more than one parameter, use a comma separated list of assignments.
 
-Parameters in Lingua Franca are immutable. To encourage correct usage, parameter variables within a reaction are  `const`s. If you feel tempted to use a mutable parameter, instead try using the parameter to initialize state and modify the state variable instead. This is illustrated below by a further modification to the Stride example where it takes an initial "start" value for count as a second parameter: 
+Parameters in Lingua Franca are immutable. To encourage correct usage, parameter variables within a reaction are  local `const` variables. If you feel tempted to use a mutable parameter, instead try using the parameter to initialize state and modify the state variable instead. This is illustrated below by a further modification to the Stride example where it takes an initial "start" value for count as a second parameter: 
 
 ```
 target TypeScript;
