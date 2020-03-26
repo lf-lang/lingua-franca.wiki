@@ -245,31 +245,30 @@ reactor Foo {
 
 ### Action Declaration
 
-An **action**, like an input, can cause reactions to be invoked. Whereas inputs are provided by other reactors, actions are scheduled by this reactor itself, either in response to some observed external event or as a delayed response to some input event. The action can be scheduled by a reactor by invoking the [**schedule** function](#scheduling-future-reactions) in a reaction or in an asynchronous callback that has been set up in a reaction.
+An **action**, like an input, can cause reactions to be invoked. Whereas inputs are provided by other reactors, actions are scheduled by this reactor itself, either in response to some observed external event or as a delayed response to some input event. The action can be scheduled by a reactor by invoking a [**schedule** function](#scheduling-future-reactions) in a reaction or in an asynchronous callback function.
 
-An action declaration has any of the following forms:
+An action declaration is either physical or logical:
 
-> **physical action** *name*<br>
-> **physical action** *name*(*delay*);<br>
-> **physical action** *name*(*delay*):*type*;<br>
-> **physical action** *name*:*type*;<br>
+> **physical action** *name*(*min_delay*, *mit*, *policy*):*type*;<br>
+> **logical action** *name*(*min_delay*, *mit*, *policy*):*type*;<br>
 
-> **logical action** *name*<br>
-> **logical action** *name*(*delay*);<br>
-> **logical action** *name*(*delay*):*type*;<br>
-> **logical action** *name*:*type*;<br>
+The *min_delay*, *mit*, *policy*, and *type* are all optional. If only one argument is given in parentheses, it is interpreted as an *min_delay*.
 
-If the **physical** keyword is given, then the physical clock on the local platform is used to assign a timestamp to the action when it is enabled. Specifically, the assigned timestamp will be the *larger* of the current physical time and the current logical time (plus one microstep), where the current logical time is defined to be the logical time of the most recent reaction to be executed (or being executed) on the execution platform.
+An action will trigger at a logical time that depends on the arguments given to the schedule function, the *min_delay* and *mit* arguments above, and whether the action is physical or logical.
 
-If the **logical** keyword is given, the current physical time is ignored and the timestamp of the action is the current logical time (plus one microstep) or, if a minimum delay is given and is greater than zero,, the current logical time plus the minimum delay..
+Physical actions are typically used to assign timestamps to externally triggered events, such as the arrival of a network message or the acquisition of sensor data. The timestamp will be based partly on the currently physical clock of the executing platform.  Physical actions may be scheduled asynchronously in callback functions or interrupt service routines. They do not need to be scheduled in reactions. Logical actions, on the other hand, are used to schedule events at a future logical time. They are typically scheduled within reactions, and the timestamp of the scheduled event will be relative to the current logical time of the reaction that schedules them.
 
-An action is scheduled to trigger when either a reaction or some other function calls the [**schedule** function](#scheduling-future-reactions). Recall that logical time does not elapse during the execution of a reaction, and hence, if schedule() is called in a reaction, the logical time of a logical action will be relative to the logical time of whatever triggered the reaction. The schedule() function, however, may be called asynchronously by any other code executing as part of the application. It may not be part of a reaction. A typical use case is that some I/O device (a network interface or a sensor, for example) raises an interrupt request, and as part of servicing the interrupt, calls schedule(). This can happen during the execution of a reaction at a logical time or between logical times. If the action is to be triggered in such an asynchronous call, then it should be a **physical** action not a **logical** action.
+If the **physical** keyword is given, then the physical clock on the local platform is used to assign a timestamp to the action by the [**schedule** function](#scheduling-future-reactions) function as follows. First, let *T* be the *larger* of the *current physical time* and the *current logical time* (plus one microstep). The current logical time is the largest logical time at which the reactor owning the action has either reacted to something or has explicitly not reacted to something because no enabled events were relevant to it. Then *min_delay* and the *offset* argument to [**schedule** function](#scheduling-future-reactions) are added to *T*. 
 
-In all cases,, the logical time of the action will always be strictly greater than the logical time at which it is scheduled. How much greater depends on the *delay* parameter given to the [**schedule** function](#scheduling-future-reactions) and the *delay* parameter in the action declaration. The *total delay* is the sum of these two delays. For a logical action, the total delay is the amount logical time that must elapse between when the action is enabled and when it triggers. The default *delay* is zero. For a physical action, the total delay will be added to the physical time when the action gets scheduled to determine its timestamp.
+Finally, the timestamp may be further increased or the event may be dropped, if necessary, depending on the *mit* parameter (**minimum interarrival time**) and *policy*. If the *policy* is `DROP` (the default), then event is dropped if the time gap since the last occurrence of this action is smaller than *mit*. If the *policy* is `DEFER`, then the timestamp is increased to satisfy the minimum interarrival time constraint. Note that using the `DEFER` policy could be dangerous because it can add unbounded delays to the timestamps of events if they regularly arrive at intervals smaller than the *mit*. This can also cause an unbounded growth of the event queue.
 
-If the total delay is zero, then the action will be scheduled one microstep later than when it is scheduled  (in superdense time, see the [Time](#Time) section).
+In all cases, the logical time of the action will always be strictly greater than the logical time at which it is scheduled by at least one microstep (see the [Time](#Time) section).
 
-The *delay* parameter in the **action** declaration is static (set at compile time), while the *delay* parameter given to the schedule function may be dynamically set at runtime. Hence, for static analysis and scheduling, the **action**'s' *delay* parameter can be assumed to be a *minimum delay* for analysis purposes.
+If the **logical** keyword is given, the current physical time is ignored and *T* in the procedure above is the current logical time (plus one microstep).
+
+The default *delay* is zero. The default *mit* is also zero for logical actions, but it may be greater than zero (for the C target, it is one nanosecond)..
+
+The *min_delay* parameter in the **action** declaration is static (set at compile time), while the *offset* parameter given to the schedule function may be dynamically set at runtime. Hence, for static analysis and scheduling, the **action**'s' *delay* parameter can be assumed to be a *minimum delay* for analysis purposes.
 
 ### Actions With Values
 
@@ -477,6 +476,12 @@ Connections between ports are specified with the syntax:
 > *output_port* -> *input_port*
 
 where the ports are either *instance_name.port_name* or just *port_name*, where the latter form denotes a port belonging to the reactor that contains the instances.
+
+Connections may include a **logical delay** using the **after** keyword, as follows:
+
+> *output_port* -> *input_port* **after** 10 **msec**
+
+This means that the logical time of the message delivered to the *input_port* will be 10 milliseconds larger than the logical time of the reaction that wrote to *output_port*.
 
 The following example defines a reactor that adds a counting sequence to its input. It uses the above Count and Add reactors:
 
