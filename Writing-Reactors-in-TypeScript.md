@@ -491,8 +491,6 @@ The **preamble** code defines a custom union type of `string` and `null`.
 
 See [Summary of Time Functions](#summary-of-time-functions) and [Utility Function Reference](#utility-function-reference) for a quick API reference.
 
-FIXME: default timeunits
-
 Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration). When working with time in the TypeScript code body of a reaction, however, you will need to know a bit about its internal representation.
 
 A `TimeValue` is an class defined in the TypeScript target library file "time.ts" to represent a time instant or interval. For your convenience `TimeValue` and other classes from the "time.ts" library mentioned in these instructions are automatically imported into scope of your reactions. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system. (On some embedded platforms without real-time clocks, it will be set instead to zero.)
