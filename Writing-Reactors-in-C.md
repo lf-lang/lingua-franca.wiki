@@ -370,7 +370,7 @@ reactor Source(sequence:int[]({= {0, 1, 2} =}), n_sequence:int(3)) {
         set(out, self->sequence[self->count]);
         self->count++;
         if (self->count < self->n_sequence) {
-            schedule(next, 0, NULL);
+            schedule(next, 0);
         }
     =}
 }
@@ -526,10 +526,10 @@ Inputs and outputs can also be dynamically allocated structs. In fact, Lingua Fr
 In all of the following, *out* is the name of the output and *value* is the value to be sent.
 
 > **set**(*out*, *value*);
-    Set the specified output (or input of a contained reactor) to the specified value. This version is used for primitive type such as `int`, `double`, etc. as well as the built-in types `bool` and `string`. It can also be used for structs with a type defined by a `typedef`. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
+    Set the specified output (or input of a contained reactor) to the specified value. This version is used for primitive type such as `int`, `double`, etc. as well as the built-in types `bool` and `string`. It can also be used for structs with a type defined by a `typedef` so that the type designating string does not end in '*'. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
 
 > **set_array**(*out*, *value*, *length*);
-    This version is used for outputs with a type declaration ending with `[]`, such as `int[]`. The *value* needs to be a dynamically allocated array either directly allocated using `malloc` or a modified version of a mutable input. The allocated memory will be automatically freed when all recipients of the outputs are done with it.
+    This version is used for outputs with a type declaration ending with `[]`, such as `int[]`. This version is for use when the *value* to be sent is a (possibly modified) version of a `mutable` input array.  The allocated memory will be automatically freed when all recipients of the outputs are done with it.
 
 > **set_new**(*out*);
    This version is used for outputs with a type declaration ending with `*` (see example below). This sets the `out` variable to point to newly allocated memory for storing the specified output type. After calling this function, the reaction should populate that memory with the content it intends to send to downstream reactors. This function is equivalent to `set_new_array(out, 1)`.
@@ -541,17 +541,20 @@ In all of the following, *out* is the name of the output and *value* is the valu
     This version just sets the *out*_is_present variable corresponding to the specified output  to true. This is normally used with array outputs with fixed sizes and statically allocated structs.  In these cases, the values in the output are normally written directly to the array or struct.
 
 > **set_token**(*out*, *value*);
-    This version is used for outputs with a type declaration ending with `*` (any pointer). The *value* argument should be a pointer to dynamically allocated memory either directly allocated using `malloc` or a modified version of a mutable input. The type needs to match the declared type of the output. For example, if the output type is `int*`, then the following code could be used to produce an output:
+    This version is used for outputs with a type declaration ending with `*` (any pointer) or `[]` (any array). The *value* argument should be a struct of type `token_t`. This can be the trickiest form to use, but it is rarely necessary for the programmer to create their own (dynamically allocated) instance of `token_t`. Consider the following example:
 ```
-    reactor Foo {
+    reactor Source {
         output out:int*;
-        reaction(startup) {=
-            int* value = malloc(sizeof(int));
-            *value = 42;
-            set_token(out, value);
+        logical action a:int;
+        reaction(startup) -> a {=
+            schedule_int(a, MSEC(200), 42);
+        =}
+        reaction(a) -> out {=
+            set_token(out, a_token);
         =}
     }
 ```
+Here, the first reaction schedules an integer-valued action to trigger after 200 microseconds. As explained below, action payloads are carried by tokens. The section reaction grabs the token rather than the value using the syntax `a_token` (the name of the action followed by `_token`). It then forwards the token to the output. The output data type is `int*` not `int` because the token carries a pointer to dynamically allocated memory that contains the value. All inputs and outputs with types ending in `*` or `[]` are carried by tokens.
 
 All of the set macros will overwrite any output value previously set at the same logical time and will cause the final output value to be sent to all reactors connected to the output. They also all set a local *out*_is_present variable to true. This can be used to subsequently test whether the output value has been set.
 
@@ -707,14 +710,14 @@ Working with nanoseconds in C code can be tedious if you are interested in longe
 
 ### Scheduling Delayed Reactions
 
-The C target provides a `schedule(action, time, value)` function with three arguments, an action, a time, and a value.  Consider the following reactor:
+The C target provides a `schedule(action, time, value)` function with three arguments, an action, a time, and a value.  Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the following reactor:
 
     target C;
     reactor Schedule {
         input x:int;
-        action a;
+        logical action a;
         reaction(x) -> a {=
-            schedule(a, MSEC(200), NULL);
+            schedule(a, MSEC(200));
         =}
         reaction(a) {=
             interval_t elapsed_time = get_elapsed_logical_time();
@@ -722,43 +725,54 @@ The C target provides a `schedule(action, time, value)` function with three argu
         =}
     }
 
-When this reactor receives an input `x`, it calls `schedule()`, specifying the action `a` to be triggered, the logical time offset (200 msec), and no value. The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. This will trigger the second reaction, which will use the `get_elapsed_logical_time()` function to determine how much logical time has elapsed since the start of execution. The third argument to the `schedule()` function is a **value**, data that can be carried by the action, which is explained below. In the above example, there is no value.
+When this reactor receives an input `x`, it calls `schedule()`, specifying the action `a` to be triggered and the logical time offset (200 msec). The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. At that logical time, the second reaction will trigger and will use the `get_elapsed_logical_time()` function to determine how much logical time has elapsed since the start of execution.
 
 ### Zero-Delay Actions
 
 If the specified delay in a `schedule()` call is zero, then the action `a` will be triggered one **microstep** later in **superdense time** (see [Superdense Time](language-specification#superdense-time)). Hence, if the input `x` arrives at metric logical time *t*, and you call `schedule()` as follows:
 
-    schedule(a, 0, NULL);
+    schedule(a, 0);
 
 then when a reaction to `a` is triggered, the input `x` will be absent (it was present at the *previous* microstep). The reaction to `x` and the reaction to `a` occur at the same metric time *t*, but separated by one microstep, so these two reactions are *not* logically simultaneous.
 
 The metric time is visible to the C programmer and can be obtained in a reaction using either
 `get_elapsed_logical_time()`, as above, or `get_logical_time()`. The latter function also returns a `long long` (aka `instant_t`, a type defined in `reactor.h`), but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
 
+As described in the [Language Specification](language-specification#action-declaration) document, action declarations can have *min_delay*, *mit* (mininimum interarrival time), and *policy* parameters. These may modify the timestamp further. Also, the action declaration may be **physical** rather than **logical**, in which case, the assigned timestamp will depend on the physical clock of the executing platform.
+
 ## Actions With Values
 
-If an action is declared with data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action. The most common use of this is to implement a logical delay, where a value provided at an input is produced on an output with a larger logical timestamp. To accomplish that, it is much easier using the **after** keyword on a connection between reactors. Nevertheless, in this section, we explain how to directly use actions with value. In fact, the **after** keyword is implemented as described below.
+If an action is declared with a data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action.  This is particularly useful for physical actions that are externally triggered because it enables the action to convey information to the reactor. This could be, for example, the body of an incoming network message or a numerical reading from a sensor.
 
-Actions with values are rather tricky to use because the value must usually be carried in dynamically allocated memory. It will not work for value to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Hence, to send a value on an action, the C programmer must copy the data to be sent into memory that is allocated using  `malloc()`. The following example implements a logical delay using an action with a value. 
+Recall from the [Contained Reactors](language-specification#Contained-Reactors) section in the Language Specification document that the **after** keyword on a connection between ports introduces a logical delay. This is actually implemented using a logical action. We illustrate how this is done with the following example:
 
     reactor DelayInt(delay:time(100 msec)) {
         input in:int;
         output out:int;
-        logical action d:int*;
+        logical action d:int;
         reaction(in) -> d {=
-            int* value = malloc(sizeof(int));
-            *value = in;
-            schedule(d, self->delay, value);
+            schedule_int(d, self->delay, in);
         =}
         reaction(d) -> out {=
-            set(out, *d_value);
-            free(d_value);
+            set(out, d_value);
         =}
     }
 
-The action `d` is specified with a type `int*`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. On the first line of the reaction, it uses `malloc` to allocate memory. On the second line, it copies the input `in` into the allocated memory. On the third line, it schedules the action, passing the pointer to the allocated memory.
+Using this reactor as follows
+```
+    d = new Delay();
+    source.out -> d.in;
+    d.in -> sink.out
+```
+is equivalent to
+```
+    source.out -> sink.in after 100 msec
+```
+(except that our `DelayInt` reactor will only work with data type `int`).
 
-The second reaction declares that it is triggered by `d` and has effect `out`. To read the value, it dereferences the `d_value` variable. The memory then needs to be freed.
+The action `d` is specified with a type `int`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. The reaction uses one of several variants of the **schedule** function, namely **schedule_int**, a convenience function provided because integer payloads on actions are very common. We will see below, however, that payloads can have any data type.
+
+The second reaction declares that it is triggered by `d` and has effect `out`. To read the value, it dereferences the `d_value` variable.
 
 If you are not sure whether an action carries a value, you can test for it as follows:
 
@@ -775,16 +789,43 @@ The reader may wonder why, unlike inputs, the value of `d` has to be referred to
 ```
     reaction(d) -> out, d {=
         if (d_has_value) {
-            set(out, *d_value);
-            int* value = malloc(sizeof(int));
-            *value = *d_value + 1;
-            schedule(d, self->delay, value);
-            free(d_value);
+            set(out, d_value);
+            schedule_int(d, self->delay, d_value + 1);
         }
     =}
 ```
 
-Of course, to produce a counting sequence, however, it would be more efficient to use a state variable because the above strategy requires repeated malloc'ing and freeing of memory.
+Of course, to produce a counting sequence, it would be more efficient to use a state variable.
+
+Actions with values can be rather tricky to use because the value must usually be carried in dynamically allocated memory. It will not work for value to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Several variants of the **schedule** function are provided to make it easier to pass values across time in varying circumstances.
+
+> `**schedule**(*action*, *offset*);`
+    This is the simplest version as it carries no value. The action need not have a data type.
+
+> `**schedule_int**(*action*, *offset*, *value*);`
+    This version carries an `int` value. The datatype of the action is required to be `int`.
+
+> `**schedule_token**(*action*, *offset*, *value*);`
+    This version carries a **token**, which has type `token_t` and points to the value, which can have any type. There is a `create_token()` function that can be used to create a token, but programmers will rarely need to use this.  Instead, for inputs with types ending in `*` or `[]`, the value is wrapped in a token, and the token can be obtained using the syntax `inputname_token` in a reaction (see section [Dynamically Allocated Structs](#Dynamically-Allocated-Structs) above). If the input is mutable, the reaction can then even modify the value pointed to by the token and/or use `schedule_token` to send the token to a future logical time. For example, the following reactor realizes a logical delay for any datatype carried by a token:
+```
+reactor DelayPointer(delay:time(100 msec)) {
+    input in:void*;
+    output out:void*;
+    logical action a:void*;
+    reaction(in) -> a {=
+        schedule_token(a, self->delay, in_token);
+    =}
+    reaction(a) -> out {=
+        set_token(out, a_token);
+    =}
+}
+```
+
+>  `**schedule_value**(*action*, *offset*, *value*);`
+    This version is used to send into the future a value that has been dynamically allocated malloc. It will be automatically freed when it is no longer needed. The *value* argument is a pointer to the memory containing the value.
+    
+> `**schedule_copy**(*action*, *offset*, *value*, *length*);`
+    This version is for sending a copy of some data pointed to by the *value* argument. The data is assumed to be a scalar or array of type matching the *action* type. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly.
 
 Occassionally, an action payload may not be dynamically allocated nor freed. For example, it could be a pointer to a statically allocated string. If you know this to be the case, the following reactor will realize a logical time delay on such a string:
 
@@ -794,39 +835,14 @@ reactor Delay(delay:time(100 msec)) {
     output out:string;
     logical action a:string;
     reaction(in) -> a {=
-        schedule(a, self->delay, in);
+        schedule_copy(a, self->delay, in, 1);
     =}
     reaction(a) -> out {=
         set(out, a_value);
     =}
 }
 ```
-
-Suppose that the input to be delayed is a `struct` as described above in section [Dynamically Allocated Structs](#Dynamically-Allocated-Structs) above. The following reactor can be used to realize a logical time delay on any such struct:
-```
-reactor DelayPointer(delay:time(100 msec)) {
-    mutable input in:void*;
-    output out:void*;
-    logical action a:void*;
-    reaction(in) -> a {=
-        schedule(a, self->delay, in);
-    =}
-    reaction(a) -> out {=
-        if (a_has_value) {
-            set_token(out, a_value);
-        }
-    =}
-}
-```
-The input is declared **mutable** so that the reaction to the input gains ownership of the dynamically allocated memory for the struct. This prevents that memory from being freed prematurely. When the second reaction triggers, it uses `set_token()` to delegate responsibility to downstream reactors to free the allocated memory.  This strategy is used to realize the **after** keyword.
-
-Arrays are still trickier to use as payloads for actions, but it is still possible. You need to know the length of the array, however, because array lengths are not carried with the array in C.  A `DelayPointer` reactor just like the one above can be modified by, instead of calling `set_token()`, calling `set_array()` as follows:
-
-```
-            set_array(out, a_value, 3);
-```
-
-Unfortunately, you need to know the length of the array to do this.
+The datatype `string` is an alias for `char*`, but Lingua Franca does not know this, so it creates a token that contains a copy of the pointer to the string rather than a copy of the string itself.
 
 ## Stopping Execution
 
