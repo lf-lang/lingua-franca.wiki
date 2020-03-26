@@ -715,21 +715,7 @@ The action `a` is specified with a type `number`. The first reaction declares `a
 
 The second reaction declares that it is triggered by `a` and has effect `out`. When a reaction triggers or uses an action the value of that action is made available within the reaction as a local variable with the name of the action. This variable will take on the value of the action and it will have the value `undefined` if that action is absent because it was not scheduled for this reaction.
 
-The local variable cannot be used directly to schedule an action. As described above, an action `a` can be scheduled in a reaction when it is declared as an effect and accessed through the `actions` object.
-
-If you are not sure whether an action has a value, you can test for it as follows:
-
-```
-reaction(a) -> out {=
-    if (a !== null ) {
-        out = a;
-    }
-=}
-```
-
-Be sure to test against `null` using `!===` as discussed in [Inputs and Outputs](#inputs-and-outputs).
-
-The reader may wonder why, unlike inputs, the value of `a` has to be referred to using a separate schedulable object `actions.a` when it is scheduled. The reason is that `actions.a` refers to the **action**, not its value, and it is possible to use both the action and the value in the same reaction. For example, the following reaction will produce a counting sequence after it is triggered the first time:
+The local variable cannot be used directly to schedule an action. As described above, an action `a` can only be scheduled in a reaction when it is 1) declared as an effect and 2) referenced through a property of the `actions` object.  The reason for this implementation is that `actions.a` refers to the **action**, not its value, and it is possible to use both the action and the value in the same reaction. For example, the following reaction will produce a counting sequence after it is triggered the first time:
 
 ```
 reaction(a) -> out, a {=
