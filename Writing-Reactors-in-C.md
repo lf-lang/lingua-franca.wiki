@@ -38,10 +38,11 @@ To have Lingua Franca generate C code, start your `.lf` file with the following 
 
     target C;
 
-A C target specification may optionally include the following parameters:
+A C target specification may optionally include the following parameters (in alphabetical order):
 
-* ```compile "command"```: The *command* to use to compile the generated code. The default compiler uses `gcc` with a `-O2` option, which sets a moderate level of optimization.
+* ```compiler "name"```: The *compiler* to use to compile the generated code. The default is "gcc".
 * ```fast [true|false]```: Whether to execute as fast as possible ignoring real time. This defaults to false.
+* ```flags "compiler options"```: The option to use to compile the generated code. The default  is "-O2", which sets a moderate level of optimization.
 * ```keepalive [true|false]```: Whether to continue executing even when there are no events on the event queue. The default is false. Usually, you will want to set this to true when you have **physical action**s.
 * ```threads <n>```: The number of threads *n* to create to run reactions. This is required to be a positive integer. If this is not specified (the default), then a single thread is used, no thread library is included, and the `schedule()` function is not thread safe. Hence, unless you specify this, you cannot asynchronously schedule any actions.
 * ```timeout <n> <units>```: The amount of logical time to run before exiting. By default, the program will run forever or until forcibly stopped, with control-C, for example.
@@ -50,16 +51,19 @@ For example, for the C target, in a source file named Foo.lf, you might specify:
 
     target C {
         threads: 4,
-        compile: "gcc -O2 src-gen/Foo.c -o bin/Foo",
+        compiler: "cc",
+        flags: "-g -I/usr/local/include -L/usr/local/lib -lpaho-mqtt3c",
         fast: true,
         timeout: 10 secs
     };
 
-The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine because, modulo dependencies, reactions may be able to execute in parallel.
+The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine because, modulo dependencies, reactions may be able to execute in parallel. 
 
-The ```compile``` command given above is actually the default command, so it need not be specified at all. But specifying a ```compile``` command may be useful if your code or execution platform requires some specialization.
+**Important:** If the `threads` option is not given, then the generated C code makes no use of a thread library. In that case, everything runs in a single thread, and asynchronous calls to `schedule()` are not supported (the `schedule()` function will not be thread safe).  If the `threads` option is given, even if you request only one thread, then thread-safe code is generated and `schedule()` may be called from any thread or even from an interrupt service routine.
 
-If the `threads` option is not given, then the generated C code makes no use of a thread library. In that case, everything runs in a single thread, and asynchronous calls to `schedule()` are not supported (the `schedule()` function will not be thread safe).  If the `threads` option is given, even if you request only one thread, then thread-safe code is generated and `schedule()` may be called from any thread or even from an interrupt service routine.
+The ```compiler``` option here specifies to use cc rather than gcc. 
+
+The `flags` option specifies to include debug information in the compiled code (`-g`); a directory to search for include files (`-I/usr/local/include`); a directory to search for library files (`-L/usr/local/lib`); a library to link with (`-lpaho-mqtt3c`, which will link with file `libpaho-mqtt3a.so`).
 
 The `fast` option given above specifies to execute the file as fast as possible, ignoring timing delays.
 
@@ -74,7 +78,7 @@ The generated C program understands the following command-line arguments, each o
 * `-f, --fast [true | false]`:  Specifies whether to wait for physical time to match logical time. The default is `false`. If this is `true`, then the program will execute as fast as possible, letting logical time advance faster than physical time.
 * `-o, --timeout <duration> <units>`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
 * `-k, --keepalive [true | false]`: Specifies whether to stop execution if there are no events to process. This defaults to `false`, meaning that the program will stop executing when there are no more events on the event queue. If you set this to `true`, then the program will keep executing until either the `timeout` logical time is reached or the program is externally killed. If you have `physical action`s, it usually makes sense to set this to `true`.
-* `-t, --threads <n>`: Executed in <n> threads if possible. This option is ignored in the single-threaded version.
+* `-t, --threads <n>`: Executed in <n> threads if possible. This option is ignored in the single-threaded version. That is, it is ignored if a `threads` option was not given in the source .lf file.
 
 Any other command-line arguments result in printing the above information.
 
@@ -799,13 +803,13 @@ Of course, to produce a counting sequence, it would be more efficient to use a s
 
 Actions with values can be rather tricky to use because the value must usually be carried in dynamically allocated memory. It will not work for value to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Several variants of the **schedule** function are provided to make it easier to pass values across time in varying circumstances.
 
-> `**schedule**(*action*, *offset*);`
+> **schedule**(*action*, *offset*);
     This is the simplest version as it carries no value. The action need not have a data type.
 
-> `**schedule_int**(*action*, *offset*, *value*);`
+> **schedule_int**(*action*, *offset*, *value*);
     This version carries an `int` value. The datatype of the action is required to be `int`.
 
-> `**schedule_token**(*action*, *offset*, *value*);`
+> **schedule_token**(*action*, *offset*, *value*);
     This version carries a **token**, which has type `token_t` and points to the value, which can have any type. There is a `create_token()` function that can be used to create a token, but programmers will rarely need to use this.  Instead, for inputs with types ending in `*` or `[]`, the value is wrapped in a token, and the token can be obtained using the syntax `inputname_token` in a reaction (see section [Dynamically Allocated Structs](#Dynamically-Allocated-Structs) above). If the input is mutable, the reaction can then even modify the value pointed to by the token and/or use `schedule_token` to send the token to a future logical time. For example, the following reactor realizes a logical delay for any datatype carried by a token:
 ```
 reactor DelayPointer(delay:time(100 msec)) {
@@ -821,10 +825,10 @@ reactor DelayPointer(delay:time(100 msec)) {
 }
 ```
 
->  `**schedule_value**(*action*, *offset*, *value*);`
+>  **schedule_value**(*action*, *offset*, *value*);
     This version is used to send into the future a value that has been dynamically allocated malloc. It will be automatically freed when it is no longer needed. The *value* argument is a pointer to the memory containing the value.
-    
-> `**schedule_copy**(*action*, *offset*, *value*, *length*);`
+
+> **schedule_copy**(*action*, *offset*, *value*, *length*);
     This version is for sending a copy of some data pointed to by the *value* argument. The data is assumed to be a scalar or array of type matching the *action* type. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly.
 
 Occassionally, an action payload may not be dynamically allocated nor freed. For example, it could be a pointer to a statically allocated string. If you know this to be the case, the following reactor will realize a logical time delay on such a string:
