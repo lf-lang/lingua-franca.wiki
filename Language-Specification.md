@@ -46,7 +46,7 @@ A target specification defines the target language and the runtime infrastructur
 where *name* gives the name of some Lingua Franca target language. The ones we are currently working with are:
 
 - [**C**](writing-reactors-in-c): The target language is C, and the runtime framework is provided by the code generator to be linked with the generated code.
-- [**Cpp**](writing-reactors-in-c--): The target language is C++.
+- [**Cpp**](Writing-Reactors-in-C＋＋): The target language is C++.
 - [**TS**](Writing-Reactors-in-TypeScript): The target language is TypeScript, a typed extension of JavaScript.
 
 A target specification may have optional parameters, the names and values of which depend on which specific target you are using.  The syntax for specifying parameters is currently:
