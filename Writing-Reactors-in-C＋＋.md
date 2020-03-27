@@ -25,3 +25,13 @@ A C++ target specification may optionally include the following parameters:
 * ```no-runtime-validation [true|false]```: If this is set to true, then all runtime checks in [reactor-cpp](https://github.com/tud-ccc/reactor-cpp) will be disabled. This brings a slight performance boost but should be used with care and only on tested programs. This defaults to false.
 * ```threads <n>```: The number of worker threads *n* that are used to execute reactions. This is required to be a positive integer. If this is not specified or set to zero, then the number of worker threads will be set to the number of hardware threads of the executing system. If this is set to one, the scheduler will not create any worker threads and instead inline the execution of reactions. This is an optimization and avoids any unnecessary synchronization. Note that, in contrast to the C target, the single threaded implementation is still thread safe and asynchronous reaction scheduling is supported.
 * ```timeout <n> <unit>```: The amount of logical time to run before exiting. By default, the program will run forever or until forcibly stopped, with control-C, for example.
+
+## Command-Line Arguments
+
+The generated C++ program understands the following command-line arguments, each of which has a short form (one character) and a long form:
+
+* `-f, --fast`:  If set, then the program will execute as fast as possible, letting logical time advance faster than physical time.
+* `-o, --timeout <seconds>`: Stop execution when logical time has advanced by the specified number of seconds.
+* `-k, --keepalive`: If set, then the program will keep executing until either the `timeout` logical time is reached or the program is externally killed. If you have `physical action`s, it usually makes sense to set this.
+* `-t, --threads <n>`: Use n worker threads for executing reactions.
+* `-h, --help`: Print the above information.
