@@ -811,7 +811,7 @@ Actions with values can be rather tricky to use because the value must usually b
     This version carries an `int` value. The datatype of the action is required to be `int`.
 
 > **schedule_token**(*action*, *offset*, *value*);
-    This version carries a **token**, which has type `token_t` and points to the value, which can have any type. There is a `create_token()` function that can be used to create a token, but programmers will rarely need to use this.  Instead, for inputs with types ending in `*` or `[]`, the value is wrapped in a token, and the token can be obtained using the syntax `inputname_token` in a reaction (see section [Dynamically Allocated Structs](#Dynamically-Allocated-Structs) above). If the input is mutable, the reaction can then even modify the value pointed to by the token and/or use `schedule_token` to send the token to a future logical time. For example, the following reactor realizes a logical delay for any datatype carried by a token:
+    This version carries a **token**, which has type `token_t` and points to the value, which can have any type. There is a `create_token()` function that can be used to create a token, but programmers will rarely need to use this.  Instead, you can use `schedule_value()` (see below), which will automatically create a token. Alternatively, for inputs with types ending in `*` or `[]`, the value is wrapped in a token, and the token can be obtained using the syntax `inputname_token` in a reaction and then forwarded using `schedule_toien()` (see section [Dynamically Allocated Structs](#Dynamically-Allocated-Structs) above). If the input is mutable, the reaction can then even modify the value pointed to by the token and/or use `schedule_token()` to send the token to a future logical time. For example, the following reactor realizes a logical delay for any datatype carried by a token:
 ```
 reactor DelayPointer(delay:time(100 msec)) {
     input in:void*;
@@ -826,8 +826,8 @@ reactor DelayPointer(delay:time(100 msec)) {
 }
 ```
 
->  **schedule_value**(*action*, *offset*, *value*);
-    This version is used to send into the future a value that has been dynamically allocated malloc. It will be automatically freed when it is no longer needed. The *value* argument is a pointer to the memory containing the value.
+>  **schedule_value**(*action*, *offset*, *value*, *length*);
+    This version is used to send into the future a value that has been dynamically allocated malloc. It will be automatically freed when it is no longer needed. The *value* argument is a pointer to the memory containing the value. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly.
 
 > **schedule_copy**(*action*, *offset*, *value*, *length*);
     This version is for sending a copy of some data pointed to by the *value* argument. The data is assumed to be a scalar or array of type matching the *action* type. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly.
