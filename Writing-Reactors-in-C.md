@@ -530,16 +530,17 @@ Inputs and outputs can also be dynamically allocated structs. In fact, Lingua Fr
 In all of the following, *out* is the name of the output and *value* is the value to be sent.
 
 > **set**(*out*, *value*);
-    Set the specified output (or input of a contained reactor) to the specified value. This version is used for primitive type such as `int`, `double`, etc. as well as the built-in types `bool` and `string`. It can also be used for structs with a type defined by a `typedef` so that the type designating string does not end in '*'. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
+    Set the specified output (or input of a contained reactor) to the specified value. This version is used for primitive type such as `int`, `double`, etc. as well as the built-in types `bool` and `string` (but only if the string is a statically allocated constant; otherwise, see `set_new_array`). It can also be used for structs with a type defined by a `typedef` so that the type designating string does not end in '*'. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
 
 > **set_array**(*out*, *value*, *length*);
-    This version is used for outputs with a type declaration ending with `[]`, such as `int[]`. This version is for use when the *value* to be sent is a (possibly modified) version of a `mutable` input array.  The allocated memory will be automatically freed when all recipients of the outputs are done with it.
+    This version is used for outputs with a type declaration ending with `[]` or `*`, such as `int[]`. This version is for use when the *value* to be sent is in dynamically allocated memory that will need to be freed downstream. It could be, for example, a (possibly modified) version of a `mutable` input array.  The allocated memory will be automatically freed when all recipients of the outputs are done with it.
 
 > **set_new**(*out*);
    This version is used for outputs with a type declaration ending with `*` (see example below). This sets the `out` variable to point to newly allocated memory for storing the specified output type. After calling this function, the reaction should populate that memory with the content it intends to send to downstream reactors. This function is equivalent to `set_new_array(out, 1)`.
 
 > **set_new_array**(*out*, *length*);
-    This version is used for outputs with a type declaration ending with `[]`. This sets the *out* variable to point to newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors.
+    This version is used for outputs with a type declaration ending with `[]` or `*`. This sets the *out* variable to point to newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors. 
+    **Dynamically allocated strings:** If an output is to be a dynamically allocated string, as opposed to a static string constant, then you can use `set_new_array` to allocate the memory, and the memory will be automatically freed downstream after the all users have read the string. To do this, set the output type to `char[]` or `char*` rather than `string` and call `set_new_array` with the desired length. After this, *out* will point to a char array of the required length. You can then populate it with your desired string, e.g. using `snprintf()`.
 
 >**set_present**(*out*);
     This version just sets the *out*_is_present variable corresponding to the specified output  to true. This is normally used with array outputs with fixed sizes and statically allocated structs.  In these cases, the values in the output are normally written directly to the array or struct.
