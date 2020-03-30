@@ -2,7 +2,9 @@
 
 **NOTE:** Lingua Franca is an evolving language, and the older papers below may use a syntax that does not match the current syntax. Nevertheless, these papers are useful for understanding the principles. The definitive language reference is [on the wiki](https://github.com/icyphy/lingua-franca/wiki).
 
-In reverse chronological order:
+In reverse chronological order: 
+
+* **DATE'20:** Christian Menard, Andrés Goens, Marten Lohstroh, Jeronimo Castrillon, [Achieving Determinism in Adaptive AUTOSAR](https://arxiv.org/pdf/1912.01367), Proceedings of the 2020 Design, Automation and Test in Europe Conference (DATE), EDA Consortium, Mar 2020.
 
 * **CyPhy'19:** Marten Lohstroh, I&ntilde;igo Incer Romeo, Andr&eacute;s Goens, Patricia Derler, Jeronimo Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli, [Reactors: A Deterministic Model for Composable Reactive Systems](https://people.eecs.berkeley.edu/~marten/pdf/Lohstroh_etAl_CyPhy19.pdf), Model-Based Design of Cyber Physical Systems (CyPhy'19), Held in conjunction with ESWEEK 2019, New York, NY, Oct. 17-18. 
 
