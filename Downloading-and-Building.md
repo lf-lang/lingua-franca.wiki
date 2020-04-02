@@ -243,7 +243,7 @@ The source code for the compiler is in the package `org.icyphy.linguafranca`.
 - The grammar is in `src/org.icyphy/LinguaFranca.xtext`
 - The code generator for the C target is in `src/org.icyphy.generator/CGenerator.xtend`
 - The code generator for the TypeScript target is in `src/org.icyphy.generator/TypeScriptGenerator.xtend`
-- The code generator for the C++ target is in `src/org.icyphy.generator/CGenerator.xtend`
+- The code generator for the C++ target is in `src/org.icyphy.generator/CppGenerator.xtend`
 - To add a code generator for a new target, edit `src/org.icyphy.generator/CppGenerator.xtend`
 
 #### Troubleshooting
