@@ -273,7 +273,7 @@ FIXME: What can I do with the web-based Lingua-Franca editor?  If I paste in the
 
 ### Compiling and Running Tests Using Gradle
 
-FIXME: Watch this space for instructions.
+See [`.travis.yml`](https://github.com/icyphy/lingua-franca/blob/master/.travis.yml) file for the latest commands to run the tests using Gradle.
 
 ### Compiling and Running Tests Using Maven
 
