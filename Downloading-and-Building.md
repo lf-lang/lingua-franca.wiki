@@ -168,7 +168,7 @@ These instructions will set you up as an Eclipse-based developer of the Lingua F
 #### 2. Set up the Project
 
 - In Eclipse, select File->Import->Team->Team Project Set
-- Browse to `lingua-franca/xtext` (`$LF/xtext`) and select the file `LinguaFrancaProjectSetHTTPS.psf` (if you cloned using https) or `LinguaFrancaProjectSetSSH.psf` (if you cloned using ssh).
+- Browse to `~/git/lingua-franca/xtext` (`$LF/xtext`) and select the file `LinguaFrancaProjectSetHTTPS.psf` (if you cloned using https) or `LinguaFrancaProjectSetSSH.psf` (if you cloned using ssh).  Note that even if the .psf files are located elsewhere, the .psf files create projects that refer to files in `~/git/lingua-franca/`.  If you accidentally cloned the `lingua-franca` repo anywhere other than in `~/git/`, then you could be confused about which files Eclipse is using.
 - Close the Eclipse welcome page (which obscures the projects)
 - You should have six projects (and a lot of build errors). Open the `org.icyphy.linguafranca` project.
 
