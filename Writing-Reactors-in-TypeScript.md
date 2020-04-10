@@ -81,7 +81,25 @@ The `timeout` option specifies to stop after 10 seconds of logical time have ela
 
 ## Command-Line Arguments
 
-FIXME: Command-line arguments are a work in progress.
+The generated JavaScript program understands the following command-line arguments, each of which has a short form (one character) and a long form:
+
+* `-f, --fast [true | false]`:  Specifies whether to wait for physical time to match logical time. The default is `false`. If this is `true`, then the program will execute as fast as possible, letting logical time advance faster than physical time.
+* `-o, --timeout '<duration> <units>'`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those. For the duration and units of a timeout argument to be parsed correctly as a single value, these should be specified in quotes with no leading or trailing space (eg '5 sec').
+* `-k, --keepalive [true | false]`: Specifies whether to stop execution if there are no events to process. This defaults to `false`, meaning that the program will stop executing when there are no more events on the event queue. If you set this to `true`, then the program will keep executing until either the `timeout` logical time is reached or the program is externally killed. If you have `physical action`s, it usually makes sense to set this to `true`.
+* `-l, --logging [ERROR, WARN, INFO, LOG, DEBUG]`: The level of logging messages from the reactor-ts runtime to to print to the console. Messages tagged with a given type (error, warn, etc.) will print if this argument is greater than or equal to the level of the message (`ERROR` < `WARN` < `INFO` < `LOG` < `DEBUG`).
+
+If provided, a command line argument will override whatever value the corresponding target property had specified in the source .lf file. 
+
+Command line options are parsed by the [command-line-arguments](https://github.com/75lb/command-line-args) module with [these rules](https://github.com/75lb/command-line-args/wiki/Notation-rules). For example 
+
+```
+$ node <LF_file_name>/dist/<LF_file_name>.js -f false --keepalive=true -o '4 sec' -l INFO
+```
+
+is a valid setting.
+
+FIXME (not implemented yet): Any other command-line arguments result in printing the above information.
+
 
 ## Imports
 
