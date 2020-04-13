@@ -99,7 +99,7 @@ $ node <LF_file_name>/dist/<LF_file_name>.js -f false --keepalive=true -o '4 sec
 
 is a valid setting.
 
-FIXME (not implemented yet): Any other command-line arguments result in printing the above information.
+Any other command-line arguments result in printing the above information. The program will not execute if there is a parsing error for command-line arguments.
 
 
 ## Imports
