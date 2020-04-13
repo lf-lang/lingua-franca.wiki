@@ -70,16 +70,14 @@ Lingua Franca is a work in progress. There is a great deal left to do. Some of t
 
 * All targets
   * Support for data serialization using Protobufs.
-  * Specify mapping to a multiplicity of hosts (see [[Targets, Hosts, and Distributed Execution]]).
-  * Devise synchronization to start with a common timestamp origin on multiple hosts.
+  * Security: code generate symmetric encryption and authentication so that only federates that are generated together can play together.
+  * Implement inheritance in the language.
 
 * Improvements to the C target:
   * Allow ahead of time computation (introducing a realtime keyword).
-  * Better multicore execution (exploit more of the available parallelism by encoding dependencies).
   * Distributed execution based on Ptides.
   * Pluggable scheduler interface.
   * EDF scheduling on multicore.
-  * Implement inheritance in the language.
   * Targeting PRET machines for real time.
   * WCET analysis and profiling.
   * Schedulability analysis
