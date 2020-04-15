@@ -597,7 +597,7 @@ reactor Print() {
 ```
 Just as with arrays, an input with a pointer type can be declared **mutable**, in which case it is safe to modify the fields and forward the struct. As before, if a struct received on a mutable input is *not* forwarded to an output, then it is up to the programmer to free the allocated memory.
 
-Occassionally, you will want an input or output type to be a pointer, but you don't want the automatic memory allocation and deallocation. A simple example is a string type, which in C is `char*`. Consider the following (erroneous) reactor:
+Occasionally, you will want an input or output type to be a pointer, but you don't want the automatic memory allocation and deallocation. A simple example is a string type, which in C is `char*`. Consider the following (erroneous) reactor:
 ```
 reactor Erroneous {
     output out:char*;
@@ -832,7 +832,7 @@ reactor DelayPointer(delay:time(100 msec)) {
 > **schedule_copy**(*action*, *offset*, *value*, *length*);
     This version is for sending a copy of some data pointed to by the *value* argument. The data is assumed to be a scalar or array of type matching the *action* type. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly.
 
-Occassionally, an action payload may not be dynamically allocated nor freed. For example, it could be a pointer to a statically allocated string. If you know this to be the case, the following reactor will realize a logical time delay on such a string:
+Occasionally, an action payload may not be dynamically allocated nor freed. For example, it could be a pointer to a statically allocated string. If you know this to be the case, the following reactor will realize a logical time delay on such a string:
 
 ```
 reactor Delay(delay:time(100 msec)) {
