@@ -31,7 +31,38 @@ A C++ target specification may optionally include the following parameters:
 The generated C++ program understands the following command-line arguments, each of which has a short form (one character) and a long form:
 
 * `-f, --fast`:  If set, then the program will execute as fast as possible, letting logical time advance faster than physical time.
-* `-o, --timeout <seconds>`: Stop execution when logical time has advanced by the specified number of seconds.
+* `-o, --timeout '<value> <unit>'`: Stop execution when logical time has advanced by the specified number of seconds.
 * `-k, --keepalive`: If set, then the program will keep executing until either the `timeout` logical time is reached or the program is externally killed. If you have `physical action`s, it usually makes sense to set this.
 * `-t, --threads <n>`: Use n worker threads for executing reactions.
 * `-h, --help`: Print the above information.
+
+## A Minimal Example
+
+A "hello world" reactor for the C++ target looks like this:
+```
+target Cpp;
+
+main reactor Minimal {
+    reaction(startup) {=
+        std::cout << "Hello World!\n";
+    =}
+}
+```
+
+The `startup` action is a special [action](https://github.com/icyphy/lingua-franca/wiki/Language-Specification#Action-Declaration) that triggers at the start of the program execution causing the [reaction](https://github.com/icyphy/lingua-franca/wiki/Language-Specification#Reaction-Declaration) to execute. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/tree/master/test/Cpp/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/Cpp), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), then generated source files will pe put into a subdirectroy calles `srd-gen/Minimal`. In addition, an executable binary will be compiled using your system's C++ compiler. The resulting executable will be called `Minimial` and be put in a subdirectory called `bin`. If you are in the directory containing `Minimal.lf`, you can execute it in a shell as follows:
+```
+ bin/Minimal
+```
+
+The resulting output should look something like this:
+```
+[INFO]  Starting the execution
+Hello World!
+[INFO]  Terminating the execution
+```
+
+It is also possible to run the executable from within the Eclipse IDE.  To do this, bring up the menu on the green run button in the toolbar and select `External Tools Configurations...`.  Select `Program` and click the New Configuration button. Fill out the dialog as follows (the items are in the Variables menu, so you don't have to type them in):
+
+<img alt="External Tools Configuration dialog box" src="https://github.com/icyphy/lingua-franca/blob/master/img/ExternalToolsConfiguration.png" width=600/>
+
+You can then select the binary in the Project Explorer and, using the green Run button at the top, choose RunSelectedBinary. The output will go to the console.
