@@ -60,7 +60,7 @@ A C++ target specification may optionally include the following parameters:
 The generated C++ program understands the following command-line arguments, each of which has a short form (one character) and a long form:
 
 * `-f, --fast`:  If set, then the program will execute as fast as possible, letting logical time advance faster than physical time.
-* `-o, --timeout '<value> <unit>'`: Stop execution when logical time has advanced by the specified number of seconds.
+* `-o, --timeout '<duration> <units>'`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
 * `-k, --keepalive`: If set, then the program will keep executing until either the `timeout` logical time is reached or the program is externally killed. If you have `physical action`s, it usually makes sense to set this.
 * `-t, --threads <n>`: Use n worker threads for executing reactions.
 * `-h, --help`: Print the above information.
