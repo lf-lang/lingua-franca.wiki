@@ -76,7 +76,7 @@ These specify the *default* behavior of the generated code, the behavior it will
 The generated C program understands the following command-line arguments, each of which has a short form (one character) and a long form:
 
 * `-f, --fast [true | false]`:  Specifies whether to wait for physical time to match logical time. The default is `false`. If this is `true`, then the program will execute as fast as possible, letting logical time advance faster than physical time.
-* `-o, --timeout <duration> <units>`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
+* `-o, --timeout <duration> <unit>`: Stop execution when logical time has advanced by the specified *duration*. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
 * `-k, --keepalive [true | false]`: Specifies whether to stop execution if there are no events to process. This defaults to `false`, meaning that the program will stop executing when there are no more events on the event queue. If you set this to `true`, then the program will keep executing until either the `timeout` logical time is reached or the program is externally killed. If you have `physical action`s, it usually makes sense to set this to `true`.
 * `-t, --threads <n>`: Executed in <n> threads if possible. This option is ignored in the single-threaded version. That is, it is ignored if a `threads` option was not given in the source .lf file.
 
