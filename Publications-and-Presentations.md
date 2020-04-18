@@ -16,6 +16,8 @@ In reverse chronological order:
 
 ## Presentations
 
+* [Video recording]( https://youtu.be/Bk0ST1ckAsI) of a guest lecture by Edward A. Lee, Reactors and Lingua Franca: A Programming Model for Cyberphysical Systems, April 16, 2020.
+
 * [Video recording](https://youtu.be/TsE3vEzZFpI) of a presentation by Edward A. Lee of two Lingua Franca examples, Reflex Game and Distributed, at "virtual" group lunch on 04-15-20.
  
 * Edward A. Lee, "[Actors Revisited for Predictable Systems](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lee_ActorsRevisited_CyPhy.pdf)," (Slides only) Model-Based Design of Cyber-Physical Systems (CyPhy), New York, Oct. 17, 2019.
