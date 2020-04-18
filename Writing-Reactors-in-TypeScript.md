@@ -99,8 +99,26 @@ $ node <LF_file_name>/dist/<LF_file_name>.js -f false --keepalive=true -o '4 sec
 
 is a valid setting.
 
-Any other command-line arguments result in printing the above information. The program will not execute if there is a parsing error for command-line arguments.
+Any errors in command-line arguments result in printing the above information. The program will not execute if there is a parsing error for command-line arguments.
 
+### Custom Command-Line Arguments
+User-defined command-line arguments may be created by giving the main reactor [parameters](#using-parameters). Assigning the main reactor a parameter of type `string, `number`, `boolean`, or `time` will add an argument with corresponding name and type to the generated program's command-line-interface. Custom arguments will also appear in the generated program's usage guide (from the --help option). If the generated program is executed with a value specified for a custom command-line argument, that value will override the default value for the corresponding parameter. Arguments typed `string`, `number`, and `boolean` are parsed in the expected way, but `time` arguments must be specified on the command line like the `--timeout` property as `'<duration> <units>'` (in quotes).
+
+Note: Custom arguments may not have the same names as standard arguments like `timeout` or `keepalive`.
+
+For example this reactor has a custom command line argument named `customArg` of type number and default value 2:
+
+```
+target TypeScript;
+main reactor clArg(customArg:number(2)) {
+    reaction (startup) {=
+        console.log(customArg);
+    =}
+}
+```
+
+
+Main reactor parameters that are not typed `string, `number`, `boolean`, or `time` will not create custom command-line arguments. However additional 
 
 ## Imports
 
