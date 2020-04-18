@@ -102,11 +102,11 @@ is a valid setting.
 Any errors in command-line arguments result in printing the above information. The program will not execute if there is a parsing error for command-line arguments.
 
 ### Custom Command-Line Arguments
-User-defined command-line arguments may be created by giving the main reactor [parameters](#using-parameters). Assigning the main reactor a parameter of type `string, `number`, `boolean`, or `time` will add an argument with corresponding name and type to the generated program's command-line-interface. Custom arguments will also appear in the generated program's usage guide (from the --help option). If the generated program is executed with a value specified for a custom command-line argument, that value will override the default value for the corresponding parameter. Arguments typed `string`, `number`, and `boolean` are parsed in the expected way, but `time` arguments must be specified on the command line like the `--timeout` property as `'<duration> <units>'` (in quotes).
+User-defined command-line arguments may be created by giving the main reactor [parameters](#using-parameters). Assigning the main reactor a parameter of type `string`, `number`, `boolean`, or `time` will add an argument with corresponding name and type to the generated program's command-line-interface. Custom arguments will also appear in the generated program's usage guide (from the --help option). If the generated program is executed with a value specified for a custom command-line argument, that value will override the default value for the corresponding parameter. Arguments typed `string`, `number`, and `boolean` are parsed in the expected way, but `time` arguments must be specified on the command line like the `--timeout` property as `'<duration> <units>'` (in quotes).
 
 Note: Custom arguments may not have the same names as standard arguments like `timeout` or `keepalive`.
 
-For example this reactor has a custom command line argument named `customArg` of type number and default value 2:
+For example this reactor has a custom command line argument named `customArg` of type `number` and default value `2`:
 
 ```
 target TypeScript;
@@ -117,8 +117,63 @@ main reactor clArg(customArg:number(2)) {
 }
 ```
 
+If this reactor is compiled from the file `simpleCLArgs.lf`, executing
 
-Main reactor parameters that are not typed `string, `number`, `boolean`, or `time` will not create custom command-line arguments. However additional 
+```
+node simpleCLArgs/dist/simpleCLArgs.js
+```
+
+outputs the default value `2`. But running
+
+```
+node simpleCLArgs/dist/simpleCLArgs.js --customArg=42
+```
+
+outputs `42`. Additionally, we can view documentation for the custom command line argument with the `--help` command.
+
+```
+node simpleCLArgs/dist/simpleCLArgs.js -h
+```
+
+The program will generate the standard usage guide, but also
+
+
+```
+--customArg '<duration> <units>'                    Custom argument. Refer to           
+                                                      <path>/simpleCLArgs.lf 
+                                                      for documentation.
+```
+
+### Additional types for Custom Command-Line Arguments
+
+Main reactor parameters that are not typed `string`, `number`, `boolean`, or `time` will not create custom command-line arguments. However, that doesn't mean it is impossible to obtain other types from the command line, just use a `string` and specify how the parsing is done yourself. See below for an example of a reactor that parses a custom command-line argument of type `string` into a state variable of type `Array<number>` using `JSON.parse` and a [user-defined type guard](https://www.typescriptlang.org/docs/handbook/advanced-types.html#user-defined-type-guards).
+
+```
+target TypeScript;
+main reactor customType(arrayArg:string("")) {
+    preamble {=
+        function isArrayOfNumbers(x: any): x is Array<number> {
+            for (let item of x) {
+                if (typeof item !== "number") {
+                    return false;
+                }
+            }
+            return true;
+        }
+    =}
+    state foo:{=Array<number>=}({=[]=});
+    reaction (startup) {=
+        let parsedArgument = JSON.parse(customType);
+        if (isArrayOfNumbers(parsedArgument)) {
+            foo = parsedArgument;
+            }
+        else {
+            throw new Error("Custom command line argument is not an array of numbers.");
+        }
+        console.log(foo);
+    =}
+}
+```
 
 ## Imports
 
