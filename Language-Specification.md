@@ -249,10 +249,10 @@ An **action**, like an input, can cause reactions to be invoked. Whereas inputs 
 
 An action declaration is either physical or logical:
 
-> **physical action** *name*(*min_delay*, *mit*, *policy*):*type*;<br>
-> **logical action** *name*(*min_delay*, *mit*, *policy*):*type*;<br>
+> **physical action** *name*(*min_delay*, *mit*, *drop*):*type*;<br>
+> **logical action** *name*(*min_delay*, *mit*, *drop*):*type*;<br>
 
-The *min_delay*, *mit*, *policy*, and *type* are all optional. If only one argument is given in parentheses, it is interpreted as an *min_delay*.
+The *min_delay*, *mit*, *policy*, and *drop* are all optional. If only one argument is given in parentheses, it is interpreted as an *min_delay*.
 
 An action will trigger at a logical time that depends on the arguments given to the schedule function, the *min_delay* and *mit* arguments above, and whether the action is physical or logical.
 
@@ -260,13 +260,13 @@ If the **logical** keyword is given, then the timestamp assigned to the action b
 
 The (preliminary) timestamp of the action is then just *T* plus *min_delay* plus the *offset* argument to [**schedule** function](#scheduling-future-reactions). 
 
-The (preliminary) timestamp may be further increased or the event may be dropped, if necessary, depending on the *mit* parameter (**minimum interarrival time**) and *policy*. If the *policy* is `DROP` (the default), then event is dropped if the time gap since the last occurrence of this action is smaller than *mit*. If the *policy* is `DEFER`, then the timestamp is increased to the minimum that will satisfy the minimum interarrival time constraint. Note that using the `DEFER` policy could be dangerous because it can add unbounded delays to the timestamps of events if they regularly arrive at intervals smaller than the *mit*. This can also cause an unbounded growth of the event queue.
+The (preliminary) timestamp may be further increased or the event may be dropped, if necessary, depending on the *mit* parameter (**minimum interarrival time**) and *policy*. If the *drop* is `true` (it is `false` by default), then events of which the time gap since the last occurrence of this action is smaller than *mit* will be dropped. If the *drop* is `false`, then the timestamp is increased to the minimum that will satisfy the minimum interarrival time constraint. Note that not enabling *drop* could be dangerous because it can add unbounded delays to the timestamps of events if they regularly arrive at intervals smaller than the *mit*. This can also cause an unbounded growth of the event queue.
 
 If the **physical** keyword is given, then the physical clock on the local platform may be used to further modify the timestamp assigned to the action. Specifically, the timestamp is computed exactly as above, but if the resulting timestamp is less than the current physical time on the platform, then the timestamp becomes the current physical time. 
 
 In all cases, the logical time of the action will always be strictly greater than the logical time at which it is scheduled by at least one microstep (see the [Time](#Time) section).
 
-The default *min_delay* is zero. The default *mit* is also zero for logical actions, but it may be greater than zero (for the C target, it is one nanosecond)..
+The default *min_delay* is zero. The default *mit* is also zero for logical actions, but strictly non-zero for physical actions and equal to the time precision of the target (for the C target, it is one nanosecond).
 
 The *min_delay* parameter in the **action** declaration is static (set at compile time), while the *offset* parameter given to the schedule function may be dynamically set at runtime. Hence, for static analysis and scheduling, the **action**'s' *min_delay* parameter can be assumed to be a *minimum delay* for analysis purposes.
 
