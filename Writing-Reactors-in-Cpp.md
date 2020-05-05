@@ -9,7 +9,9 @@ Note that C++ is not a safe language. There are many ways that a programmer can 
 
 ## Setup
 
-**TODO**
+The following tools are required in order to compile the generated C++ source code:
+* A recent C++ compiler supporting C++17
+* A recent version of cmake (At least 3.5)
 
 ## A Minimal Example
 
