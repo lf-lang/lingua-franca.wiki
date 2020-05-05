@@ -66,3 +66,36 @@ The generated C++ program understands the following command-line arguments, each
 * `-k, --keepalive`: If set, then the program will keep executing until either the `timeout` logical time is reached or the program is externally killed. If you have `physical action`s, it usually makes sense to set this.
 * `-t, --threads <n>`: Use n worker threads for executing reactions.
 * `-h, --help`: Print the above information.
+
+## Imports
+
+The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called HelloWorld.lf:
+
+    target Cpp;
+    reactor HelloWorld {
+        reaction(startup) {=
+            std::cout << "Hello World.\n";
+        =}
+    }
+    main reactor HelloWorldTest {
+        a = new HelloWorld();
+    }
+
+This can be compiled and run, and its behavior will be identical to the version above.
+But now, this can be imported into another reactor definition as follows:
+
+    target Cpp;
+    import HelloWorld.lf;
+    main reactor TwoHelloWorlds {
+        a = new HelloWorld();
+        b = new HelloWorld();
+    }
+
+This will create two instances of the HelloWorld reactor, and when executed, will print "Hello World" twice.
+
+Note that in the above example, the order in which the two reactions are invoked is undefined
+because there is no causal relationship between them. In fact, you might see garbled output as on default multiple worker threads are used to execute the program and `std::cout` is not thread safe. You can restrict execution to one thread if you modify the target specification to say:
+
+    target Cpp {threads: 1};
+
+A more interesting illustration of imports can be found in the [Import.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/Import.lf) test case.
