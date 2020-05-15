@@ -715,7 +715,7 @@ Working with nanoseconds in C code can be tedious if you are interested in longe
 
 ### Scheduling Delayed Reactions
 
-The C target provides a `schedule(action, time, value)` function with three arguments, an action, a time, and a value.  Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the following reactor:
+The C target provides a variety of `schedule()` functions to trigger an action at a future logical time. Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the following reactor:
 
     target C;
     reactor Schedule {
