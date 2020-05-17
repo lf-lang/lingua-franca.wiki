@@ -49,17 +49,37 @@ where *name* gives the name of some Lingua Franca target language. The ones we a
 - [**Cpp**](Writing-Reactors-in-C＋＋): The target language is C++.
 - [**TS**](Writing-Reactors-in-TypeScript): The target language is TypeScript, a typed extension of JavaScript.
 
-A target specification may have optional parameters, the names and values of which depend on which specific target you are using.  The syntax for specifying parameters is currently:
+A target specification may have optional parameters, the names and values of which depend on which specific target you are using.  The syntax for specifying parameters is:
 
 ```
-target <targetName> (
-    parameterName1 = <value>,
-    parameterName2 = <value>,
+target <targetName> {
+    parameterName1: <value>,
+    parameterName2: <value>,
     ...
-);
+    parameterNameN: <value>
+};
 ```
-This syntax is likely to change, however, as explained in the working document [[Targets,-Hosts,-and-Distributed-Execution]].
+Target parameters that are supported by all target languages are:
 
+- **compiler**:  A string giving the name of the target language compiler to use.
+- **fast**: A boolean which, if true, specifies to execute as fast as possible without waiting for physical time to match logical time.
+- **flags**: A string giving options to be passed to the target compiler.
+- **keepalive**: A boolean value true or false to indicate whether to keep executing even if the event queue is empty. It is particularly useful to set this to true when asynchronous events may trigger a physical action. By default, a program will exit once there are no more events to process.
+- **no-compile**: If true, then do not invoke a target language compiler. Just generate code.
+- **timeout**: A time value (with units) specifying the logical stop time of execution. When logical time reaches the start time plus this specified amount, then all events at that logical time (including all microsteps that might occur at that logical time) are processed and then the program terminates normally. The timeout is given a duration (an integer) and the units. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those. The default timeout is 0, which means to run with no timeout. The program should not terminate until a reaction invokes a `stop` function in the target language, or, if the `keepalive` option is false (the default), then there are no more events to process. Of course, the program can also be externally killed (e.g. using control-C).
+
+For example:
+```
+target C {
+    compiler: "cc",
+    flags: "-O3",
+    fast: true,
+    timeout: 10 secs
+};
+```
+This specifies to use compiler `cc` instead of the default `gcc`, to use optimization level 3, to execute as fast as possible, and to exit execution when logical time has advanced to 10 seconds. Note that all events at logical time 10 seconds greater than the starting logical time will be executed.
+
+Each target may support additional target parameters. In addition, a target may support overriding the target parameters on the command line when invoking the compiled program. Refer to the appropriate target documentation.
 
 ## Import Statement
 
