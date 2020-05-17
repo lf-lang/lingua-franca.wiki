@@ -38,14 +38,9 @@ To have Lingua Franca generate C code, start your `.lf` file with the following 
 
     target C;
 
-A C target specification may optionally include the following parameters (in alphabetical order):
+A C target specification may optionally specify any of [standard parameters](Language-Specification#target-specification) that are supported by all targets. In addition, the C target supports the following parameters:
 
-* ```compiler "name"```: The *compiler* to use to compile the generated code. The default is "gcc".
-* ```fast [true|false]```: Whether to execute as fast as possible ignoring real time. This defaults to false.
-* ```flags "compiler options"```: The option to use to compile the generated code. The default  is "-O2", which sets a moderate level of optimization.
-* ```keepalive [true|false]```: Whether to continue executing even when there are no events on the event queue. The default is false. Usually, you will want to set this to true when you have **physical action**s.
-* ```threads <n>```: The number of threads *n* to create to run reactions. This is required to be a positive integer. If this is not specified (the default), then a single thread is used, no thread library is included, and the `schedule()` function is not thread safe. Hence, unless you specify this, you cannot asynchronously schedule any actions.
-* ```timeout <n> <units>```: The amount of logical time to run before exiting. By default, the program will run forever or until forcibly stopped, with control-C, for example.
+* **threads**: The number of threads to create to run reactions. This is required to be a non-negative integer. If this is not specified or a value 0 is given (the default), then a single thread is used, no thread library is included, and the `schedule()` function is not thread safe. Hence, unless you specify this, you cannot asynchronously schedule any actions. If the value given is 1 or more, then the specified number of worker threads will be created. On a multicore machine, these threads will typically be able to execute reactions in parallel if the program dependencies allow it.
 
 For example, for the C target, in a source file named Foo.lf, you might specify:
 
@@ -57,7 +52,7 @@ For example, for the C target, in a source file named Foo.lf, you might specify:
         timeout: 10 secs
     };
 
-The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine because, modulo dependencies, reactions may be able to execute in parallel. 
+The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine because. 
 
 **Important:** If the `threads` option is not given, then the generated C code makes no use of a thread library. In that case, everything runs in a single thread, and asynchronous calls to `schedule()` are not supported (the `schedule()` function will not be thread safe).  If the `threads` option is given, even if you request only one thread, then thread-safe code is generated and `schedule()` may be called from any thread or even from an interrupt service routine.
 
