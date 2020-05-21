@@ -2,12 +2,13 @@
 
 ## Topics
 - [[Overview]]
+- [[Publications and Presentations]]
 - [[Language Specification]]
 - [[Writing Reactors in C]]
 - [[Writing Reactors in TypeScript]]
 - [[Downloading and Building]]
 - [[Development]]
-- [[Publications and Presentations]]
+- [[Distributed Execution]] (preliminary)
 
 ## Less Developed Topics
 - [[Writing Reactors in C++|Writing-Reactors-in-Cpp]]
