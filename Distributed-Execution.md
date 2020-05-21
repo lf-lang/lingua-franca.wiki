@@ -1,85 +1,156 @@
-The **target** directive in a Lingua Franca file specifies the target language, the language in which the reactions are written, as well as a number of options specifying what kind of code to generate. Designers of new targets are encouraged to follow a common specification, described here. No target specification currently follows this specification, but work is in progress to make the C, Cpp, and TS targets follow it. Exceptions are noted in the target-specific documentation.
+**NOTE:** This describes a highly preliminary capability to map pieces of a Lingua Franca program to different machines. This capability is very much under development. This capability has been tested on MacOS and Linux, but not yet on Windows. Volunteer to do that and update these instructions?
 
-An example target specification looks like this:
+A Lingua Franca program can be separated into separate programs called **federates** that communicate with one another. The federates will execute in separate processes and even on separate machines. They can be distributed across networks and can even be written in different target languages.
 
+There is always one federate named **RTI**, for **runtime infrastructure** that coordinates startup and shutdown and may, if the implementation is centralized, mediate communication. If there are *n* federates, then the code generator will generate *n* separate programs with names of the form *Name_Federate*, where *Name* is the name of the top-level Lingua Franca file (without the .lf extension) and *Federate* is the name of the federate reactor or the RTI. The code generator also produces a shell script that lauches all the federates and the RTI and a second shell script that distributes the generated code to the specified machines and compiles the code on that machine.
+
+## Minimal Example
+
+A minimal federated execution is specified by using the **federated** keyword instead of **main**  for the main federate. For example:
 ```
-target C {
-	compile: "gcc -O2",
-	fast: true,
-	federates: {
-	  RTI: {host: "localhost", port: 15045},
-	  X: {reactors: [a, b], host: localhost, port: 15050, timeout: 10 secs},
-	  Y: {reactors: [c], host: localhost, port: 15055, threads: 1}
-	},
-	import: file.yml,
-	keepalive: true,
-        logging: DEBUG,
-	threads: 4,
-	timeout: 10 secs
+target C;
+import Count.lf;
+import Print.lf;
+federated reactor DistributedCount {
+    count = new Count();
+    print = new Print();
+    count.out -> print.in;
 }
 ```
+The **federated** keyword tells the code generator that the program is to be split into several distinct programs, one for each top level reactor and one for the RTI. If the above example is in a file named `DistributedCount.lf`, then the following three programs will appear in the `bin` directory:
+* DistributedCount_RTI
+* DistributedCount_count
+* DistributedCount_print
 
-The syntax here is a subset of (YAML)[https://en.wikipedia.org/wiki/YAML] (Yet Another Markup Language). Braces `{ ... }` denote a **map**, comma-separated key-value pairs, where the key is an identifier, and the **value** is either an **identifier**, a **string** (surrounded by quotation marks), a **number**, a **time**, a **map**, or an **array**. An array is delimited with square brackets `[ ... ]` and is a comma-separated list of values. Using the `import` directive, the fields can be specified in an external file. 
+The root name, *DistributedCount*, is the name of the .lf file from which these are generated. The suffixes "_count" and "_print" come from the names of the top-level instances. There will always be one federate for each top-level reactor instance.  You can manually execute the RTI and the federate programs by starting them on the command line in any order.
 
-The meaning of each of these options is given below.
+In addition, one or two bash shell scripts will be generated:
 
-### compile
+* DistributedCount
+* DistributedCount_distributor.sh
 
-This option specifies the command that should be used when compiling the generated program using the target language compiler. The name of the generated program will be appended to the end of the command. The above example gives the default compile command for the C target, `gcc -O2`, which specifies to use the compiler `gcc` with a moderate level of optimization.
+The first of these is a shell script that launches the RTI and each federate program. 
 
-### fast
+The second script, DistributedCount_distributor.sh, will be generated if any of the three programs are specified to be run on a remote machine (see below for how to do that). That script will copy the source files for the relevant program to the remote machine and compile them there.
 
-By default, a Lingua Franca program will not advance to the next logical time until physical time elapses to match or exceed that logical time. To prevent this slowing of execution, specify a **fast** value of true. Note that this option will likely become obsolete as Lingua Franca acquires the notion of **realtime** reactions.
+## Coordinated Start
 
-### federates
+When the above programs execute, each federate registers with the RTI. When all expected federates have registered, the RTI broadcasts to the federates the logical time at which they should start execution. Hence, all federates start at the same logical time.
 
-A Lingua Franca program can be separated into separate programs called **federates** that communicate with one another.  This option names the federates and specifies which reactors should be mapped to which federates. There is always one federate named **RTI**, for **runtime infrastructure**, that has no reactors mapped to it. This federate coordinates startup and shutdown and may, if the implementation is centralized, mediate communication. If there are *n* federates, then the code generator will generate *n* separate programs with names of the form *Name_Federate*, where *Name* is the name of the file containing the **main reactor** (the top level reactor) and *Federate* is the name of the federate or 'RTI'.  The *n* programs must be started on each of the hosts. The RTI will specify the starting logical time for each of the federates and will delay the start of execution of all federates until all federates are ready to start. The RTI can also play the role of **auth**, an authentication and authorization server that ensures that only the generated programs can establish connections with each other and that their communciation is encrypted, as explained in the [Security](#Security) section below.
+The starting logical time is determined as follows. When each federate starts executing, it sends its current physical time (drawn from its real-time clock) to the RTI. When the RTI has heard from all the federates, it chooses the largest of these physical times, adds a fixed offset (current one second), and broadcasts the resulting time to each federate.
 
+When a federate receives the starting time from the RTI, if it is running in realtime mode (the default), then it will wait until its local physical clock matches or exceeds that starting time.  Thus, to the extent that the machines have synchronized clocks, the federates will all start executing at roughly the same physical time, a physical time close to the starting logical time.
+
+Note that if any one of the machines has a physical clock that is far ahead or far behind the others, then unexpected stalls at startup could result. Hence, a federation should be run only on machines that have some level of clock synchronization, at least, for example, using [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol).
+
+## Communication Between Federates
+
+When one federate sends data to another, by default, the timestamp at the receiver will match the timestamp at the sender. You can also specify a logical delay on the communication using the **after** keyword. For example, if we had instead specified
+
+```
+	count.out -> print.in after 200 msec;
+```
+then the timestamp at the receiving end will be incremented by 200 msec compared to the timestamp at the sender.
+
+The preservation of timestamps across federates implies some constraints (see **physical connections** below for a way to avoid these constraints). First, assume all federates are running in **realtime mode** (the default). This means that their logical time never advances ahead of physical time, as reported by their local physical clock. Consider the consequences for the above connection. Suppose the timestamp of the message sent by `count` is *t*. This message cannot be sent before the local clock at `count` reaches *t*. Suppose the physical clock at `print` is ahead of the physical clock at `count` by *E*. This could be positive or negative (or even zero, but this is unlikely unless `print` is executing on the same machine as `count`). Suppose further that the communication latency is *L*. That is, it takes *L* time units (in physical time) for the message to traverse the network.  Then the `print` federate will not see the message before its physical clock reads *t* + *E* + *L*. Let the value of the **after** specification (200 msec above) be *a*. Then the timestamp of the received message is *t* + *a*.
+
+In the **centralized** mode of coordination (the default), the RTI regulates the advancement of time in each of the federates. If the `print` federate has an event with timestamp *t'* that it wants to react to (it is the earliest event in its event queue or it is a **physical action** that just triggered), then it needs to get the OK from the RTI to advance its logical time to *t'*. Assume the RTI has granted a time advance to *t* to federate `count`. Hence, `count` is able to send the message. The RTI now cannot grant any time advance to `print` that is greater than or equal to *t* + *a* until the message has been delivered to `print`.  Therefore, any time advance granted to `print` must lag behind the local physical clock at `print` by at least *E* + *L* - *a*. Why does this matter?
+
+First, note that if *a* > *E* + *L*, then the existence of this communication does not cause `print`'s logical time to lag behind physical time. This means that if a **physical action** appears at `print`, the RTI will be able to immediately grant a time advance to `print` to the timestamp of that physical action. However, if *a* < *E* + *L*, then the RTI will delay granting a time advance to `print` by at least *E* + *L* - *a*. Hence, *E* + *L* - *a* represents an additional latency in the processing of physical actions! For this reason, if there are physical actions at a federate that receives network messages, it is desirable to set **after** on the connection to that federate to be larger than any expected *E* + *L*. This way, there is no additional latency to processing physical actions at this federate.
+
+Second, suppose that if there are cycles in the communication between federates. For example, in addition to the above connection, suppose we also have a connection going in the opposite direction:
+
+```
+	print.out -> count.in after 100 msec;
+```
+Now we potentially have a very big problem. The physical clock at `print` has to lag behind physical time by at least *E* + *L* - 200 msec, and the physical clock at `count` has to lag behind physical time by at least *E* + *L* - 100 msec. The latter of these means that `count` cannot send a message with timestamp *t* until its local clock exceeds *t* + *E* + *L* - 100 msec. If *E* + *L* - 100 msec > 0, then this additional lag increases the required lag at `print`, which will need to lag behind physical time now by *E* + *L* - 100 msec + *E* + *L* - 200 msec. If this number is positive, then the lag required at `count` will have to be again increased, which will then cause this number to again increase, and so on until the required lag is infinite at both federates.  Thus, a cycle between two federates is **infeasible** if 2*E* + 2*L* - *a*_1_ - *a*_2_ > 0, where  *a*_1_ and *a*_2_ are the **after** values of the two connections.  More generally, the sum of *E* + *L* + *a*_i_ on each connection *i* in a cycle must be less than or equal to zero.
+
+The bottom line is that if there are cycles in your federation and/or you have physical actions in federates that receive network messages, it is wise to specify **after** to be larger than the sum of the greatest expect clock synchronization error *E* and the greatest expected network latency *L*.
+
+**FIXME**: Describe the decentralized mode of execution.
+
+### Physical Connections
+
+Coordinating the execution of the federates so that timestamps are preserved is tricky. If your application does not require the deterministic execution that results from preserving the timestamps, then you can alternatively specify a **physical connection** as follows:
+
+```
+count.out ~> print.in
+```
+
+The tilde specifies that the timestamp of the sender should be discarded. A new timestamp will be assigned at the receiving end based on the local physical clock, much like a **physical action**. To distinguish it from a physical connection, the normal connection is called a **logical connection**.
+
+**FIXME**: What is the meaning of **after** on a physical connection?
+
+## Prerequisites for Distributed Execution
+
+In the above example, all of the generated programs expect to run on localhost. This is the default. With these defaults, every federate has to run on the same machine as the RTI because localhost is not a host that is visible from other machines on the network. In order to run federates or the RTI on remote machines, you have specify a domain name or IP address for the RTI and/or federates.
+
+In order for a federated execution to work, there is some setup required on the machines to be used.  First, each machine must be running on `ssh` server.  On a Linux machine, this is typically done with a command like this:
+```
+    sudo systemctl <start|enable> ssh.service
+```
+Enable means to always start the service at startup, whereas start means to just start it this once. On MacOS, open System Preferences from the Apple menu and click on the "Sharing" preference panel. Select the checkbox  next to "Remote Login" to enable it. **FIXME**: Windows?
+
+It will also be much more convenient if the launcher does not have to enter passwords to gain access to the remote machine.  This can be accomplished by installing your public key (typically found in `~/.ssh/id_rsa.pub`) in `~/.ssh/authorized_keys` on the remote host. 
+
+## Specifying RTI Hosts
+
+You can specify a domain name on which the RTI should run as follows:
+```
+federated reactor DistributedCount at www.example.com {
+    ...
+}
+```
+You can alternatively specify an IP address (either IPv4 or IPv6):
+```
+federated reactor DistributedCount at 10.0.0.198 { ... }
+```
+You can specify a port for the RTI to use as follows:
+```
+federated reactor DistributedCount at 10.0.0.198:8080 { ... }
+```
+By default, the RTI starts a socket server on port 15045, and the federates connect to that port in order to register with the RTI. The above changes this to port 8080.
+
+You can also specify a user name on the remote machine for cases where the username will not match whoever launches the federation:
+```
+federated reactor DistributedCount at user@10.0.0.198:8080 { ... }
+```
+The general form of the host designation is
+```
+federated reactor DistributedCount at user@host:port/path { ... }
+```
+where `user@`, `:port`, and `/path` are all optional. The `path` specifies the directory on the remote machine (relative to the home directory of the user) where the generated code will be put. The `host` should be an IPv4 address (e.g. `93.184.216.34`), IPv6 address (e.g. `2606:2800:220:1:248:1893:25c8:1946`), or a domain name (e.g. `www.example.com`). It can also be `localhost` or `0.0.0.0`. The host can be remote as long as it is accessible from the machine where the programs will be started. 
+
+If `user@` is not given, then it is assumed that the username on the remote host is the same as on the machine that launches the programs.  If `:port` is not given, then it defaults to port 15045. If `/path` is not given, then `~user/LinguaFrancaRemote` will be the root directory on the remote machine.
+
+**FIXME**: Not implemented yet: If the IP address or hostname does not match the local machine on which code generation is being done, ...
+
+A `Federation_distribute.sh` shell script will be generated. This script will distribute the generated code for the RTI to the remote machine at the specified directory.
+
+## Specifying Federate Hosts
+
+A federate may be mapped to a particular remote machine using a syntax like this:
+
+```
+    count = new Count() at user@host:port/path;
+```
+
+The `port` is ignored in **centralized** mode because all communication is routed through the RTI, but in **decentralized** mode it will specify the port on which a socket server listens for incomming connections from other federates.
+
+If any federate (or the RTI) has such a remote designator, then a `Federation_distribute.sh` shell script will be generated. This script will distribute the generated code for the RTI to the remote machine at the specified directory.
+
+
+## Future Work
+
+The RTI can also play the role of **auth**, an authentication and authorization server that ensures that only the generated programs can establish connections with each other and that their communciation is encrypted, as explained in the [Security](#Security) section below.
+
+**FIXME:** Decentralized mode:
 The code generator will produce code that makes no more than 2*n*<sup>2</sup> socket connections between hosts. In a centralized implementation, all communication is mediated by the RTI. In a decentralized implementation, the federates communicate with one another directly. In the latter case, a socket connection between hosts *X* and *Y* is made only if there is a reactor mapped to *X* sends messages to a reactor mapped to *Y*. The sending side is the **server** and the receiving side is the **client**. If there are messages flowing in both directions between two hosts, then two socket connections will be established, one for each direction of message flow.
 
-In the above example, two hosts are specified with names X and Y. The host options are as follows:
-
-* **host**: The network address of the host. This should be an IPv4 address (e.g. `"93.184.216.34"`), IPv6 address (e.g. `"2606:2800:220:1:248:1893:25c8:1946"`), or a domain name (e.g. `"www.example.com"`). It can also be `"localhost"` (the default if it is not given) or `"0.0.0.0"`.  These addresses are used in the generated code to establish socket connections between hosts for messages to traverse. The addresses can be overridden on the command line when invoking each of the generated programs. Addresses may be reused for different host names, in which case the (logical) hosts will be mapped to the same physical host.
-
+**FIXME:** Address 0.0.0.0:
   In the above example, `localhost` is used. This is the default if no address is specified. Using `localhost` specifies that the generated programs should establish connections only with processes running on the local machine. This is ideal for testing. If you use `0.0.0.0`, then you are also specifying that the local machine (the one performing the code generation) will be the host, but now the process(es) running on this local machine can establish connections with processes on remote machines. The code generator will determine the IP address of the local machine, and any other hosts that need to communicate with reactors on the local host will use the current IP address of that local host at the time of code generation. Note that if the machine uses DHCP to obtain its address, then the generated code may not work in the future since the address of the machine may change in the future.
 
-* **name**: A name to assign to the federate. This must be an identifier with no spaces.
-
-* **port**: This option specifies the *starting* port number for sockets established on this host. If there are *n* hosts, then the generated program for each host will need no more than 2*n* ports. These will be numbered sequentially starting at the specified port number. If when the generated programs begin to run a required port is not available, then the program will fail and any programs with which it communciates will time out. The port numbers cannot be dynamically reassigned because the remote programs need to know what port is being used.
-
-* **reactors**: This option is an array of instance names for reactors in the **main reactor**. Any reactors that are not mentioned in any such array will be mapped to the first host. Hence, the default is that all reactors get mapped to the first host. When a reactor's output is connected to an input of a reactor on a different host, the generated code for each of the two hosts will include a **proxy** reactor that manages the communication. Each generated program, therefore, has a reactor for each reactor in the original source, but some of those reactors are proxies. If a host does not directly communicate with a particular proxy reactor, then the proxy will be empty and will never execute on that host. 
-
-* **timeout**: The timeout option specifies the amount of physical time that the generated program will wait on this host to establish communication with the other hosts with which it communicates. If communication is not established by the specified time, then the program will exit with an error code. **FIXME**: Need to specify a reasonable default here.
-
-* **threads**: This specifies the number of worker threads that the generated code should use on this particular host. If this option is not given, then the value for each host will default to the value given for the target's **threads** option (see below). Normally, this number should equal the number of cores on this machine. 
-
-### keepalive
-
-By default, a Lingua Franca program will terminate when there are no more events to process anywhere in the program. To prevent this, specify *true* for the value of keepalive.
-
-**NOTE**: For a distributed program, this requires a distributed consensus to halt all programs due to lack of events.
-
-### logging
-
-The logging level. This regulates how verbose output to the logs is. The valid values are ERROR, WARN, INFO, LOG, and DEBUG, with ERROR being the default (least verbose).
-
-### threads
-
-The number of worker threads to use to execute the program. A good choice is to have this number match the number of cores on the executing machine. If this option is not given and the **hosts** option is also not given, then the generated program may not be threaded at all. It may not require any thread-related operating system services and will not require that the target platform have an implementation of a thread library.
-
-### timeout
-
-The **timeout** option gives the maximum amount of logical time for which the program will run. When logical time reaches the start time plus this specified amount, then all events at that logical time (including all microsteps that might occur at that logical time) are processed and then the program terminates normally.
-
-The timeout is given a duration (an integer) and the units. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those.
-
-The default timeout is 0. A timeout of 0 (zero) is interpreted as a directive to run with no timeout. The program should not terminate until one of the following occurs:
-
-* A reaction invokes a `stop` function in the target language.
-
-* If the `keepalive` option is false, then termination can occur when there are no more events to process.
-
-* The program is externally killed.
+**FIXME:** Is the threads option the same on all hosts?
 
 ## Security
 
@@ -90,32 +161,3 @@ The auth program, written by Hokeun Kim, comes from https://github.com/iotauth/i
 ## Protobufs
 
 Communication between hosts can only be accomplished on channels where the message types are either language primitives or [Protobufs](Protobufs). All other datatypes will be reject at code generation time.
-
-## Timestamps
-
-**FIXME**: this needs work. The default specified here is probably not the right default.
-
-By default, a message sent from one host to another will be assigned a new logical timestamp at the receiving end based on the local physical time at the receiving end. Under this default, a distributed Lingua Franca program will not have the same behavior as the same program without the **hosts** option in the target specification. To get deterministic behavior, **FIXME**: we need some syntax to specify that a communication should preserve timestamps.
-
-For a deterministic communication channel, 
-
-## Command Line
-
-Many target parameters can be overridden on the command line when invoking a program. For example, suppose you have a Lingua Franca program `Foo.lf` with the above target specification and a `main reactor Foo`. Then you can override the above default `fast` as follows
-
-```
-bin/Foo --fast false
-```
-
-The convention is that each command-line option takes one argument, which appears next on the command line. Each command-line argument has a one-letter abbreviation:
-
-```
-bin/Foo -f false
-```
-
-If the argument includes spaces or commas, then it must be surrounded by quotation marks on the command line, as follows:
-```
-bin/Foo --timeout "1 sec"
-bin/Foo -o "1 sec"
-```
-The convention is that each command-line option overrides defaults specified in the target specification.
