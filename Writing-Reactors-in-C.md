@@ -716,16 +716,18 @@ The C target provides a variety of `schedule()` functions to trigger an action a
     reactor Schedule {
         input x:int;
         logical action a;
-        reaction(x) -> a {=
-            schedule(a, MSEC(200));
-        =}
         reaction(a) {=
             interval_t elapsed_time = get_elapsed_logical_time();
             printf("Action triggered at logical time %lld nsec after start.\n", elapsed_time);
         =}
+        reaction(x) -> a {=
+            schedule(a, MSEC(200));
+        =}
     }
 
 When this reactor receives an input `x`, it calls `schedule()`, specifying the action `a` to be triggered and the logical time offset (200 msec). The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. At that logical time, the second reaction will trigger and will use the `get_elapsed_logical_time()` function to determine how much logical time has elapsed since the start of execution.
+
+Notice that after the logical time offset of 200 msec, there may be another input `x` simultaneous with the action `a`. Because the reaction to `a` is given first, it will execute first. This becomes important when such a reactor is put into a feedback loop (see below).
 
 ### Zero-Delay Actions
 
@@ -750,11 +752,11 @@ Recall from the [Contained Reactors](language-specification#Contained-Reactors) 
         input in:int;
         output out:int;
         logical action d:int;
-        reaction(in) -> d {=
-            schedule_int(d, self->delay, in);
-        =}
         reaction(d) -> out {=
             set(out, d_value);
+        =}
+        reaction(in) -> d {=
+            schedule_int(d, self->delay, in);
         =}
     }
 
@@ -772,7 +774,7 @@ is equivalent to
 
 The action `d` is specified with a type `int`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. The reaction uses one of several variants of the **schedule** function, namely **schedule_int**, a convenience function provided because integer payloads on actions are very common. We will see below, however, that payloads can have any data type.
 
-The second reaction declares that it is triggered by `d` and has effect `out`. To read the value, it dereferences the `d_value` variable.
+The first reaction declares that it is triggered by `d` and has effect `out`. To read the value, it dereferences the `d_value` variable. Because this reaction is first, the `out` at any logical time can be produced before the input `in` is even known to be present. Hence, this reactor can be used in a feedback loop, where `out` triggers a downstream reactor to send a message back to `in` of this same reactor. If the reactions were given in the opposite order, there would be causality loop and compilation would fail.
 
 If you are not sure whether an action carries a value, you can test for it as follows:
 
