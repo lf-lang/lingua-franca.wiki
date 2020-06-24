@@ -4,9 +4,9 @@
 
 In reverse chronological order: 
 
-* **DATE'20:** Christian Menard, Andrés Goens, Marten Lohstroh, Jeronimo Castrillon, [Achieving Determinism in Adaptive AUTOSAR](https://arxiv.org/pdf/1912.01367), Proceedings of the 2020 Design, Automation and Test in Europe Conference (DATE), EDA Consortium, Mar 2020, doi: [10.23919/DATE48585.2020.9116430](https://doi.org/10.23919/DATE48585.2020.9116430).
+* **DATE'20:** Christian Menard, Andrés Goens, Marten Lohstroh, Jeronimo Castrillon, "[Achieving Determinism in Adaptive AUTOSAR](https://arxiv.org/pdf/1912.01367)," Proceedings of the 2020 Design, Automation and Test in Europe Conference (DATE), EDA Consortium, Mar 2020, doi: [10.23919/DATE48585.2020.9116430](https://doi.org/10.23919/DATE48585.2020.9116430).
 
-* **CyPhy'19:** Marten Lohstroh, I&ntilde;igo Incer Romeo, Andr&eacute;s Goens, Patricia Derler, Jeronimo Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli, [Reactors: A Deterministic Model for Composable Reactive Systems](https://people.eecs.berkeley.edu/~marten/pdf/Lohstroh_etAl_CyPhy19.pdf), Model-Based Design of Cyber Physical Systems (CyPhy'19), Held in conjunction with ESWEEK 2019, New York, NY, Oct. 17-18. 
+* **CyPhy'19:** Marten Lohstroh, I&ntilde;igo Incer Romeo, Andr&eacute;s Goens, Patricia Derler, Jeronimo Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli, "[Reactors: A Deterministic Model for Composable Reactive Systems](https://people.eecs.berkeley.edu/~marten/pdf/Lohstroh_etAl_CyPhy19.pdf)," Model-Based Design of Cyber Physical Systems (CyPhy'19), Held in conjunction with ESWEEK 2019, New York, NY, Oct. 17-18. 
 
 * **EMSOFT'19:** Marten Lohstroh, Martin Schoeberl, Mathieu Jan, Edward Wang, Edward A. Lee "[Work-in-Progress: Programs with Ironclad Timing Guarantees](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_IroncladTiming_EMSOFT_2019.pdf)," ACM SIGBED International Conference on Embedded Software (EMSOFT), New York, NY, October 13-18.
 
@@ -20,6 +20,12 @@ In reverse chronological order:
 * [Video recording]( https://youtu.be/Bk0ST1ckAsI) of a guest lecture by Edward A. Lee, Reactors and Lingua Franca: A Programming Model for Cyberphysical Systems, April 16, 2020.
 
 * [Video recording](https://youtu.be/TsE3vEzZFpI) of a presentation by Edward A. Lee of two Lingua Franca examples, Reflex Game and Distributed, at "virtual" group lunch on 04-15-20.
+
+* Marten Lohstroh, I&ntilde;igo Incer Romeo, Andr&eacute;s Goens, Patricia Derler, Jeronimo Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli, "[Reactors: A Deterministic Model for Composable Reactive Systems](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lohstroh_etAl_CyPhy19.pdf)," (Slides only) Model-Based Design of Cyber Physical Systems (CyPhy'19), Held in conjunction with ESWEEK 2019, New York, NY, Oct. 18. 
+
+* Marten Lohstroh, Martin Schoeberl, Mathieu Jan, Edward Wang, Edward A. Lee "[Work-in-Progress: Programs with Ironclad Timing Guarantees](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lohstroh_etAl_EMSOFT19.pdf)," (Slides only) ACM SIGBED International Conference on Embedded Software (EMSOFT), New York, NY, October 14.
+
+* Marten Lohstroh and Edward A. Lee "[Deterministic Actors](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lohstroh_Lee_FDL19.pdf)," (Slides only) Forum on Design Languages (FDL), Southampton, UK, September 3, 2019.
  
 * Edward A. Lee, "[Actors Revisited for Predictable Systems](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lee_ActorsRevisited_CyPhy.pdf)," (Slides only) Model-Based Design of Cyber-Physical Systems (CyPhy), New York, Oct. 17, 2019.
 
