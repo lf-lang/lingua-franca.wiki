@@ -14,6 +14,8 @@ Only the third of these is mature at this time. A preliminary [[Diagrams]] capab
 
 We have tested the installation on some versions of Linux, Mac, and Windows. Please let us know if you encounter problems so that we can update this document.
 
+If you are a Mac user running macOS Catalina, you need JDK 14 (or above) to launch the Lingua Franca IDE. More information about JDK 14 and Catalina's hardened runtime can be found [here](https://www.oracle.com/technetwork/java/javase/using-jdk-jre-macos-catalina-5781620.html).
+
 ## Download the Integrated Development Environment
 
 FIXME: Watch this space for instructions on downloading and running the IDE. For now, you must [clone the repository](#Clone-the-Repository) and [build the IDE from source code](#building-the-ide).
