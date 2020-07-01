@@ -496,15 +496,15 @@ reactor ArrayScale(scale:int(2)) {
         for(int i = 0; i < in_length; i++) {
             in[i] = in[i] * self->scale;
         }
-        set_array(out, in, in_length);
+        set_token(out, in->token);
     =}
 }
 ```
 Here, the input is declared **mutable**, which means that any reaction is free to modify the input. If this reactor is the only recipient of the array or the last recipient of the array, then this will not be a copy of the array but rather will be the original array. Otherwise, it will be a copy.
 
-The above `ArrayScale` reactor modifies the array and then forwards it to its output port using the `set_array()` utility function. Since C arrays do not carry their lengths, this function must be told the length of the array.
+The above `ArrayScale` reactor modifies the array and then forwards it to its output port using the `set_token()` utility function.
 
-If the above code were not to forward the array, then it is up to the programmer to free the allocated memory by calling `free(in)` after it is no longer needed..
+If the above code were not to forward the array, then it is up to the programmer to free the allocated memory by calling `free(in)` after it is no longer needed.
 
 The above three reactors can be combined into a pipeline as follows:
 ```
@@ -527,8 +527,8 @@ In all of the following, *out* is the name of the output and *value* is the valu
 > **set**(*out*, *value*);
     Set the specified output (or input of a contained reactor) to the specified value. This version is used for primitive type such as `int`, `double`, etc. as well as the built-in types `bool` and `string` (but only if the string is a statically allocated constant; otherwise, see `set_new_array`). It can also be used for structs with a type defined by a `typedef` so that the type designating string does not end in '*'. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
 
-> **set_array**(*out*, *value*, *length*);
-    This version is used for outputs with a type declaration ending with `[]` or `*`, such as `int[]`. This version is for use when the *value* to be sent is in dynamically allocated memory that will need to be freed downstream. It could be, for example, a (possibly modified) version of a `mutable` input array.  The allocated memory will be automatically freed when all recipients of the outputs are done with it.
+> **set_array**(*out*, *value*, *element_size*, *length*);
+    This version is used for outputs with a type declaration ending with `[]` or `*`, such as `int[]`. This version is for use when the *value* to be sent is in dynamically allocated memory that will need to be freed downstream. The allocated memory will be automatically freed when all recipients of the outputs are done with it.
 
 > **set_new**(*out*);
    This version is used for outputs with a type declaration ending with `*` (see example below). This sets the `out` variable to point to newly allocated memory for storing the specified output type. After calling this function, the reaction should populate that memory with the content it intends to send to downstream reactors. This function is equivalent to `set_new_array(out, 1)`.
