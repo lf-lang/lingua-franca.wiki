@@ -20,6 +20,8 @@ import MeanPuppies.lf   // Contains another Puppy reactor
 
 There is no way for the LF program to distinguish between the two `Puppy` reactors.
 
+**Note.** With a relatively trivial extension to the current LF import mechanism, it is possible to detect duplicates, but there is no way to circumvent them in the current LF program (i.e., the original names might have to be changed).
+
 ## Selective Importing
 Selective importing is not possible. For example, using
     
