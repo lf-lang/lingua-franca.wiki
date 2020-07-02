@@ -8,7 +8,7 @@ The import functionality in Lingua Franca is limited to:
 
 This can be useful if the `.lf` file is located in the same directory as the file containing the main reactor.
 
-However, several shortcomings exists in this current system which we shall discuss next.
+However, several shortcomings exist in this current system which we shall discuss next.
 
 ## Duplicate Reactor Names
 Reactors with the same name can cause issues. For example:
