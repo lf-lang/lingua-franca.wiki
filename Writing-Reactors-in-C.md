@@ -1,6 +1,8 @@
-In the C reactor target for Lingua Franca, reactions are written in C and the code generator generates a standalone C program that can be compiled and run on several platforms. It has been tested on MacOS, Linux, Windows, and a few bare-iron embedded platforms. The single-threaded version is the most portable, requiring only a handful of common C libraries (see [Included Libraries](#included-libraries) below). The multithreaded version requires the Posix thread library (`pthreads`) and transparently executes in parallel on a multicore machine while preserving the deterministic semantics of Lingua Franca.
+In the C reactor target for Lingua Franca, reactions are written in C and the code generator generates a standalone C program that can be compiled and run on several platforms. It has been tested on MacOS, Linux, Windows, and at least one bare-iron embedded platforms. The single-threaded version is the most portable, requiring only a handful of common C libraries (see [Included Libraries](#included-libraries) below). The multithreaded version requires a small subset of the Posix thread library (`pthreads`) and transparently executes in parallel on a multicore machine while preserving the deterministic semantics of Lingua Franca.
 
 Note that C is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Here, we provide some guidelines for a style for writing reactors that will be safe.
+
+**NOTE:** On July 2, 2020, a change was pushed into the Lingua Franca repo that requires users to change their C code in reactions of reactors using the C target. Such non-backward-compatible changes are expected to be rare. If you have code that predates this change, see the [summary of the changes you must make to your C code to use the new syntax](syntax-change-in-c-reactions). The documentation below is for the syntax required after this change.
 
 ## A Minimal Example
 
@@ -8,13 +10,12 @@ A "hello world" reactor for the C target looks like this:
 
     target C; 
     main reactor Minimal {
-        timer t;
-        reaction(t) {=
+        reaction(startup) {=
             printf("Hello World.\n");
         =}
     }
 
-The timer triggers at the start time of the execution causing the reaction to execute. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), then a generated file called Minimal.c plus supporting files will be put into a subdirectory called `src-gen`. In addition, the compiled C code will be put into a file called `Minimal` in a subdirectory called `bin`.  If you are in the test directory, you can run this code in a shell as follows:
+The `startup` trigger causes the reaction to execute at the logical start time of the program. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/C), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), then a generated file called Minimal.c plus supporting files will be put into a subdirectory called `src-gen`. In addition, the compiled C code will be put into a file called `Minimal` in a subdirectory called `bin`.  If you are in the test directory, you can run this code in a shell as follows:
 
     bin/Minimal
 
@@ -26,7 +27,7 @@ The resulting output should look something like this:
     Elapsed logical time (in nsec): 0
     Elapsed physical time (in nsec): 1014000
 
-It is also possible to run the executable from within the Eclipse IDE.  To do this, bring up the menu on the green run button in the toolbar and select `External Tools Configurations...`.  Select `Program` and click the New Configuration button. Fill out the dialog as follows (the items are in the Variables menu, so you don't have to type them in):
+It is also possible to run the executable from within the Eclipse IDE.  To do this, bring up the menu on the green run button in the toolbar and select `External Tools Configurations...`.  Select `Program` and click the New Configuration button. Fill out the dialog as follows (the first item is in the Variables menu and the second can be obtained by clicking on Browse Workspace, so you don't have to type them in):
 
 <img alt="External Tools Configuration dialog box" src="https://github.com/icyphy/lingua-franca/blob/master/img/ExternalToolsConfiguration.png" width=600/>
 
@@ -52,13 +53,11 @@ For example, for the C target, in a source file named Foo.lf, you might specify:
         timeout: 10 secs
     };
 
-The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine because. 
-
-**Important:** If the `threads` option is not given, then the generated C code makes no use of a thread library. In that case, everything runs in a single thread, and asynchronous calls to `schedule()` are not supported (the `schedule()` function will not be thread safe).  If the `threads` option is given, even if you request only one thread, then thread-safe code is generated and `schedule()` may be called from any thread or even from an interrupt service routine.
+The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine.  **Important:** If the `threads` option is not given, then the generated C code makes no use of a thread library. In that case, everything runs in a single thread, and asynchronous calls to `schedule()` are not supported (the `schedule()` function will not be thread safe).  If the `threads` option is given, even if you request only one thread, then thread-safe code is generated and `schedule()` may be called from any thread or even from an interrupt service routine.
 
 The ```compiler``` option here specifies to use cc rather than gcc. 
 
-The `flags` option specifies to include debug information in the compiled code (`-g`); a directory to search for include files (`-I/usr/local/include`); a directory to search for library files (`-L/usr/local/lib`); a library to link with (`-lpaho-mqtt3c`, which will link with file `libpaho-mqtt3a.so`).
+The `flags` option specifies to include debug information in the compiled code (`-g`); a directory to search for include files (`-I/usr/local/include`); a directory to search for library files (`-L/usr/local/lib`); a library to link with (`-lpaho-mqtt3c`, which will link with file `libpaho-mqtt3c.so`).
 
 The `fast` option given above specifies to execute the file as fast as possible, ignoring timing delays.
 
@@ -79,12 +78,11 @@ Any other command-line arguments result in printing the above information.
 
 ## Imports
 
-The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called HelloWorld.lf:
+The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called [HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/HelloWorld.lf):
 
     target C;
     reactor HelloWorld {
-        timer t;
-        reaction(t) {=
+        reaction(startup) {=
             printf("Hello World.\n");
         =}
     }
@@ -111,7 +109,7 @@ because there is no causal relationship between them. In fact, if you modify the
 
 then you might see garbled output if the implementation of `printf` on your machine is not thread safe (most modern implementations *are* thread safe, so you are not likely to see this behavior).
 
-A more interesting illustration of imports can be found in the ImportC.lf test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C).
+A more interesting illustration of imports can be found in the [Import.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Import.lf) test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/C).
 
 ## Preamble
 
@@ -139,7 +137,7 @@ Converted string 42 to int 42.
 
 By putting the `#include` in the **preamble**, the library becomes available in all reactions of this reactor. Oddly, it also becomes available in all subsequently defined reactors in the same file or in files that include this file.
 
-You can also use the preamble to define functions that are shared across reactions and reactors:
+You can also use the preamble to define functions that are shared across reactions and reactors (this is [Preamble.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Preamble.lf) in the test suite):
 
 ```
 main reactor Preamble {
@@ -173,32 +171,32 @@ In this section, we explain how **triggers**, **uses**, and **effects** variable
 
 ### Inputs and Outputs
 
-In the body of a reaction in the C target, inputs are simply referred to by name. To determine whether an input is present, refer to the name of the input with the suffix `_is_present`. For example, the `Determinism.lf` test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca/src/test/C) includes the following reactor:
+In the body of a reaction in the C target, the value of an input is obtained using the syntax `name->value`, where `name` is the name of the input port. To determine whether an input is present, use `name->is_present`. For example, the [Determinism.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Determinism.lf) test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/C) includes the following reactor:
 
     reactor Destination {
         input x:int;
         input y:int;
         reaction(x, y) {=
             int sum = 0;
-            if (x_is_present) {
-                sum += x;
+            if (x->is_present) {
+                sum += x->value;
             }
-            if (y_is_present) {
-                sum += y;
+            if (y->is_present) {
+                sum += y->value;
             }
             printf("Received %d.\n", sum);
         =}
     }
 
-The reaction refers to the inputs `x` and `y` by name and tests for their presence by referring to the variables `x_is_present` and `y_is_present`.  If a reaction is triggered by just one input, then normally it is not necessary to test for its presence. It will always be present. But in the above example, there are two triggers, so the reaction has no assurance that both will be present.
+The reaction refers to the input values `x->value` and `y->value`  and tests for their presence by referring to the variables `x->is_present` and `y->is_present`.  If a reaction is triggered by just one input, then normally it is not necessary to test for its presence; it will always be present. But in the above example, there are two triggers, so the reaction has no assurance that both will be present.
 
 Inputs declared in the **uses** part of the reaction do not trigger the reaction. Consider this modification of the above reaction:
 
 ```
     reaction(x) y {=
-        int sum = x;
-        if (y_is_present) {
-            sum += y;
+        int sum = x->value;
+        if (y->is_present) {
+            sum += y->value;
         }
         printf("Received %d.\n", sum);
     =}
@@ -206,23 +204,28 @@ Inputs declared in the **uses** part of the reaction do not trigger the reaction
 
 It is no longer necessary to test for the presence of `x` because that is the only trigger. The input `y`, however, may or may not be present at the logical time that this reaction is triggered. Hence, the code must test for its presense.
 
-The **effects** portion of the reaction specification can include outputs and actions. Actions will be described below. Outputs are set using a `set` macro (defined in a header file `reactor.h`, in case you are curious). For example, we can further modify the above example as follows:
+The **effects** portion of the reaction specification can include outputs and actions. Actions will be described below. Outputs are set using a `SET` macro. For example, we can further modify the above example as follows:
 
 ```
     output z:int;
     reaction(x) y -> z {=
-        int sum = x;
-        if (y_is_present) {
-            sum += y;
+        int sum = x->value;
+        if (y->is_present) {
+            sum += y->value;
         }
-        set(x, sum);
+        SET(z, sum);
     =}
 ```
-There are several variants of the `set` macro, and the one you should use depends on the type of the output. The simple version shown above works for all primitive C type (int, double, etc.) as well as the `bool` and `string` types that Lingua Franca defines. For the other variants, see [Sending and Receiving Arrays and Structs](#Sending-and-Receiving-Arrays-and-Structs) below.
+The `SET` macro is shorthand for this:
+```
+    z->value = sum;
+    z->is_present = true;
+```
+There are several variants of the `SET` macro, and the one you should use depends on the type of the output. The simple version shown above works for all primitive C type (int, double, etc.) as well as the `bool` and `string` types that Lingua Franca defines. For the other variants, see [Sending and Receiving Arrays and Structs](#Sending-and-Receiving-Arrays-and-Structs) below.
 
 If an output gets set more than once at any logical time, downstream reactors will see only the *final* value that is set. Since the order in which reactions of a reactor are invoked at a logical time is deterministic, and whether inputs are present depends only on their timestamps, the final value set for an output will also be deterministic.
 
-An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can do that using a variable *name*`_is_present` that is defined within any reaction that declares that the output has been set.  For example, the following reactor will always produce the output 42:
+An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can check `name->is_present` to determine whether the output has been set.  For example, the following reactor (see [TestForPreviousOutput.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/TestForPreviousOutput.lf)) will always produce the output 42:
 ```
 reactor TestForPreviousOutput {
     output out:int;
@@ -231,39 +234,37 @@ reactor TestForPreviousOutput {
         srand(time(0));
         // Randomly produce an output or not.
         if (rand() % 2) {
-            set(out, 21);
+            SET(out, 21);
         }
     =}
     reaction(startup) -> out {=
-        if (out_is_present) {
-            int previous_output = *out;
-            set(out, 2 * previous_output);
+        if (out->is_present) {
+            SET(out, 2 * out->value);
         } else {
-            set(out, 42);
+            SET(out, 42);
         }
     =}
 }
 ```
-The first reaction may or may not set the output to 21. The second reaction doubles the output if it has been previously produced and otherwise produces 42. Note that this code  accesses the previously produced output value by dereferencing the variable `out`; this variable is a *pointer* to the output value rather than the output value itself. This is because we wish to avoid copying the output into a local variable (in case it is a large struct).
+The first reaction may or may not set the output to 21. The second reaction doubles the output if it has been previously produced and otherwise produces 42.
 
 ### Using State Variables
 
-A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor will produce the output sequence 0, 1, 2, 3, ... :
+A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor (see [Count.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Count.lf) and [CountTest.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Count.lf)) will produce the output sequence 1, 2, 3, ... :
 
 ```
 reactor Count {
-    state count:int(0);
+    state count:int(1);
     output y:int;
     timer t(0, 100 msec);
     reaction(t) -> y {=
-        set(y, self->count++);
+        SET(y, self->count++);
     =}
 }
 ```
+The declaration on the second line gives the variable the name "count", declares its type to be `int`, and initializes its value to 1.  The type and initial value can be eclosed in the C-code delimitters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
 
-The declaration on the second line gives the variable the name "count", declares its type to be `int`, and initializes its value to 0.  The type and initial value can be eclosed in the C-code delimitters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
-
-**NOTE**: String types in C are `char*`. But, as explained below, types ending with `*` are interpreted specially to provide automatic memory management, which we generally don't want with strings (a string that is a compile-time constant must not be freed). You could enclose the type as `{= char* =}`, but to avoid this awkwardness, the header files include a typedef that permits using `string` instead of `char*`.
+**NOTE**: String types in C are `char*`. But, as explained below, types ending with `*` are interpreted specially to provide automatic memory management, which we generally don't want with strings (a string that is a compile-time constant must not be freed). You could enclose the type as `{= char* =}`, but to avoid this awkwardness, the header files include a typedef that permits using `string` instead of `char*`. For an example using `string` data types, see [DelayString.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/DelayString.lf).
 
 In the body of the reaction, the state variable is referenced using the syntax `self->count`. Here, **self** is a keyword that is provided by Lingua Franca. It refers to a struct that contains all the instance-specific data associated with an instance of the reactor. Since each instance of a reactor has its own state variables, these variables are carried in the **self** struct.
 
@@ -277,37 +278,37 @@ reactor FlawedCount {
     output y:int;
     timer t(0, 100 msec);
     reaction(t) -> y {=
-        set(y, count++);
+        SET(y, count++);
     =}
 }
 ```
 
 This will produce a sequence of integers, but if there is more than one instance of the reactor, those instances will share the same variable count. Hence, **don't do this**! Sharing variables across instances of reactors violates a basic principle, which is that reactors communicate only by sending messages to one another. Sharing variables will make your program nondeterministic. If you have multiple instances of the above FlawedCount reactor, the outputs produced by each instance will not be predictable, and in a multithreaded implementation, will also not be repeatable.
 
-A state variable may be a time value, declared as follows:
+A state variable may be a time value, declared as follows (see for example [SlowingClock.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/SlowingClock.lf)):
 
 ```
     state time_value:time(100 msec);
 ```
 The `self->time_value` variable will be of type `instant_t`, which is a `long long` and the same type as `interval_t`. The value of the variable is a number in units of nanoseconds.
 
-A state variable can have an array value. For example, the following reactor computes the **moving average** of the last four inputs each time it receives an input:
+A state variable can have an array value. For example, the [MovingAverage] (https://github.com/icyphy/lingua-franca/blob/master/test/C/MovingAverage.lf) reactor computes the **moving average** of the last four inputs each time it receives an input:
 ```
-reactor MovingAverage {
+reactor MovingAverageImpl {
     state delay_line:double[]({= {0.0, 0.0, 0.0} =});
     state index:int(0);
     input in:double;
     output out:double;
     reaction(in) -> out {=
         // Calculate the output.
-        double sum = in;
+        double sum = in->value;
         for (int i = 0; i < 3; i++) {
             sum += self->delay_line[i];
         }
-        set(out, sum/4.0);
+        SET(out, sum/4.0);
 
         // Insert the input in the delay line.
-        self->delay_line[self->index] = in;
+        self->delay_line[self->index] = in->value;
 
         // Update the index for the next input.
         self->index++;
@@ -319,27 +320,27 @@ reactor MovingAverage {
 ```
 The second line declares that the type of the state variable is an array of `double`s with the initial value of the array being a three-element array filled with zeros.
 
-States whose type are structs can similarly be initialized.
+States whose type are structs can similarly be initialized. See [StructAsState.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/StructAsState.lf).
 
 ### Using Parameters
 
-Reactor parameters are also referenced in the C code using the **self** struct. The example below modifies the above `Count` reactor so that its stride is a parameter:
+Reactor parameters are also referenced in the C code using the **self** struct. The [Stride](https://github.com/icyphy/lingua-franca/blob/master/test/C/Stride.lf) example modifies the above `Count` reactor so that its stride is a parameter:
 
 ```
 target C;
 reactor Count(stride:int(1)) {
-    state count:int(0);
+    state count:int(1);
     output y:int;
     timer t(0, 100 msec);
     reaction(t) -> y {=
-        set(y, self->count);
+        SET(y, self->count);
         self->count += self->stride;
     =}
 }
 reactor Display {
     input x:int;
     reaction(x) {=
-        printf("Received: %d.\n", x);
+        printf("Received: %d.\n", x->value);
     =}
 }
 main reactor Stride {
@@ -359,14 +360,14 @@ When the reactor is instantiated, the default parameter value can be overridden.
 
 If there is more than one parameter, use a comma separated list of assignments.
 
-Parameters can have array values, though some care is needed. Here is an example that outputs the elements of an array as a sequence of individual messages:
+Parameters can have array values, though some care is needed. The [ArrayAsParameter](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayAsParameter.lf) example  outputs the elements of an array as a sequence of individual messages:
 ```
 reactor Source(sequence:int[]({= {0, 1, 2} =}), n_sequence:int(3)) {
     output out:int;
     state count:int(0);
     logical action next;
     reaction(startup, next) -> out, next {=
-        set(out, self->sequence[self->count]);
+        SET(out, self->sequence[self->count]);
         self->count++;
         if (self->count < self->n_sequence) {
             schedule(next, 0);
@@ -374,7 +375,7 @@ reactor Source(sequence:int[]({= {0, 1, 2} =}), n_sequence:int(3)) {
     =}
 }
 ```
-The **logical action** named `next` and the `schedule` function are explained below in [Scheduling Delayed Reactions](#Scheduling-Delayed-Reactions), but here they are used simply to repeat the reaction until all elements of the array have been sent.
+The **logical action** named `next` and the `schedule` function are explained below in [Scheduling Delayed Reactions](#Scheduling-Delayed-Reactions); here they are used simply to repeat the reaction until all elements of the array have been sent.
 
 In C, arrays do not encode their own length, so a separate parameter is used for the array length. Obviously, there is potential here for errors, where the array length doesn't match the length parameter.
 
@@ -385,7 +386,7 @@ Above, the parameter default value is an array with three elements, `[0, 1, 2]`.
 
 ### Sending and Receiving Arrays and Structs
 
-You can define your own datatypes in C and send and receive those. Consider the following example:
+You can define your own datatypes in C and send and receive those. Consider the [StructAsType](https://github.com/icyphy/lingua-franca/blob/master/test/C/StructAsType.lf) example:
 ```
 reactor StructAsType {
     preamble {=
@@ -397,34 +398,34 @@ reactor StructAsType {
     output out:hello_t;
     reaction(startup) -> out {=
         struct hello_t temp = {"Earth", 42};
-        set(out, temp);
+        SET(out, temp);
     =}
 }
 ```
-The **preamble** code defines a struct datatype. In the reaction to **startup**, the reactor creates an instance of this struct on the stack (as a local variable named `temp`) and then copies that struct to the output using the `set` macro.
+The **preamble** code defines a struct datatype. In the reaction to **startup**, the reactor creates an instance of this struct on the stack (as a local variable named `temp`) and then copies that struct to the output using the `SET` macro.
 
-For large structs, it may be inefficient to create a struct on the stack and copy it to the output, as done above. You can instead write directly to the fields of the struct, but you need to be aware that the variable `out` is a pointer to the struct. For example, the above reaction could be rewritten as follows:
+For large structs, it may be inefficient to create a struct on the stack and copy it to the output, as done above. You can instead write directly to the fields of the struct. For example, the above reaction could be rewritten as follows (see [StructAsTypeDirect](https://github.com/icyphy/lingua-franca/blob/master/test/C/StructAsTypeDirect.lf)):
 ```
     reaction(startup) -> out {=
-        out->name = "Earth";
-        out->value = 42;
-        set_present(out);
+        out->value.name = "Earth";
+        out->value.value = 42;
+        SET_PRESENT(out);
     =}
 ```
-The final call to `set_present` is necessary to inform downstream reactors that the struct has a new value. Note that in subsequent reactions, the values of the struct persist. Hence, this technique can be very efficient if a large struct is modified only slightly in each of a sequence of reactions.
+The final call to `SET_PRESENT` is necessary to inform downstream reactors that the struct has a new value. (This is a macro that simply does `out->is_present = true`). Note that in subsequent reactions, the values of the struct persist. Hence, this technique can be very efficient if a large struct is modified only slightly in each of a sequence of reactions.
 
 A reactor receiving the struct message uses the struct as normal in C:
 ```
 reactor Print() {
     input in:hello_t;
     reaction(in) {=
-        printf("Received: name = %s, value = %d\n", in.name, in.value);
+        printf("Received: name = %s, value = %d\n", in->value.name, in->value.value);
     =}
 }
 ```
 The preamble should not be repeated in this reactor definition if the two reactors are defined together because this will trigger an error when the compiler thinks that hello_t is being redefined.
 
-Arrays that have fixed sizes are handled similarly. Consider the following example:
+Arrays that have fixed sizes are handled similarly. Consider the [ArrayAsType](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayAsType.lf) example:
 ```
 reactor ArrayAsType {
     output out:int[3];
@@ -432,11 +433,11 @@ reactor ArrayAsType {
         out[0] = 0;
         out[1] = 1;
         out[2] = 2;
-        set_present(out);
+        SET_PRESENT(out);
     =}
 }
 ```
-Here, the output is declared to have type `int[3]`, an array of three integers. The startup reaction above writes to the array and then calls `set_present` to indicate an updated value. Again, the values in the array will persist across reactions.
+Here, the output is declared to have type `int[3]`, an array of three integers. The startup reaction above writes to the array and then calls `SET_PRESENT` to indicate an updated value. Again, the values in the array will persist across reactions.
 
 A reactor receiving this array is straightforward. It just references the array elements as usual in C, as illustrated by this example:
 ```
@@ -446,7 +447,7 @@ reactor Print() {
         printf("Received: [");
         for (int i = 0; i < 3; i++) {
             if (i > 0) printf(", ");
-            printf("%d", in[i]);
+            printf("%d", in->value[i]);
         }
         printf("]\n");
     =}
@@ -455,13 +456,13 @@ reactor Print() {
 
 #### Dynamically Allocated Arrays
 
-In the above examples, inputs and outputs are primitive types like `int` or small structs. For primitive types, output values are copied to the destination inputs. For larger data structures, arrays and structs, copying may be inefficient.  To avoid this copying, you can pass a pointer to a dynamically allocated object as illustrated in the following example:
+For arrays where the size is variable, it may be necessary to dynamically allocate memory.  But when should that memory be freed? A reactor cannot know when downstream reactors are done with the data. Lingua Franca provides utilities for managing this using reference counting. You can pass a pointer to a dynamically allocated object as illustrated in the [ArrayPrint](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayPrint.lf) example:
 ```
 reactor ArrayPrint {
     output out:int[];
     reaction(startup) -> out {=
         // Dynamically allocate an output array of length 3.
-        set_new_array(out, 3);
+        SET_NEW_ARRAY(out, 3);
         // Above allocates the array, which then must be populated.
         out[0] = 0;
         out[1] = 1;
@@ -469,7 +470,7 @@ reactor ArrayPrint {
     =}
 }
 ```
-This declares the output datatype to be `int[]` (or, equivalently, `int*`), an array of integers of unspecified size. To produce the array in a reaction, it uses the library function `set_new_array` to allocate an array of length 3 and set the output to send that array. The reaction then populates the array with data. The deallocation of the memory for the array will occur automatically after the last reactor that receives a pointer to the array has finished using it.
+This declares the output datatype to be `int[]` (or, equivalently, `int*`), an array of integers of unspecified size. To produce the array in a reaction, it uses the library function `SET_NEW_ARRAY` to allocate an array of length 3 and sets the output to send that array. The reaction then populates the array with data. The deallocation of the memory for the array will occur automatically after the last reactor that receives a pointer to the array has finished using it.
 
 A reactor receiving the array looks like this:
 ```
@@ -477,34 +478,34 @@ reactor Print {
     input in:int[];
     reaction(in) {=
         printf("Received: [");
-        for (int i = 0; i < in_length; i++) {
+        for (int i = 0; i < in->length; i++) {
             if (i > 0) printf(", ");
-            printf("%d", in[i]);
+            printf("%d", in->value[i]);
         }
         printf("]\n");
     =}
 }
 ```
-In the body of the reaction, `in` is a pointer to the array, so it can be indexed as usual with arrays in C, `in[i]`. Moreover, a variable `in_length` is bound to the length of the array.
+In the body of the reaction, `in->value` is a pointer to first element of the array, so it can be indexed as usual with arrays in C, `in->value[i]`. Moreover, a variable `in->length` is bound to the length of the array.
 
-Although it cannot be enforced in C, the receiving reactor should not modify the values stored in the array. Inputs are logically *immutable* because there may be several recipients. Any recipient that wishes to modify the array should make a copy of it. Fortunately, a utility is provided for this pattern. Consider the following example:
+Although it cannot be enforced in C, the receiving reactor should not modify the values stored in the array. Inputs are logically *immutable* because there may be several recipients. Any recipient that wishes to modify the array should make a copy of it. Fortunately, a utility is provided for this pattern. Consider the [ArrayScale](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayScale.lf) example:
 ```
 reactor ArrayScale(scale:int(2)) {
     mutable input in:int[];
     output out:int[];
     reaction(in) -> out {=
-        for(int i = 0; i < in_length; i++) {
-            in[i] = in[i] * self->scale;
+        for(int i = 0; i < in->length; i++) {
+            in->value[i] *= self->scale;
         }
-        set_token(out, in->token);
+        SET_TOKEN(out, in->token);
     =}
 }
 ```
-Here, the input is declared **mutable**, which means that any reaction is free to modify the input. If this reactor is the only recipient of the array or the last recipient of the array, then this will not be a copy of the array but rather will be the original array. Otherwise, it will be a copy.
+Here, the input is declared **mutable**, which means that any reaction is free to modify the input. If this reactor is the only recipient of the array or the last recipient of the array, then this will not copy of the array but rather use the original array. Otherwise, it will use a copy.
 
-The above `ArrayScale` reactor modifies the array and then forwards it to its output port using the `set_token()` utility function.
+The above `ArrayScale` reactor modifies the array and then forwards it to its output port using the `SET_TOKEN()` macro. That macro further delegates to downstream reactors the responsibility for freeing dynamically allocated memory once all readers have completed their work.
 
-If the above code were not to forward the array, then it is up to the programmer to free the allocated memory by calling `free(in)` after it is no longer needed.
+If the above code were not to forward the array, then the dynamically allocated memory will be automatically freed when this reactor is done with it.
 
 The above three reactors can be combined into a pipeline as follows:
 ```
@@ -524,24 +525,24 @@ Inputs and outputs can also be dynamically allocated structs. In fact, Lingua Fr
 
 In all of the following, *out* is the name of the output and *value* is the value to be sent.
 
-> **set**(*out*, *value*);
-    Set the specified output (or input of a contained reactor) to the specified value. This version is used for primitive type such as `int`, `double`, etc. as well as the built-in types `bool` and `string` (but only if the string is a statically allocated constant; otherwise, see `set_new_array`). It can also be used for structs with a type defined by a `typedef` so that the type designating string does not end in '*'. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
+> **SET**(*out*, *value*);
+    Set the specified output (or input of a contained reactor) to the specified value. This version is used for primitive type such as `int`, `double`, etc. as well as the built-in types `bool` and `string` (but only if the string is a statically allocated constant; otherwise, see `SET_NEW_ARRAY`). It can also be used for structs with a type defined by a `typedef` so that the type designating string does not end in '*'. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
 
-> **set_array**(*out*, *value*, *element_size*, *length*);
-    This version is used for outputs with a type declaration ending with `[]` or `*`, such as `int[]`. This version is for use when the *value* to be sent is in dynamically allocated memory that will need to be freed downstream. The allocated memory will be automatically freed when all recipients of the outputs are done with it.
+> **SET_ARRAY**(*out*, *value*, *element_size*, *length*);
+    This version is used for outputs with a type declaration ending with `[]` or `*`, such as `int[]`. This version is for use when the *value* to be sent is in dynamically allocated memory that will need to be freed downstream. The allocated memory will be automatically freed when all recipients of the outputs are done with it. Since C does not encode array sizes as part of the array, the *length* and *element_size* must be given (the latter is the size of each element in bytes). See [SetArray.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/SetArray.lf).
 
-> **set_new**(*out*);
-   This version is used for outputs with a type declaration ending with `*` (see example below). This sets the `out` variable to point to newly allocated memory for storing the specified output type. After calling this function, the reaction should populate that memory with the content it intends to send to downstream reactors. This function is equivalent to `set_new_array(out, 1)`.
+> **SET_NEW**(*out*);
+   This version is used for outputs with a type declaration ending with `*` (see example below). This sets the `out` variable to point to newly allocated memory for storing the specified output type. After calling this function, the reaction should populate that memory with the content it intends to send to downstream reactors. This macro is equivalent to `SET_NEW_ARRAY(out, 1)`. See [StructPrint.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/StructPrint.lf)
 
-> **set_new_array**(*out*, *length*);
-    This version is used for outputs with a type declaration ending with `[]` or `*`. This sets the *out* variable to point to newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors. 
-    **Dynamically allocated strings:** If an output is to be a dynamically allocated string, as opposed to a static string constant, then you can use `set_new_array` to allocate the memory, and the memory will be automatically freed downstream after the all users have read the string. To do this, set the output type to `char[]` or `char*` rather than `string` and call `set_new_array` with the desired length. After this, *out* will point to a char array of the required length. You can then populate it with your desired string, e.g. using `snprintf()`.
+> **SET_NEW_ARRAY**(*out*, *length*);
+    This version is used for outputs with a type declaration ending with `[]` or `*`. This sets the *out* variable to point to newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors.  See [ArrayPrint.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayPrint.lf).
+    **Dynamically allocated strings:** If an output is to be a dynamically allocated string, as opposed to a static string constant, then you can use `SET_NEW_ARRAY` to allocate the memory, and the memory will be automatically freed downstream after the all users have read the string. To do this, set the output type to `char[]` or `char*` rather than `string` and call `SET_NEW_ARRAY` with the desired length. After this, *out* will point to a char array of the required length. You can then populate it with your desired string, e.g. using `snprintf()`. See [DistributedToken.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/DistributedToken.lf)
 
->**set_present**(*out*);
-    This version just sets the *out*_is_present variable corresponding to the specified output  to true. This is normally used with array outputs with fixed sizes and statically allocated structs.  In these cases, the values in the output are normally written directly to the array or struct.
+>**SET_PRESENT**(*out*);
+    This version just sets the *out*->is_present variable corresponding to the specified output  to true. This is normally used with array outputs with fixed sizes and statically allocated structs.  In these cases, the values in the output are normally written directly to the array or struct. See [ArrayAsType.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayAsType.lf)
 
-> **set_token**(*out*, *value*);
-    This version is used for outputs with a type declaration ending with `*` (any pointer) or `[]` (any array). The *value* argument should be a struct of type `token_t`. This can be the trickiest form to use, but it is rarely necessary for the programmer to create their own (dynamically allocated) instance of `token_t`. Consider the following example:
+> **SET_TOKEN**(*out*, *value*);
+    This version is used for outputs with a type declaration ending with `*` (any pointer) or `[]` (any array). The *value* argument should be a struct of type `token_t`. This can be the trickiest form to use, but it is rarely necessary for the programmer to create their own (dynamically allocated) instance of `token_t`. Consider the [SetToken.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/SetToken.lf) example:
 ```
     reactor Source {
         output out:int*;
@@ -550,17 +551,17 @@ In all of the following, *out* is the name of the output and *value* is the valu
             schedule_int(a, MSEC(200), 42);
         =}
         reaction(a) -> out {=
-            set_token(out, a_token);
+            SET_TOKEN(out, a->token);
         =}
     }
 ```
-Here, the first reaction schedules an integer-valued action to trigger after 200 microseconds. As explained below, action payloads are carried by tokens. The section reaction grabs the token rather than the value using the syntax `a_token` (the name of the action followed by `_token`). It then forwards the token to the output. The output data type is `int*` not `int` because the token carries a pointer to dynamically allocated memory that contains the value. All inputs and outputs with types ending in `*` or `[]` are carried by tokens.
+Here, the first reaction schedules an integer-valued action to trigger after 200 microseconds. As explained below, action payloads are carried by tokens. The second reaction grabs the token rather than the value using the syntax `a->token` (the name of the action followed by `->token`). It then forwards the token to the output. The output data type is `int*` not `int` because the token carries a pointer to dynamically allocated memory that contains the value. All inputs and outputs with types ending in `*` or `[]` are carried by tokens.
 
-All of the set macros will overwrite any output value previously set at the same logical time and will cause the final output value to be sent to all reactors connected to the output. They also all set a local *out*_is_present variable to true. This can be used to subsequently test whether the output value has been set.
+All of the SET macros will overwrite any output value previously set at the same logical time and will cause the final output value to be sent to all reactors connected to the output. They also all set a local *out*->is_present variable to true. This can be used to subsequently test whether the output value has been set.
 
 #### Dynamically Allocated Structs
 
-The `set_new` and `set_token` functions can be used to send `structs` of arbitrary complexity. For example:
+The `SET_NEW` and `SET_TOKEN` macros can be used to send `structs` of arbitrary complexity. For example:
 ```
 reactor StructPrint {
     preamble {=
@@ -572,32 +573,32 @@ reactor StructPrint {
     output out:hello_t*;
     reaction(startup) -> out {=
         // Dynamically allocate an output struct.
-        set_new(out);
-        // Above allocates the struct, which then must be populated.
-        out->name = "Hello World";
-        out->value = 42;
+        SET_NEW(out);
+        // Above allocates a struct, which then must be populated.
+        out->value->name = "Earth";
+        out->value->value = 42;
     =}
 }
 ```
-The **preamble** declares a struct type `hello_t` with two fields, and the `set_new` function allocates memory to contain such a struct. The subsequent code populates that memory. A reactor receiving this struct might look like this:
+The **preamble** declares a struct type `hello_t` with two fields, and the `SET_NEW` macro allocates memory to contain such a struct. The subsequent code populates that memory. A reactor receiving this struct might look like this:
 ```
 reactor Print() {
     input in:hello_t*;
     reaction(in) {=
         printf("Received: name = %s, value = %d\n",
-            in->name, in->value
+            in->value->name, in->value->value
         );
     =}
 }
 ```
-Just as with arrays, an input with a pointer type can be declared **mutable**, in which case it is safe to modify the fields and forward the struct. As before, if a struct received on a mutable input is *not* forwarded to an output, then it is up to the programmer to free the allocated memory.
+Just as with arrays, an input with a pointer type can be declared **mutable**, in which case it is safe to modify the fields and forward the struct.
 
 Occasionally, you will want an input or output type to be a pointer, but you don't want the automatic memory allocation and deallocation. A simple example is a string type, which in C is `char*`. Consider the following (erroneous) reactor:
 ```
 reactor Erroneous {
     output out:char*;
     reaction(startup) -> out {=
-        set(out, "Hello World");
+        SET(out, "Hello World");
     =}
 }
 ```
@@ -606,11 +607,11 @@ An output data type that ends with `*` signals to Lingua Franca that the message
 reactor Fixed {
     output out:string;
     reaction(startup) -> out {=
-        set(out, "Hello World");
+        SET(out, "Hello World");
     =}
 }
 ```
-The `string` type is equivalent to `char*`, but since it doesn't end with `*`, it does not signal to Lingua Franca that the type is dynamically allocated. Lingua Franca only handles allocation and deallocation for types that are specified literally with a final `*` in the type name. The same trick can be used for any type where you don't want automatic allocation and deallocation. E.g.,
+The `string` type is equivalent to `char*`, but since it doesn't end with `*`, it does not signal to Lingua Franca that the type is dynamically allocated. Lingua Franca only handles allocation and deallocation for types that are specified literally with a final `*` in the type name. The same trick can be used for any type where you don't want automatic allocation and deallocation. E.g., the [SendsPointer](https://github.com/icyphy/lingua-franca/blob/master/test/C/SendsPointerTest.lf) example looks like this:
 ```
 reactor SendsPointer  {
     preamble {=
@@ -619,7 +620,7 @@ reactor SendsPointer  {
     output out:int_pointer;
     reaction(startup) -> out {=
         static int my_constant = 42;
-        set(out, &my_constant;)
+        SET(out, &my_constant;)
     =}
 }
 ```
@@ -629,11 +630,11 @@ The above technique can be used to abuse the reactor model of computation by com
 
 Timers are specified exactly as in the [Lingua Franca language specification](Language-Specification#timer-declaration). When working with time in the C code body of a reaction, however, you will need to know a bit about its internal representation.
 
-The value of a time instant or interval is a nonnegative integer specifying a number of nanoseconds. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system. (On some embedded platforms without real-time clocks, it will be set instead to zero.)
+In the C target, the value of a time instant or interval is an integer specifying a number of nanoseconds. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system. (On some embedded platforms without real-time clocks, it will be set instead to zero.)
 
 Time in the C target is a `long long`, which is (normally) a 64 bit signed number. Since a 64-bit number has a limited range, this measure of time instants will overflow in approximately the year 2262.  For better code clarity, two types are defined in `reactor.h`, `instant_t` and `interval_t`, which you can use for time instants and intervals respectively. These are both equivalent to `long long`, but using those types will insulate your code against changes and platform-specific customizations.
 
-A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider:
+A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider the [GetTime](https://github.com/icyphy/lingua-franca/blob/master/test/C/GetTime.lf) example:
 
 ```
 main reactor GetTime {
@@ -658,7 +659,7 @@ Logical time is 1570987118353609000.
 
 The first two lines give the current time-of-day provided by the execution platform at the start of execution. This is used to initialize logical time. Subsequent values of logical time are printed out in their raw form, rather than the friendlier form in the first two lines. If you look closely, you will see that each number is one second larger than the previous number, where one second is 1000000000 nanoseconds.
 
-You can also obtain the *elapsed* logical time since the start of execution, rather than exact logical time:
+You can also obtain the *elapsed* logical time since the start of execution:
 
 ```
 main reactor GetTime {
@@ -681,7 +682,7 @@ Elapsed logical time is 2000000000.
 ...
 ```
 
-Finally, you can get physical time, which comes from your platform's real-time clock:
+You can also get physical time, which comes from your platform's real-time clock:
 
 ```
 main reactor GetTime {
@@ -704,13 +705,33 @@ Physical time is 1570988161990067000.
 ...
 ```
 
-Notice that these numbers are increasing by *roughly* one second each time.
+Finally, you can get elapsed physical time:
+
+```
+main reactor GetTime {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        instant_t elapsed_physical = get_elapsed_physical_time();
+        printf("Elapsed physical time is %lld.\n", elapsed_physical);
+    =}
+}
+```
+
+This will produce something like this:
+
+```
+Elapsed physical time is 657000.
+Elapsed physical time is 1001856000.
+Elapsed physical time is 2004761000.
+...
+```
+Notice that these numbers are increasing by *roughly* one second each time. If you set the `fast` target parameter to `true`, then physical time will elapse much faster than logical time.
 
 Working with nanoseconds in C code can be tedious if you are interested in longer durations. For convenience, a set of macros are available to the C programmer to convert time units into the required nanoseconds. For example, you can specify 200 msec in C code as `MSEC(200)` or two weeks as `WEEKS(2)`. The provided macros are NSEC, USEC (for microseconds), MSEC, SEC, MINUTE, HOUR, DAY, and WEEK. You may also use the plural of any of these. Examples are given in the next section.
 
 ### Scheduling Delayed Reactions
 
-The C target provides a variety of `schedule()` functions to trigger an action at a future logical time. Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the following reactor:
+The C target provides a variety of `schedule()` functions to trigger an action at a future logical time. Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the [Schedule](https://github.com/icyphy/lingua-franca/blob/master/test/C/Schedule.lf) reactor:
 
     target C;
     reactor Schedule {
@@ -738,25 +759,25 @@ If the specified delay in a `schedule()` call is zero, then the action `a` will 
 then when a reaction to `a` is triggered, the input `x` will be absent (it was present at the *previous* microstep). The reaction to `x` and the reaction to `a` occur at the same metric time *t*, but separated by one microstep, so these two reactions are *not* logically simultaneous.
 
 The metric time is visible to the C programmer and can be obtained in a reaction using either
-`get_elapsed_logical_time()`, as above, or `get_logical_time()`. The latter function also returns a `long long` (aka `instant_t`, a type defined in `reactor.h`), but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
+`get_elapsed_logical_time()`, as above, or `get_logical_time()`. The latter function also returns a `long long` (aka `instant_t`), but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
 
-As described in the [Language Specification](language-specification#action-declaration) document, action declarations can have *min_delay*, *mit* (mininimum interarrival time), and *policy* parameters. These may modify the timestamp further. Also, the action declaration may be **physical** rather than **logical**, in which case, the assigned timestamp will depend on the physical clock of the executing platform.
+As described in the [Language Specification](language-specification#action-declaration) document, action declarations can have a *min_delay* parameter. This modifies the timestamp further. Also, the action declaration may be **physical** rather than **logical**, in which case, the assigned timestamp will depend on the physical clock of the executing platform.
 
 ## Actions With Values
 
 If an action is declared with a data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action.  This is particularly useful for physical actions that are externally triggered because it enables the action to convey information to the reactor. This could be, for example, the body of an incoming network message or a numerical reading from a sensor.
 
-Recall from the [Contained Reactors](language-specification#Contained-Reactors) section in the Language Specification document that the **after** keyword on a connection between ports introduces a logical delay. This is actually implemented using a logical action. We illustrate how this is done with the following example:
+Recall from the [Contained Reactors](language-specification#Contained-Reactors) section in the Language Specification document that the **after** keyword on a connection between ports introduces a logical delay. This is actually implemented using a logical action. We illustrate how this is done using the [DelayInt](https://github.com/icyphy/lingua-franca/blob/master/test/C/DelayInt.lf) example:
 
     reactor DelayInt(delay:time(100 msec)) {
         input in:int;
         output out:int;
         logical action d:int;
         reaction(d) -> out {=
-            set(out, d_value);
+            SET(out, d->value);
         =}
         reaction(in) -> d {=
-            schedule_int(d, self->delay, in);
+            schedule_int(d, self->delay, in->value);
         =}
     }
 
@@ -774,29 +795,34 @@ is equivalent to
 
 The action `d` is specified with a type `int`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. The reaction uses one of several variants of the **schedule** function, namely **schedule_int**, a convenience function provided because integer payloads on actions are very common. We will see below, however, that payloads can have any data type.
 
-The first reaction declares that it is triggered by `d` and has effect `out`. To read the value, it dereferences the `d_value` variable. Because this reaction is first, the `out` at any logical time can be produced before the input `in` is even known to be present. Hence, this reactor can be used in a feedback loop, where `out` triggers a downstream reactor to send a message back to `in` of this same reactor. If the reactions were given in the opposite order, there would be causality loop and compilation would fail.
+The first reaction declares that it is triggered by `d` and has effect `out`. To read the value, it uses the `d->value` variable. Because this reaction is first, the `out` at any logical time can be produced before the input `in` is even known to be present. Hence, this reactor can be used in a feedback loop, where `out` triggers a downstream reactor to send a message back to `in` of this same reactor. If the reactions were given in the opposite order, there would be causality loop and compilation would fail.
 
 If you are not sure whether an action carries a value, you can test for it as follows:
 
 ```
     reaction(d) -> out {=
-        if (d_has_value) {
-            set(out, d_value);
+        if (d->has_value) {
+            SET(out, d->value);
         }
     =}
 ```
 
-The reader may wonder why, unlike inputs, the value of `d` has to be referred to using the variable `d_value` instead of just `d`. The reason is that `d` refers to the **action**, not its value, and it is possible to use both the action and the value in the same reaction. For example, the following reaction will produce a counting sequence after it is triggered the first time:
+It is possible to both be triggered by and schedule an action the same reaction. For example, this [CountSelf](https://github.com/icyphy/lingua-franca/blob/master/test/C/CountSelf.lf) reactor will produce a counting sequence after it is triggered the first time:
 
 ```
-    reaction(d) -> out, d {=
-        if (d_has_value) {
-            set(out, d_value);
-            schedule_int(d, self->delay, d_value + 1);
-        }
+reactor CountSelf(delay:time(100 msec)) {
+    output out:int;
+    logical action a:int;
+    reaction(startup) -> a, out {=
+        SET(out, 0);
+        schedule_int(a, self->delay, 1);
     =}
+    reaction(a) -> a, out {=
+        SET(out, a->value);
+        schedule_int(a, self->delay, a->value + 1);
+    =}
+}
 ```
-
 Of course, to produce a counting sequence, it would be more efficient to use a state variable.
 
 Actions with values can be rather tricky to use because the value must usually be carried in dynamically allocated memory. It will not work for value to refer to a state variable of the reactor because that state variable will likely have changed value by the time the reactions to the action are invoked. Several variants of the **schedule** function are provided to make it easier to pass values across time in varying circumstances.
@@ -808,39 +834,44 @@ Actions with values can be rather tricky to use because the value must usually b
     This version carries an `int` value. The datatype of the action is required to be `int`.
 
 > **schedule_token**(*action*, *offset*, *value*);
-    This version carries a **token**, which has type `token_t` and points to the value, which can have any type. There is a `create_token()` function that can be used to create a token, but programmers will rarely need to use this.  Instead, you can use `schedule_value()` (see below), which will automatically create a token. Alternatively, for inputs with types ending in `*` or `[]`, the value is wrapped in a token, and the token can be obtained using the syntax `inputname_token` in a reaction and then forwarded using `schedule_toien()` (see section [Dynamically Allocated Structs](#Dynamically-Allocated-Structs) above). If the input is mutable, the reaction can then even modify the value pointed to by the token and/or use `schedule_token()` to send the token to a future logical time. For example, the following reactor realizes a logical delay for any datatype carried by a token:
+    This version carries a **token**, which has type `token_t` and points to the value, which can have any type. There is a `create_token()` function that can be used to create a token, but programmers will rarely need to use this.  Instead, you can use `schedule_value()` (see below), which will automatically create a token. Alternatively, for inputs with types ending in `*` or `[]`, the value is wrapped in a token, and the token can be obtained using the syntax `inputname->token` in a reaction and then forwarded using `schedule_token()` (see section [Dynamically Allocated Structs](#Dynamically-Allocated-Structs) above). If the input is mutable, the reaction can then even modify the value pointed to by the token and/or use `schedule_token()` to send the token to a future logical time. For example, the [DelayPointer](https://github.com/icyphy/lingua-franca/blob/master/test/C/DelayPointer.lf) reactor realizes a logical delay for any datatype carried by a token:
 ```
 reactor DelayPointer(delay:time(100 msec)) {
     input in:void*;
     output out:void*;
     logical action a:void*;
-    reaction(in) -> a {=
-        schedule_token(a, self->delay, in_token);
-    =}
     reaction(a) -> out {=
-        set_token(out, a_token);
+        // Using SET_TOKEN delegates responsibility for
+        // freeing the allocated memory downstream.
+        SET_TOKEN(out, a->token);
+    =}
+    reaction(in) -> a {=
+        // Schedule the actual token from the input rather than
+        // a new token with a copy of the input value.
+        schedule_token(a, self->delay, in->token);
     =}
 }
 ```
 
 >  **schedule_value**(*action*, *offset*, *value*, *length*);
-    This version is used to send into the future a value that has been dynamically allocated malloc. It will be automatically freed when it is no longer needed. The *value* argument is a pointer to the memory containing the value. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly.
+    This version is used to send into the future a value that has been dynamically allocated malloc. It will be automatically freed when it is no longer needed. The *value* argument is a pointer to the memory containing the value. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly. See [ScheduleValue.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/ScheduleValue.lf).
 
 > **schedule_copy**(*action*, *offset*, *value*, *length*);
     This version is for sending a copy of some data pointed to by the *value* argument. The data is assumed to be a scalar or array of type matching the *action* type. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly.
 
-Occasionally, an action payload may not be dynamically allocated nor freed. For example, it could be a pointer to a statically allocated string. If you know this to be the case, the following reactor will realize a logical time delay on such a string:
+Occasionally, an action payload may not be dynamically allocated nor freed. For example, it could be a pointer to a statically allocated string. If you know this to be the case, the  [DelayString](https://github.com/icyphy/lingua-franca/blob/master/test/C/DelayString.lf) reactor will realize a logical time delay on such a string:
 
 ```
-reactor Delay(delay:time(100 msec)) {
+reactor DelayString(delay:time(100 msec)) {
     input in:string;
     output out:string;
     logical action a:string;
-    reaction(in) -> a {=
-        schedule_copy(a, self->delay, in, 1);
-    =}
     reaction(a) -> out {=
-        set(out, a_value);
+        SET(out, a->value);
+    =}
+    reaction(in) -> a {=
+        // The following copies the char*, not the string.
+        schedule_copy(a, self->delay, &(in->value), 1);
     =}
 }
 ```
@@ -848,7 +879,7 @@ The datatype `string` is an alias for `char*`, but Lingua Franca does not know t
 
 ## Stopping Execution
 
-A reaction may request that the execution stop after all events with the current timestamp have been processed by calling the built-in function `stop()`, which takes no arguments.
+A reaction may request that the execution stop after all events with the current timestamp have been processed by calling the built-in function `stop()`, which takes no arguments and returns the logical time that will be the last logical time executed. In a non-federated execution, the returned time is normally the same as the current logical time, and the actual last logical time will be one microstep later. In a federated execution, however, the returned time may be larger than the current logical time.
 
 ## Implementation Details
 
@@ -979,7 +1010,7 @@ reactor Work {
     	} else {
     		ret = in2 + in1;
     	}
-        set(out, ret);
+        SET(out, ret);
     =}
 }
 ```
