@@ -905,9 +905,10 @@ The runtime library for the single-threaded implementation is in the following f
 * reactor_common.c (included in the above using #include)
 * pqueue.c
 
-Two header files provide the interfaces:
+Three  header files provide the interfaces:
 
 * reactor.h
+* ctarget.h
 * pqueue.h
 
 The strategy is to have two queues of pending accessor invocations, one that is sorted by timestamp (the event queue) and one that is sorted by priority (the reaction queue). Execution proceeds as follows:
