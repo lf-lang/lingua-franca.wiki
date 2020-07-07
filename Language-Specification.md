@@ -28,8 +28,7 @@ This specifies and instantiates two reactors, one of which sends messages to the
 ```
 target C; 
 main reactor HelloWorld {
-    timer t;
-    reaction(t) {=
+    reaction(startup) {=
         printf("Hello World.\n");
     =}
 }
@@ -180,12 +179,12 @@ reactor Gain(scale:int(2)) {
     input x:int;
     output y:int;
     reaction(x) -> y {=
-        set(y, x * self->scale);
+        SET(y, x->value * self->scale);
     =}
 }
 ```
 
-This reactor, given any input event `x` will produce an output `y` with value equal to the input scaled by the `scale` parameter. The default value of the `scale` parameter is 2, but this can be changed when the `Gain` reactor is [instantiated](#contained-reactors). The `set()` is the mechanism provided by the [C target](Writing-Reactors-in-C#reaction-body) for setting the value of outputs. The parameter `scale` and input `x` are just referenced in the C code by name.
+This reactor, given any input event `x` will produce an output `y` with value equal to the input scaled by the `scale` parameter. The default value of the `scale` parameter is 2, but this can be changed when the `Gain` reactor is [instantiated](#contained-reactors). The `SET()` is the mechanism provided by the [C target](Writing-Reactors-in-C#reaction-body) for setting the value of outputs. The parameter `scale` and input `x` are just referenced in the C code as shown above.
 
 ### State Declaration
 
@@ -206,7 +205,7 @@ reactor Count {
 	state i:int(0);
 	reaction(t) -> c {=
 		(self->i)++;
-		set(c, self->i);
+		SET(c, self->i);
 	=}
 }
 ```
@@ -252,16 +251,16 @@ The times specified are logical times. Specifically, if two timers have the same
 Both arguments are optional, with both having default value zero. An *offset* of zero or greater and specifies the minimum time delay between the time at the start of execution and when the action is triggered. The *period* is zero or greater, where a value of zero specifies that the reactions should be triggered exactly once,
 whereas a value greater than zero specifies that they should be triggered repeatedly with the period given.
 
-To cause a reaction to be invoked at the start of execution, to initialize the reactor, for example, you can use a timer as follows:
+To cause a reaction to be invoked at the start of execution, a special **startup** trigger is provided:
 
 ```
 reactor Foo {
-    timer start;
-    reaction(start) {=
+    reaction(startup) {=
         ... perform initialization ...
     =}
 }
 ```
+The **startup** trigger is equivalent to a timer with no *offset* or *period*.
 
 ### Action Declaration
 
@@ -291,7 +290,7 @@ The default *min_delay* is zero. The default *mit* is also zero for logical acti
 The *min_delay* parameter in the **action** declaration is static (set at compile time), while the *offset* parameter given to the schedule function may be dynamically set at runtime. Hence, for static analysis and scheduling, the **action**'s' *min_delay* parameter can be assumed to be a *minimum delay* for analysis purposes.
 
 #### Discussion
-Logical actions are used to schedule events at a future logical time relative to the current logical time. Physical time is ignored. They are typically scheduled within reactions, and the timestamp of the scheduled event will be relative to the current logical time of the reaction that schedules them. But they can also be invoked asynchronously, outside of any reaction.
+Logical actions are used to schedule events at a future logical time relative to the current logical time. Physical time is ignored. They must be scheduled within reactions, and the timestamp of the scheduled event will be relative to the current logical time of the reaction that schedules them. It is an error to schedule a logical action asynchronously, outside of the context of a reaction. Asynchronous actions are required to be **physical**.
 
 Physical actions are typically used to assign timestamps to externally triggered events, such as the arrival of a network message or the acquisition of sensor data, where the time at which these external events occurs is of interest. There are (at least) three interesting use cases:
 1. An asynchronous event, such as a callback function or interrupt service routine (ISR), in invoked at a physical time *t* and schedules an action with timestamp *T*=*t*.  To get this behavior, just set the physical action to have *min_delay* = 0 and call the schedule function  with *offset* = 0. The *mit* can be useful here to prevent these external events from overwhelming the software system.
@@ -345,14 +344,16 @@ reactor Add {
     output out:int;
     reaction(in1, in2) -> out {=
         int result = 0;
-        if (in1_is_present) result += in1;
-        if (in2_is_present) result += in2;
-        set(out, result);
+        if (in1->is_present) result += in1->value;
+        if (in2->is_present) result += in2->value;
+        SET(out, result);
     =}
 }
 ```
 
 See the [C target](Writing-Reactors-in-C#Reaction-Body) for an example of how these things are specified in C.
+
+**NOTE:** if a reaction fails to test for the presence of an input and reads its value anyway, then the result it will get is undefined and may be target dependent. In the C target, as of this writing, the value read will be the most recently seen input value, or, if no input event has occurred at an earlier logical time, then zero or NULL, depending on the datatype of the input. In the TS target, the value will be **undefined**, a legitimate value in TypeScript.
 
 ### Scheduling Future Reactions
 
@@ -364,7 +365,7 @@ main reactor Schedule {
     timer t(0, 1 sec);
     logical action a;
     reaction(t) -> a {=
-        schedule(a, MSEC(100), NULL);
+        schedule(a, MSEC(100));
     =}
     reaction(a) {=
         printf("Nanoseconds since start: %lld.\n", get_elapsed_logical_time());
@@ -380,15 +381,15 @@ Nanoseconds since start: 1100000000.
 Nanoseconds since start: 2100000000.
 ...
 ```
-The ```NULL``` argument to the ```schedule``` function indicates that no data is being passed via the action to future reactions in this example.
+This action has no datatype and carries no value, but, as explained below, an action can carry a value.
 
 ### Asynchronous Callbacks
 
-In targets that support multitasking, the ```schedule``` function, which schedules future reactions, may be safely invoked in code that is not part of a reaction. For example, in the multithreaded version of the  [C target](Writing-Reactors-in-C#Reaction-Body), ```schedule``` may be invoked in an interrupt service routine. The reaction(s) that are scheduled are guaranteed to occur at a time that is strictly larger than the current logical time of any reactions that are being interrupted.
+In targets that support multitasking, the ```schedule``` function, which schedules future reactions, may be safely invoked on a **physical action** in code that is not part of a reaction. For example, in the multithreaded version of the  [C target](Writing-Reactors-in-C#Reaction-Body), ```schedule``` may be invoked in an interrupt service routine. The reaction(s) that are scheduled are guaranteed to occur at a time that is strictly larger than the current logical time of any reactions that are being interrupted.
 
 ### Superdense Time
 
-Lingua Franca uses a concept known as **superdense time**, where two time values that appear to be the same are not logically simultaneous. At every logical time value, for example midnight on January 1, 1970, there exist a logical sequence of **microsteps** that are not simultaneous. The following example illustrates this:
+Lingua Franca uses a concept known as **superdense time**, where two time values that appear to be the same are not logically simultaneous. At every logical time value, for example midnight on January 1, 1970, there exist a logical sequence of **microsteps** that are not simultaneous. The [Microsteps](https://github.com/icyphy/lingua-franca/blob/master/test/C/Microsteps.lf) example illustrates this:
 ```
 target C;
 reactor Destination {
@@ -396,10 +397,10 @@ reactor Destination {
     input y:int;
     reaction(x, y) {=
         printf("Time since start: %lld.\n", get_elapsed_logical_time());
-        if (x_is_present) {
+        if (x->is_present) {
             printf("  x is present.\n");
         }
-        if (y_is_present) {
+        if (y->is_present) {
             printf("  y is present.\n");
         }
     =}
@@ -409,11 +410,11 @@ main reactor Microsteps {
     logical action repeat;
     d = new Destination();
     reaction(start) -> d.x, repeat {=
-        set(d.x, 1);
-        schedule(repeat, 0, NULL);
+        SET(d.x, 1);
+        schedule(repeat, 0);
     =}
     reaction(repeat) -> d.y {=
-        set(d.y, 1);
+        SET(d.y, 1);
     =}
 }
 ```
@@ -432,8 +433,8 @@ Note that the numerical time reported by ```get_elapsed_logical_time()``` has no
 Note that it is possible to write code that will prevent logical time from advancing except by microsteps. For example, we could replace the reaction to ```repeat``` in ```Main``` with this one:
 ```
     reaction(repeat) -> d.y, repeat {=
-        set(d.y, 1);
-        schedule(repeat, 0, NULL);
+        SET(d.y, 1);
+        schedule(repeat, 0);
     =}
 ```
 This would create what is known as a **stuttering Zeno** condition, where logical time cannot advance.  The output will be an unbounded sequence like this:
@@ -472,7 +473,7 @@ If the reaction produces outputs, then downstream reactors will also be invoked 
 
 ## Contained Reactors
 
-Reactors can contain instances of other reactors defined in the same file or in an imported file. Assuming the above [Count reactor](#state-declaration) is stored in a file `Count.lf`, then the following is an example that imports and instantiates it to test the reactor:
+Reactors can contain instances of other reactors defined in the same file or in an imported file. Assuming the above [Count reactor](#state-declaration) is stored in a file [Count.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Count.lf), then [CountTest](https://github.com/icyphy/lingua-franca/blob/master/test/C/CountTest.lf) is an example that imports and instantiates it to test the reactor:
 ```
 target C;
 import Count.lf;
@@ -480,17 +481,25 @@ reactor Test {
     input c:int;
     state i:int(0);
     reaction(c) {=
+        printf("Received %d.\n", c->value);
         (self->i)++;
-        if (c != self->i) {
-            printf("ERROR: Expected %d but got %d\n.", self->i, c);
+        if (c->value != self->i) {
+            printf("ERROR: Expected %d but got %d\n.", self->i, c->value);
             exit(1);
         }
     =}
+    reaction(shutdown) {=
+        if (self->i != 4) {
+            printf("ERROR: Test should have reacted 4 times, but reacted %d times.\n", self->i);
+            exit(2);
+        }
+    =}
 }
+
 main reactor CountTest {
     count = new Count();
     test = new Test();
-    count.c -> test.c;
+    count.out -> test.c;
 }
 ```
 An instance is created with the syntax:
@@ -513,7 +522,7 @@ Connections may include a **logical delay** using the **after** keyword, as foll
 
 This means that the logical time of the message delivered to the *input_port* will be 10 milliseconds larger than the logical time of the reaction that wrote to *output_port*.
 
-The following example defines a reactor that adds a counting sequence to its input. It uses the above Count and Add reactors:
+The following example defines a reactor that adds a counting sequence to its input. It uses the above Count and Add reactors (see [Hierarchy2](https://github.com/icyphy/lingua-franca/blob/master/test/C/Hierarchy2.lf)):
 
 ```
 import Count.lf;
@@ -529,20 +538,19 @@ reactor AddCount {
 }
 ```
 
-A reactor that contains other reactors may, within a reaction, send data to the contained reactor. The following example illustrates this:
+A reactor that contains other reactors may, within a reaction, send data to the contained reactor. The following example illustrates this (see [SendingInside](https://github.com/icyphy/lingua-franca/blob/master/test/C/SendingInside.lf)):
 ```
 target C;
 reactor Printer {
 	input x:int;
 	reaction(x) {=
-		printf("Inside reactor received: %d\n", x);
+		printf("Inside reactor received: %d\n", x->value);
 	=}
 }
 main reactor SendingInside {
-	timer t;
 	p = new Printer();
-	reaction(t) -> p.x {=
-		set(p.x, 1);
+	reaction(startup) -> p.x {=
+		SET(p.x, 1);
 	=}
 }
 ```
@@ -553,7 +561,7 @@ Inside reactor received: 1
 
 ## Deadlines
 
-Lingua Franca includes a notion of a **deadline**, which is a relation between logical time and physical time. Specifically, a program may specify that the invocation of a reaction must occur within some physical-time interval of the logical timestamp of the message. If a reaction is invoked at logical time 12 noon, for example, and the reaction has a deadline of one hour, then the reaction is required to be invoked before the physical-time clock of the execution platform reaches 1 PM. If the deadline is violated, then the specified deadline handler is invoked instead of the reaction.  For example:
+Lingua Franca includes a notion of a **deadline**, which is a relation between logical time and physical time. Specifically, a program may specify that the invocation of a reaction must occur within some physical-time interval of the logical timestamp of the message. If a reaction is invoked at logical time 12 noon, for example, and the reaction has a deadline of one hour, then the reaction is required to be invoked before the physical-time clock of the execution platform reaches 1 PM. If the deadline is violated, then the specified deadline handler is invoked instead of the reaction.  For example (see [Deadline](https://github.com/icyphy/lingua-franca/blob/master/test/C/Deadline.lf)):
 ```
 reactor Deadline() {
     input x:int;
@@ -562,14 +570,14 @@ reactor Deadline() {
         printf("Normal reaction.\n");
     =} deadline(10 msec) {=
         printf("Deadline violation detected.\n");
-        set(d, x);
+        SET(d, x->value);
     =}
 ```
 This reactor specifies a deadline of 10 milliseconds (this can be a parameter of the reactor). If the reaction to `x` is triggered later in physical time than 10 msec past the timestamp of `x`, then the second body of code is executed instead of the first. That second body of code has access to anything the first body of code has access to, including the input `x` and the output `d`.  The output can be used to notify the rest of the system that a deadline violation occurred.
 
 The amount of the deadline, of course, can be given by a parameter.
 
-A sometimes useful pattern is when a container reactor reacts to deadline violations in a contained reactor. The following example illustrates this:
+A sometimes useful pattern is when a container reactor reacts to deadline violations in a contained reactor. The [DeadlineHandledAbove](https://github.com/icyphy/lingua-franca/blob/master/test/C/DeadlineHandledAbove.lf) example illustrates this:
 ```
 target C;
 reactor Deadline() {
@@ -579,7 +587,7 @@ reactor Deadline() {
         ... normal code to execute ...
     =} deadline(100 msec) {=
         printf("Deadline violation detected.\n");
-        set(deadline_violation, true);
+        SET(deadline_violation, true);
     =}
 }
 main reactor DeadlineHandledAbove {
