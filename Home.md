@@ -8,6 +8,7 @@
 - [[Writing Reactors in TypeScript]]
 - [[Downloading and Building]]
 - [[Development]]
+- [[Multiports and Banks of Reactors]] (preliminary)
 - [[Distributed Execution]] (preliminary)
 - [[Generic Types, Interfaces, and Inheritance]] (preliminary)
 - [[Import System]] (preliminary)
