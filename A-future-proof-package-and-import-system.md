@@ -111,3 +111,71 @@ class Foo : public reactor::Reacor {
   r0_body();
 };
 ```
+
+***
+
+## The problem with preambles
+
+Things get messy as soon as we introduce a preamble. Let's try this:
+
+```
+// Bar.lf
+
+reactor Bar {
+ preamble {=
+   struct bar_t {
+     int x;
+     std::string y;
+   };
+
+   bar_t bar_func {
+     return bar_t(42, "hello")
+   }
+ =}
+ output out:bar_t;
+ reaction(startup) -> out {=
+   out.set(bar_fuc());
+ =}
+}
+```
+
+```
+// Foo.lf
+
+import Bar.lf
+
+reactor Foo 
+ bar = new Bar();
+ reaction(bar.out) {=
+   auto& value = bar.out.get();
+   std::cout << "Received {" << value->x << ", " << value->y << "}\n";
+ =}
+}
+```
+This would be expected to print `Received {32, hello}`. However, before we can even compile this program, we need to talk about what should happen with the preamble during code generation and how the import affects it. So where should the preamble go? The first thing that comes to mind, is to embed it in the header file `Bar.hh` something like this:
+
+```
+// Bar/Bar.hh
+
+# pragma once
+
+#include "reactor-cpp/reactor-cpp.hh"
+
+// preamble
+struct bar_t {
+  int x;
+  std::string y;
+};
+
+bar_t bar_func {
+  return bar_t(42, "hello")
+}
+
+class Bar : public reactor::Reacor {
+ /* ... */
+};
+```
+
+If we embed the preamble like this and compile the program ,then the compiler is actually happy and processes all `*.cc` files without any complaints. **But**, there is a huge problem while liking the binary. The linker sees multiple definitions of `bar_func` and has no idea which one to use. Why is that? Well, the definition of `bar_func` is contained in a header file. This should never be done in C/C++! Since includes translate to a plain text replacement by the preprocessor, `Bar.cc` will contain the full definition of `bar_func`. As `Foo.cc` imports `Foo.hh` which imports `Bar.hh`, also Foo.cc will contain the full definition. And since `main.cc` also has to include `Foo.hh`, `main.cc` will also contain the full definition of `bar_func`. So we have multiple definitions of the same function and the linker rightfully reports this as an error.
+
+So what should we do? We could place the preamble in `Bar.cc` instead. This ensures that only `Bar.cc` sees the definition of `bar_func`.
