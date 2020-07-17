@@ -174,4 +174,48 @@ class Bar : public reactor::Reacor {
 
 If we embed the preamble like this and compile the program ,then the compiler is actually happy and processes all `*.cc` files without any complaints. **But**, there is a huge problem while liking the binary. The linker sees multiple definitions of `bar_func` and has no idea which one to use. Why is that? Well, the definition of `bar_func` is contained in a header file. This should never be done in C/C++! Since includes translate to a plain text replacement by the preprocessor, `Bar.cc` will contain the full definition of `bar_func`. As `Foo.cc` imports `Foo.hh` which imports `Bar.hh`, also Foo.cc will contain the full definition. And since `main.cc` also has to include `Foo.hh`, `main.cc` will also contain the full definition of `bar_func`. So we have multiple definitions of the same function and the linker rightfully reports this as an error.
 
-So what should we do? We could place the preamble in `Bar.cc` instead. This ensures that only `Bar.cc` sees the definition of `bar_func`.
+So what should we do? We could place the preamble in `Bar.cc` instead. This ensures that only `Bar.cc` sees the definition of `bar_func`. But then the compiler complains. Neither `Bar.hh` nor `Foo.hh` see type declaration of `bar_t`. Note that there is a dependency of `Foo.lf` on the preamble in `Bar.lf`. The import system should somehow take care of this dependency! Also note that this has not appeared as a problem in C as the code generator places everything in the same compilation unit. `Foo` will see the preamble of `Bar` as long as `Foo` is generated before `Bar`.
+
+But how to solve it for C++ where the code is split in multiple compilation units (which really should be happening in C as well)? What we do at the moment is annotating the preamble with `private` and `public` keywords. This helps to split the preamble up and decide what to place in the header and what to place in the source file. For instance:
+```
+// Bar.lf
+
+reactor Bar {
+ public preamble {=
+   struct bar_t {
+     int x;
+     std::string y;
+   };
+ =}
+ private preamble {=
+   bar_t bar_func {
+     return bar_t(42, "hello")
+   }
+ =}
+ output out:bar_t;
+ reaction(startup) -> out {=
+   out.set(bar_fuc());
+ =}
+}
+```
+This makes the type `bar_t` visible as part of the public interface of `Bar`. Both the code generated for `Bar` and the code generated for `Foo` will see the definition of `bar_t`. This is realized by placing the public preamble in `Bar.hh` The function `bar_func` is part of `Bar`'s private interface. It is only visible with the reactor definition of `Bar` and is not propagated by an import. This is realized by simply placing the private preamble in `Bar.cc`. This makes the compiler finally happy and when get an executable program private and public preambles provide a mechanism to define what is propagated on an import and what is not. I think this is an important distinction even in languages other than C/C++ that do not have this weird separation of source and header file.
+
+I am sorry for this lengthy diversion into things that happened in the past where we actually want to talk about how things should work in the future. However, understanding this issue is important and when talking about other solutions we should not forget that it exists.
+
+## The problem with target properties
+
+It is also not well-defined what should happen with target properties when importing a `.lf` file. Apparently the common practice is simply ignoring the existence of other target declarations and only considering the target declaration of the `.lf` that contains the main reactor. I think this works reasonably well for our small programs. But it will cause problems when either programs become larger or we introduce new target properties where it is unclear what piece of code they reference. Let us have a look at the [existing target properties for C++](https://github.com/icyphy/lingua-franca/wiki/Writing-Reactors-in-Cpp#the-c-target-specification). How should those different properites be handled on an import? Which scope do they actually apply to? We haven't really talked about this.
+
+`fast`, `keepalive`, `threads` and `timeout` are easy. They apply to the main reactor. Since we do not import main reactors from other files, it is clear that we really want to use the properties defined in the main compilation unit. So our current strategy works in this case. Although there are still some subtelties. For instance, if a library file defines `keepalive=true` and `fast=false` because it uses physical actions, should any file importing this library file be allowed to override these properties. Probably not, because it doesn't make sense if physical actions are involved. But a careless user of the library might not be aware of that. So maybe it isn't that clear after all.
+
+`build-type`, `cmake-include`, `compile`, `logging` and `no-runtime-validation` influence how the application is build. They are used for generating the `CMakeLists.txt` file. So their is quite clear: they apply to the whole compilation of the given application. Again it is a simple solution to only consider the target properties of the file containing the main reactor since this can be considered the file that 'drives' the compilation. But what if an imported `.lf` relies on an external library and uses the `cmake-include` property to tell cmake to look this library up, make the library header files visible and link our generated code to that library (fortunately this can be done with 2 lines in cmake). Should this target property really be ignored by our import? Probably not, because it will lead to compile errors if the authot of the main `.lf` file does not configure `cmake-include` properly. So ther should be some kind of merging mechanism for `cmake-include`. Should this be done for the other properties as well? I am not sure and I actually don't know how the merging would work.
+
+So this raises a lot of questions that we currently have no answer to. I believe we need to find answers for these questions in order to create a well working import and package system. This gets only more complicated when we add more properties such as the proposed `files` directive. We should really consider what properties actually apply to and if they influence the way imports work.
+
+### The work in progress
+
+To be continued... I want to describe here what is happening on the `new_import` and the (potential) problems this brings.
+
+### Possible solutions
+
+To be continued... I would like to show a few possible soltions that have come to mind and that we discussed already.
