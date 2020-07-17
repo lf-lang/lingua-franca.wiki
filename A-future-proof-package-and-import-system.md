@@ -14,9 +14,7 @@ These are the more obvious issues that we have talked about. However, there are 
 
 ## A quick dive into the C++ code generator
 
-Let us talk about the meaning of preambles in the context of imports first. This has been discussed already in a [related issue](https://github.com/pulls), but I would like to summarize the problem here.
-
-Consider the following LF program consisting of two files `Foo.lf` and `Bar.lf`:
+Before I discuss the problems with preambles and target properties, I would like to give you a quick overview of how the C++ code generator works. Consider the following LF program consisting of two files `Foo.lf` and `Bar.lf`:
 
 ```
 // Bar.lf
@@ -112,11 +110,9 @@ class Foo : public reactor::Reacor {
 };
 ```
 
-***
-
 ## The problem with preambles
 
-Things get messy as soon as we introduce a preamble. Let's try this:
+The problems with preamble in the context of imports were already discussed in a [related issue](https://github.com/pulls), but I would like to summarize the problem here. While the examples above worked nicely even with imports, things get messy as soon as we introduce a preamble. Let's try this:
 
 ```
 // Bar.lf
