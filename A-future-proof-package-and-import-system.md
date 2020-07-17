@@ -56,6 +56,8 @@ We can ignore `CMakeLists.txt` and `main.cc` for our discussion here. The former
 ```
 // Bar/Bar.hh
 
+# pragma once
+
 #include "reactor-cpp/reactor-cpp.hh"
 
 class Bar : public reactor::Reacor {
@@ -71,4 +73,41 @@ class Bar : public reactor::Reacor {
   // reaction bodies 
   r0_body();
 };
-``` 
+```
+
+The corresponding `Bar/Bar.cc` will look something like this:
+```
+#include "Bar/Bar.hh"
+
+/* ... */
+
+Bar::r0_body() {
+  // do something bar like
+}
+```
+
+Similarly, `Foo.hh` and `Foo.cc` will be generated. However, since `Foo.lf` imports `Bar.lf` and instantiated the reactor `Bar` it must be made visible. This is done by an include directive in the generated code like so:
+```
+// Foo/Foo.hh
+### 
+# pragma once
+
+#include "reactor-cpp/reactor-cpp.hh"
+#include "Foo/Foo.hh"
+
+class Foo : public reactor::Reacor {
+ private:
+  // default actions
+  reactor::StartupAction startup;
+  reactor::ShutdownAction shutdown;
+
+  // reactor instances
+  Bar bar;
+ public:
+  /* ... */
+
+ private:
+  // reaction bodies 
+  r0_body();
+};
+```
