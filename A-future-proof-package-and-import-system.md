@@ -91,7 +91,7 @@ Similarly, `Foo.hh` and `Foo.cc` will be generated. However, since `Foo.lf` impo
 # pragma once
 
 #include "reactor-cpp/reactor-cpp.hh"
-#include "Foo/Foo.hh"
+#include "Bar/Bar.hh"
 
 class Foo : public reactor::Reacor {
  private:
