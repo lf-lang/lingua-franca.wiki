@@ -242,12 +242,6 @@ Rename := 'as' <ID>
 ```
 
 ## Preambles
-A preamble allows for the inclusion of verbatim target code that may be necessary for reactors to function. Currently, there are two scopes in which preambles can appear: (1) file scope and (2) reactor class scope. Moreover, there exist visibility modifiers to label preambles `private` or `public`. A `public` preamble is intended to contain code that is necessary for the use of a reactor that is in scope. A `private` preamble is intended to contain code that is necessary for the implementation of a reactor that is in scope. Only the Cpp code generator can currently effectively separate these LF scope levels. It achieves this by putting each reactor class definition in its own file.
-
-### LF file scope
-
-
-### Reactor class scope
-
+A preamble allows for the inclusion of verbatim target code that may be necessary for reactors to function. Currently, there are two scopes in which preambles can appear: (1) file scope and (2) reactor class scope. Moreover, there exist visibility modifiers to label preambles `private` or `public`. A `public` preamble is intended to contain code that is necessary for the use of a reactor that is in scope. A `private` preamble is intended to contain code that is necessary for the implementation of a reactor that is in scope. Only the Cpp code generator can currently effectively separate these LF scope levels. It achieves this by putting each reactor class definition in its own file. LF file scope is currently not supported by the C target, but this appears to be accidental. Reactor class scope is supported by the C target, but it provides no isolation of scope; the preamble of a reactor is visible for reactor classes defined after it in the same file.
 
 ## Target Properties
