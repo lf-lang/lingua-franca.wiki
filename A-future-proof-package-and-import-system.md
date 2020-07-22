@@ -221,7 +221,7 @@ To be continued... I want to describe here what is happening on the `new_import`
 To be continued... I would like to show a few possible soltions that have come to mind and that we discussed already.
 
 ## Concrete proposal
-With the risk of overlooking some of the issues discussed above, I'd like to outline a concrete proposal. To me, at least, it is easier to reason about these issues in a context with a few more constraints. Hopefully, this can serve as a starting point that we can tweak/adjust as needed. Note: this proposal borrows from the previous proposal written by Soroush.
+With the risk of overlooking some of the issues discussed above, I'd like to outline a concrete proposal. To me, at least, it is easier to reason about these issues in a context with a few more constraints. Hopefully, this can serve as a starting point that we can tweak/adjust as needed. Note: this proposal borrows from the previous proposal written by Soroush. Based on my experience with Xtext, I have confidence that what is described below is feasible to implement.
 
 ### Import/export
 1. One LF file can contain multiple reactor definitions and at most one main reactor.
@@ -242,5 +242,12 @@ Rename := 'as' <ID>
 ```
 
 ## Preambles
+A preamble allows for the inclusion of verbatim target code that may be necessary for reactors to function. Currently, there are two scopes in which preambles can appear: (1) file scope and (2) reactor class scope. Moreover, there exist visibility modifiers to label preambles `private` or `public`. A `public` preamble is intended to contain code that is necessary for the use of a reactor that is in scope. A `private` preamble is intended to contain code that is necessary for the implementation of a reactor that is in scope. Only the Cpp code generator can currently effectively separate these LF scope levels. It achieves this by putting each reactor class definition in its own file.
+
+### LF file scope
+
+
+### Reactor class scope
+
 
 ## Target Properties
