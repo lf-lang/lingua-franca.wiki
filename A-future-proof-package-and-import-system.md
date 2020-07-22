@@ -228,7 +228,7 @@ With the risk of overlooking some of the issues discussed above, I'd like to out
 2. Any reactor class defined outside of the current file has to be imported explicitly.
 3. The visibility of a reactor class can be limited using a modifier in the class definition.
  - _Should the default visibility be public or private? I have no strong preference either way._
-4. An `import` statement **must **specify which reactor classes to import. This is necessary because if we populate a global scope using the `uriImport` mechanism, the local scope provider needs to know which definition to link to if there happen to exist multiple among the set of included files.
+4. An `import` statement **must** specify which reactor classes to import. This is necessary because if we populate a global scope using the `uriImport` mechanism, the local scope provider needs to know which definition to link to if there happen to exist multiple among the set of included files.
 5. An LF file in an `import` statement is specified by a path relative to the directory of the file in which the `import` statement occurs or relative to a series of directories in a wider search path.
  - _Eclipse uses `.project` files to identify the root of a project; we can look for that._
  - _We can look for our own kind of manifest files as well. These can list additional locations to search. This is compatible with the idea of developing a package system. I personally like this approach better than using an environment variable._
