@@ -234,6 +234,7 @@ With the risk of overlooking some of the issues discussed above, I'd like to out
  - _Eclipse uses `.project` files to identify the root of a project; we can look for that._
  - _We can look for our own kind of manifest files as well. These can list additional locations to search. This is compatible with the idea of developing a package system. I personally like this approach better than using an environment variable._
 7. I personally find fully qualified names excess generality and have never felt compelled to use them in Java. IMO, they lead to code that's difficult to read and a pain to format. To keep things simple, I suggest we don't support them. Instead, we should provide a mechanism for renaming imported reactor classes to avoid naming conflicts.
+8. _Open question: do we want scope modifiers for imports?_
 
 ### Syntax
 ```
