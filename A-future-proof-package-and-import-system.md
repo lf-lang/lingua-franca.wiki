@@ -224,15 +224,16 @@ To be continued... I would like to show a few possible soltions that have come t
 With the risk of overlooking some of the issues discussed above, I'd like to outline a concrete proposal. To me, at least, it is easier to reason about these issues in a context with a few more constraints. Hopefully, this can serve as a starting point that we can tweak/adjust as needed. Note: this proposal borrows from the previous proposal written by Soroush. Based on my experience with Xtext, I have confidence that what is described below is feasible to implement.
 
 ### Import/export
-1. One LF file can contain multiple reactor definitions and at most one main reactor.
-2. Any reactor class defined outside of the current file has to be imported explicitly.
-3. The visibility of a reactor class can be limited using a modifier in the class definition.
+1. One LF file can contain multiple reactor definitions.
+2. There can be at most one main reactor per file.
+3. Any reactor class defined outside of the current file has to be imported explicitly.
+4. The visibility of a reactor class can be limited using a modifier in the class definition.
  - _Should the default visibility be public or private? I have no strong preference either way._
-4. An `import` statement **must** specify which reactor classes to import. This is necessary because if we populate a global scope using the `uriImport` mechanism, the local scope provider needs to know which definition to link to if there happen to exist multiple among the set of included files.
-5. An LF file in an `import` statement is specified by a path relative to the directory of the file in which the `import` statement occurs or relative to a series of directories in a wider search path.
+5. An `import` statement **must** specify which reactor classes to import. This is necessary because if we populate a global scope using the `uriImport` mechanism, the local scope provider needs to know which definition to link to if there happen to exist multiple among the set of included files. We could _potentially_ relax this constraint and only report the situation where we know for a fact that there is ambiguity and needs to be resolved by making the imports explicit. We could also deprecate the use of unqualified imports (the original syntax), therefore allow it but warn that it might not work as expected.
+6. An LF file in an `import` statement is specified by a path relative to the directory of the file in which the `import` statement occurs or relative to a series of directories in a wider search path.
  - _Eclipse uses `.project` files to identify the root of a project; we can look for that._
  - _We can look for our own kind of manifest files as well. These can list additional locations to search. This is compatible with the idea of developing a package system. I personally like this approach better than using an environment variable._
-6. I personally find fully qualified names excess generality and have never felt compelled to use them in Java. IMO, they lead to code that's difficult to read and a pain to format. To keep things simple, I suggest we don't support them. Instead, we should provide a mechanism for renaming imported reactor classes to avoid naming conflicts.
+7. I personally find fully qualified names excess generality and have never felt compelled to use them in Java. IMO, they lead to code that's difficult to read and a pain to format. To keep things simple, I suggest we don't support them. Instead, we should provide a mechanism for renaming imported reactor classes to avoid naming conflicts.
 
 ### Syntax
 ```
