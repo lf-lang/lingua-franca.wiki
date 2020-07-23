@@ -247,3 +247,13 @@ A preamble allows for the inclusion of verbatim target code that may be necessar
 _We could put aside the problem of name clashes due to the absence of scope isolation in generated C code and fix this later. For the time being, the problem can be circumvented using `.h` files._
 
 ## Target Properties
+1. Each file declares a target.
+2. All code in all reactors in the same file must agree with the specified target.
+3. Additional target properties may be specified.
+4. Target properties are not inherited through imports.
+5. Any property that needs to be inherited through an import (such as the requirement to link against the pthread library) must be specified as a dependency instead.
+
+## Dependencies
+1. It must be possible to specify dependencies, such as `files`, `sources`, and `protobufs`.
+2. We could either allow these definitions to go directly in the `.lf` file, or we could decide to specify them in a package description (i.e., separate file). We could potentially allow both.
+3. Dependencies are inherited through imports (or from package descriptions), and they are never shadowed, always _joined_.
