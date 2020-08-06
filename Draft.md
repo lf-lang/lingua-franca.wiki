@@ -1,8 +1,13 @@
 
 # Unique Reactor Names
 
-The new import system as described above ensures that reactor names within a single `.lf` file are unique. In case reactors with the same name are imported from different `.lf` files, the renaming mechanism needs to be used in order to resolve the name conflict. The same applies if the given `.lf` file defines some reactors and tries to import other reactors with the same name. Consider this LF file:
+The new import system as described above ensures that reactor names within a single `.lf` file are unique. In case reactors with the same name are imported from different `.lf` files, the renaming mechanism needs to be used in order to resolve the name conflict. The same applies if the given `.lf` file defines some reactors and tries to import other reactors with the same name. For instance, consider the LF file in Example 1 below. In the scope of this file, three reactor declarations are visible: `Foo`, `Bar` and `Baz`, although the actual reactors have the same name `Foo`.
 
+## Examples
+
+Throughout this section, I will be using two LF example programs. Since the markdown syntax does not provide a simple way to label and refer to code listings, I figure its easiest to place them here in a central place and refer to them later by the heading
+
+### Example 1
 ```
 \\ Foo.lf
 import Foo as Bar from "Bar.lf"
@@ -12,30 +17,9 @@ reactor Foo {
   \\ ...
 }
 ```
-In the scope of this file, three reactor declarations are visible: `Foo`, `Bar` and `Baz`, although the actual reactors have the same name `Foo`.
 
-## Unique Reactor Names in Target Code
+### Example 2
 
-While the mechanism above effectively ensures uniqueness in a single LF file, this uniqueness is surprisingly hard to ensure in generated target code. C has an obvious problem here as it places all generated code in a single file. While the name conflict in the above code can be solved by generating code for three reactors named `Bar`, `Baz` and `Foo`, it breaks as soon as another file of the same LF program uses `import Foo from "Bar.lf"`. Then there would be two definitions of the reactor Foo that cannot be resolved.
-
-Now you would probably expect that splitting the generated code into multiple files solves the issue, but unfortunately this is not true. If anything, it makes the problem more subtle. The C++ code generated from the above example would likely look something like this:
-```
-// Foo.hh
-#include <reactor-cpp/reactor-cpp.hh>
-
-#include "Bar.hh"
-#include "Baz.hh"
-
-// do the renaming
-using Bar = Foo;
-using Baz = Foo;
-
-class Foo : public reactor::Reactor {
-};
-```
-This will cause a compile error as there are multiple definitions of `Foo`. While renaming is possible in C++ with the `using` keyword (`typedef` works as well), the thing being renamed needs to be already visible in the scope. So there are multiple definitions of `Foo` as all the files `Bar.hh`, `Baz.hh` and `Foo.hh` define this class. We need a mechanism to distinguish the different definitions of `Foo`.
-
-There is another issue that stems from the fact that the semantics of imports in LF are different from the include semantics of C++. Consider this example:
 ```
 \\ Baz.lf
 reactor Foo {
@@ -59,7 +43,29 @@ main reactor Foo {
   \\ ...
 }
 ```
-This is valid LF code. Although `Bar.lf` imports `Foo` and `Foo.lf` imports from `Bar.lf`, the definition of `Foo` in `Baz.lf` is not visible in `Foo.lf`. This 'hiding', however, does not easily propagate to the generated code. In C, there will be an error because both definitions of `Foo` are placed in the same file. In C++, the different definitions of `Foo` are placed in different files, but there will still be an error. The generated C++ code would look something like this:
+
+## Unique Reactor Names in Target Code
+
+While the mechanism above effectively ensures uniqueness in a single LF file, this uniqueness is surprisingly hard to ensure in generated target code. C has an obvious problem here as it places all generated code in a single file. While the name conflict in the above code can be solved by generating code for three reactors named `Bar`, `Baz` and `Foo`, it breaks as soon as another file of the same LF program uses `import Foo from "Bar.lf"`. Then there would be two definitions of the reactor `Foo` that cannot be resolved.
+
+Now you would probably expect that splitting the generated code into multiple files solves the issue, but unfortunately this is not true. If anything, it makes the problem more subtle. The C++ code generated from Example 1  would likely look something like this:
+```
+// Foo.hh
+#include <reactor-cpp/reactor-cpp.hh>
+
+#include "Bar.hh"
+#include "Baz.hh"
+
+// do the renaming
+using Bar = Foo;
+using Baz = Foo;
+
+class Foo : public reactor::Reactor {
+};
+```
+This will cause a compile error as there are multiple definitions of `Foo`. While renaming is possible in C++ with the `using` keyword (`typedef` works as well), the thing being renamed needs to be already visible in the scope. So there are multiple definitions of `Foo` as all the files `Bar.hh`, `Baz.hh` and `Foo.hh` define this class. We need a mechanism to distinguish the different definitions of `Foo`.
+
+There is even another issue that stems from the fact that the semantics of imports in LF are different from the include semantics of C++. Consider the code in Example 2, which is valid LF code. Although `Bar.lf` imports `Foo` and `Foo.lf` imports from `Bar.lf`, the definition of `Foo` in `Baz.lf` is not visible in `Foo.lf`. This 'hiding', however, does not easily propagate to the generated code. In C, there will be an error because both definitions of `Foo` are placed in the same file. In C++, the different definitions of `Foo` are placed in different files, but there will still be an error. The generated C++ code would look something like this:
 ```
 \\ Baz.hh
 #include <reactor-cpp/reactor-cpp.hh>
@@ -90,14 +96,95 @@ class Foo : public reactor::Reactor {
   // ...
 };
 ```
-This will produce an error due to multiple definitions of `Foo` being visible in `Foo.hh`. The problem is that any include in `Bar.hh` becomes also visible in `Foo.hh`. So there is a name clash due to the way C++ includes work and that is hard to avoid.
+This will produce an error due to multiple definitions of `Foo` being visible in `Foo.hh`. The problem is that any include in `Bar.hh` becomes also visible in `Foo.hh`. So there is a name clash due to the way the C++ compiler processes included and that is hard to work around.
 
 
 ## Possible Solutions
 
-In conclusion from the above section, translating the file based scoping of reactor names that we have in LF to generated target code is not trivial. Any sensible solution will need to establish a mechanism to ensure that any two distinct reactors in LF are also distinct in target code.
+In conclusion from the above section, I can say that translating the file based scoping of reactor names that we have in LF to generated target code is not trivial. Any sensible solution will need to establish a mechanism to ensure that any two distinct reactors in LF are also distinct in target code.
 
 ### Namespaces
+
+We could introduce some form of a namespace mechanism that allows us to derive fully-qualified names of reactors. This is the preferred solution for me (Christian). Note that by 'namespace' I mean any logical organization of reactors in named groups and not the precise concept of C++ namespaces. Also note that it is only important to be able to assign a fully-qualified name to a reactor, it does not necessarily require that we refer to reactors by their fully-qualified name in LF.
+
+#### File based namespaces
+
+In my view, the easiest way to introduce namespaces in LF would be to leverage file system structure. Everything contained in `Foo.lf` would automatically be in the namespace `Foo`. So the FQN of a reactor `Foo` defined in `Foo.lf` would be `Foo.Foo` (or `Foo::Foo`, or some other delimiter). This would solve the name clashes in both of our examples. For Example 1, the generated code could look like this:
+```
+// Foo.hh
+#include <reactor-cpp/reactor-cpp.hh>
+
+#include "Bar.hh"
+#include "Baz.hh"
+namespace Foo {
+
+// do the renaming
+using Bar = Bar::Foo;
+using Baz = Baz::Foo;
+
+class Foo : public reactor::Reactor {
+};
+}
+```
+
+For Example 2, the generated code could look like this:
+```
+\\ Baz.hh
+#include <reactor-cpp/reactor-cpp.hh>
+
+namespace Baz {
+class Foo : public reactor::Reactor {
+  // ...
+};
+}
+```
+```
+\\ Bar.hh
+#include <reactor-cpp/reactor-cpp.hh>
+
+#include "Baz.hh"
+
+namespace Bar {
+using Foo = Baz::Foo; // bring Foo in scope
+
+class Bar : public reactor::Reactor {
+  Foo foo;
+  // ...
+};
+}
+```
+```
+\\ Foo.hh
+#include <reactor-cpp/reactor-cpp.hh>
+
+#include "Bar.hh"
+
+namespace Foo {
+using Bar = Bar::Bar; // bring Bar in scope
+
+class Foo : public reactor::Reactor {
+  Bar bar;
+  // ...
+};
+}
+```
+
+While this appears to be a promising solution, it is not sufficient to only consider the name of an `*.lf` file to derive the namespace
+There could be two files `Foo.lf` in different directories that both define the reactor `Foo`. Thus, we also need to consider the directory structure and introduce hierarchical namespaces. Consider this directory tree:
+```
+foo/
+  bar/
+    foo.lf  # defines reactor Foo
+  baz/
+    foo.lf  # defines reactor Foo
+```
+In this example, the two `Foo` reactors would have the fully qualified names `foo.bar.foo.Foo` and `foo.baz.foo.Foo`.
+In order for this concept to work, we need the notion of a top-level namespace or directory. Naturally, this would be the package. Therefore, this namespace approach would also require a simple mechanism to define a package. For now this could be rudimentary. Simply placing an empty `lf.yaml` in the `foo/` directory in the above example would be sufficient. In addition to the notion of packages, we would also need a simple mechanism to find packages. However, since packages are something we want to have anyway, it would not hurt to start and implement a rudimentary system now.
+
+This proposal is a bit at odds with the file based import mechanism described above. While it is clear what the namespace of an `*.lf` file relative to a package directory is, it is unclear what the namespace of an arbitrary file outside a package is. Also, we would need to restrict the naming of files and directories and ban the usage of the namespace deliminator (`.` or `::` or some other) in file and directory names. In my opinion this is not much of a problem and common practice for many languages. If we decide to use this namespace mechanism, it would probably be better to drop the file based imports and switch to imports by FQN (e.g. `import Foo from foo.bar.foo`)
+
+
+
 
 ## Unique Reactor Names in our Tools
 
