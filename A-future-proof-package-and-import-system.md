@@ -263,3 +263,22 @@ _We could put aside the problem of name clashes due to the absence of scope isol
 1. It must be possible to specify build dependencies, such as `files`, `sources`, and `protobufs`.
 2. We could either allow these definitions to go directly in the `.lf` file, or we could decide to specify them in a package description (i.e., separate file). We could potentially allow both.
 3. Build dependencies are inherited through imports (or from package descriptions), and they are never shadowed, always _joined_.
+
+# Unique Reactor Names
+
+The new import system as described above ensures that reactor names within a single `.lf` file are unique. In case reactors with the same name are imported from different `.lf` files, the renaming mechanism needs to be used in order to resolve the name conflict. The same applies if the given `.lf` file defines some reactors and tries to import other reactors with the same name. Consider this LF file:
+
+```
+\\ Foo.lf
+import Foo as Bar from "Bar.lf"
+import Foo as Baz from "Baz.lf"
+
+reactor Foo {
+  \\ ...
+}
+```
+In the scope of this file, three ractor declarations are visible: `Foo`, `Bar` and `Baz`, although the actual reactors have the same name `Foo`.
+
+## Unique Ractor Names in Target Code
+
+While the mechanism above effectiveThe mechanism effectively ensures 
