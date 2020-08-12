@@ -295,7 +295,7 @@ The `self->time_value` variable will be of type `instant_t`, which is a `long lo
 A state variable can have an array value. For example, the [MovingAverage] (https://github.com/icyphy/lingua-franca/blob/master/test/C/MovingAverage.lf) reactor computes the **moving average** of the last four inputs each time it receives an input:
 ```
 reactor MovingAverageImpl {
-    state delay_line:double[]({= {0.0, 0.0, 0.0} =});
+    state delay_line:double[](0.0, 0.0, 0.0);
     state index:int(0);
     input in:double;
     output out:double;
@@ -362,7 +362,7 @@ If there is more than one parameter, use a comma separated list of assignments.
 
 Parameters can have array values, though some care is needed. The [ArrayAsParameter](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayAsParameter.lf) example  outputs the elements of an array as a sequence of individual messages:
 ```
-reactor Source(sequence:int[]({= {0, 1, 2} =}), n_sequence:int(3)) {
+reactor Source(sequence:int[](0, 1, 2), n_sequence:int(3)) {
     output out:int;
     state count:int(0);
     logical action next;
@@ -379,9 +379,9 @@ The **logical action** named `next` and the `schedule` function are explained be
 
 In C, arrays do not encode their own length, so a separate parameter is used for the array length. Obviously, there is potential here for errors, where the array length doesn't match the length parameter.
 
-Above, the parameter default value is an array with three elements, `[0, 1, 2]`. The syntax for giving this default value is that of a C static initializer, `{0, 1, 2}`. Since this is C syntax, not Lingua Franca syntax, the initial value needs to be surrouded with the target code delimiters, `{= ... =}`. The default value can be overriden when instantiating the reactor using a similar syntax:
+Above, the parameter default value is an array with three elements, `[0, 1, 2]`. The syntax for giving this default value is that of a Lingua Franca list, `(0, 1, 2)`, which gets converted by the code generator into a C static initializer. The default value can be overridden when instantiating the reactor using a similar syntax:
 ```
-    s = new Source(sequence={= {1, 2, 3, 4} =}, n_sequence=4);
+    s = new Source(sequence = (1, 2, 3, 4), n_sequence=4);
 ```
 
 ### Sending and Receiving Arrays and Structs
