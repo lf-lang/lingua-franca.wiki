@@ -140,7 +140,13 @@ The following units are allowed:
 - **day** or **days**: 24 hours
 - **week** or **weeks**: 7 days
 
-For all types other than **time**, if the type designation is a simple identifier string, like 'int' or 'double', then it can be given simply using that string. For example:
+Lingua Franca also provides a convenient syntax for initializing arrays and lists. If the type in the target language is an array, vector, or list of some sort, then its initial value can be given as a list of values. For example, in the C target, you can initialize an array parameter as follows:
+```
+reactor Foo(my_array:int[](1, 2, 3)) {
+   ...
+}
+```
+For all types other than **time** and arrays, if the type designation is a simple identifier string, like 'int' or 'double', then it can be given simply using that string. For example:
 
 ```
 reactor Foo(size:int(100)) {
@@ -162,6 +168,7 @@ reactor Foo(message:string("Hello World")) {
     ...
 }
 ```
+(Types ending with a `*` are treated specially by the C target. See [Sending and Receiving Arrays and Structs](Writing-Reactors-in-C#sending-and-receiving-arrays-and-structs) in the C target documentation.)
 Similarly, if the value requires particular syntax from the target language, then it should also be enclosed in target-code delimiters `{= ... =}`. For example, to specify an array-valued parameter in the C target, you can write:
 
 ```
@@ -169,7 +176,13 @@ reactor Foo(param:int[]({= {1, 2, 3, 4} =})) {
     ...
 }
 ```
-The datatype here is `int[]`, an array of integers of unspecified length, and the default value `{1, 2, 3, 4}` is C syntax for a static initializer for an array of length 4.
+The datatype here is `int[]`, an array of integers of unspecified length, and the default value `{1, 2, 3, 4}` is C syntax for a static initializer for an array of length 4. Again, however, this syntax is awkward, and the pattern is rather common. Lingua Franca supports a **list** type for initializers, so the above can be written more cleanly as:
+```
+reactor Foo(param:int[](1, 2, 3, 4)) {
+    ...
+}
+```
+The code generator will convert this into a C static initializer for the array.
 
 How a parameter is used in the body of a reaction depends on the target. For example, in the [C target](writing-reactors-in-c#using-parameters), a `self` struct is provided that contains the parameter values. The following example illustrates this:
 
