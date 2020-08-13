@@ -84,13 +84,13 @@ Each target may support additional target parameters. In addition, a target may 
 
 An import statement has the form:
 
-> **import** *path*;
+> **import** { *reactor1*, *reactor2* **as** *alias2*, [...] } **from** "*path*";
 
-where *path* specifies either another Lingua Franca file or, if the target supports it, a foreign component that can be wrapped as a reactor an instantiated. a specification for a reactor or composite that can be [instantiated](#contained-reactors) inside a reactor defined in the local file.
+where *path* specifies another Lingua Franca file relative to the location of the current file.
 
-How paths are resolved is target specific. In the C target, the path is a reference to a Lingua Franca file relative to the location of the current file.
-
-Targets may also support importing non-Lingua-Franca files, for example files that define data types.
+For the use of foreign files we have specific target properties to handle them. The paths to foreign files are resolved the same way as native imports. We current have the following directives:
+ - `files` to specify files to be copied to the directory that contains the generated sources
+ - `protobufs` to specify .proto files that are to be compiled and included in the generated code
 
 ## Reactor Block
 
