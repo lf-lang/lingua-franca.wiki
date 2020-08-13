@@ -478,3 +478,10 @@ Another obvious disadvantage of the name mangling approach would be that the gen
 In our last meeting (Tue 2020-08-04), I said that there are other places where we care about unique names: our tools such as the diagram view or the trace generator that I implemented for C++ and that we cannot ensure that names are unique at the moment. However, while thinking about it a bit more I realized that this is not much of an issue. Ambiguous names of reactor types are not a big problem for the diagram view. Since clicking on the nodes jumps directly to the reactor definition, the ambiguity in the names can easily be resolved.
 
 For the tracing, I realized that it is not the name of the reactor type that matters, but the name of the instance. These are unique fully-qualified names already. For instance `main.foo.bar.r0`, denotes the reaction with priority 0, of a reactor instance called `bar` that is contained by the reactor instance `foo`, which is in turn contained by the main reactor.
+
+## Summary
+
+All in all, I think leveraging the file strucuture for determining the fully qualified names of reactors is the most promising solution.
+1. It works without any changes in our syntax. Only the code generators need to be updated to support the namespacing.
+2. In contrast to name mangling, it allows generation of readable code and also gives the programmer full control of how generated reactors are named.
+3. It fits naturally to languages that also support leveraging the file structure to create namespaces (e.g. python or rust).
