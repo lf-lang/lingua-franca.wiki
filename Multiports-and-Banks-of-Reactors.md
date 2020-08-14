@@ -7,7 +7,7 @@ To declare an input or output port to be a **multiport**, use the following synt
 > **input**[*width*] *name*:*type*;
 > **output**[*width*] *name*:*type*;
 
-where *width* is an positive integer constant, a parameter name, or a list of integer constants and parameter names separated by `||`. For example, (see [MultiportToMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToMultiport.lf)):
+where *width* is a positive integer constant, a parameter name, or a list of integer constants and parameter names separated by `,`. For example, (see [MultiportToMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToMultiport.lf)):
 
 ```
 target C;
@@ -102,12 +102,12 @@ main reactor MultiportToMultiport2 {
     a1 = new Source(width = 3);
     a2 = new Source(width = 2);
     b = new Destination(width = 5);
-    a1.out || a2.out -> b.in;
+    a1.out, a2.out -> b.in;
 }
 ```
-The operator `||` denotes parallel composition. The first three ports of `b` will received input from `a1`, and the last three ports will receive input from `a2`.  Parallel composition can appear on either side of a connection. For example:
+The first three ports of `b` will received input from `a1`, and the last three ports will receive input from `a2`.  Parallel composition can appear on either side of a connection. For example:
 ```
-    a1.out || a2.out -> b1.out || b2.out || b3.out;
+    a1.out, a2.out -> b1.out, b2.out, b3.out;
 ```
 If the total width on the left does not match the total width on the right, then a warning is issued. If the left side is wider than the right, then output data will be discarded. If the right side is wider than the left, then inputs channels will be absent.
 
@@ -115,7 +115,7 @@ Any given port can appear only once on the right side of the `->` connection ope
 
 # Banks of Reactors
 
-Using a similar notation, it is possible to create a bank of reactors. For example, we can can create a bank of four instances of `Source` and four instances of `Destination` and connect them as follows (see [MultiportToBankMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToBankMultiport.lf)):
+Using a similar notation, it is possible to create a bank of reactors. For example, we can create a bank of four instances of `Source` and four instances of `Destination` and connect them as follows (see [MultiportToBankMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToBankMultiport.lf)):
 
 ```
 main reactor BankToBankMultiport { 
@@ -135,23 +135,80 @@ main reactor BankToBankMultiport {
 }
 ```
 
-There will be three instances of `Source`, each with an output of width 4, and fource instances of `Destination`, each with an input of width 3, for a total of 12 connections.
+There will be three instances of `Source`, each with an output of width four, and four instances of `Destination`, each with an input of width 3, for a total of 12 connections.
 
-To distinguish the instances in a bank of reactors, the reactor may define a parameter called `bank_position` of type `int`. This will be assigned a number between 0 and *n*-1, where *n* is the number of reactor instances in the bank. For example, the following source reactor increments the output it produces by the value of `bank_position` on each reaction to the timer (see [BankToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/BankToBank.lf)):
+To distinguish the instances in a bank of reactors, the reactor may define a parameter called **instance** of type `int`. This will be assigned a number between 0 and *n*-1, where *n* is the number of reactor instances in the bank. For example, the following source reactor increments the output it produces by the value of `bank_position` on each reaction to the timer (see [BankToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/BankToBank.lf)):
 
 ```
-reactor Source(bank_position:int(0)) {
+reactor Source(instance:int(0)) {
 	timer t(0, 200 msec);
 	output out:int;
 	state s:int(0);
 	reaction(t) -> out {=
         SET(out, self->s);
-   	    self->s += self->bank_position;
+   	    self->s += self->instance;
 	=}
 }
 ```
 
 The width of a bank may also be given by a parameter.
+
+## Combining Banks and Multiports
+
+Banks of reactors may be combined with multiports  (see [MultiportToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToBank.lf)):
+
+```
+reactor Source {
+    output[3] out:int;
+    reaction(startup) -> out {=
+        for(int i = 0; i < out_width; i++) {
+            SET(out[i], i);
+        }
+    =}
+}
+reactor Destination(instance:int(0)) {
+    input in:int;
+    reaction(in) {=
+        printf("Destination %d received %d.\n", self->instance, in->value);
+    =}
+}
+
+main reactor MultiportToBank { 
+    a = new Source();
+    b = new[3] Destination();
+    a.out -> b.in;
+}
+```
+
+The three outputs from the `Source` instance `a` will be sent, respectively, to each of three instances of `Destination`, `b[0]`, `b[1]`, and `b[2]`.
+
+The reactors in a bank may themselves have multiports. In all cases, the number of ports on the left of a connection must match the number on the right, unless the ones on the left are iterated, as explained next.
+
+# Broadcast Connections
+
+Occasionally, you will want to have fewer ports on the left of a connection have their outputs broadcast to the ports on the right. In the [ThreadedThreaded](https://github.com/icyphy/lingua-franca/blob/master/test/C/ThreadedThreaded.lf) example, the outputs from an ordinary port are broadcast to the inputs of all instances of a bank of reactors:
+
+```
+reactor Source {
+	output out:int;
+	reaction(startup) -> out {=
+		SET(out, 42);
+	=}
+}
+reactor Destination {
+	input in:int;
+	reaction(in) {=
+		...
+	=}
+}
+main reactor ThreadedThreaded(width:int(4)) {
+	a = new Source();
+	d = new[width] Destination();
+	(a.out)+ -> d.in;
+}
+```
+
+The syntax `(a.out)+` means "repeat the output port `a.out` one or more times as needed to supply all the input ports of `d.in`."  The content inside the parentheses can be a comma-separated list of ports, the ports inside can be ordinary ports or multiports, and the reactors inside can be ordinary reactors or banks of reactors. In all cases, the number of ports inside the parentheses on the left must divide the number of ports on the right.
 
 # Alternative Names
 
@@ -159,4 +216,4 @@ Terminology is important. Here are a few alternative names for concepts, where t
 
 * **multiport**: multiplex port, bank of ports, port bank.
 * **bank of reactors**: multireactor, reactor bank, multiplex reactor.
-* **bank_position**: bank_idx, bank_index, bank_id, id, index.
+* **instance**: bank_idx, bank_index, bank_id, id, index.
