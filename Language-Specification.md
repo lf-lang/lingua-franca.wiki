@@ -237,6 +237,8 @@ An input may have the modifier **mutable**, as follows:
 
 This is a directive to the code generator indicating that reactions that read this input will also modify the value of the input. Without this modifier, inputs are **immutable**; modifying them is disallowed.  The precise mechanism for making use of mutable inputs is target-language specific. See, for example, the [C language target](writing-reactors-in-c#Sending-and-Receiving-Arrays-and-Structs).
 
+An input port may have more than one **channel**. See [multiports documentation](Multiports-and-Banks-of-Reactors#multiports).
+
 ### Output Declaration
 
 An output declaration has the form:
@@ -248,6 +250,8 @@ The `Gain` reactor given above provides an example. The *type* is just like para
 ### Timer Declaration
 
 A timer, like an input and an action, causes reactions to be invoked. Unlike an action, it is triggered automatically by the scheduler. This declaration is used when you want to invoke reactions once at specific times or periodically. A timer declaration has the form:
+
+An output port may have more than one **channel**. See [multiports documentation](Multiports-and-Banks-of-Reactors#multiports).
 
 > **timer** *name*(*offset*, *period*);
 
@@ -519,6 +523,8 @@ An instance is created with the syntax:
 
 > *instance_name* = **new** *class_name*(*parameters*);
 
+A bank with several instances can be created in one such statement, as explained in the [banks of reactors documentation](Multiports-and-Banks-of-Reactors#banks-of-reactors).
+
 The *parameters* argument has the form:
 
 > *parameter1_name* = *parameter1_value*,  *parameter2_name* = *parameter2_value*,  ...
@@ -534,6 +540,8 @@ Connections may include a **logical delay** using the **after** keyword, as foll
 > *output_port* -> *input_port* **after** 10 **msec**
 
 This means that the logical time of the message delivered to the *input_port* will be 10 milliseconds larger than the logical time of the reaction that wrote to *output_port*.
+
+When there are multiports or banks of reactors, several channels can be connected with a single connection statement. See [Multiports and Banks of Reactors](Multiports-and-Banks-of-Reactors#banks-of-reactors).
 
 The following example defines a reactor that adds a counting sequence to its input. It uses the above Count and Add reactors (see [Hierarchy2](https://github.com/icyphy/lingua-franca/blob/master/test/C/Hierarchy2.lf)):
 
