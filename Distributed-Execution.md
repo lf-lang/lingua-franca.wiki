@@ -105,11 +105,15 @@ You can alternatively specify an IP address (either IPv4 or IPv6):
 ```
 federated reactor DistributedCount at 10.0.0.198 { ... }
 ```
-You can specify a port for the RTI to use as follows:
+By default, the RTI starts a socket server on port 15045, if that port is available, and increments the port number by 1 until it finds an available port. The number of increments is limited by a target-specific number. In the C target, in rti.h, STARTING_PORT defines the number 15045 and PORT_RANGE_LIMIT limits the range of ports attempted (currently 8).
+
+You can also specify a port for the RTI to use as follows:
+
 ```
 federated reactor DistributedCount at 10.0.0.198:8080 { ... }
 ```
-By default, the RTI starts a socket server on port 15045, and the federates connect to that port in order to register with the RTI. The above changes this to port 8080.
+
+If you specify a specific port, then it will use that port if it is available and fail otherwise. The above changes this to port 8080.
 
 You can also specify a user name on the remote machine for cases where the username will not match whoever launches the federation:
 ```
