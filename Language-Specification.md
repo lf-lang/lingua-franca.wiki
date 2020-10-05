@@ -288,21 +288,26 @@ An action declaration is either physical or logical:
 > **physical action** *name*(*min_delay*, *min_spacing*, *policy*):*type*;<br>
 > **logical action** *name*(*min_delay*, *min_spacing*, *policy*):*type*;<br>
 
-The *min_delay*, *min_spacing*, and *policy* are all optional. If only one argument is given in parentheses, then it is interpreted as an *min_delay*, if two are given, then they are interpreted as *min_delay* and *min_spacing*, etc. The *min_delay* and *min_spacing* have to be a time value. The *policy* argument is a string that can be one of the following: `'defer'`, `'drop'`, or `'replace'`.
+The *min_delay*, *min_spacing*, and *policy* are all optional. If only one argument is given in parentheses, then it is interpreted as an *min_delay*, if two are given, then they are interpreted as *min_delay* and *min_spacing*, etc. The *min_delay* and *min_spacing* have to be a time value. The *policy* argument is a string that can be one of the following: `'defer'` (default), `'drop'`, or `'replace'`.
 
 An action will trigger at a logical time that depends on the arguments given to the schedule function, the *min_delay*, *min_spacing*, and *policy* arguments above, and whether the action is physical or logical.
 
-If the **logical** keyword is given, then the timestamp assigned to the action by the [**schedule** function](#scheduling-future-reactions) function is computed as follows. First, let *T* be the *current logical time*. If the schedule function is invoked within a reaction, then *T* is just the logical time of that reaction. If it is invoked asynchronously, outside of any reaction, then *T* is the largest logical time at which the reactor owning the action has either reacted to something or has explicitly not reacted to something because no enabled events were relevant to it. 
+If the **logical** keyword is given, then the tag assigned to the event resulting from a call to [**schedule** function](#scheduling-future-reactions) function is computed as follows. First, let *t* be the *current logical time*. If the schedule function is invoked within a reaction, then *t* is just the logical time of that reaction. If it is invoked asynchronously, outside of any reaction, then *t* is the largest logical time at which the reactor owning the action has either reacted to something or has explicitly not reacted to something because no enabled events were relevant to it. 
 
-The (preliminary) timestamp of the action is then just *T* plus *min_delay* plus the *offset* argument to [**schedule** function](#scheduling-future-reactions). 
+The (preliminary) tag of the action is then just *t* plus *min_delay* plus the *offset* argument to [**schedule** function](#scheduling-future-reactions). 
 
-The (preliminary) timestamp may be further increased or the event may be dropped, if necessary, depending on the *mit* parameter (**minimum interarrival time**) and *policy*. If *drop* is `true` (it is `false` by default), then events of which the time gap since the last occurrence of this action is smaller than *mit* will be dropped. If *drop* is `false`, then the timestamp is increased to the minimum that will satisfy the minimum interarrival time constraint. Note that not enabling *drop* could be dangerous because it can add unbounded delays to the timestamps of events if they regularly arrive at intervals smaller than the *mit*. This can also cause an unbounded growth of the event queue.
+If the **physical** keyword is given, then the physical clock on the local platform may be used to further modify the timestamp assigned to the action. Specifically, the timestamp is computed exactly as above, but if the resulting timestamp is less than the current physical time on the platform, then the tag becomes the current physical time. 
 
-If the **physical** keyword is given, then the physical clock on the local platform may be used to further modify the timestamp assigned to the action. Specifically, the timestamp is computed exactly as above, but if the resulting timestamp is less than the current physical time on the platform, then the timestamp becomes the current physical time. 
+If a *min_spacing* has been declared, then a minimum distance between the tags of two subsequently scheduled events on the same action has is enforced. If the the preliminary tag is closer to the tag of the previously scheduled event (if there is one), then *policy* determines how the given constraints is enforced.
+* `'drop'`: the new event is dropped and `schedule` returns without having modified the event queue.
+* `'replace'`: the payload of the new event is assigned to the preceding event if it is still pending in the event queue; no new event is added to the event queue in this case. If the preceding event has already been pulled from the event queue, the default `'defer'` policy is applied.
+* `'defer'`: the event is added to the event queue with a tag that is equal to earliest time that satisfies the minimal spacing requirement. Assume the tag of the preceding event is *t_prev*, then the tag of the new event simply becomes *t_prev* + *min_spacing*.
 
-In all cases, the logical time of the action will always be strictly greater than the logical time at which it is scheduled by at least one microstep (see the [Time](#Time) section).
+Note that while the `'defer'` policy is conservative in the sense that it does not discard events, it could potentially cause an unbounded growth of the event queue.
 
-The default *min_delay* is zero. The default *mit* is also zero for logical actions, but strictly non-zero for physical actions and equal to the time precision of the target (for the C target, it is one nanosecond).
+In all cases, the logical time of a new event will always be strictly greater than the logical time at which it is scheduled by at least one microstep (see the [Time](#Time) section).
+
+The default *min_delay* is zero. The default *min_spacing* is undefined (meaning that no minimum spacing constraint is enforced). If a `min_spacing` is defined, it has to be strictly greater than zero, and greater than or equal to the time precision of the target (for the C target, it is one nanosecond).
 
 The *min_delay* parameter in the **action** declaration is static (set at compile time), while the *offset* parameter given to the schedule function may be dynamically set at runtime. Hence, for static analysis and scheduling, the **action**'s' *min_delay* parameter can be assumed to be a *minimum delay* for analysis purposes.
 
