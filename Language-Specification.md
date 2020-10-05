@@ -288,7 +288,7 @@ An action declaration is either physical or logical:
 > **physical action** *name*(*min_delay*, *min_spacing*, *policy*):*type*;<br>
 > **logical action** *name*(*min_delay*, *min_spacing*, *policy*):*type*;<br>
 
-The *min_delay*, *min_spacing*, and *policy* are all optional. If only one argument is given in parentheses, then it is interpreted as an *min_delay*, if two are given, then they are interpreted as *min_delay* and *min_spacing*, etc.
+The *min_delay*, *min_spacing*, and *policy* are all optional. If only one argument is given in parentheses, then it is interpreted as an *min_delay*, if two are given, then they are interpreted as *min_delay* and *min_spacing*, etc. The *min_delay* and *min_spacing* have to be a time value. The *policy* argument is a string that can be one of the following: `'defer'`, `'drop'`, or `'replace'`.
 
 An action will trigger at a logical time that depends on the arguments given to the schedule function, the *min_delay*, *min_spacing*, and *policy* arguments above, and whether the action is physical or logical.
 
