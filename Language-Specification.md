@@ -285,12 +285,12 @@ An **action**, like an input, can cause reactions to be invoked. Whereas inputs 
 
 An action declaration is either physical or logical:
 
-> **physical action** *name*(*min_delay*, *mit*, *drop*):*type*;<br>
-> **logical action** *name*(*min_delay*, *mit*, *drop*):*type*;<br>
+> **physical action** *name*(*min_delay*, *min_spacing*, *policy*):*type*;<br>
+> **logical action** *name*(*min_delay*, *min_spacing*, *policy*):*type*;<br>
 
-The *min_delay*, *mit*, *policy*, and *drop* are all optional. If only one argument is given in parentheses, it is interpreted as an *min_delay*.
+The *min_delay*, *min_spacing*, and *policy* are all optional. If only one argument is given in parentheses, then it is interpreted as an *min_delay*, if two are given, then they are interpreted as *min_delay* and *min_spacing*, etc.
 
-An action will trigger at a logical time that depends on the arguments given to the schedule function, the *min_delay* and *mit* arguments above, and whether the action is physical or logical.
+An action will trigger at a logical time that depends on the arguments given to the schedule function, the *min_delay*, *min_spacing*, and *policy* arguments above, and whether the action is physical or logical.
 
 If the **logical** keyword is given, then the timestamp assigned to the action by the [**schedule** function](#scheduling-future-reactions) function is computed as follows. First, let *T* be the *current logical time*. If the schedule function is invoked within a reaction, then *T* is just the logical time of that reaction. If it is invoked asynchronously, outside of any reaction, then *T* is the largest logical time at which the reactor owning the action has either reacted to something or has explicitly not reacted to something because no enabled events were relevant to it. 
 
