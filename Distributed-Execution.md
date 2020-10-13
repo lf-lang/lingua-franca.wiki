@@ -79,7 +79,7 @@ count.out ~> print.in
 
 The tilde specifies that the timestamp of the sender should be discarded. A new timestamp will be assigned at the receiving end based on the local physical clock, much like a **physical action**. To distinguish it from a physical connection, the normal connection is called a **logical connection**.
 
-**FIXME**: What is the meaning of **after** on a physical connection?
+There are a number of subtleties with physical connections. See [[Physical Connections]].
 
 ## Prerequisites for Distributed Execution
 
