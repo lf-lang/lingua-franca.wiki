@@ -65,7 +65,7 @@ Target parameters that are supported by all target languages are:
 - **flags**: A string giving options to be passed to the target compiler.
 - **keepalive**: A boolean value true or false to indicate whether to keep executing even if the event queue is empty. It is particularly useful to set this to true when asynchronous events may trigger a physical action. By default, a program will exit once there are no more events to process.
 - **no-compile**: If true, then do not invoke a target language compiler. Just generate code.
-- **timeout**: A time value (with units) specifying the logical stop time of execution. When logical time reaches the start time plus this specified amount, then all events at that logical time (including all microsteps that might occur at that logical time) are processed and then the program terminates normally. The timeout is given a duration (an integer) and the units. The units can be any of nsec, usec, msec, sec, minute, hour, day, week, or the plurals of those. The default timeout is 0, which means to run with no timeout. The program should not terminate until a reaction invokes a `stop` function in the target language, or, if the `keepalive` option is false (the default), then there are no more events to process. Of course, the program can also be externally killed (e.g. using control-C).
+- **timeout**: A time value (with units) specifying the logical stop time of execution. See [[Termination]].
 
 For example:
 ```
