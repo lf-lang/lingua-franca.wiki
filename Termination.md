@@ -46,6 +46,6 @@ When a federate receives a **STOP_REQUEST** message, it replies with its current
 
 Each federate and the RTI should catch external signals to shut down in an orderly way.
 
-When a federate gets such an external signal (e.g. control-C), it should send a **RESIGN** message to the RTI and an **EOF** (end of file) on each socket connection to another federate. It should then close all sockets and shut down.
+When a federate gets such an external signal (e.g. control-C), it should send a **RESIGN** message to the RTI and an **EOF** (end of file) on each socket connection to another federate. It should then close all sockets and shut down. The RTI and all other federates should continue running until some other termination condition occurs.
 
 When the RTI gets such an external signal, it should broadcast a **STOP_REQUEST** message to all federates, wait for their replies (with a timeout in case the federate or the network has failed), choose the maximum timestamp *s* on the replies, broadcast a **STOP_GRANTED** message to all federates with payload *s*, and wait for **LOGICAL_TIME_COMPLETE** messages as above.
