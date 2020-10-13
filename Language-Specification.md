@@ -538,7 +538,7 @@ Connections between ports are specified with the syntax:
 
 > *output_port* -> *input_port*
 
-where the ports are either *instance_name.port_name* or just *port_name*, where the latter form denotes a port belonging to the reactor that contains the instances.
+where the ports are either *instance_name.port_name* or just *port_name*, where the latter form denotes a port belonging to the reactor that contains the instances. A subtle and rarely used variant is a **physical connection**, denoted `~>`. See [[Physical Connections]].
 
 Connections may include a **logical delay** using the **after** keyword, as follows:
 
