@@ -1,5 +1,3 @@
-# Physical Connections
-
 A connection using the syntax `~>` specifies that the tag at the receiving end of the connection can be based on the physical time at which the message is received. This type of connection makes the program nondeterministic, so it should be used with caution. It is most useful in a federated execution, where it creates a looser coupling between federates which therefore require less coordination.
 
 In an unfederated execution, the physical time at which a message is "received" is the same as the physical time at which the message is sent (the time at which `set` is called in a reaction). However, in a federated execution, the physical time at which the message is received is not normally the same as the time at which it is sent. If clocks are well synchronized, the received physical time will normally be greater than the sent physical time, but there is no guarantee that this will be the case.
