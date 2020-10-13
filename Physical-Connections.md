@@ -1,0 +1,14 @@
+# Physical Connections
+
+A connection using the syntax `~>` specifies that the tag at the receiving end of the connection can be based on the physical time at which the message is received. This type of connection makes the program nondeterministic, so it should be used with caution. It is most useful in a federated execution, where it creates a looser coupling between federates which therefore require less coordination.
+
+In an unfederated execution, the physical time at which a message is "received" is the same as the physical time at which the message is sent (the time at which `set` is called in a reaction). However, in a federated execution, the physical time at which the message is received is not normally the same as the time at which it is sent. If clocks are well synchronized, the received physical time will normally be greater than the sent physical time, but there is no guarantee that this will be the case.
+
+There are several cases:
+
+* **Without  after**: This specifies that the received tag is the greater of (*t*, *m*) and (*T*, 0), where (*t*, *m*) is the logical tag at which the message is sent, and *T* is the physical time at which the message is received. Normally, (*T*, 0) >  (*t*, *m*) because advancement to logical time *t* is delayed until physical time exceeds *t*. However, if **fast** is specified in the target properties, then *t* can (and normally does) exceed physical time. Hence, when **fast** is specified, a physical connection (without `after`) will normally behave just like a logical connection. In a federated execution, whether *T* > *t* depends on clock synchronization and network latency, so it is possible (though not likely) to have *T* < *t* even without **fast** being specified.
+* **With after** *d* > 0: The received tag will be the greater of (*t* + *d*, 0) and (*T*, 0), where (*t*, *m*) is the logical tag at which the message is sent, and *T* is the physical time at which the message is received. The first of these will occur if *d* is large enough so that *t* + *d* > *T*. In a federated execution, *d* would have to exceed the sum of the clock synchronization error, network latency, and execution times for this case to occur. If **fast** is specified, then the first case is more likely to occur (for both federated and unfederated).
+
+* **With after** *d* = 0: The received tag will be the greater of (*t*, *m* + 1) and (*T*, 0), where (*t*, *m*) is the logical tag at which the message is sent, and *T* is the physical time at which the message is received. The first of these three options normally occurs only if **fast** is specified. In a federated execution, it can occur even if **fast** is not specified (if the clocks are sufficiently unsynchronized).
+
+Messages traversing a physical connection may be lost if they are delayed enough that the tag assigned to them ends up after the final tag (the last tag executed before the program terminates). See [[Termination]].
