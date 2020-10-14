@@ -22,7 +22,7 @@ The [Savina benchmark suite](https://github.com/shamsmahmood/savina) for actor l
   **Mac1**: 165 msec  (Oct. 13, 2020)<br/>
   **AGX**: 217 msec (AVG), 216 msec (MIN), 254 msec (MAX), 216 msec (MED) (100 runs - Oct. 14 2020)
 * **benchmark/C/Savina/PingPongMultiThreaded.lf**: Version of the previous benchmark runs in the threaded runtime with 8 worker threads and has two independent Ping-Pong benchmarks running together. There is parallelism, so speedup is expected, but instead, we get dramatic slowdown!<br/>
-  **Mac1**: 32.6 sec  (Oct. 13, 2020)
+  **Mac1**: 32.6 sec  (Oct. 13, 2020)<br/>
   **AGX**: Crashed
 
 ## Hardware
