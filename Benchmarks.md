@@ -6,10 +6,10 @@ These are programs that are not part of any standard benchmark suite, but which 
 
 * **test/C/TimeLimit.lf**: This program sends a counting sequence of length 10,000,002 from a source to a destination. Is is meant to measure the basic overhead of reaction invocation.<br/>
   **Mac1**: 583 msec (AVG), 562 msec (MIN), 648 msec (MAX), 577 msec (MED) (100 runs - Oct. 14, 2020)<br/>
-  **AGX**: 1222 msec (AVG), 1213 msec (MIN), 1281 msec (MAX), 1223 msec (MED) (100 runs - Oct. 14, 2020)
+  **AGX** : 1222 msec (AVG), 1213 msec (MIN), 1281 msec (MAX), 1223 msec (MED) (100 runs - Oct. 14, 2020)
 * **test/C/TimeLimitThreaded.lf**: This version of the previous test uses the threaded runtime. There is no exploitable parallelism, so no speedup is expected.<br/>
   **Mac1** (with threads = 8): 1250 msec (MIN), 1088 msec (MIN), 1339 msec (MAX), 1308 msec (MED) (100 runs - Oct. 14, 2020)<br/>
-  **AGX**: 1717 msec (AVG), 1712 msec (MIN), 1810 msec (MAX), 1718 msec (MED) (100 runs - Oct. 14 2020)
+  **AGX**  (with thread = 8): 1717 msec (AVG), 1712 msec (MIN), 1810 msec (MAX), 1718 msec (MED) (100 runs - Oct. 14 2020)
 
 ## Savina Benchmarks
 
@@ -17,10 +17,10 @@ The [Savina benchmark suite](https://github.com/shamsmahmood/savina) for actor l
 
 * **benchmark/C/Savina/PingPong.lf**: This benchmark tests a feedback interaction where `Ping` sends a message to `Pong`, which responds, triggering `Ping` to send another message. This gets repeated 1,000,000 times.  This version of the benchmark runs in the unthreaded runtime. Based on [https://www.scala-lang.org/old/node/54].<br/>
   **Mac1**: 105 msec  (Oct. 13, 2020)<br/>
-  **AGX**: 139 msec (AVG), 138 msec (MIN), 175 msec (MAX), 138 msec (MED) (100 runs - Oct. 14 2020)
+  **AGX** : 139 msec (AVG), 138 msec (MIN), 175 msec (MAX), 138 msec (MED) (100 runs - Oct. 14 2020)
 * **benchmark/C/Savina/PingPongThreaded.lf**: Version of the previous benchmark runs in the threaded runtime with 8 worker threads. There is no parallelism, so no speedup is expected.<br/>
   **Mac1**: 165 msec  (Oct. 13, 2020)<br/>
-  **AGX**: 213 msec (AVG), 211 msec (MIN), 263 msec (MAX), 211 msec (MED) (100 runs - Oct. 14 2020)
+  **AGX** : 213 msec (AVG), 211 msec (MIN), 263 msec (MAX), 211 msec (MED) (100 runs - Oct. 14 2020)
 * **benchmark/C/Savina/PingPongMultiThreaded.lf**: Version of the previous benchmark runs in the threaded runtime with 8 worker threads and has two independent Ping-Pong benchmarks running together. There is parallelism, so speedup is expected, but instead, we get dramatic slowdown!<br/>
   **Mac1**: 32.6 sec  (Oct. 13, 2020)
 
