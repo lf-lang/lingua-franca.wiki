@@ -5,9 +5,11 @@ This page collects data on benchmark measurements of Lingua Franca programs. The
 These are programs that are not part of any standard benchmark suite, but which we use to measure the impact of design changes.
 
 * **test/C/TimeLimit.lf**: This program sends a counting sequence of length 10,000,002 from a source to a destination. Is is meant to measure the basic overhead of reaction invocation.<br/>
-  **Mac1**: 705 msec  (Oct. 13, 2020)
+  **Mac1**: 705 msec  (Oct. 13, 2020)<br/>
+  **AGX**: 1222 msec (AVG), 1213 msec (MIN), 1281 msec (MAX), 1223 msec (MED) (100 runs - Oct. 14, 2020)
 * **test/C/TimeLimitThreaded.lf**: This version of the previous test uses the threaded runtime. There is no exploitable parallelism, so no speedup is expected.<br/>
   **Mac1** (with threads = 8): 1.1 sec  (Oct. 13, 2020)
+  **AGX**: 1717 msec (AVG), 1712 msec (MIN), 1810 msec (MAX), 1718 msec (MED) (100 runs - Oct. 14 2020)
 
 ## Savina Benchmarks
 
@@ -34,3 +36,16 @@ The [Savina benchmark suite](https://github.com/shamsmahmood/savina) for actor l
     Hyper-Threading Technology:	Enabled<br/>
     Memory:	32 GB<br/>
     Operating System: macOS 10.14.6 (Mojave)<br/>
+
+**AGX**: 
+    Model Name:	NVIDIA Jetson AGX Xavier<br/>
+    Model Identifier:	Jetson-AGX<br/>
+    Processor Name:	ARMv8 Processor rev 0 (v8l)<br/>
+    Max Processor Speed:	2265.6001 MHz (fixed for this benchmark)<br/>
+    Number of Processors:	1<br/>
+    Total Number of Cores:	8<br/>
+    L2 Cache (per Core):	2048 KB<br/>
+    L3 Cache:	4096 KB<br/>
+    Hyper-Threading Technology:	N/A<br/>
+    Memory:	16 GB<br/>
+    Operating System: Ubuntu 18.04 (Bionic) - JetPack 4.3<br/>
