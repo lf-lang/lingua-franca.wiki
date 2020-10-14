@@ -16,9 +16,11 @@ These are programs that are not part of any standard benchmark suite, but which 
 The [Savina benchmark suite](https://github.com/shamsmahmood/savina) for actor languages and frameworks provides a number of useful patterns for measuring performance of Lingua Franca programs. See the [paper on Savina](https://shamsimam.github.io/papers/2014-agere-savina.pdf). None of these benchmarks has any notion of time, and not all comparisons with the actor implementations will be fair.
 
 * **benchmark/C/Savina/PingPong.lf**: This benchmark tests a feedback interaction where `Ping` sends a message to `Pong`, which responds, triggering `Ping` to send another message. This gets repeated 1,000,000 times.  This version of the benchmark runs in the unthreaded runtime. Based on [https://www.scala-lang.org/old/node/54].<br/>
-  **Mac1**: 105 msec  (Oct. 13, 2020)
+  **Mac1**: 105 msec  (Oct. 13, 2020)<br/>
+  **AGX**: 139 msec (AVG), 138 msec (MIN), 175 msec (MAX), 138 msec (MED) (100 runs - Oct. 14 2020)
 * **benchmark/C/Savina/PingPongThreaded.lf**: Version of the previous benchmark runs in the threaded runtime with 8 worker threads. There is no parallelism, so no speedup is expected.<br/>
-  **Mac1**: 165 msec  (Oct. 13, 2020)
+  **Mac1**: 165 msec  (Oct. 13, 2020)<br/>
+  **AGX**: 213 msec (AVG), 211 msec (MIN), 263 msec (MAX), 211 msec (MED) (100 runs - Oct. 14 2020)
 * **benchmark/C/Savina/PingPongMultiThreaded.lf**: Version of the previous benchmark runs in the threaded runtime with 8 worker threads and has two independent Ping-Pong benchmarks running together. There is parallelism, so speedup is expected, but instead, we get dramatic slowdown!<br/>
   **Mac1**: 32.6 sec  (Oct. 13, 2020)
 
