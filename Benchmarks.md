@@ -6,10 +6,10 @@ These are programs that are not part of any standard benchmark suite, but which 
 
 * **test/C/TimeLimit.lf**: This program sends a counting sequence of length 10,000,002 from a source to a destination. Is is meant to measure the basic overhead of reaction invocation.<br/>
   **Mac1**: 583 msec (AVG), 562 msec (MIN), 648 msec (MAX), 577 msec (MED) (100 runs - Oct. 14, 2020)<br/>
-  **AGX**: 1222 msec (AVG), 1213 msec (MIN), 1281 msec (MAX), 1223 msec (MED) (100 runs - Oct. 14, 2020)
+  **AGX**: 1034 msec (AVG), 1031 msec (MIN), 1135 msec (MAX), 1031 msec (MED) (100 runs - Oct. 14, 2020)
 * **test/C/TimeLimitThreaded.lf**: This version of the previous test uses the threaded runtime. There is no exploitable parallelism, so no speedup is expected.<br/>
   **Mac1** (with threads = 8): 1250 msec (MIN), 1088 msec (MIN), 1339 msec (MAX), 1308 msec (MED) (100 runs - Oct. 14, 2020)<br/>
-  **AGX** (with threads = 8): 1717 msec (AVG), 1712 msec (MIN), 1810 msec (MAX), 1718 msec (MED) (100 runs - Oct. 14 2020)
+  **AGX** (with threads = 8): 1904 msec (AVG), 1923 msec (MIN), 1927 msec (MAX), 1922 msec (MED) (100 runs - Oct. 14 2020)
 
 ## Savina Benchmarks
 
