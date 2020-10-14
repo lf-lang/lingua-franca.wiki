@@ -8,7 +8,7 @@ These are programs that are not part of any standard benchmark suite, but which 
   **Mac1**: 705 msec  (Oct. 13, 2020)<br/>
   **AGX**: 1222 msec (AVG), 1213 msec (MIN), 1281 msec (MAX), 1223 msec (MED) (100 runs - Oct. 14, 2020)
 * **test/C/TimeLimitThreaded.lf**: This version of the previous test uses the threaded runtime. There is no exploitable parallelism, so no speedup is expected.<br/>
-  **Mac1** (with threads = 8): 1.1 sec  (Oct. 13, 2020)
+  **Mac1** (with threads = 8): 1.1 sec  (Oct. 13, 2020)<br/>
   **AGX**: 1717 msec (AVG), 1712 msec (MIN), 1810 msec (MAX), 1718 msec (MED) (100 runs - Oct. 14 2020)
 
 ## Savina Benchmarks
