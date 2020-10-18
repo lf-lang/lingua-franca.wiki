@@ -43,6 +43,12 @@ When a federate receives the starting time from the RTI, if it is running in rea
 
 Note that if any one of the machines has a physical clock that is far ahead or far behind the others, then unexpected stalls at startup could result. Hence, a federation should be run only on machines that have some level of clock synchronization, at least, for example, using [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol).
 
+**FIXME**: This problem can be fixed by estimating the clock synchronization error during startup.
+
+## Coordinated Shutdown
+
+Coordinating the shutdown of a distributed program is discussed in [[Termination]].
+
 ## Communication Between Federates
 
 When one federate sends data to another, by default, the timestamp at the receiver will match the timestamp at the sender. You can also specify a logical delay on the communication using the **after** keyword. For example, if we had instead specified
