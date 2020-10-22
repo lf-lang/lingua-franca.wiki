@@ -13,7 +13,7 @@ There are two scenarios to be considered:
 `T1 > t1.time + d1`: In this case, the intended logical tag cannot be honored and a new tag in the future must be assigned. For purposes beyond the scope of this document, the future assigned tag in this case will be `(T1, 0)`.  In such a scenario, a tardiness has occurred, where the original intended tag was not honored. The calculated `tardiness` will be `T1 - t1.time - d1`. In code, this tardiness can be accessed via `a->trigger->tardiness`. See [AsyncCallback](https://github.com/icyphy/lingua-franca/blob/master/test/C/AsyncCallback.lf) for a more concrete example of this scenario. Alternatively, the [`Tardy`](#the-tardy-handler) handler could be used as an alternative to the original reaction triggered by the physical action.
 
 **Marten**: I have two comments about this:
-1. Tardiness does not make a whole lot of sense when the physical action is scheduled with zero delay. The intended tag here is arguably T1. I think that in this case tardiness should therefore be zero.
+1. Tardiness does not make a whole lot of sense when the physical action is scheduled with zero delay. The intended tag in that case is arguably T1. I think tardiness should therefore be zero in that case.
 2. I would consider tardiness of a physical action to not be an error condition, so I don't think it should trigger the invocation of an error handler. If the reaction cares about tardiness, it could implement checks in normal reaction code.
 
 ### Deadlines
