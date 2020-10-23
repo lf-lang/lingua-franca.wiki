@@ -16,6 +16,8 @@ There are two scenarios to be considered:
 1. Tardiness does not make a whole lot of sense when the physical action is scheduled with zero delay. The intended tag in that case is arguably T1. I think tardiness should therefore be zero in that case.
 2. I would consider tardiness of a physical action to not be an error condition, so I don't think it should trigger the invocation of an error handler. If the reaction cares about tardiness, it could implement checks in normal reaction code.
 
+**Christian**: I find the definition of 'intended tag' problematic. The physcial action is scheduled asynchronously by an external process. The logical time of the reactor execution has no meaning in this context and its also not under the control of the external process. The logical time just happens to have a certain value when schedule is called.
+
 ### Deadlines
 
 In a Lingua Franca program, a [deadline](https://github.com/icyphy/lingua-franca/wiki/Language-Specification#Deadlines) is defined as a bound on the relation between logical time and physical time. More specifically, a deadline `d` "specifies an alternative reaction body `b2` that should be invoked if the *physical* time [`T`] at which the normal reaction `b1` would invoked is greater than the *logical* time [`t`] of the trigger by at least `d`". Inherently, whenever `b2` is triggered, a tardiness has occurred. The amount of this tardiness will be `T - t - d`.
