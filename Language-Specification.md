@@ -292,11 +292,13 @@ The *min_delay*, *min_spacing*, and *policy* are all optional. If only one argum
 
 An action will trigger at a logical time that depends on the arguments given to the schedule function, the *min_delay*, *min_spacing*, and *policy* arguments above, and whether the action is physical or logical.
 
-If the **logical** keyword is given, then the tag assigned to the event resulting from a call to [**schedule** function](#scheduling-future-reactions) function is computed as follows. First, let *t* be the *current logical time*. If the schedule function is invoked within a reaction, then *t* is just the logical time of that reaction. If it is invoked asynchronously, outside of any reaction, then *t* is the largest logical time at which the reactor owning the action has either reacted to something or has explicitly not reacted to something because no enabled events were relevant to it. 
+If the **logical** keyword is given, then the tag assigned to the event resulting from a call to [**schedule** function](#scheduling-future-reactions) function is computed as follows. First, let *t* be the *current logical time*. For a logical action, the `schedule` function must be invoked from within a reaction (synchronously), so *t* is just the logical time of that reaction.
 
 The (preliminary) tag of the action is then just *t* plus *min_delay* plus the *offset* argument to [**schedule** function](#scheduling-future-reactions). 
 
-If the **physical** keyword is given, then the physical clock on the local platform may be used to further modify the timestamp assigned to the action. Specifically, the timestamp is computed exactly as above, but if the resulting timestamp is less than the current physical time on the platform, then the tag becomes the current physical time. 
+If the **physical** keyword is given, then the physical clock on the local platform may be used to further modify the timestamp assigned to the action. Specifically, the timestamp is computed exactly as above, but if the resulting timestamp is less than the current physical time *T* on the platform, then the timestamp becomes the current physical time *T*. When *min_delay* and *offset* are both zero (the most common use case for physical actions), then it is always true that $t < T$, so the timestamp will always be the current physical time.
+
+For a physical action, unlike a logical action, the `schedule` function may be invoked from outside of any reaction (asynchronously), e.g. from an interrupt service routine or callback function. In this case, the *current logical time* *t* is defined to be the largest logical time of any currently executing or previously executed reaction in the current runtime system (a federate or the whole program).
 
 If a *min_spacing* has been declared, then a minimum distance between the tags of two subsequently scheduled events on the same action has is enforced. If the the preliminary tag is closer to the tag of the previously scheduled event (if there is one), then *policy* determines how the given constraints is enforced.
 * `'drop'`: the new event is dropped and `schedule` returns without having modified the event queue.
