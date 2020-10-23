@@ -250,7 +250,7 @@ The first reaction may or may not set the output to 21. The second reaction doub
 
 ### Using State Variables
 
-A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor (see [Count.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Count.lf) and [CountTest.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Count.lf)) will produce the output sequence 1, 2, 3, ... :
+A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor (see [Count.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/lib/Count.lf) and [CountTest.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Count.lf)) will produce the output sequence 1, 2, 3, ... :
 
 ```
 reactor Count {
