@@ -1,4 +1,4 @@
-In this page, we attempt to list known issues that could occur while deploying Lingua Franca and the corresponding known solution.
+In this page, we attempt to address known issues that could occur while deploying Lingua Franca.
 
 #### [ProtoNoPacking.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/ProtoNoPacking.lf) fails to compile in the Python target.
 ```
