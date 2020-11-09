@@ -7,7 +7,7 @@ To declare an input or output port to be a **multiport**, use the following synt
 > **input**[*width*] *name*:*type*;
 > **output**[*width*] *name*:*type*;
 
-where *width* is a positive integer constant, a parameter name, or a list of integer constants and parameter names separated by `,`. For example, (see [MultiportToMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToMultiport.lf)):
+where *width* is a positive integer constant or a parameter name. For example, (see [MultiportToMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToMultiport.lf)):
 
 ```
 target C;
