@@ -19,7 +19,7 @@ The target property `timeout` specifies the last logical time at which reactions
 
 * **After**: If at logical time *t* a reaction sends an output over connection using the keyword `after` with value *d* >= 0, and *t* + *d* >`timeout`, then the output is dropped. No event gets scheduled. If *d* = 0 and *t* = `timeout`, the output is also dropped because that would have resulted in an event with tag (`timeout`, 1), which is greater than the final tag. In a **federated** execution, no message is launched into the network if  *t* + *d* >`timeout`.
 
-* **Physical connections**: A connection using the syntax `~>` specifies that the tag at the receiving end of the connection may be based on the physical time at which the message is received. See [[Physical Connections]] for the specification for how the tag is assigned at the receiving end. If the tag assigned at the receiving end is greater than (`timeout`, 0), then the message is lost. Hence, **messages sent near the `timeout` time are likely to be lost!** At the sending end, if **after** *d* is specified and *t* + *d* > `timeout`, then the message is not sent.
+* **Physical connections**: A connection using the syntax `~>` specifies that the tag at the receiving end of the connection will be based on the physical time at which the message is received. See [[Physical Connections]] for the specification for how the tag is assigned at the receiving end. If the tag assigned at the receiving end is greater than (`timeout`, 0), then the message is lost. Hence, **messages sent near the `timeout` time are likely to be lost!**
 
 ## Starvation
 
