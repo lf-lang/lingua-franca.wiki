@@ -2,7 +2,7 @@ A connection using the syntax `~>` specifies that the tag at the receiving end o
 
 In an unfederated execution, the physical time at which a message is "received" is the same as the physical time at which the message is sent (the time at which `set` is called in a reaction). However, in a federated execution, the physical time at which the message is received is not normally the same as the time at which it is sent. If clocks are well synchronized, the received physical time will normally be greater than the sent physical time, but there is no guarantee that this will be the case.
 
-There are several cases:
+There are two cases:
 
 * **Without  after**: This specifies that the timestamp assigned at the receiver is *T*, the physical time at which the message is received. Normally, *T* >= *t* (*t* being the logical time at the receiver) because advancement to logical time *t* is delayed until physical time exceeds *t*. In this case, the next available tag is assigned to the message; i.e., (*T*, *x*) where *x >=0* depending on the number of events in the event queue at *T* for the same physical connection. If *T* = *t* the microstep x will be strictly larger than 0. Note that if **fast** is specified in the target properties, then *t* can (and normally does) exceed physical time. This makes the **fast** mode incompatible with physical connections.
 
