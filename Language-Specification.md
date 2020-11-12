@@ -536,7 +536,13 @@ Connections between ports are specified with the syntax:
 
 > *output_port* -> *input_port*
 
-where the ports are either *instance_name.port_name* or just *port_name*, where the latter form denotes a port belonging to the reactor that contains the instances. A subtle and rarely used variant is a **physical connection**, denoted `~>`. See [[Physical Connections]].
+where the ports are either *instance_name.port_name* or just *port_name*, where the latter form denotes a port belonging to the reactor that contains the instances. 
+
+### Physical Connections
+
+A subtle and rarely used variant is a **physical connection**, denoted `~>`. In such a connection, the logical time at the recipient is derived from the local physical clock rather than being equal to the logical time at the sender. The physical time will always exceed the logical time of the sender, so this type of connection incurs a nondeterministic positive logical time delay. Physical connections are useful sometimes in [[Distributed-Execution]] in situations where the nondeterministic logical delay is tolerable. Such connections are more efficient because timestamps need not be transmitted and messages do not need to flow through through a centralized coordinator (if a centralized coordinator is being used).
+
+### Connections with Delays
 
 Connections may include a **logical delay** using the **after** keyword, as follows:
 
