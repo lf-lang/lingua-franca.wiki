@@ -1,12 +1,17 @@
 Tracing is a powerful tool when it comes to analysis and debugging of applications. Unfortunately, most tracing tools that are readily available are designed specifically for analyzing processes, threads and system calls. Specialized tools are required to enable analysis that is tailored to an alternative model of computation such as Reactors. The tools should be capable of understanding the fundamental concepts of the model, such as the distinction between logical and physical time, as well as structural units such as reactors and reactions. This page gives an overview of the currently supported trace mechanism, as well as an outline of alternative tools that could be useful in the future.
 
-## Overview
+Tracing is currently supported in the C, Python, and C++ targets. The mechanism used in C and Python is different from that used in C++. These are documented separately below. Tracing in C++ requires third-party tools that may only be available in Linux. Tracing in C and Python does not require any third-party tools.
 
-Tracing in Lingua Franca is based on three third-party tools. [LTTng](https://lttng.org/docs/v2.12/) is used to instrument the Lingua Franca program and to record traces in the [CTF](https://diamon.org/ctf/), which minimizes the overhead of instrumentation. Chrome (or Chromium) has a build in [trace viewer](https://www.chromium.org/developers/how-tos/trace-event-profiling-tool) that is used to visualize the recorded trace data in a reactor-specific way. Since the Chrome trace-viewer cannot read CTF traces directly, we use [Babeltrace2](https://babeltrace.org/) to convert the recorded CTF trace to a json file that the Google trace viewer can load.
+- [Tracing in C++](#TracingInCpp)
+- [Tracing in C](#TracingInC)
+
+## <a name="TracingInCpp">Tracing in C++</a>
+
+Tracing in the Cpp target of Lingua Franca is based on three third-party tools. [LTTng](https://lttng.org/docs/v2.12/) is a Linux tool used to instrument the Lingua Franca program and to record traces in the [CTF](https://diamon.org/ctf/), which minimizes the overhead of instrumentation. Chrome (or Chromium) has a build in [trace viewer](https://www.chromium.org/developers/how-tos/trace-event-profiling-tool) that is used to visualize the recorded trace data in a reactor-specific way. Since the Chrome trace-viewer cannot read CTF traces directly, we use [Babeltrace2](https://babeltrace.org/) to convert the recorded CTF trace to a json file that the Google trace viewer can load.
 
 ## Usage
 
-Tracing is currently only supported for the C++ target. Some helper scripts that we will use below, can be found in the [reacor-cpp repository](https://github.com/tud-ccc/reactor-cpp/tree/master/tracing).
+Some helper scripts that we will use below, can be found in the [reacor-cpp repository](https://github.com/tud-ccc/reactor-cpp/tree/master/tracing).
 
 1. Build and install the user space tools of LTTng (lttng-ust) as described [here](https://lttng.org/docs/#doc-installing-lttng). On Arch, there is a community package available `pacman -Sy lttng-ust`.
 2. Build and install Babeltrace2 and its python bindings as described [here](https://github.com/efficios/babeltrace/blob/stable-2.0/README.adoc).
@@ -52,3 +57,50 @@ The Google Trace Viewer is the only viewer currently supported. Since it reads j
 ### Vampir
 
 [Vampir](https://vampir.eu/) is another powerful tracing tool that is mainly developed at TU Dresden. It targets mostly HPC applications, and I am not sure if it can be adjusted to display specific information other than details of processes and threads.
+
+## <a name="TracingInC">Tracing in C</a>
+
+The C tracing mechanism depends only on the availability of the `pthread` library. Like C++ tracing, tracing is enabled by a target parameter:
+```
+target C {
+    tracing: true
+};
+```
+Once it is enabled, when the compiled program, say `Foo.lf`, is executed, a trace file is created, `Foo.lft` (the extension is for "Lingua Franca trace"). This is a binary file. It is not human readable. There are two utilities for reading it:
+* `trace_to_csv`: This program creates a text file with one line per traced event in comma-separated list format.
+* `trace_to_chrome`: This program creates a text file in JSON format that is suitable for reading into the same Google Trace Viewer, which runs in Chrome, as used above in C++ tracing.
+
+These two programs are located in `lingua_franca/util/tracing`. Running `make install` in that directory will put executables into `lingua_franca/bin`, the same directory that houses `lfc`, the compiler.
+
+Consider for example the [ThreadedThreaded.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/ThreadedThreaded.lf) test, which executes a number of heavyweight computations in parallel on multiple cores. If you enable tracing as shown above and run the program, a `ThreadedTheread.lft` file will appear. Running
+```
+   trace_to_csv ThreadedThreaded
+```
+will create a file called `ThreadedThreaded.csv` that looks like this:
+```
+Event, Reactor, Reaction, Worker, Elapsed Logical Time, Microstep, Elapsed Physical Time, Trigger, Extra Delay
+Schedule called, a, 0, 0, 0, 0, 704000, a.t, 0
+Schedule called, a, 0, 0, 0, 0, 704000, a.t, 200000000
+Schedule called, a, 0, 0, 200000000, 0, 177916000, a.t, 200000000
+...
+Reaction starts, a, 0, 1, 0, 0, 765000, NO TRIGGER, 0
+Reaction ends, a, 0, 1, 0, 0, 765000, NO TRIGGER, 0
+Reaction starts, t[0], 0, 1, 0, 0, 793000, NO TRIGGER, 0
+Reaction ends, t[0], 0, 1, 0, 0, 177520000, NO TRIGGER, 0
+Reaction starts, t[3], 0, 1, 200000000, 0, 177955000, NO TRIGGER, 0
+Reaction ends, t[3], 0, 1, 200000000, 0, 348602000, NO TRIGGER, 0
+```
+
+The first line defines each of the columns. For example, the second line records a call to `schedule()` for reactor named `a`, with no associated reaction, in worker thread 0, at (elapsed) logical time 0 with microstep 0. The call occurred at (elapsed) physical time 
+704 microseconds and is scheduling the trigger named `a.t` (a timer) with extra delay 0. This file can be imported into any spreadsheet program and sorted and analyzed.
+
+If you call
+```
+   trace_to_chrome ThreadedThreaded
+```
+then a ThreadedThreaded.json file is created. To visualize the data, point your Chrome browser to `chrome://tracing/`. Click on the `Load` button and select the `.json` file that you just created. The result should look something like this:
+
+![Screenshot_20200512_165849](https://user-images.githubusercontent.com/6460123/81709144-fcb29a00-9471-11ea-9032-95cb6a368e98.png)
+
+The json trace format can be found [here](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview#). There is also a list of available [color codes](https://github.com/catapult-project/catapult/blob/master/tracing/tracing/base/color_scheme.html).
+
