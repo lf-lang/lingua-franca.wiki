@@ -100,7 +100,7 @@ If you call
 ```
 then a ThreadedThreaded.json file is created. To visualize the data, point your Chrome browser to `chrome://tracing/`. Click on the `Load` button and select the `.json` file that you just created. The result should look something like this:
 
-![Screenshot_20200512_165849](https://user-images.githubusercontent.com/6460123/81709144-fcb29a00-9471-11ea-9032-95cb6a368e98.png)
+![Chrome tracing visualization](https://github.com/icyphy/lingua-franca/blob/master/img/ChromeTracingInC.png)
 
 The json trace format can be found [here](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview#). There is also a list of available [color codes](https://github.com/catapult-project/catapult/blob/master/tracing/tracing/base/color_scheme.html).
 
