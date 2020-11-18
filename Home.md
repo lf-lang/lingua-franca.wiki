@@ -8,15 +8,15 @@
 - [[Writing Reactors in TypeScript]]
 - [[Downloading and Building]]
 - [[Development]]
-- [[Multiports and Banks of Reactors]] (preliminary)
+- [[Multiports and Banks of Reactors]]
 - [[Distributed Execution]] (preliminary)
-- [[Generic Types, Interfaces, and Inheritance]] (preliminary)
 - [[Import System]] (preliminary)
+- [[Tracing]] (preliminary)
+- [[Generic Types, Interfaces, and Inheritance]] (preliminary)
 
 ## Less Developed Topics
 - [[Writing Reactors in C++|Writing-Reactors-in-Cpp]]
 - [[Tools]]
 - [[Timing Analysis]]
 - [[Related Work]]
-- [[Tracing]]
 - [[A future proof package and import system]]
