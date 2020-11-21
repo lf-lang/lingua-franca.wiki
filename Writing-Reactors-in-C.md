@@ -879,7 +879,7 @@ The datatype `string` is an alias for `char*`, but Lingua Franca does not know t
 
 ## Stopping Execution
 
-A reaction may request that the execution stop after all events with the current timestamp have been processed by calling the built-in function `stop()`, which takes no arguments and returns the logical time that will be the last logical time executed. In a non-federated execution, the returned time is normally the same as the current logical time, and the actual last logical time will be one microstep later. In a federated execution, however, the returned time may be larger than the current logical time.
+A reaction may request that the execution stop after all events with the current timestamp have been processed by calling the built-in function `request_stop()`, which takes no arguments. In a non-federated execution, the returned time is normally the same as the current logical time, and the actual last tag will be one microstep later. In a federated execution, however, the stop time will likely be larger than the current logical time. All federates are assured of stopping at the same logical time.
 
 ## Implementation Details
 
