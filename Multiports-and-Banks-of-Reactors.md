@@ -137,16 +137,16 @@ main reactor BankToBankMultiport {
 
 There will be three instances of `Source`, each with an output of width four, and four instances of `Destination`, each with an input of width 3, for a total of 12 connections.
 
-To distinguish the instances in a bank of reactors, the reactor may define a parameter called **instance** of type `int`. This will be assigned a number between 0 and *n*-1, where *n* is the number of reactor instances in the bank. For example, the following source reactor increments the output it produces by the value of `bank_position` on each reaction to the timer (see [BankToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/BankToBank.lf)):
+To distinguish the instances in a bank of reactors, the reactor will automatically have a parameter called **bank_index** of type `int`. This will be assigned a number between 0 and *n*-1, where *n* is the number of reactor instances in the bank. For example, the following source reactor increments the output it produces by the value of `bank_position` on each reaction to the timer (see [BankToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/BankToBank.lf)):
 
 ```
-reactor Source(instance:int(0)) {
+reactor Source {
 	timer t(0, 200 msec);
 	output out:int;
 	state s:int(0);
 	reaction(t) -> out {=
         SET(out, self->s);
-   	    self->s += self->instance;
+   	    self->s += self->bank_index;
 	=}
 }
 ```
@@ -166,10 +166,10 @@ reactor Source {
         }
     =}
 }
-reactor Destination(instance:int(0)) {
+reactor Destination {
     input in:int;
     reaction(in) {=
-        printf("Destination %d received %d.\n", self->instance, in->value);
+        printf("Destination %d received %d.\n", self->bank_index, in->value);
     =}
 }
 
