@@ -104,3 +104,38 @@ then a ThreadedThreaded.json file is created. To visualize the data, point your 
 
 The json trace format can be found [here](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview#). There is also a list of available [color codes](https://github.com/catapult-project/catapult/blob/master/tracing/tracing/base/color_scheme.html).
 
+### User-Defined Tracepoints
+
+Users can add their own tracepoints in order to provide low-overhead recording of events and events with values that occur during the execution of reactions.  To do this, the first step is to register the trace event in a **startup** reaction as follows:
+```
+    reaction(startup) {=
+        if (!register_user_trace_event("Description of event")) {
+            fprintf(stderr, "ERROR: Failed to register trace event.\n");
+            exit(1);
+        }
+    =}
+```
+The description of the event is an arbitrary string, but the string must be unique. All events with the same description will be collected together in any display of events.
+
+To then actually record an event, in a reaction, call `tracepoint_user_event`, passing it the same string. E.g.,
+```
+	reaction(in) -> out {=
+	    ...
+	    tracepoint_user_event("Description of event");
+	    ...
+	=}
+```
+You can also pass a value to the trace. The type of the value is `long long`, so it can be a time value or an int. For example,
+```
+	reaction(in) -> out {=
+	    ...
+	    tracepoint_user_value("Description of event", 42);
+	    ...
+	=}
+```
+An example of a Chrome display of a run of the [Tracing regression test](https://github.com/icyphy/lingua-franca/blob/master/test/C/Tracing.lf) is here:
+
+![Chrome tracing visualization](https://github.com/icyphy/lingua-franca/blob/master/img/ChromeTracingInC2.png)
+
+In this image, "Number of Destination invocations" is an event description to which values 1 through 10 were passed. This results in the shaded value plot shown first. The other four rows are just pure events (with no value). They are shown by (extremely) thin lines positioned at the physical time of the occurrence of the event. Dragging the mouse over those thin lines shows further details about the event in the window below.
+
