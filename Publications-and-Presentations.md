@@ -17,6 +17,8 @@ In reverse chronological order:
 * **DAC'19** Marten Lohstroh, Martin Schoeberl, Andres Goens, Armin Wasicek, Christopher Gill, Marjan Sirjani, Edward A. Lee, "[Invited: Actors Revisited for Time-Critical Systems](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_Reactors_DAC_2019.pdf)," Design Automation Conference (DAC), June, 2019.
 
 ## Presentations
+* [Video recording](https://www.youtube.com/watch?v=6YBtnBO7wdg) of talk by Marten Lohstroh on Making Mainstream Programming Languages Deterministic Again, at 27th International Open Workshop on Synchronous Programming (Synchron), November 25-27, 2020
+
 * Marten Lohstroh, Christian Menard, Alexander Schulz-Rosengarten, Matthew Weber, Jeronimo Castrillon, Edward A. Lee, "[A Language for Deterministic Coordination Across Multiple Timelines](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lohstroh_etAl_FDL20.pdf)," (Slides only) Forum on Design Languages (FDL), Kiel, Germany, September, 2020.
 
 * [Video recording](https://www.youtube.com/watch?v=DkUjmbUU1zc) of a presentation by Christian Menard, Achieving Determinism in Adaptive AUTOSAR, at virtual 23rd DATE conference 2020.
