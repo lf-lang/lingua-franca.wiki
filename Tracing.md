@@ -102,6 +102,8 @@ then a ThreadedThreaded.json file is created. To visualize the data, point your 
 
 ![Chrome tracing visualization](https://github.com/icyphy/lingua-franca/blob/master/img/ChromeTracingInC.png)
 
+The tan-colored regions whose labels start with "A" and "W" represent time spent advancing logical time and waiting for activity on the reaction queue, respectively. When logical time advances, unless you have specified the `-fast` option, one of the worker threads blocks execution until physical time catches up with logical time. The remaining worker threads block waiting for reactions that are ready to execute appear on the reaction queue.
+
 The json trace format can be found [here](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview#). There is also a list of available [color codes](https://github.com/catapult-project/catapult/blob/master/tracing/tracing/base/color_scheme.html).
 
 ### User-Defined Tracepoints
