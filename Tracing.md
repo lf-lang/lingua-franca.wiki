@@ -94,6 +94,10 @@ Reaction ends, t[3], 0, 1, 200000000, 0, 348602000, NO TRIGGER, 0
 The first line defines each of the columns. For example, the second line records a call to `schedule()` for reactor named `a`, with no associated reaction, in worker thread 0, at (elapsed) logical time 0 with microstep 0. The call occurred at (elapsed) physical time 
 704 microseconds and is scheduling the trigger named `a.t` (a timer) with extra delay 0. This file can be imported into any spreadsheet program and sorted and analyzed.
 
+The `trace_to_csv` utility will also create a summary file called `ThreadedThreaded_summary.csv` that looks like this after importing in Excel:
+
+![CSV summary file](https://github.com/icyphy/lingua-franca/blob/master/img/ChromeTracingInC3.png)
+
 If you call
 ```
    trace_to_chrome ThreadedThreaded
