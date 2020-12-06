@@ -6,11 +6,13 @@ These are programs that are not part of any standard benchmark suite, but which 
 
 * **test/C/TimeLimit.lf**: This program sends a counting sequence of length 10,000,002 from a source to a destination. Is is meant to measure the basic overhead of reaction invocation.<br/>
   **Mac1**: 583 msec (AVG), 562 msec (MIN), 648 msec (MAX), 577 msec (MED) (100 runs - Oct. 14, 2020)<br/>
-  **AGX**: 1034 msec (AVG), 1031 msec (MIN), 1135 msec (MAX), 1031 msec (MED) (100 runs - Oct. 14, 2020)
+  **AGX**: 1034 msec (AVG), 1031 msec (MIN), 1135 msec (MAX), 1031 msec (MED) (100 runs - Oct. 14, 2020)<br/>
+  **Wessel**: 793 msec (AVG), 782 msec (MIN), 847 msec (MAX), 786 msec (MED) (100 runs - Dec. 5, 2020)
+
 * **test/C/TimeLimitThreaded.lf**: This version of the previous test uses the threaded runtime. There is no exploitable parallelism, so no speedup is expected.<br/>
   **Mac1** (with threads = 8): 1250 msec (MIN), 1088 msec (MIN), 1339 msec (MAX), 1308 msec (MED) (100 runs - Oct. 14, 2020)<br/>
-  **AGX** (with threads = 8): 1660 msec (AVG), 1650 msec (MIN), 1926 msec (MAX), 1656 msec (MED) (100 runs - Oct. 15 2020)
-
+  **AGX** (with threads = 8): 1660 msec (AVG), 1650 msec (MIN), 1926 msec (MAX), 1656 msec (MED) (100 runs - Oct. 15 2020)<br/>
+  **Wessel** (with threads = 8): 1213 msec (AVG), 1195 msec (MIN), 1605 msec (MAX), 1212 msec (MED) (100 runs - Oct. 15 2020)
 ## Savina Benchmarks
 
 The [Savina benchmark suite](https://github.com/shamsmahmood/savina) for actor languages and frameworks provides a number of useful patterns for measuring performance of Lingua Franca programs. See the [paper on Savina](https://shamsimam.github.io/papers/2014-agere-savina.pdf). None of these benchmarks has any notion of time, and not all comparisons with the actor implementations will be fair.
