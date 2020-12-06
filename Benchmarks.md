@@ -54,3 +54,15 @@ The [Savina benchmark suite](https://github.com/shamsmahmood/savina) for actor l
     Hyper-Threading Technology:	N/A<br/>
     Memory:	16 GB<br/>
     Operating System: Ubuntu 18.04 (Bionic) - JetPack 4.3<br/>
+
+**Wessel**: 
+    Model Name:	Dell PowerEdge R730<br/>
+    Model Identifier:	PowerEdge R730<br/>
+    Processor Name:	[Intel(R) Xeon(R) CPU E5-2643 v3 @ 3.40GHz](https://ark.intel.com/content/www/us/en/ark/products/81900/intel-xeon-processor-e5-2643-v3-20m-cache-3-40-ghz.html)<br/>
+    Max Processor Speed:	3.7Ghz (turbo)<br/>
+    Number of Processors:	1<br/>
+    Total Number of Cores:	6<br/>
+    Cache: 20 MB Intel® Smart Cache<br/>
+    Hyper-Threading Technology:	Yes<br/>
+    Memory:	94.3 GB<br/>
+    Operating System: ArchLinux<br/>
