@@ -20,3 +20,4 @@
 - [[Timing Analysis]]
 - [[Related Work]]
 - [[A future proof package and import system]]
+- [[Running Benchmarks]]
