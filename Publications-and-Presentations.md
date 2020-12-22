@@ -4,6 +4,8 @@
 
 In reverse chronological order: 
 
+* **Doctoral Thesis**: Marten Lohstroh, "[Reactors: A Deterministic Model of Concurrent Computation for Reactive Systems](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2020/EECS-2020-235.html)", UC Berkeley, EECS Department.
+
 * **FDL'20:** Marten Lohstroh, Christian Menard, Alexander Schulz-Rosengarten, Matthew Weber, Jeronimo Castrillon, Edward A. Lee, "[A Language for Deterministic Coordination Across Multiple Timelines](https://people.eecs.berkeley.edu/~marten/pdf/Lohstroh_etAl_FDL20.pdf)," Forum on Design Languages (FDL), Kiel, Germany, September, 2020.
 
 * **DATE'20:** Christian Menard, Andrés Goens, Marten Lohstroh, Jeronimo Castrillon, "[Achieving Determinism in Adaptive AUTOSAR](https://arxiv.org/pdf/1912.01367)," Proceedings of the 2020 Design, Automation and Test in Europe Conference (DATE), EDA Consortium, Mar 2020, doi: [10.23919/DATE48585.2020.9116430](https://doi.org/10.23919/DATE48585.2020.9116430).
