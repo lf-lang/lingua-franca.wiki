@@ -3,6 +3,8 @@ Here, we list most closely related work first, then other work with which it may
 
 ## Software Frameworks
 
+* [Akka framework](https://www.sciencedirect.com/science/article/abs/pii/S0167739X20330739) for distributed Fog computing.
+
 * [Accessors](http://accessors.org), from Berkeley, a JavaScript-based framework for IoT: This framework is the most direct inspiration for Lingua Franca. The idea behind accessors is to componentize IoT resources by encapsulating them in actors. As such, their interactions can be coordinated under a discrete event semantics [paper](http://www.icyphy.org/pubs/75.html).
 
 * **FIXME** Rebecca.
