@@ -7,7 +7,7 @@
 - [[Writing Reactors in C]]
 - [[Writing Reactors in TypeScript]]
 - [[Downloading and Building]]
-- [[Development]]
+- [[Contributing]]
 - [[Multiports and Banks of Reactors]]
 - [[Distributed Execution]] (preliminary)
 - [[Import System]] (preliminary)
