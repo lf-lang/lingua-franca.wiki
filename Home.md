@@ -15,6 +15,7 @@
 - [[Generic Types, Interfaces, and Inheritance]] (preliminary)
 - [[Which features are supported by which target?|support-matrix]] 
 ## Less Developed Topics
+- [[Writing Reactors in Python|Writing-Reactors-in-Python]]
 - [[Writing Reactors in C++|Writing-Reactors-in-Cpp]]
 - [[Tools]]
 - [[Timing Analysis]]
