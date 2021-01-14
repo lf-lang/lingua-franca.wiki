@@ -40,6 +40,24 @@ atomically in the order in which they are defined in the reactor. Dependencies a
 
 Reactions are given in a **target language**, whereas inputs, outputs, actions, and the dependencies among them are defined in Lingua Franca.  LF is, therefore, a kind of **coordination language** rather than a programming language.
 
+## Real-Time Systems
+Reactions may have delays and deadlines associated with them. This information can be used to perform earliest deadline first (EDF) scheduling. Also, in combination with execution-time analysis of reactions, it should be possible to determine at compile time whether the imposed deadlines can be met, although these analysis tools have not yet been developed. Of particular interest is to deploy reactors on platforms such as [FlexPRET](https://github.com/pretis/flexpret) and [Patmos](http://patmos.compute.dtu.dk/), which are designed for predictable timing; execution-time estimates for these architectures will be much tighter than currently possible with ordinary microprocessors.
+
+### Schedulability Analysis of LF Programs
+
+ * Start with classic schedulability test: critical instant (Liu and Layland)
+   * Possible not the worst-case?
+   * Question: can not producing an output lead to a timing anomaly?
+ * Classic schedulability analysis becomes messy when deadline with locks for communication (priority inversion, locking protocols to avoid it, recursive schedulability analysis)
+   * We do not use shared data protected by locks +1
+ * First (pessimistic) approach: all input events and timers fire at the same time, check all execution chains (reactions in actors) need to finish before the actuator deadlines.
+ * Delays (timer, after, scheduled actions) break the dependency chain
+   * Schedulability analysis can be broken up into sub-chains +1
+ * For now assume no preemptions, this also enables WCET analysis of reactions
+ * We could also use a big hammer: model the LF program as timed automata and do model checking (e.g., UupAal)
+
+
+
 ## To Do List
 
 Lingua Franca is a work in progress. See our [project page](https://github.com/icyphy/lingua-franca/projects) for an overview of ongoing and future work.
