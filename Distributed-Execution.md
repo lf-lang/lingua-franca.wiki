@@ -37,13 +37,9 @@ The second script, DistributedCount_distributor.sh, will be generated if any of 
 
 When the above programs execute, each federate registers with the RTI. When all expected federates have registered, the RTI broadcasts to the federates the logical time at which they should start execution. Hence, all federates start at the same logical time.
 
-The starting logical time is determined as follows. When each federate starts executing, it sends its current physical time (drawn from its real-time clock) to the RTI. When the RTI has heard from all the federates, it chooses the largest of these physical times, adds a fixed offset (current one second), and broadcasts the resulting time to each federate.
+The starting logical time is determined as follows. When each federate starts executing, it sends its current physical time (drawn from its real-time clock) to the RTI. When the RTI has heard from all the federates, it chooses the largest of these physical times, adds a fixed offset (currently one second), and broadcasts the resulting time to each federate.
 
-When a federate receives the starting time from the RTI, if it is running in realtime mode (the default), then it will wait until its local physical clock matches or exceeds that starting time.  Thus, to the extent that the machines have synchronized clocks, the federates will all start executing at roughly the same physical time, a physical time close to the starting logical time.
-
-Note that if any one of the machines has a physical clock that is far ahead or far behind the others, then unexpected stalls at startup could result. Hence, a federation should be run only on machines that have some level of clock synchronization, at least, for example, using [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol).
-
-**FIXME**: This problem can be fixed by estimating the clock synchronization error during startup.
+When a federate receives the starting time from the RTI, if it is running in realtime mode (the default), then it will wait until its local physical clock matches or exceeds that starting time.  Thus, to the extent that the machines have [synchronized clocks](#clock-synchronization), the federates will all start executing at roughly the same physical time, a physical time close to the starting logical time.
 
 ## Coordinated Shutdown
 
@@ -149,6 +145,23 @@ The `port` is ignored in **centralized** mode because all communication is route
 
 If any federate (or the RTI) has such a remote designator, then a `Federation_distribute.sh` shell script will be generated. This script will distribute the generated code for the RTI to the remote machine at the specified directory.
 
+## Clock Synchronization
+
+When a federation is mapped onto multiple machines, then, by default, any federate mapped to a machine that is not the one running the RTI will attempt during startup to synchronize its clock with the one on the machine running the RTI.  The determination of whether the federate is running on the same machine is determined by comparing the string that comes after the `at` clause between the federate and the RTI. If they differ at all, then they will be treated as if the federate is running on a different machine even if it is actually running on the same machine.
+
+The clock synchronization algorithm that Lingua Franca uses is similar to that used in the network time protocol ([NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol)) and precision time protocols (PTP). It is a pure software implementation (so that it will be portable), and hence it is not nearly as accurate as current PTP implementations (which are not portable). If your network is equipped with PTP, you will want to disable the clock synchronization in Lingua Franca by specifying in your target properties the following:
+```
+    clock-sync: off
+```
+The default behavior can be obtained by either specifying nothing in the target properties or saying:
+```
+    clock-sync: initial
+```
+This results in clock synchronization being done during startup. To account for the possibility of your clocks drifting during execution of the program, you can alternatively specify:
+```
+    clock-sync: on
+```
+With this specification, in addition to synchronization during startup, synchronization will be redone periodically during program execution.
 
 ## Future Work
 
