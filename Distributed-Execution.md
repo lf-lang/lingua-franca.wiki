@@ -69,19 +69,54 @@ Now we potentially have a very big problem. The physical clock at `print` has to
 
 The bottom line is that if there are cycles in your federation and/or you have physical actions in federates that receive network messages, it is wise to specify **after** to be larger than the sum of the greatest expect clock synchronization error *E* and the greatest expected network latency *L*.
 
-**FIXME**: Describe the decentralized mode of execution.
+### Decentralized Mode
+
+The default coordination between mechanisms is **centralized**, equivalent to specifying the target property:
+```
+   coordination: centralized
+```
+Centralized coordination works as described above, where the advancement of time at each federate is regulated by the RTI. In order for the RTI to be able to safely grant a time advance to a federate, it is also necessary for all messages to that federate to go through the RTI. The RTI, therefore, can easily become a bottleneck.
+
+An alternative is **decentralized** coordination, which uses a technique called [PTIDES](https://ptolemy.berkeley.edu/publications/papers/07/RTAS/):
+```
+   coordination: decentralized
+```
+This technique has also been implemented in Google Spanner, a globally distributed database system. In decentralized coordination, each federate has a **safe-to-process** (**STP**) offset. In decentralized coordination, when one federate communicates with another, it does so directly through a dedicated socket without going through the RTI. Moreover, it does not consult the RTI to advance logical time. Instead, it can advance its logical time to *t* when its physical clock matches or exceeds *t* + STP. 
+
+By default, the STP is zero. This will work fine under the assumption that **every** logical connection between federates has a sufficiently large `after` clause. That is, the value of the logical delay must exceed the sum of the [clock synchronization](#clock-synchronization) error, the network latency bound, and the time lag on the sender (the physical time at which it sends the message minus the timestamp of the message).
+
+Of course, this assumption can be violated in practice. Analogous to a deadline violation, Lingua Franca provides a mechanism for handling such a violation that is called a `tardy` handler. See, for example, [DistributedCountDecentralizedLate](https://github.com/icyphy/lingua-franca/blob/master/test/C/DistributedCountDecentralizedLate.lf). The pattern is:
+
+```
+reaction(in) {=
+    // User code
+=} tardy {=
+    // Error handling code
+=}
+```
+If the timestamp at which this reaction is to be invoked (the value returned by `get_current_tag`) cannot match the timestamp of an incoming message `in` (because the current tag has already advanced beyond the intended tag of `in`), then the `tardy` handler will be invoked instead of the normal reaction.  Within the body of the tardy handler, the code can access the intended tag of `in` using `in->intended_tag`, which has two fields, a timestamp `in->intended_tag.time` and a microstep `in->intended_tag.microstep`.  The code can then ascertain the severity of the error and act accordingly.
+
+One option available to the code is to increase the STP. The LF API provides two functions for this purpose:
+```
+interval_t get_stp_offset(); 
+void set_stp_offset(interval_t offset);
+```
 
 ### Physical Connections
 
 Coordinating the execution of the federates so that timestamps are preserved is tricky. If your application does not require the deterministic execution that results from preserving the timestamps, then you can alternatively specify a **physical connection** as follows:
 
 ```
-count.out ~> print.in
+count.out ~> print.in;
 ```
 
 The tilde specifies that the timestamp of the sender should be discarded. A new timestamp will be assigned at the receiving end based on the local physical clock, much like a **physical action**. To distinguish it from a physical connection, the normal connection is called a **logical connection**.
 
-There are a number of subtleties with physical connections. See [[Physical Connections]].
+There are a number of subtleties with physical connections. One is that if you specify an `after` clause, for example like this:
+```
+count.out ~> print.in after 10 msec;
+```
+then what does this mean?  At the receiving end, the timestamp assigned to the incoming event will be the current physical time plus 10 msec.
 
 ## Prerequisites for Distributed Execution
 
