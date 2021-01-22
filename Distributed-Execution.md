@@ -142,7 +142,7 @@ You can alternatively specify an IP address (either IPv4 or IPv6):
 ```
 federated reactor DistributedCount at 10.0.0.198 { ... }
 ```
-By default, the RTI starts a socket server on port 15045, if that port is available, and increments the port number by 1 until it finds an available port. The number of increments is limited by a target-specific number. In the C target, in rti.h, STARTING_PORT defines the number 15045 and PORT_RANGE_LIMIT limits the range of ports attempted (currently 8).
+By default, the RTI starts a socket server on port 15045, if that port is available, and increments the port number by 1 until it finds an available port. The number of increments is limited by a target-specific number. In the C target, in rti.h, STARTING_PORT defines the number 15045 and PORT_RANGE_LIMIT limits the range of ports attempted (currently 1024).
 
 You can also specify a port for the RTI to use as follows:
 
