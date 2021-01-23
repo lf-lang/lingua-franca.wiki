@@ -67,7 +67,7 @@ Target parameters that are supported by all target languages are:
 - **fast**: A boolean which, if true, specifies to execute as fast as possible without waiting for physical time to match logical time.
 - **flags**: A string giving options to be passed to the target compiler.
 - **keepalive**: A boolean value true or false to indicate whether to keep executing even if the event queue is empty. It is particularly useful to set this to true when asynchronous events may trigger a physical action. By default, a program will exit once there are no more events to process.
-- **logging**: By default, when executing a generated Lingua Franca program, error messages, warnings, and informational messages are printed to standard out. You can get additional information printed by setting this parameter to `log` or `debug`. The latter is more verbose.
+- **logging**: By default, when executing a generated Lingua Franca program, error messages, warnings, and informational messages are printed to standard out. You can get additional information printed by setting this parameter to `log` or `debug`. The latter is more verbose. Some targets also support [tracing], which outputs binary traces of an execution rather than human-readable text and is designed to have minimal impact on performance.
 - **no-compile**: If true, then do not invoke a target language compiler. Just generate code.
 - **timeout**: A time value (with units) specifying the logical stop time of execution. See [[Termination]].
 
