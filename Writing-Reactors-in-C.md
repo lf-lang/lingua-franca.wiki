@@ -887,15 +887,15 @@ A suite of useful functions is provided in [util.h](https://github.com/icyphy/li
 
 * `DEBUG_PRINT(format, ...): Use this for verbose messages that are only needed during debugging. Nothing is printed unless the [target](Language-Specification#Target-Specification) parameter `logging` is set to `debug`. This is a macro so that overhead is minimized when nothing is to be printed.
 
-* `LOG_PRINT(format, ...): Use this for messages that are useful logs of the execution. Nothing is printed unless the [target](Language-Specification#Target-Specification) parameter `logging` is set to `log` or `debug`. This is a macro so that overhead is minimized when nothing is to be printed.
+* `LOG_PRINT(format, ...)`: Use this for messages that are useful logs of the execution. Nothing is printed unless the [target](Language-Specification#Target-Specification) parameter `logging` is set to `log` or `debug`. This is a macro so that overhead is minimized when nothing is to be printed.
 
-* `info_print(format, ...): Use this for messages that should always be printed but may need to be redirected to a user interface such as a window or terminal (see `register_print_function` below).
+* `info_print(format, ...)`: Use this for messages that should always be printed but may need to be redirected to a user interface such as a window or terminal (see `register_print_function` below).
 
-* `warning_print(format, ...): Use this for warning messages.
+* `warning_print(format, ...)`: Use this for warning messages.
 
-* `error_print(format, ...): Use this for error messages.
+* `error_print(format, ...)`: Use this for error messages.
 
-* `error_print_and_exit(format, ...): Use this for catastrophic errors.
+* `error_print_and_exit(format, ...)`: Use this for catastrophic errors.
 
 In addition, a utility function is provided to register a function to redirect printed outputs:
 
