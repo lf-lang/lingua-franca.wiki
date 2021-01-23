@@ -77,11 +77,6 @@
 * [Summary of Time Functions](Writing-Reactors-in-TypeScript#summary-of-time-functions)
 * [Building Reactor-ts Documentation](Writing-Reactors-in-TypeScript#building-reactor-ts-documentation)
 
-
-### [[Accessors Target]]
-* [Getting Started with Node](accessors-target#Getting-Started-with-Node)
-* [Using the Accessors Library](accessors-target#Using-the-Accessors-Library)
-
 ### [[Downloading and Building]]
 * [Download the Integrated Development Environment](downloading-and-building#Download-the-Integrated-Development-Environment)
 * [Downloading the Command-Line Tools Only](Downloading-and-Building#download-the-command-line-tools-only)
