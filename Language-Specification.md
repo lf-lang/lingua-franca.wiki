@@ -46,6 +46,7 @@ where *name* gives the name of some Lingua Franca target language. The ones we a
 
 - [**C**](writing-reactors-in-c): The target language is C, and the runtime framework is provided by the code generator to be linked with the generated code.
 - [**Cpp**](Writing-Reactors-in-C＋＋): The target language is C++.
+- [**Python**](Writing-Reactors-in-Python): The target language is Python.
 - [**TS**](Writing-Reactors-in-TypeScript): The target language is TypeScript, a typed extension of JavaScript.
 
 A target specification may have optional parameters, the names and values of which depend on which specific target you are using.  The syntax for specifying parameters is:
@@ -58,12 +59,15 @@ target <targetName> {
     parameterNameN: <value>
 };
 ```
+A comma on the last line is optional.
+
 Target parameters that are supported by all target languages are:
 
 - **compiler**:  A string giving the name of the target language compiler to use.
 - **fast**: A boolean which, if true, specifies to execute as fast as possible without waiting for physical time to match logical time.
 - **flags**: A string giving options to be passed to the target compiler.
 - **keepalive**: A boolean value true or false to indicate whether to keep executing even if the event queue is empty. It is particularly useful to set this to true when asynchronous events may trigger a physical action. By default, a program will exit once there are no more events to process.
+- **logging**: By default, when executing a generated Lingua Franca program, error messages, warnings, and informational messages are printed to standard out. You can get additional information printed by setting this parameter to `log` or `debug`. The latter is more verbose.
 - **no-compile**: If true, then do not invoke a target language compiler. Just generate code.
 - **timeout**: A time value (with units) specifying the logical stop time of execution. See [[Termination]].
 
@@ -73,6 +77,7 @@ target C {
     compiler: "cc",
     flags: "-O3",
     fast: true,
+    logging: log,
     timeout: 10 secs
 };
 ```
