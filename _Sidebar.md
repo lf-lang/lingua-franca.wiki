@@ -42,6 +42,7 @@
   * [Zero-Delay Actions](Writing-Reactors-in-C#Zero-Delay-Actions)
 * [Actions With Values](Writing-Reactors-in-C#actions-with-values)
 * [Stopping Execution](Writing-Reactors-in-C#Stopping-Execution)
+* [Log and Debug Information](Writing-Reactors-in-C#log-and-debug-information)
 * [Implementation Details](Writing-Reactors-in-C#implementation-details)
   * [Included Libraries](Writing-Reactors-in-C#Included-Libraries)
   * [Single Threaded Implementation](Writing-Reactors-in-C#Single-Threaded-Implementation)
