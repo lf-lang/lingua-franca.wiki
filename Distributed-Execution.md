@@ -202,6 +202,17 @@ This results in clock synchronization being done during startup. To account for 
 ```
 With this specification, in addition to synchronization during startup, synchronization will be redone periodically during program execution.
 
+## Clock Synchronization Options
+
+A number of options can be specified using the `clock-sync-options` target parameter. For example:
+```
+    clock-sync-options: {local-federates-on: true, test-offset: 200 msec}
+```
+The supported options are:
+* `local-federates-on`: Should be `true` or `false`. By default, if a federate is mapped to the same host as the RTI (using the `at` keyword), then clock synchronization is turned off.  This assumes that the federate will be using the same clock as the RTI, so there is no point in performing clock synchronization. However, sometimes it is useful to force clock synchronization to be run even in this case, for example to test the performance of clock synchronization. To force clock synchronization on in this case, set this option to `true`.
+* `test-offset`: The value should be a time value with units, e.g. `200 msec`. This will establish an artificial fixed offset for each federate's clock of one plus the federate ID times the time value given. For example, with the value `200 msec`, a fixed offset of 200 milliseconds will be set on the clock for federate 0, 400 msec on the clock of federate 1, etc.
+
+
 ## Future Work
 
 The RTI can also play the role of **auth**, an authentication and authorization server that ensures that only the generated programs can establish connections with each other and that their communication is encrypted, as explained in the [Security](#Security) section below.
