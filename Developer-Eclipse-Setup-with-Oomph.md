@@ -19,9 +19,9 @@ Then press OK.
 6. Now Oomph lists the Lingua Franca setup in the "<User>" directory of the "Github Projects" catalog. Check the Lingua Franca entry. A new entry for Lingua Franca will appear in the table at the bottom of the window. Once you're done, click Next.\
 [[img/oomph/project_selection.png | width=550px]]
 
-7. Now you can further configure where and how your development Eclipse should be created. Check "Show all variables" to enable all possible configuration options. You can hover over the field labels to get a more detailed explanation of their effects.\
-- If you already have cloned the LF repository and you want Eclipse to use this location instead of cloning it into the new IDE environment, you should adjust the "Git clone location rule".\
-- If you do not have a Github account or an SSH key uploaded to Github, you should adjust the "Lingua Franca Github repository" entry to use https.\
+7. Now you can further configure where and how your development Eclipse should be created. Check "Show all variables" to enable all possible configuration options. You can hover over the field labels to get a more detailed explanation of their effects.
+- If you already have cloned the LF repository and you want Eclipse to use this location instead of cloning it into the new IDE environment, you should adjust the "Git clone location rule".
+- If you do not have a Github account or an SSH key uploaded to Github, you should adjust the "Lingua Franca Github repository" entry to use https.
 - If the "JRE 11 location" is empty, you need to install and/or locate a JDK that has at least version 11.
 [[img/oomph/project_configuration.png | width=550px]]
 
