@@ -4,9 +4,9 @@
 - [[Overview]]
 - [[Publications and Presentations]]
 - [[Language Specification]]
+- [[Downloading and Building]]
 - [[Writing Reactors in C]]
 - [[Writing Reactors in TypeScript]]
-- [[Downloading and Building]]
 - [[Contributing]]
 - [[Multiports and Banks of Reactors]]
 - [[Distributed Execution]] (preliminary)
