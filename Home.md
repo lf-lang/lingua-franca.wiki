@@ -4,12 +4,13 @@
 - [[Overview]]
 - [[Publications and Presentations]]
 - [[Language Specification]]
+  - [[Multiports and Banks of Reactors]]
 - [[Downloading and Building]]
 - [[Writing Reactors in C]]
 - [[Writing Reactors in TypeScript]]
 - [[Writing Reactors in Python]]
 - [[Contributing]]
-- [[Multiports and Banks of Reactors]]
+## Capabilities Under Development
 - [[Distributed Execution]] (preliminary)
 - [[Import System]] (preliminary)
 - [[Tracing]] (preliminary)
