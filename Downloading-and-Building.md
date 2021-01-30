@@ -10,6 +10,7 @@ Only the third of these is mature at this time. A preliminary [[Diagrams]] capab
 
 See also:
 - [[Regression Tests]]
+- [[Web-Based Editor]]
 - [[Using Maven]]
 
 ## Prerequisites
@@ -229,22 +230,6 @@ Eclipse is astonishingly brittle and the setup is rather complex. Many things ca
 
 - You may have files in `src-gen` directories that are interfering with the build processes. For example, if you run `npm` to install Node.js modules, you will likely get many files that the build system will then try to compile. In theory, you should be able to remove all src-gen directories and then start again by generating the Xtext artifacts, as recommended above.
 
-## More Tools
 
-### Web-Based Editor
 
-To create a web-based Lingua-Franca editor,
-
-```
-cd $LF/xtext
-./gradlew jettyRun
-```
-
-If you then point your browser to http://localhost:8080, you should get a web-based editor. The above command will exit and shut down the web server when you hit return, so be sure to point your browser to localhost:8080 before typing return.
-
-FIXME: What can I do with the web-based Lingua-Franca editor?  If I paste in the Minimal example from above, what happens?
-
-### Compiling and Running Tests Using Gradle
-
-See [`.travis.yml`](https://github.com/icyphy/lingua-franca/blob/master/.travis.yml) file for the latest commands to run the tests using Gradle.
 
