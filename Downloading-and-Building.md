@@ -10,7 +10,7 @@ Only the third of these is mature at this time. A preliminary [[Diagrams]] capab
 
 See also:
 - [[Regression Tests]]
-- [[Web-Based Editor]]
+- [[Web Based Editor]]
 - [[Using Maven]]
 
 ## Prerequisites
