@@ -5,4 +5,3 @@
 ### [[Writing Reactors in C]]
 ### [[Writing Reactors in TypeScript]]
 ### [[Writing Reactors in Python]]
-### [[Development]]
