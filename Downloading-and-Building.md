@@ -8,6 +8,10 @@ The Lingua Franca compiler will be made available in the following forms:
 
 Only the third of these is mature at this time. A preliminary [[Diagrams]] capability provides graphical visualizations of Lingua Franca programs.
 
+See also:
+- [[Regression Tests]]
+- [[Using Maven]]
+
 ## Prerequisites
 
 - Java, at least version 1.8.
@@ -81,7 +85,7 @@ which returns
 The repository you have cloned has a bin directory $LF/bin. This contains the following files:
 * `build-lfc`: Script to build the compiler.
 * `lfc`: A command-line compiler.
-* `run-lf-tests`: A command to run all the Lingua Franca tests.
+* `run-lf-tests`: A command to run all the Lingua Franca tests (see [[Regression Tests]]).
 
 **It is recommended to add `$LF/bin` to the `PATH` environment variable.**
 On the rest of this page, we assume that `$LF/bin` is on the `PATH`.
@@ -112,17 +116,6 @@ This will generate subdirectories `src-gen` and `bin` containing the generated a
       -h | --help             Display this information.
       -n | --no-compile       Do not invoke target compiler.
       -r | --rebuild          Rebuild the compiler first.
-```
-### `run-lf-tests`
-To run the regression tests for the C target, do this:
-```
-    run-lf-tests C
-```
-This will (re)build the compiler (with the --offline flag enabled) and run the C target tests.
-The argument `C` specifies to run all the tests for the C target. You can alternatively specify `Cpp` to run the C++ tests or `TS` to run the TypeScript tests.
-The final line should look something like this:
-```
-    Number of tests passed: (66/66)
 ```
 
 To use the compiler, first create a directory in which you would like to work and create a file in that directory called `HelloWorld.lf` containing the following:
@@ -215,28 +208,6 @@ Elapsed physical time (in nsec): 1106000
 ```
   This should print "Hello World".
 
-#### 5. Running and Editing the C Target Tests in Eclipse
-
-The built-in regression tests provide many small, simple examples of LF programs. Browsing them can be useful to learn the capabilities, so we strongly recommend creating a project for this.
-
-- In the new Eclipse, select File->New->Project  (a General Project is adequate)
-- Give the project a name, e.g. `CTests`.
-- Unselect "Use default location"
-- Navigate to the test directory, e.g. for the C target, `$LF/xtext/org.icyphy.linguafranca/src/test/C`
-- Open any one of the `.lf` files.
-- **IMPORTANT:** A dialog appears: Do you want to convert 'test' to an Xtext Project? Say YES.
-
-This will create two directories called `src-gen` and `bin` in the `$LF/xtext/org.icyphy.linguafranca/src/test/C` directory. Eclipse populates these directories with generated and compiled code. You can run the programs in the `bin` directory.
-
-To browse and run the Accessors Target tests, see the [Accessors Target documentation](accessors-target).
-
-#### Running the C Target Tests in Eclipse
-
-The suite of regression tests can be run from within Eclipse (**the initial Eclipse that has the org.icyphy.linguafranca project**) as follows: 
-- Use the Navigate->Open Type menu command and type in `LinguaFrancaGeneratorTest` and then Open.
-- **FIXME: The following should not be necessary:** Click anywhere in the body of the `checkCTestModels()` method in that file.
-- Right click and select Run As->JUnit Test. 
-- This will run all the regression tests in the `$LF/xtext/org.icyphy.linguafranca/src/test/` directory.
 
 #### Working on the Lingua-Franca Compiler
 
@@ -277,26 +248,3 @@ FIXME: What can I do with the web-based Lingua-Franca editor?  If I paste in the
 
 See [`.travis.yml`](https://github.com/icyphy/lingua-franca/blob/master/.travis.yml) file for the latest commands to run the tests using Gradle.
 
-### Compiling and Running Tests Using Maven
-
-The following uses Maven (a build system for Java-based projects) to compile LF and run the regression tests:
-
-```
-cd $LF/xtext
-mvn compile
-mvn verify
-```
-
-This is impressively slow, however. To run the tests a bit faster, you can do this:
-
-```
-mvn -T 1C -o test -pl :org.icyphy.linguafranca.tests -am
-```
-
-To run the tests in just one file:
-
-```
-mvn -Dtest=LinguaFrancaGeneratorTest test
-```
-
-For more details, see [[Maven Notes]].
