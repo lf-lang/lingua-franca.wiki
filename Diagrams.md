@@ -3,7 +3,9 @@ The Eclipse-based LF IDE also provides automatically synthesized diagram represe
 is the automatic layout. It removes the tedious task of manually arranging elements in a diagram, which is especially undesirable when you are not even editing graphically in the first place. We implemented the diagram synthesis for LF with the KIELER Lightweight Diagrams framework.
 
 ## Enabling Diagram Synthesis
-To be able to render diagrams in the Lingua Franca Eclipse runtime, some Eclipse plugins are required. You can install these in the regular Eclipse editor; the LF runtime will inherit them.
+To be able to render diagrams in the Lingua Franca Eclipse runtime, some Eclipse plugins are required. If you [installed the Eclipse developer setup](Developer-Eclipse-Setup-with-Oomph), then you already have these plugins. If not, instructions are provided here.
+
+You can install these in the regular Eclipse editor; the LF runtime will inherit them.
 
 * Go to `Help -> Install New Software -> Add Update Site`
 * Add [https://kieler.github.io/KLighD/](https://kieler.github.io/KLighD/)
