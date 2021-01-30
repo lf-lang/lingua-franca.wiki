@@ -1,14 +1,18 @@
 # Downloading and Building
 
-The Lingua Franca compiler will be made available in the following forms:
+For users who do not intend to contribute to the development of Lingua Franca itself, there are three options:
 
-- An Eclipse-based integrated development environment (IDE).
-- A command-line compiler that only requires Java.
+- An Eclipse-based integrated development environment (IDE) (**not yet available as standalone product**).
+- A command-line compiler that only requires Java (**not yet available as standalone product**).
 - Source code released under a BSD license.
 
-Only the third of these is mature at this time. A preliminary [[Diagrams]] capability provides graphical visualizations of Lingua Franca programs.
+Instructions for each of these are found below.
+For **developers** of Lingua Franca, we recommend using Eclipse:
 
-See also:
+- See [[Developer Eclipse setup with Oomph]]
+
+**See also:**
+- [[Diagrams]]
 - [[Regression Tests]]
 - [[Web Based Editor]]
 - [[Using Maven]]
