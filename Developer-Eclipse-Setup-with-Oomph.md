@@ -34,4 +34,51 @@ The setup may also fail to clone the repository via SHH if Eclipse cannot find t
 
 11. When the setup dialog is closed, your LF development IDE is ready. Probably, Eclipse is still compiling some code but when this is finished as well, all error markers on the project should have disappeared. Now, you can start a runtime Eclipse to test the actual Lingua Franca end-user IDE. In the toolbar, click on the small arrow next to the green Start button. There may already be an entry named "Launch Runtime Eclipse", but probably not. To create it, click on "Run Configurations...". Expand the "Eclipse Application" entry, select "Launch Runtime Eclipse" and click on "Run" at the bottom. Now an Eclipse starts where you can write LF programs and also get a diagram representation (but you fist need to open the diagram view by clicking on Window -> Show View -> Other and selecting Diagram in the "KIELER Lightweight Diagrams" folder).
 
+### Using the Lingua Franca IDE
+
+Start the Lingua Franca IDE, create a project, and create your first LF program:
+- Select File->New->Project  (a General Project is adequate).
+- Give the project a name, like "test".
+- **Uncheck Use default location** and specify a location that you can remember, such as `/Users/yourname/test`. The default is ridiculous.
+- Close the Eclipse welcome window, if it is open. It obscures the project.
+- Right click on the project name and select New->File.
+- Give the new a name like "HelloWorld.lf" (with .lf extension).
+- **IMPORTANT:** A dialog appears: Do you want to convert 'test' to an Xtext Project? Say YES.
+- Start typing in Lingua-Franca! Try this:
+```
+  target C;
+  main reactor HelloWorld {
+      timer t;
+      reaction(t) {=
+          printf("Hello World.\n");
+      =}
+  }
+```
+When you save, generated code goes into your project directory, e.g. `/Users/yourname/test`.  That directory now has two directories inside it, `src-gen` and `bin`. The first contains the generated C code and the second contains the resulting executable program. Run the program:
+```
+    cd /Users/yourname/test
+    bin/HelloWorld
+```
+This should produce output that looks something like this:
+```
+Start execution at time Sun Oct  6 08:42:49 2019
+plus 314266000 nanoseconds.
+Hello World.
+Elapsed logical time (in nsec): 0
+Elapsed physical time (in nsec): 1106000
+```
+This should print "Hello World".
+
 We strongly recommend browsing the system tests, which provide a concise overview of the capabilities of Lingua Franca. You can set up a project in the IDE for this using [these instructions](Regression-Tests#adding-and-editing-tests-in-eclipse).
+
+#### Working on the Lingua-Franca Compiler
+
+The source code for the compiler is in the package `org.icyphy.linguafranca`.
+
+- The grammar is in `src/org.icyphy/LinguaFranca.xtext`
+- The code generator for the C target is in `src/org.icyphy.generator/CGenerator.xtend`
+- The code generator for the TypeScript target is in `src/org.icyphy.generator/TypeScriptGenerator.xtend`
+- The code generator for the C++ target is in `src/org.icyphy.generator/CppGenerator.xtend`
+- The code generator for the Python target is in `src/org.icyphy.generator/PythonGenerator.xtend`
+
+
