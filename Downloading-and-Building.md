@@ -8,7 +8,7 @@ For **users** who do not intend to contribute to the development of Lingua Franc
 
 - An Eclipse-based [integrated development environment](#the-lingua-franca-ide) (IDE) (**not yet available as standalone product**).
 - A [command-line compiler](#command-line-tools) that only requires Java (**not yet available as standalone product**).
-- [[#Clone the repository]] to obtain the source code. Then use the [[command line tools]], which build themselves.
+- [Clone the repository](#clone-the-repository) to obtain the source code. Then use the [[command line tools]], which build themselves.
 
 **See also:**
 - [[Diagrams]]
