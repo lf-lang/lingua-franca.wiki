@@ -7,6 +7,7 @@
   - [[Multiports and Banks of Reactors]]
 - [[Downloading and Building]]
 - [[Writing Reactors in C]]
+- [[Writing Reactors in C++|Writing-Reactors-in-Cpp]]
 - [[Writing Reactors in TypeScript]]
 - [[Writing Reactors in Python]]
 - [[Contributing]]
@@ -17,8 +18,6 @@
 - [[Generic Types, Interfaces, and Inheritance]] (preliminary)
 - [[Which features are supported by which target?|support-matrix]] 
 ## Less Developed Topics
-- [[Writing Reactors in Python|Writing-Reactors-in-Python]]
-- [[Writing Reactors in C++|Writing-Reactors-in-Cpp]]
 - [[Tools]]
 - [[Timing Analysis]]
 - [[Related Work]]
