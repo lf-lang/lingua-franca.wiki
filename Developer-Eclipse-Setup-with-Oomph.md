@@ -71,7 +71,7 @@ This should print "Hello World".
 
 We strongly recommend browsing the system tests, which provide a concise overview of the capabilities of Lingua Franca. You can set up a project in the IDE for this using [these instructions](Regression-Tests#adding-and-editing-tests-in-eclipse).
 
-#### Working on the Lingua-Franca Compiler
+## Working on the Lingua-Franca Compiler
 
 The source code for the compiler is in the package `org.icyphy.linguafranca`.
 
@@ -81,4 +81,7 @@ The source code for the compiler is in the package `org.icyphy.linguafranca`.
 - The code generator for the C++ target is in `src/org.icyphy.generator/CppGenerator.xtend`
 - The code generator for the Python target is in `src/org.icyphy.generator/PythonGenerator.xtend`
 
+## Troubleshooting
+
+- If you are a Mac user running macOS Catalina, you may need JDK 14 (or above) to launch the Lingua Franca IDE. More information about JDK 14 and Catalina's hardened runtime can be found [here](https://www.oracle.com/technetwork/java/javase/using-jdk-jre-macos-catalina-5781620.html).
 
