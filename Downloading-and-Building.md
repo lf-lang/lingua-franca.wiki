@@ -20,11 +20,10 @@ For **users** who do not intend to contribute to the development of Lingua Franc
 
 ## Prerequisites
 
-- Java, at least version 1.8.
+- [Java](https://java.com), at least version 1.8 (Java 11 is needed for the developer setup).
+- [Cmake](https://cmake.org/install/) is needed to be able to compile code generated for the Cpp target.
 
 We have tested the installation on some versions of Linux and Mac. Windows is only partially supported currently. Please let us know if you encounter problems so that we can update this document.
-
-If you are a Mac user running macOS Catalina, you need JDK 14 (or above) to launch the Lingua Franca IDE. More information about JDK 14 and Catalina's hardened runtime can be found [here](https://www.oracle.com/technetwork/java/javase/using-jdk-jre-macos-catalina-5781620.html).
 
 ## The Lingua Franca IDE
 
