@@ -1,6 +1,6 @@
 Here we assume that you have either [installed the command-line tools](Downloading-and-Building#command-line-tools), [cloned the repository](Downloading-and-Building#clone-the-repository), or [set up the developer's Eclipse](Developer-Eclipse-Setup-with-Oomph). In the following, we assume that `$LF` is the root directory of your Lingua Franca installation (for me, having set up the developer's Eclipse, this is `/Users/eal/lingua-franca-master/git/lingua-franca`). In this directory is a subdirectory $LF/bin. This contains the following files:
-* `build-lfc`: Script to build the compiler.
 * `lfc`: A command-line compiler.
+* `build-lfc`: Script to build the compiler (`lac` uses this to build itself if necessary).
 * `run-lf-tests`: A command to run all the Lingua Franca tests (see [[Regression Tests]]).
 
 **It is recommended to add `$LF/bin` to the `PATH` environment variable.**
