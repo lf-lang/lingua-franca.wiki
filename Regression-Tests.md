@@ -41,4 +41,9 @@ The built-in regression tests provide many small, simple examples of LF programs
 
 This will create two directories called `src-gen` and `bin` in the `$LF/xtext/org.icyphy.linguafranca/src/test/C` directory. Eclipse populates these directories with generated and compiled code. You can run the programs in the `bin` directory.
 
+## Continuous Integration
+
+FIXME: Add information here and links to how the regression tests are being run.
+
+See [`.travis.yml`](https://github.com/icyphy/lingua-franca/blob/master/.travis.yml) file for the latest commands to run the tests using Gradle.
 
