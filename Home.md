@@ -7,6 +7,7 @@
 - [[Downloading and Building]]
 - [[Writing Reactors in C]]
 - [[Writing Reactors in TypeScript]]
+- [[Writing Reactors in Python]]
 - [[Contributing]]
 - [[Multiports and Banks of Reactors]]
 - [[Distributed Execution]] (preliminary)
