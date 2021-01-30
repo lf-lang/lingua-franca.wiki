@@ -18,8 +18,8 @@
 - [[Generic Types, Interfaces, and Inheritance]] (preliminary)
 - [[Which features are supported by which target?|support-matrix]] 
 ## Less Developed Topics
+- [[Running Benchmarks]]
 - [[Tools]]
 - [[Timing Analysis]]
 - [[Related Work]]
 - [[A future proof package and import system]]
-- [[Running Benchmarks]]
