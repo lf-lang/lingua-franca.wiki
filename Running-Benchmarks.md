@@ -69,13 +69,13 @@ Each benchmark run produces an output directory in the scheme `outputs/<date>/<t
 
 The runner also allows to automatically run a single benchmark or a series of benchmarks with a range of settings. The multirun feature is simply used by the `-m` switch. For instance:
 ```
-./run_benchmark.py benchmark=savina/micro/pingpong target="glob(*)" threads=1,2,4 iterations=12 benchmark.params.messages="range(1000000,10000000,1000000)"
+./run_benchmark.py -m benchmark=savina/micro/pingpong target="glob(*)" threads=1,2,4 iterations=12 benchmark.params.messages="range(1000000,10000000,1000000)"
 ```
 runs the Ping Pong benchmark for all targets using 1, 2 and 4 threads and for a number of messages ranging from 1M to 10M (in 1M steps).
 
 This mechanism can also be used to run multiple benchmarks. For instance,
 ```
-./run_benchmark.py benchmark="glob(*)" target="glob(*)" threads=4 iterations=12
+./run_benchmark.py -m benchmark="glob(*)" target="glob(*)" threads=4 iterations=12
 ```
 runs all benchmarks for all targets using 4 threads and 12 iterations.
 
@@ -87,7 +87,7 @@ A second script called `collect_results.py` provides a convenient way for collec
 ```
 ./collect_results.py multirun/<date>/<time>/ out.csv
 ```
-collects all results from the particular multirun and stores the merged data structure in out.csv. `collect_results.py` not only merges the results, but it also calculates minimum. maximum and median execution time for each individual run. The resulting CSV does not contain the measured values of individual iterations anymore and only contains a single row per run. This behavior can be disabled with the `--raw` command line flag. With the flag set, the results from all runs are merged as say are and contain the data for individual runs, but now minimum, maximum and median values.
+collects all results from the particular multirun and stores the merged data structure in out.csv. `collect_results.py` not only merges the results, but it also calculates minimum, maximum and median execution time for each individual run. The resulting CSV does not contain the measured values of individual iterations anymore and only contains a single row per run. This behavior can be disabled with the `--raw` command line flag. With the flag set, the results from all runs are merged as say are and the resulting file contains rows for all individual runs, but no minimum, maximum and median values.
 
 ## Adding new benchmarks
 
