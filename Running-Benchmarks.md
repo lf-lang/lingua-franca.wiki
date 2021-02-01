@@ -27,7 +27,7 @@ bin/build-lfc
 ```
 in the root directory of the LF repository.
 
-Also, the environment variable `LF_PATH` needs to be set and point to the location of the LF repository.
+Also, the environment variable `LF_PATH` needs to be set and point to the location of the LF repository. This needs to be an absolute path.
 ```
 export LF_PATH=/path/to/lf
 ``` 
@@ -45,7 +45,7 @@ Building Savina requires a Java 8 JDK. Depending on the local setup, `JAVA_HOME`
 export JAVA_HOME=/path/to/jdk8
 ```
 
-Also, the environment variable `SAVINA_PATH` needs to be set and point to the location of the savina repository.
+Also, the environment variable `SAVINA_PATH` needs to be set and point to the location of the savina repository using an absolute path.
 ```
 export SAVINA_PATH=/path/to/savina
 ``` 
@@ -91,4 +91,72 @@ collects all results from the particular multirun and stores the merged data str
 
 ## Adding new benchmarks
 
-TODO
+In order to add new benchmarks, a new configuration file needs to be created in the `conf/benchmark` subdirectory. Note that further subdirectories can be used to group benchmarks. For instance, the PingPong benchmark is part of the micro-benchmarks of the Savina suite, and consequently its configuration file is located in `conf/benchmark/savina/micro/pingpong.yaml`. This allows to later specify `benchmark=savina/micro/pingpong` on the command line. Below you can see the contents of `pingpong.yaml` which we will break down in the following.
+
+```
+# @package benchmark
+name: "Ping Pong"
+params:
+  pings: 1000000
+
+# target specific configuration
+targets:
+  akka:
+    jar: "${savina_path}/target/savina-0.0.1-SNAPSHOT-jar-with-dependencies.jar"
+    class: "edu.rice.habanero.benchmarks.pingpong.PingPongAkkaActorBenchmark"
+    run_args:
+      pings: ["-n", "<value>"]
+  lf-cpp:
+    copy_sources:
+      - "${lf_path}/benchmark/Cpp/Savina/BenchmarkRunner.lf"
+      - "${lf_path}/benchmark/Cpp/Savina/pingpong"
+    lf_file: "pingpong/PingPongBenchmark.lf"
+    binary: "PingPongBenchmark"
+    gen_args: null
+    run_args:
+      pings: ["--count", "<value>"]
+  lf-c:
+    copy_sources:
+      - "${lf_path}/benchmark/C/Savina/PingPongGenerator.lf"
+    lf_file: "PingPongGenerator.lf"
+    binary: "PingPongGenerator"
+    gen_args:
+      pings: ["-D", "count=<value>"]
+```
+
+The first line `# @package benchmark` is hydra specific. It specifies that this configuration is part of the benchmark package. Essentially this enables the configuration to be assigned to `benchmark` on the command line.
+
+```
+name: "Ping Pong"
+params:
+  pings: 1000000
+```
+This part sets the benchmark name to "Ping Pong" and declares that there is one benchmark specific parameter: `pings`. This configuration also set the default value for `pings` to 1000000. Note that the `params` dictionary may specify an arbitrary number of parameters.
+
+The remainder of the configuration file contains target specific configurations that provide instructions on how the particular benchmark can be run for the various targets. This block
+``` 
+# target specific configuration
+targets:
+  akka:
+    jar: "${savina_path}/target/savina-0.0.1-SNAPSHOT-jar-with-dependencies.jar"
+    class: "edu.rice.habanero.benchmarks.pingpong.PingPongAkkaActorBenchmark"
+    run_args:
+      pings: ["-n", "<value>"]
+```
+specifies how the benchmark is executed using Akka. The `jar` and `class` configuration keys simply instruct the benchmark runner which class in which jar to run. Note that hydra automatically resolves `${savina_path}` to the value you set in the `SAVINA_PATH` environment variable.
+
+The `run_args` configuration key allows specification of further arguments that are added to the command to be executed when running the benchmark. It expects a dictionary, where the keys are names of parameters as specified above in the `params` configuration key, and the values are a list of arguments to be added to the executed command. In the case of the `pings` parameter, the Akka implementation of the benchmark expects the `-n` flag followed by the parameter value. Note that the special string `<value>` is automatically resolved by the runner to the actual parameter value when executing the command.
+
+Instructions for the C++ target are specified as follows.
+```
+  lf-cpp:
+    copy_sources:
+      - "${lf_path}/benchmark/Cpp/Savina/BenchmarkRunner.lf"
+      - "${lf_path}/benchmark/Cpp/Savina/pingpong"
+    lf_file: "pingpong/PingPongBenchmark.lf"
+    binary: "PingPongBenchmark"
+    gen_args: null
+    run_args:
+      pings: ["--count", "<value>"]
+```
+
