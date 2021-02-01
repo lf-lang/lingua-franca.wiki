@@ -89,6 +89,19 @@ A second script called `collect_results.py` provides a convenient way for collec
 ```
 collects all results from the particular multirun and stores the merged data structure in out.csv. `collect_results.py` not only merges the results, but it also calculates minimum, maximum and median execution time for each individual run. The resulting CSV does not contain the measured values of individual iterations anymore and only contains a single row per run. This behavior can be disabled with the `--raw` command line flag. With the flag set, the results from all runs are merged as say are and the resulting file contains rows for all individual runs, but no minimum, maximum and median values.
 
+
+## How it works
+
+The benchmark runner itself is actually relatively simple. Most of the complexity is dealt with by [hydra](https://hydra.cc/). Hydra is a complex and convienient tool for handling configurations. These configurations can be merged from different sources and be overriden via command line arguments as you have seen above. The actual benchmark runner receives the configuration represented as nested dictionaries from hydra. It then executes the benchmarks precisely as instructed by the configutation.
+
+The configuration is split into two big parts: the benchmark configuration and the target configuration. The benchmark configuration describes a particular benchmark instance. This is described in more detail in the [next section](#adding-new-benchmarks). The target configuration specifies how to run a benchmark for a specific target (e.g. akka, lf-c, lf-cpp). This is not intended to be changed by the user and therefore isn't explained in detail here. Essentially a benchmark run is split into 5 steps as is outlined in the following. The target configuartion precisely specifies what needs to be done in each step
+
+1. **copy** The command used to copy relevant source files to a temporary directory.
+2. **gen** The command used to generate a configured LF file. This is intended to apply a code generation tool like cog to the source code in order to make benchmarks parameterized.
+3. **compile** The command used to compile the benchmark.
+4. **run** The command used to generate the benchmark.
+5. **parser** A parser (a python method) that is used to process the output of the benchmark run and that returns the execution times of individual benchmark runs in a list.
+
 ## Adding new benchmarks
 
 In order to add new benchmarks, a new configuration file needs to be created in the `conf/benchmark` subdirectory. Note that further subdirectories can be used to group benchmarks. For instance, the PingPong benchmark is part of the micro-benchmarks of the Savina suite, and consequently its configuration file is located in `conf/benchmark/savina/micro/pingpong.yaml`. This allows to later specify `benchmark=savina/micro/pingpong` on the command line. Below you can see the contents of `pingpong.yaml` which we will break down in the following.
