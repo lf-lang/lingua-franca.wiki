@@ -173,4 +173,6 @@ Finally, we have the C part of the target configuration.
     gen_args:
       pings: ["-D", "count=<value>"]
 ```
-This is very similar to the C++ configuration. However, the C target of LF currently does not support specification of parameters at runtime. Therefore, all parameters need to be provided as arguments to the code generator and the benchmark needs to provide corresponding coq directives.
+This is very similar to the C++ configuration. However, the C target of LF currently does not support overriding of parameter values at runtime. Therefore, all parameters need to be provided as arguments to the code generator and the benchmark needs to provide corresponding coq directives.
+
+New benchmarks can be simply added by replicating this example and adjusting the precise configuration values and parameters to the specific benchmark.
