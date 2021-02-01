@@ -7,7 +7,7 @@ The runner is written in python and is based on [hydra](https://hydra.cc/docs/in
 
 ### Install Python dependencies
 
-The benchmark runner is written in Python and requires a working Python3 installation. It also requires a few python packages to be installed. Namely, `hydra-core`, `cog` and `pandas`.
+The benchmark runner is written in Python and requires a working Python3 installation. It also requires a few python packages to be installed. Namely, `hydra-core`, `cogapp` and `pandas`.
 
 It is recommended to install the dependencies and execute the benchmark runner in a virtual environment. For instance, this can be setup with `virtualenv`:
 ``` 
@@ -174,7 +174,7 @@ Instructions for the C++ target are specified as follows.
 ```
 For C and C++ programs, we cannot run a precompiled program as it is the case for Akka, but we need to compile the benchmark first. The benchmark handler automatically performs the build in a temporary directory, so that it doesn't interfere with the source tree. First, it copies all files listed under `copy_sources` to the temporary directory. If the specified source  path is a directory, the whole directory is copied recursively. The `lf_file` configuration file specifies the file to be compiled with `lfc`. `binary` indicates the name of the binary file resulting from the compilation process. 
 
-For some benchmarks, not all parameters can be applied at runtime. In such cases, the `gen_args` configuration key can be used to provide additional arguments that should be passed to coq. coq then applies the parameters to the source file (assuming that the source LF file uses coq directives to generate code according to the configuration). Similiarly `run_args` specifies anu additional arguments that should be passet to binary when running the benchmark. In the case of the C++ configuration for the Ping Pong benchmark, the number of pings is a runtime parameter and specified with `--count`. Since this particular benchmark does not have any paremeter that beed to be set during generation, `gen_args` is set to `null`.
+For some benchmarks, not all parameters can be applied at runtime. In such cases, the `gen_args` configuration key can be used to provide additional arguments that should be passed to cog. cog then applies the parameters to the source file (assuming that the source LF file uses cog directives to generate code according to the configuration). Similiarly `run_args` specifies anu additional arguments that should be passet to binary when running the benchmark. In the case of the C++ configuration for the Ping Pong benchmark, the number of pings is a runtime parameter and specified with `--count`. Since this particular benchmark does not have any paremeter that beed to be set during generation, `gen_args` is set to `null`.
 
 Finally, we have the C part of the target configuration.
 ```
@@ -186,6 +186,6 @@ Finally, we have the C part of the target configuration.
     gen_args:
       pings: ["-D", "count=<value>"]
 ```
-This is very similar to the C++ configuration. However, the C target of LF currently does not support overriding of parameter values at runtime. Therefore, all parameters need to be provided as arguments to the code generator and the benchmark needs to provide corresponding coq directives.
+This is very similar to the C++ configuration. However, the C target of LF currently does not support overriding of parameter values at runtime. Therefore, all parameters need to be provided as arguments to the code generator and the benchmark needs to provide corresponding cog directives.
 
 New benchmarks can be simply added by replicating this example and adjusting the precise configuration values and parameters to the specific benchmark.
