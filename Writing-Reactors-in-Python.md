@@ -16,7 +16,7 @@ The Python reactor target relies on `pip` and `setuptools` to be able to univers
 pip3 install setuptools
 ```
 
-Note that a C extension is currently generated for each Lingua Franca program. To ensure cross-compatibility across multiple platforms, this extension is installed in the user space once code generation is finished (see ????). This package will have the name LinguaFranca[your_module]. There is a handy script [here](???) that can uninstall all packages installed automatically by the Lingua Franca generator.
+Note that a C extension is currently generated for each Lingua Franca program. To ensure cross-compatibility across multiple platforms, this extension is installed in the user space once code generation is finished (see [Implementation Details](#implementation-details)). This package will have the name LinguaFranca[your_module]. There is a handy script [here](https://github.com/icyphy/lingua-franca/blob/master/test/Python/uninstallAllLinguaFrancaTestPackages.sh) that can uninstall all packages installed automatically by the Lingua Franca generator.
 
 ## A Minimal Example
 
@@ -31,7 +31,7 @@ main reactor Minimal {
 }
 ```
 
-The `startup` trigger causes the reaction to execute at the logical start time of the program. This program can be found in a file called [Minimal.lf]() in the [test directory], where you can also find quite a few more interesting examples. If you compile this using the `lfc` [command-line compiler](???) or the [Eclipse-base IDE], then a generated file called `Minimal.py` plus supporting files will be put into a subdirectory called `src-gen/Minimal`. If you are in the test directory, you can run the generated `Minimal.py` by running the following code in a shell:
+The `startup` trigger causes the reaction to execute at the logical start time of the program. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/Minimal.lf) in the [test directory], where you can also find quite a few more interesting examples. If you compile this using the `lfc` [command-line compiler](https://github.com/icyphy/lingua-franca/wiki/downloading-and-building#Command-Line-Tools) or the [Eclipse-base IDE], then a generated file called `Minimal.py` plus supporting files will be put into a subdirectory called `src-gen/Minimal`. If you are in the test directory, you can run the generated `Minimal.py` by running the following code in a shell:
 
 ```bash
 python3 src-gen/Minimal/Minimal.py
