@@ -15,6 +15,7 @@
 - [[Distributed Execution]] (preliminary)
 - [[Import System]] (preliminary)
 - [[Tracing]] (preliminary)
+- [[Containerized Execution]] (preliminary)
 - [[Generic Types, Interfaces, and Inheritance]] (preliminary)
 - [[Which features are supported by which target?|support-matrix]] 
 ## Less Developed Topics
