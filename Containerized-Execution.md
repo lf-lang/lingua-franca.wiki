@@ -37,19 +37,19 @@ Now, there are several options for how to proceed.  One is to create a named net
 ```
 You can then run the RTI on this network and assign the RTI a name that the federates can use to find the RTI:
 ```
-    docker run -t --rm --network lf --name distributedcount_rti distributedcount_rti
+    docker run -t --rm --network lf --name distributedcount-rti distributedcount_rti
 ```
-Here, the assigned name is the same as the tag that was specified when building the image (the last argument is the tag of the image to run in a container).
+Here, the assigned name is not quite the same as the tag that was specified when building the image (the last argument is the tag of the image to run in a container) because a host name is not allowed to have an underscore in it.
 
-Currently, you will also have to specify this name in the LF source file so that the federates know where to find the RTI. E.g., in [DistributedCount.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/DistributedCount.lf), change the end of the file to read as follows:
+Currently, you will also have to specify this host name in the LF source file so that the federates know where to find the RTI. E.g., in [DistributedCount.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/DistributedCount.lf), change the end of the file to read as follows:
 ```
-federated reactor DistributedCount at distributedcount_rti {
+federated reactor DistributedCount at distributedcount-rti {
     c = new Count();
     p = new Print();
     c.out -> p.in after 200 msec;
 }
 ```
-Notice the `at distributedcount_rti`, which must match the name you use when running the RTI. **FIXME:** We should find a way to make this more automatic!
+Notice the `at distributedcount-rti`, which must match the name you use when running the RTI. **FIXME:** We should find a way to make this more automatic!
 
 In two other terminals, you can now run the other federates on the same network:
 ```
