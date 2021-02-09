@@ -65,7 +65,7 @@ Target parameters that are supported by all target languages are:
 
 - **compiler**:  A string giving the name of the target language compiler to use.
 - **fast**: A boolean which, if true, specifies to execute as fast as possible without waiting for physical time to match logical time.
-- **flags**: An arrays of strings giving options to be passed to the target compiler.
+- **flags**: An arrays of strings giving options to be passed to the target compiler. If there is just one flag, this can be an ordinary string.
 - **keepalive**: A boolean value true or false to indicate whether to keep executing even if the event queue is empty. It is particularly useful to set this to true when asynchronous events may trigger a physical action. By default, a program will exit once there are no more events to process.
 - **logging**: By default, when executing a generated Lingua Franca program, error messages, warnings, and informational messages are printed to standard out. You can get additional information printed by setting this parameter to `log` or `debug`. The latter is more verbose. Some targets also support [tracing](Tracing), which outputs binary traces of an execution rather than human-readable text and is designed to have minimal impact on performance.
 - **no-compile**: If true, then do not invoke a target language compiler. Just generate code.
