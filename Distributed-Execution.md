@@ -89,7 +89,7 @@ reaction(in) {=
     // Error handling code
 =}
 ```
-If the timestamp at which this reaction is to be invoked (the value returned by `get_current_tag`) cannot match the timestamp of an incoming message `in` (because the current tag has already advanced beyond the intended tag of `in`), then the `tardy` handler will be invoked instead of the normal reaction.  Within the body of the tardy handler, the code can access the intended tag of `in` using `in->intended_tag`, which has two fields, a timestamp `in->intended_tag.time` and a microstep `in->intended_tag.microstep`.  The code can then ascertain the severity of the error and act accordingly.
+If the timestamp at which this reaction is to be invoked (the value returned by `get_current_tag`) cannot match the timestamp of an incoming message `in` (because the current tag has already advanced beyond the intended tag of `in`), then the `tardy` handler will be invoked instead of the normal reaction.  Within the body of the tardy handler, the code can access the intended tag of `in` using `in->intended_tag`, which has two fields, a timestamp `in->intended_tag.time` and a microstep `in->intended_tag.microstep`.  The code can then ascertain the severity of the error and act accordingly. If no tardy handler is provided at any reaction triggered by an input from another federate, then the normal reaction will be invoked at the earliest feasible logical time greater than or equal to the intended logical time of the message.
 
 One option available to the code is to increase the STP. The LF API provides two functions for this purpose:
 ```
@@ -102,7 +102,7 @@ Now suppose that if there are cycles in the communication between federates. For
 ```
 	print.out -> count.in after 100 msec;
 ```
-Now we potentially have a very big problem. The physical clock at `print` has to lag behind physical time by at least *E* + *L* - 200 msec, and the physical clock at `count` has to lag behind physical time by at least *E* + *L* - 100 msec. The latter of these means that `count` cannot send a message with timestamp *t* until its local clock exceeds *t* + *E* + *L* - 100 msec. If *E* + *L* - 100 msec > 0, then this additional lag increases the required lag at `print`, which will need to lag behind physical time now by *E* + *L* - 100 msec + *E* + *L* - 200 msec. If this number is positive, then the lag required at `count` will have to be again increased, which will then cause this number to again increase, and so on until the required lag is infinite at both federates.  Thus, a cycle between two federates is **infeasible** if 2*E* + 2*L* - *a*<sub>1</sub> - *a*<sub>2</sub> > 0, where  *a*<sub>1</sub> and *a*<sub>2</sub> are the **after** values of the two connections.  More generally, the sum of *E* + *L* - *a*<sub>i</sub> on each connection *i* in a cycle must be less than or equal to zero.
+Now we potentially have a very big problem. The physical clock at `print` has to lag behind physical time by at least *E* + *L* - 200 msec, and the physical clock at `count` has to lag behind physical time by at least *E* + *L* - 100 msec. The latter of these means that `count` cannot send a message with timestamp *t* until its local clock exceeds *t* + *E* + *L* - 100 msec. If *E* + *L* - 100 msec > 0, then this additional lag increases the required lag at `print`, which will need to lag behind physical time now by *E* + *L* - 100 msec + *E* + *L* - 200 msec. If this number is positive, then the lag required at `count` will have to be again increased, which will then cause this number to again increase, and so on until the required lag is infinite at both federates.  Thus, a cycle between two federates is **infeasible** if 2*E* + 2*L* - *a*<sub>1</sub> - *a*<sub>2</sub> > 0, where  *a*<sub>1</sub> and *a*<sub>2</sub> are the **after** values of the two connections.  More generally, the sum of *E* + *L* - *a*<sub>i</sub> over all connections *i* in a cycle must be less than or equal to zero. Otherwise, decentralized coordination will fail and finite STP will lead to tardy messages.  Centralized coordination can be used instead if the program really must be this way.
 
 The bottom line is that if there are cycles in your federation and/or you have physical actions in federates that receive network messages, it is wise to specify **after** to be larger than the sum of the greatest expect clock synchronization error *E* and the greatest expected network latency *L*.
 
@@ -190,23 +190,24 @@ Address 0.0.0.0: In the above example, `localhost` is used. This is the default 
 
 ## Clock Synchronization
 
-When a federation is mapped onto multiple machines, then, by default, any federate mapped to a machine that is not the one running the RTI will attempt during startup to synchronize its clock with the one on the machine running the RTI.  The determination of whether the federate is running on the same machine is determined by comparing the string that comes after the `at` clause between the federate and the RTI. If they differ at all, then they will be treated as if the federate is running on a different machine even if it is actually running on the same machine.
+Both centralized and decentralized coordination have some reliance on clock synchronization. First, the RTI determines the start time of all federates, and the actually physical start time will differ by the extent that their physical clocks differ. This is particularly problematic if clocks differ by hours or more, which is certainly possible. If the hosts on which you are running run a clock synchronization algorithm, such as [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol) or [PTP](https://en.wikipedia.org/wiki/Precision_Time_Protocol), then you may not need to be concerned about this at all. Windows, Mac, and most versions of Linux, by default, run NTP, which synchronizes their clocks to some remote host. NTP is not particularly precise, however, so clock synchronization error can be hundreds of milliseconds or larger.  PTP protocols are much more precise, so if your hosts derive their physical clocks from a PTP implementation, then you probably don't need to do anything further. Unfortunately, as of this writing, even though almost all networking hardware provides support for PTP, few operating systems utilize it. We expect this to change when people have finally understood the value of precise clock synchronization.
 
-The clock synchronization algorithm that Lingua Franca uses is similar to that used in the network time protocol ([NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol)) and precision time protocols (PTP). It is a pure software implementation (so that it will be portable), and hence it is not nearly as accurate as current PTP implementations (which are not portable). If your network is equipped with PTP, you will want to disable the clock synchronization in Lingua Franca by specifying in your target properties the following:
+If your host is not running any clock synchronization, or if it is running only NTP and your application needs tighter latencies, then Lingua Franca's own built-in clock synchronization may provide better precision, depending on your network conditions. Like NTP, it realizes a software-only protocol, which are much less precise than hardware-supported protocols such as PTP, but if your hosts are on the same local area network, then network conditions may be such that the performance of LF clock synchronization will be much better than NTP. If your network is equipped with PTP, you will want to disable the clock synchronization in Lingua Franca by specifying in your target properties the following:
 ```
     clock-sync: off
 ```
-The default behavior can be obtained by either specifying nothing in the target properties or saying:
+
+When a federation is mapped onto multiple machines, then, by default, any federate mapped to a machine that is not the one running the RTI will attempt during startup to synchronize its clock with the one on the machine running the RTI.  The determination of whether the federate is running on the same machine is determined by comparing the string that comes after the `at` clause between the federate and the RTI. If they differ at all, then they will be treated as if the federate is running on a different machine even if it is actually running on the same machine. This default behavior can be obtained by either specifying nothing in the target properties or saying:
 ```
     clock-sync: initial
 ```
-This results in clock synchronization being done during startup. To account for the possibility of your clocks drifting during execution of the program, you can alternatively specify:
+This results in clock synchronization being done during startup only. To account for the possibility of your clocks drifting during execution of the program, you can alternatively specify:
 ```
     clock-sync: on
 ```
 With this specification, in addition to synchronization during startup, synchronization will be redone periodically during program execution.
 
-## Clock Synchronization Options
+### Clock Synchronization Options
 
 A number of options can be specified using the `clock-sync-options` target parameter. For example:
 ```
