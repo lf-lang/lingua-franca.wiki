@@ -73,7 +73,7 @@ The example continuously collects 10 data samples of a sine wave and computes ei
 
 [[img/modal_models_rfc/sine_avg_max_pt2.png | width=500px]]
 
-Note that reactions 1 and 3 are identical and both collect a sequence into an array. This was done to mimic the structure in Ptolemy. An alternative design could separate this task into a single reaction outside the modes (following image, [source code](https://github.com/icyphy/lingua-franca/blob/master/experimental/modal_models/SineAvgMax/sine_max_avg.lf)) or into a reactor either instantiated in each mode or preprocessing inputs for the ModalModel reactor.
+Note that reactions 1 and 3 are identical and both collect a sequence into an array. This was done to mimic the structure in Ptolemy. An alternative design could separate this task into a single reaction outside the modes (following image, [source code](https://github.com/icyphy/lingua-franca/blob/master/experimental/modal_models/SineAvgMax/sine_max_avg_v2.lf)) or into a reactor either instantiated in each mode or preprocessing inputs for the ModalModel reactor.
 
 [[img/modal_models_rfc/sine_avg_max_v2_modes.png | width=650px]]
 
