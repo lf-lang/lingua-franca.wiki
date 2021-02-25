@@ -24,3 +24,4 @@
 - [[Timing Analysis]]
 - [[Related Work]]
 - [[A future proof package and import system]]
+- [[RFC: Modal Models (first draft)|Modal-Models-RFC]]
