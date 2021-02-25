@@ -86,7 +86,7 @@ Note that reactions 1 and 3 are identical and both collect a sequence into an ar
   * Includes reactions in contained reactor instances.
   * **Q: What about "relay reactions" for connections, should the be suppressed as well?**
 
-* If at a logical time (t, m) **(See Q1)** all reactions are finished and a different mode was set, the current mode will be deactivated and the new one will be activated. No newly activated reactions will be triggered based on current inputs **(See Q1)**. All contained modes will be reset to their initial state **(See Q2 and Q5)**. All internal events/actions previously scheduled by contents of this new mode will be removed **(See Q5)**.
+* If at a logical time (t, m) **(See Q1)** all reactions are finished and a different mode was set, the current mode will be deactivated and the new one will be activated. No newly activated reactions will be triggered based on current inputs **(See Q1)**. All contained modes will be reset to their initial state **(See Q2 and Q5)**. All internal events/actions previously scheduled by contents of this new mode will be removed **(Q: Better freeze them and introduce a mode local time line?)**.
   * This could also be implemented by mutations, deleting the content of the deactivated mode and adding the content of the new mode.
 
 ## Questions
