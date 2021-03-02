@@ -4,11 +4,11 @@ target C {
     docker: true
 };
 ```
-The generated Docker file has the same name as the LF file except that the extension is `.Dockerfile` and will be put in the `src-gen` directory.  You can also specify options.  Currently, on the base image can be customized, but this will be extended to allow further customization is the future.  To customize the Docker file, include the `docker-options` target property, as in the following example:
+The generated Docker file has the same name as the LF file except that the extension is `.Dockerfile` and will be put in the `src-gen` directory.  You can also specify options.  Currently, only the base image (`FROM`) can be customized, but this will be extended to allow further customization is the future.  To customize the Docker file, instead of just `true` above, which gives default options, specify the options as in the following example:
 ```
 target C {
     docker: true,
-    docker-options: {FROM: "alpine:latest"}
+    docker: {FROM: "alpine:latest"}
 };
 ```
 This specifies that the base image is the latest version of `alpine`, a very small Linux. In fact, `alpine:latest` is the default value for this option, so you only need to specify this option if you need something other than `alpine:latest`.
