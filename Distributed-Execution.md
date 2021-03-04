@@ -6,32 +6,34 @@ There is always one federate named **RTI**, for **runtime infrastructure** that 
 
 ## Minimal Example
 
-A minimal federated execution is specified by using the **federated** keyword instead of **main**  for the main federate. For example:
+A minimal federated execution is specified by using the **federated** keyword instead of **main**  for the main federate. An example is given in [example/C/Federated/HelloWorld/HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorld.lf), which looks like this:
 ```
 target C;
-import Count.lf;
-import Print.lf;
-federated reactor DistributedCount {
-    count = new Count();
-    print = new Print();
-    count.out -> print.in;
+reactor MessageGenerator { ... }
+reactor PrintMessage { ... }
+
+federated reactor DistributedHelloWorld {
+    source = new MessageGenerator();
+    print = new PrintMessage();
+    source.message -> print.message;
 }
 ```
-The **federated** keyword tells the code generator that the program is to be split into several distinct programs, one for each top level reactor and one for the RTI. If the above example is in a file named `DistributedCount.lf`, then the following three programs will appear in the `bin` directory:
-* DistributedCount_RTI
-* DistributedCount_count
-* DistributedCount_print
+The **federated** keyword tells the code generator that the program is to be split into several distinct programs, one for each top level reactor and one for the RTI. When you run the code generator on [example/C/Federated/HelloWorld/HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorld.lf), the following four programs will appear in the `bin` directory:
 
-The root name, *DistributedCount*, is the name of the .lf file from which these are generated. The suffixes "_count" and "_print" come from the names of the top-level instances. There will always be one federate for each top-level reactor instance.  You can manually execute the RTI and the federate programs by starting them on the command line in any order.
+* HelloWorld
+* HelloWorld_RTI
+* HelloWorld_source
+* HelloWorld_print
 
-In addition, one or two bash shell scripts will be generated:
+The root name, *HelloWorld*, is the name of the .lf file from which these are generated. The suffixes "_source" and "_print" come from the names of the top-level instances. There will always be one federate for each top-level reactor instance. 
 
-* DistributedCount
-* DistributedCount_distributor.sh
+To run the program, you can simply run `bin/HelloWorld`, which is a `bash` script that launches the other three programs. Alternatively, you can manually execute the RTI and the federate programs by starting them on the command line in any order.
 
-The first of these is a shell script that launches the RTI and each federate program. 
+In addition, one more `bash` shell scripts may be generated:
 
-The second script, DistributedCount_distributor.sh, will be generated if any of the three programs are specified to be run on a remote machine (see below for how to do that). That script will copy the source files for the relevant program to the remote machine and compile them there.
+* HelloWorld_distribute.sh
+
+This script is generated if any of the three programs are specified to be run on a remote machine (see below for how to do that). This script will copy the source files for the relevant program to the remote machine and compile them there.
 
 ## Coordinated Start
 
@@ -50,19 +52,27 @@ Coordinating the shutdown of a distributed program is discussed in [[Termination
 When one federate sends data to another, by default, the timestamp at the receiver will match the timestamp at the sender. You can also specify a logical delay on the communication using the **after** keyword. For example, if we had instead specified
 
 ```
-	count.out -> print.in after 200 msec;
+	source.out -> print.in after 200 msec;
 ```
-then the timestamp at the receiving end will be incremented by 200 msec compared to the timestamp at the sender.
+then the timestamp at the receiving end will be incremented by 200 msec compared to the timestamp at the sender (see [example/C/Federated/HelloWorld/HelloWorldAfter.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldAfter.lf)).
 
-The preservation of timestamps across federates implies some constraints (see [physical connections](#physical-connections) below for a way to avoid these constraints). First, assume all federates are running in **realtime mode** (the default). This means that their logical time never advances ahead of physical time, as reported by their local physical clock. Consider the consequences for the above connection. Suppose the timestamp of the message sent by `count` is *t*. This message cannot be sent before the local clock at `count` reaches *t*. Suppose the physical clock at `print` is ahead of the physical clock at `count` by *E*. This could be positive or negative (or even zero, but this is unlikely unless `print` is executing on the same machine as `count`). Suppose further that the communication latency is *L*. That is, it takes *L* time units (in physical time) for the message to traverse the network.  Then the `print` federate will not see the message before its physical clock reads *t* + *E* + *L*. Let the value of the **after** specification (200 msec above) be *a*. Then the timestamp of the received message is *t* + *a*.
+The preservation of timestamps across federates implies some constraints (see [physical connections](#physical-connections) below for a way to avoid these constraints). How these constraints are managed depends on whether you choose **centralized** or **decentralized** coordination.
 
 ## Centralized Coordination
 
-In the **centralized** mode of coordination (the default), the RTI regulates the advancement of time in each of the federates. If the `print` federate has an event with timestamp *t'* that it wants to react to (it is the earliest event in its event queue or it is a **physical action** that just triggered), then it needs to get the OK from the RTI to advance its logical time to *t'*. Assume the RTI has granted a time advance to *t* to federate `count`. Hence, `count` is able to send the message. The RTI now cannot grant any time advance to `print` that is greater than or equal to *t* + *a* until the message has been delivered to `print`.  Therefore, any time advance granted to `print` must lag behind the local physical clock at `print` by at least *E* + *L* - *a*. Why does this matter?
+In the **centralized** mode of coordination (the default), the RTI regulates the advancement of time in each of the federates in order to ensure that the logical time semantics of Lingua Franca is respected. If the `print` federate has an event with timestamp *t* that it wants to react to (it is the earliest event in its event queue or it is a **physical action** that just triggered), then it needs to get the OK from the RTI to advance its logical time to *t*. The RTI grants this time advance only when it can assure that `print` has received all messages that it will ever receive with timestamps *t* or less.
 
-First, note that if *a* > *E* + *L*, then the existence of this communication does not cause `print`'s logical time to lag behind physical time. This means that if a **physical action** appears at `print`, the RTI will be able to immediately grant a time advance to `print` to the timestamp of that physical action. However, if *a* < *E* + *L*, then the RTI will delay granting a time advance to `print` by at least *E* + *L* - *a*. Hence, *E* + *L* - *a* represents an additional latency in the processing of physical actions! This latency also presents a problem for meeting deadlines. For this reason, if there are physical actions or deadlines at a federate that receives network messages, it is desirable to set **after** on the connection to that federate to be larger than any expected *E* + *L*. This way, there is no additional latency to processing physical actions at this federate and no additional risk of missing deadlines. 
+First, note that, by default, logical time on each federate never advances ahead of physical time, as reported by its local physical clock. Consider the consequences for the above connection. Suppose the timestamp of the message sent by `source` is *t*. This message cannot be sent before the local clock at `source` reaches *t* and also cannot be sent before the RTI grants to `source` a time advance to *t*. Since `source` has no federates upstream of it, the RTI will always grant it such a time advance.
+
+Suppose that the communication latency is *L*. That is, it takes *L* time units (in physical time) for a message to traverse the network.  Then the `print` federate will not see the message from `source` before physical time *t* + *L*, where this physical time is measured by the physical clock on `source`'s host. If that clock differs from the clock on `print`'s host by *E*, then `print` will see the message at physical time *t* + *E* + *L*, as measured by its own clock. Let the value of the **after** specification (200 msec above) be *a*. Then the timestamp of the received message is *t* + *a*.  The relationship between logical and physical times at the receiving end (the `print` federate), therefore, will depend on the relationship between *a* and *E* + *L*.  If, for example, *E* + *L* > *a*, then federate `print` will lag behind physical time by at least *E* + *L* - *a*.
+
+Assume the RTI has granted a time advance to *t* to federate `source`. Hence, `source` is able to send a message with timestamp *t*. The RTI now cannot grant any time advance to `print` that is greater than or equal to *t* + *a* until the message has been delivered to `print`. In centralized coordination, all messages flow through the RTI, so the RTI will deliver the time advance grant (**TAG**) to `print` only after it has delivered the message.
+
+If *a* > *E* + *L*, then the existence of this communication does not cause `print`'s logical time to lag behind physical time. This means that if a **physical action** appears at `print`, the RTI will be able to immediately grant a time advance to `print` to the timestamp of that physical action. However, if *a* < *E* + *L*, then the RTI will delay granting a time advance to `print` by at least *E* + *L* - *a*. Hence, *E* + *L* - *a* represents an additional latency in the processing of physical actions! This latency could present a problem for meeting deadlines. For this reason, if there are physical actions or deadlines at a federate that receives network messages, it is desirable to set **after** on the connection to that federate to be larger than any expected *E* + *L*. This way, there is no additional latency to processing physical actions at this federate and no additional risk of missing deadlines. 
 
 If, in addition, the physical clocks on the hosts are allowed to drift with respect to one another, then *E* can grow without bound, and hence the lag between logical time and physical time in processing events can grow without bound. This is mitigated either by hosts that themselves realize some clock synchronization algorithm, such as [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol) or [PTP](https://en.wikipedia.org/wiki/Precision_Time_Protocol), or by utilizing Lingua Franca's own built in [clock synchronization](#clock-synchronization). If the federates lack physical actions and deadlines, however, then unsynchronized clocks present no problem if you are using centralized coordination.
+
+With centralized coordination, all messages (except those on [physical connections](#physical-connections)) go through the RTI. This can create a bottleneck and a single point of failure. To avoid this bottleneck, you can use decentralized coordination.
 
 ## Decentralized Coordination
 
@@ -78,9 +88,9 @@ An alternative is **decentralized** coordination, which uses a technique called 
 ```
 This technique has also been implemented in Google Spanner, a globally distributed database system. In decentralized coordination, each federate has a **safe-to-process** (**STP**) offset. In decentralized coordination, when one federate communicates with another, it does so directly through a dedicated socket without going through the RTI. Moreover, it does not consult the RTI to advance logical time. Instead, it can advance its logical time to *t* when its physical clock matches or exceeds *t* + STP. 
 
-By default, the STP is zero. This will work fine under the assumption that **every** logical connection between federates has a sufficiently large `after` clause. That is, the value of the logical delay must exceed the sum of the [clock synchronization](#clock-synchronization) error, the network latency bound, and the time lag on the sender (the physical time at which it sends the message minus the timestamp of the message).
+By default, the STP is zero. This will work fine under the assumption that **every** logical connection between federates has a sufficiently large `after` clause. That is, the value of the logical delay must exceed the sum of the [clock synchronization](#clock-synchronization) error *E*, the network latency bound *L*, and the time lag on the sender *D* (the physical time at which it sends the message minus the timestamp of the message). The sender's time lag *D* can be enforced by using a **deadline**. See for example [example/C/Federated/HelloWorld/HelloWorldDecentralized.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldDecentralized.lf).
 
-Of course, this assumption can be violated in practice. Analogous to a deadline violation, Lingua Franca provides a mechanism for handling such a violation that is called a `tardy` handler. See, for example, [DistributedCountDecentralizedLate](https://github.com/icyphy/lingua-franca/blob/master/test/C/DistributedCountDecentralizedLate.lf). The pattern is:
+Of course, this assumption can be violated in practice. Analogous to a deadline violation, Lingua Franca provides a mechanism for handling such a violation that is called a `tardy` handlers as done in [example/C/Federated/HelloWorld/HelloWorldDecentralized.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldDecentralized.lf).(example/C/Federated/HelloWorld/HelloWorldDecentralized.lf). The pattern is:
 
 ```
 reaction(in) {=
@@ -91,11 +101,21 @@ reaction(in) {=
 ```
 If the timestamp at which this reaction is to be invoked (the value returned by `get_current_tag`) cannot match the timestamp of an incoming message `in` (because the current tag has already advanced beyond the intended tag of `in`), then the `tardy` handler will be invoked instead of the normal reaction.  Within the body of the tardy handler, the code can access the intended tag of `in` using `in->intended_tag`, which has two fields, a timestamp `in->intended_tag.time` and a microstep `in->intended_tag.microstep`.  The code can then ascertain the severity of the error and act accordingly. If no tardy handler is provided at any reaction triggered by an input from another federate, then the normal reaction will be invoked at the earliest feasible logical time greater than or equal to the intended logical time of the message.
 
-One option available to the code is to increase the STP. The LF API provides two functions for this purpose:
+One option available to the code is to increase the STP. This can be done simply by equipping a federate with a parameter of type **time** named `STP`.  See for example [example/C/Federated/HelloWorld/HelloWorldDecentralizedSTP.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldDecentralizedSTP.lf). This can be done as follows:
+```
+import PrintMessageWithDetector from "HelloWorldDecentralized.lf"
+reactor PrintMessageWithSTP(STP:time(10 msec)) extends PrintMessageWithDetector {}
+```
+Notice that the only override in `PrintMessageWithSTP` is the addition of an `STP` parameter.
+
+The LF API provides two functions that can be used to dynamically adjust the STP:
 ```
 interval_t get_stp_offset(); 
 void set_stp_offset(interval_t offset);
 ```
+Using these functions, however, is a pretty advanced operation.
+
+**FIXME:** The discussion of cycles in the remainder of this section needs to be revisited with pointers to newer examples.
 
 Now suppose that if there are cycles in the communication between federates. For example, in addition to the above connection, suppose we also have a connection going in the opposite direction:
 
@@ -108,10 +128,10 @@ The bottom line is that if there are cycles in your federation and/or you have p
 
 ## Physical Connections
 
-Coordinating the execution of the federates so that timestamps are preserved is tricky. If your application does not require the deterministic execution that results from preserving the timestamps, then you can alternatively specify a **physical connection** as follows:
+Coordinating the execution of the federates so that timestamps are preserved is tricky. If your application does not require the deterministic execution that results from preserving the timestamps, then you can alternatively specify a **physical connection** as follows (see [example/C/Federated/HelloWorld/HelloWorldPhysical.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldPhysical.lf):
 
 ```
-count.out ~> print.in;
+source.out ~> print.in;
 ```
 
 The tilde specifies that the timestamp of the sender should be discarded. A new timestamp will be assigned at the receiving end based on the local physical clock, much like a **physical action**. To distinguish it from a physical connection, the normal connection is called a **logical connection**.
