@@ -7,7 +7,6 @@ target C {
 The generated Docker file has the same name as the LF file except that the extension is `.Dockerfile` and will be put in the `src-gen` directory.  You can also specify options.  Currently, only the base image (`FROM`) can be customized, but this will be extended to allow further customization is the future.  To customize the Docker file, instead of just `true` above, which gives default options, specify the options as in the following example:
 ```
 target C {
-    docker: true,
     docker: {FROM: "alpine:latest"}
 };
 ```
