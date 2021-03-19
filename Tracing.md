@@ -68,7 +68,15 @@ target C {
     tracing: true
 };
 ```
-Once it is enabled, when the compiled program, say `Foo.lf`, is executed, a trace file is created, `Foo.lft` (the extension is for "Lingua Franca trace"). This is a binary file. It is not human readable. There are two utilities for reading it:
+Once it is enabled, when the compiled program, say `Foo.lf`, is executed, a trace file is created, `Foo.lft` (the extension is for "Lingua Franca trace").  If you wish to customize the root name of the trace file, you can specify the following target property instead:
+```
+target C {
+    tracing: {trace-file-name: "Bar"}
+};
+```
+This will result in the trace file being named `Bar.lft`, regardless of the name of the `.lf` file.
+
+The trace file is a binary file. It is not human readable. There are two utilities for reading it:
 * `trace_to_csv`: This program creates a text file with one line per traced event in comma-separated list format.
 * `trace_to_chrome`: This program creates a text file in JSON format that is suitable for reading into the same Google Trace Viewer, which runs in Chrome, as used above in C++ tracing.
 
