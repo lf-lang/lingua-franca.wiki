@@ -35,11 +35,11 @@ The built-in regression tests provide many small, simple examples of LF programs
 - In the LF IDE Eclipse, select File->New->Project  (a General Project is adequate)
 - Give the project a name, e.g. `CTests`.
 - Unselect "Use default location"
-- Navigate to the test directory, e.g. for the C target, `$LF/xtext/org.icyphy.linguafranca/src/test/C` where `$LF` is the root of your git clone of the lingua-franca repo.
+- Navigate to the test directory, e.g. for the C target, `$LF/test/C/src` where `$LF` is the root of your git clone of the lingua-franca repo.
 - Open any one of the `.lf` files.
 - **IMPORTANT:** A dialog appears: Do you want to convert 'test' to an Xtext Project? Say YES.
 
-This will create two directories called `src-gen` and `bin` in the `$LF/xtext/org.icyphy.linguafranca/src/test/C` directory. Eclipse populates these directories with generated and compiled code. You can run the programs in the `bin` directory.
+This will create two directories called `src-gen` and `bin` in the `$LF/test/C/src` directory. Eclipse populates these directories with generated and compiled code. You can run the programs in the `bin` directory.
 
 ## Continuous Integration
 
