@@ -45,7 +45,7 @@ Make sure that the Execution Environment shows a version of Java that is at leas
 Start the Lingua Franca IDE, create a project, and create your first LF program:
 - Select File->New->Project  (a General Project is adequate).
 - Give the project a name, like "test".
-- **Uncheck Use default location** and specify a location that you can remember, such as `/Users/yourname/test`. The default is ridiculous.
+- You may want to uncheck `Use default location` and specify a location that you can remember.
 - Close the Eclipse welcome window, if it is open. It obscures the project.
 - Right click on the project name and select New->File.
 - Give the new a name like "HelloWorld.lf" (with .lf extension).
@@ -62,16 +62,16 @@ Start the Lingua Franca IDE, create a project, and create your first LF program:
 ```
 When you save, generated code goes into your project directory, e.g. `/Users/yourname/test`.  That directory now has two directories inside it, `src-gen` and `bin`. The first contains the generated C code and the second contains the resulting executable program. Run the program:
 ```
-    cd /Users/yourname/test
+    cd ~/lingua-franca-master/runtime-EclipseXtext/test
     bin/HelloWorld
 ```
-This should produce output that looks something like this:
+The above directory assumes you chose default locations for everything. This should produce output that looks something like this:
 ```
-Start execution at time Sun Oct  6 08:42:49 2019
-plus 314266000 nanoseconds.
+---- Start execution at time Sun Mar 28 10:19:24 2021
+---- plus 769212000 nanoseconds.
 Hello World.
-Elapsed logical time (in nsec): 0
-Elapsed physical time (in nsec): 1106000
+---- Elapsed logical time (in nsec): 0
+---- Elapsed physical time (in nsec): 562,000
 ```
 This should print "Hello World".
 
