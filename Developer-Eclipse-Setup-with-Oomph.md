@@ -21,7 +21,7 @@ Then press OK.
 
 7. Now you can further configure where and how your development Eclipse should be created. Check "Show all variables" to enable all possible configuration options. You can hover over the field labels to get a more detailed explanation of their effects.
 - If you already have cloned the LF repository and you want Eclipse to use this location instead of cloning it into the new IDE environment, you should adjust the "Git clone location rule".
-- If you do not have a Github account or an SSH key uploaded to Github, you should adjust the "Lingua Franca Github repository" entry to use the https option in the pulldown menu.  See (adding an SSH key to your Github account)[https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account].
+- If you do not have a Github account or an SSH key uploaded to Github, you should adjust the "Lingua Franca Github repository" entry to use the https option in the pulldown menu.  See [adding an SSH key to your Github account](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account).
 - If the "JRE 11 location" is empty, you need to install and/or locate a JDK that has at least version 11.
 [[img/oomph/project_configuration.png | width=550px]]
 
