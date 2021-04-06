@@ -3,11 +3,11 @@ Lingua Franca comes with an extensive set of regression tests. System tests are 
 
 **Caution**: adding a _new_ category requires updating an enum in `TestRegistry.java` and adding a `@test`-labeled method to `TestBase`. 
 
-One can invoke _all_ tests in the `concurrent` category by using the following command (with `xtext` being the current working directory):
+One can invoke only the tests in the `concurrent` category by using the following command (with `xtext` being the current working directory):
 ```
 ./gradlew test --tests org.icyphy.tests.runtime.CTest.runConcurrentTests
 ```
-To run all system tests for the C target, instead run:
+To run _all_ system tests for the C target, instead run:
 ```
 ./gradlew test --tests org.icyphy.tests.runtime.CTest.*
 ```
