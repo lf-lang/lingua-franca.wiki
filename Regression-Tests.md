@@ -1,7 +1,7 @@
 ## System Tests
 Lingua Franca comes with an extensive set of regression tests. System tests are located in the `test` directory at the root of the LF repo, with one subdirectory per target language. These tests consist of LF programs that are code generated and executed to test various features of the languages. The tests are automatically indexed by our JUnit-based test infrastructure, which is located in `xtext/org.icyphy.linguafranca.tests`. Each target has its own class in the `runtime` package, with a number of test methods that correspond to particular test categories, such as `generic`, `concurrent`, `federated`, etc. A test can be associated with a particular category by placing it in a directory that matches its name. For instance, we can create a test (e.g., `Foo.lf`) in `test/C/src/concurrent`, which will then get indexed under the target `C` in the category `concurrent`. Files placed directly in `test/C/src` will be considered `generic` `C` tests, and a file in a directory `concurrent/federated` will be indexed as `federated` (corresponding to the nearest containing directory).
 
-**Caution**: adding a _new category_ requires updating an enum in `TestRegistry.java` and adding a `@test`-labeled method to `TestBase`. 
+**Caution**: adding a _new_ category requires updating an enum in `TestRegistry.java` and adding a `@test`-labeled method to `TestBase`. 
 
 One can invoke _all_ tests in the `concurrent` category by using the following command (with `xtext` being the current working directory):
 ```
@@ -43,5 +43,7 @@ We also maintain a set of unit tests that focus on various aspects of the LF com
 ## Reporting Bugs
 If you encounter a bug or add some enhancement to Lingua Franca, then you should create a regression test either as a system test or a unit test and issue a pull request. System tests are particularly easy to create since they are simply Lingua Franca programs that either compile and execute successfully (the test passes) or fail either to compile or execute.
 
+## Code Coverage
+FIXME
 ## Continuous Integration
 FIXME
