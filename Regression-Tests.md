@@ -15,10 +15,40 @@ We also have a Bash script called `run-lf-tests` in `bin`, which takes the targe
 ```
     run-lf-tests C
 ```
-### Understanding Test Output
-FIXME
 ### Known Failures
-FIXME
+Sometimes tests it is useful to retain tests that have a known failure that should be addressed at a later point. Such tests can simply be put in a directory called `failed`, which will tell our test indexing code to exclude it.
+
+### Test Output
+Tests are grouped by target and category. It is also reported when, for a given category, there are other targets that feature tests that are missing for the target under test. Tests that either do not have a main reactor or are marked as known failures are reported as "ignored." For all the tests that were successfully indexed, it is reported how many passed. For each failing test, diagnostics are reported that should help explain the failure. Here is some sample output for `Ctest.runConcurrentTests`, which runs tests categorized as `concurrent` for the `C` target:
+
+```
+CTest > runConcurrentTests() STANDARD_OUT
+    ==============================================================================
+    Target: C
+    Description: Run concurrent tests.
+    ==============================================================================
+
+    ==============================================================================
+    Category: CONCURRENT
+    ==============================================================================
+    ------------------------------------------------------------------------------
+    Ignored: 0
+    ------------------------------------------------------------------------------
+
+    ------------------------------------------------------------------------------
+    Covered: 29/33
+    ------------------------------------------------------------------------------
+    Missing: src/concurrent/BankToBank.lf
+    Missing: src/concurrent/BankToBankMultiport.lf
+    Missing: src/concurrent/BankToBankMultiportAfter.lf
+    Missing: src/concurrent/BankToMultiport.lf
+
+    ------------------------------------------------------------------------------
+    Passing: 29/29
+    ------------------------------------------------------------------------------
+
+```
+
 ### Running JUnit Tests from Eclipse
 It is also possible to invoke tests in Eclipse. Simply navigate to the source file in the package explorer, right click on it and select `Run As JUnit Test`. To invoke particular tests, open the file, right click on a method labeled as `@test` and again run it as a JUnit test.
 
