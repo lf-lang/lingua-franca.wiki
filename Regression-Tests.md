@@ -16,7 +16,7 @@ We also have a Bash script called `run-lf-tests` in `bin`, which takes the targe
     run-lf-tests C
 ```
 ### Known Failures
-Sometimes tests it is useful to retain tests that have a known failure that should be addressed at a later point. Such tests can simply be put in a directory called `failed`, which will tell our test indexing code to exclude it.
+Sometimes it is useful to retain tests that have a known failure that should be addressed at a later point. Such tests can simply be put in a directory called `failed`, which will tell our test indexing code to exclude it.
 
 ### Test Output
 Tests are grouped by target and category. It is also reported when, for a given category, there are other targets that feature tests that are missing for the target under test. Tests that either do not have a main reactor or are marked as known failures are reported as "ignored." For all the tests that were successfully indexed, it is reported how many passed. For each failing test, diagnostics are reported that should help explain the failure. Here is some sample output for `Ctest.runConcurrentTests`, which runs tests categorized as `concurrent` for the `C` target:
