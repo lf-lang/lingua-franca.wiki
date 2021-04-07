@@ -13,7 +13,7 @@ To run _all_ system tests for the C target, instead run:
 ```
 We also have a Bash script called `run-lf-tests` in `bin`, which takes the target as a parameter:
 ```
-    run-lf-tests C
+run-lf-tests C
 ```
 ### Known Failures
 Sometimes it is useful to retain tests that have a known failure that should be addressed at a later point. Such tests can simply be put in a directory called `failed`, which will tell our test indexing code to exclude it.
