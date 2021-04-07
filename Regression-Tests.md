@@ -79,7 +79,7 @@ If you encounter a bug or add some enhancement to Lingua Franca, then you should
 ## Code Coverage
 Code coverage is automatically recorded when running tests. After completing a test run, a full report can be found in `$LF/xtext/org.icyphy.linguafranca.tests/build/reports/html/jacoco/index.html`. Note that this report will only reflect the coverage of the test that have actually executed. It is possible to obtain the full report without waiting for all the tests to complete by running the following command which only parses and generates code for system tests (instead of building and executing them, too): 
 ```
-`./gradlew test --tests org.icyphy.tests.runtime.compiler.CodeGenCoverage.*`
+./gradlew test --tests org.icyphy.tests.runtime.compiler.CodeGenCoverage.*
 ```
 ## Continuous Integration
 Each push or PR will trigger all tests to be run on Github Actions. It's configuration can be found [here](https://github.com/icyphy/lingua-franca/blob/master/.github/workflows/build.yml).
