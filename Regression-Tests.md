@@ -18,6 +18,9 @@ We also have a Bash script called `run-lf-tests` in `bin`, which takes the targe
 ### Known Failures
 Sometimes it is useful to retain tests that have a known failure that should be addressed at a later point. Such tests can simply be put in a directory called `failed`, which will tell our test indexing code to exclude it.
 
+### Examples
+All files in our `example` directory are also indexed automatically. This is to assure they will continue to function correctly as our compiler evolves. All files in the `example` category will be parsed, but only files in a `test` directory will be recognized as tests proper, meaning they must also build and execute successfully in order not to be reported as a failure.
+
 ### Test Output
 Tests are grouped by target and category. It is also reported when, for a given category, there are other targets that feature tests that are missing for the target under test. Tests that either do not have a main reactor or are marked as known failures are reported as "ignored." For all the tests that were successfully indexed, it is reported how many passed. For each failing test, diagnostics are reported that should help explain the failure. Here is some sample output for `Ctest.runConcurrentTests`, which runs tests categorized as `concurrent` for the `C` target:
 
@@ -74,6 +77,9 @@ We also maintain a set of unit tests that focus on various aspects of the LF com
 If you encounter a bug or add some enhancement to Lingua Franca, then you should create a regression test either as a system test or a unit test and issue a pull request. System tests are particularly easy to create since they are simply Lingua Franca programs that either compile and execute successfully (the test passes) or fail either to compile or execute.
 
 ## Code Coverage
-FIXME
+Code coverage is automatically recorded when running tests. After completing a test run, a full report can be found in `$LF/xtext/org.icyphy.linguafranca.tests/build/reports/html/jacoco/index.html`. Note that this report will only reflect the coverage of the test that have actually executed. It is possible to obtain the full report without waiting for all the tests to complete by running the following command which only _parses_ system tests (instead of building and executing them, too): 
+```
+`./gradlew test --tests org.icyphy.tests.runtime.compiler.CodeGenCoverage.*`
+```
 ## Continuous Integration
-FIXME
+Each push or PR will trigger all tests to be run on Github Actions. It's configuration can be found [here](https://github.com/icyphy/lingua-franca/blob/master/.github/workflows/build.yml).
