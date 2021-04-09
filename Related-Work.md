@@ -3,11 +3,13 @@ Here, we list most closely related work first, then other work with which it may
 
 ## Software Frameworks
 
+* [Rubus](https://link.springer.com/article/10.1007%2Fs10270-020-00795-5).
+
 * [Akka framework](https://www.sciencedirect.com/science/article/abs/pii/S0167739X20330739) for distributed Fog computing.
 
 * [Accessors](http://accessors.org), from Berkeley, a JavaScript-based framework for IoT: This framework is the most direct inspiration for Lingua Franca. The idea behind accessors is to componentize IoT resources by encapsulating them in actors. As such, their interactions can be coordinated under a discrete event semantics [paper](http://www.icyphy.org/pubs/75.html).
 
-* **FIXME** Rebecca.
+* [Rebecca](https://rebeca-lang.org).
 
 * **[KIELER](https://www.rtsys.informatik.uni-kiel.de/en/research/kieler/welcome-to-the-kieler-project)**: The Kiel Integrated Environment for Layout Eclipse Rich Client (KIELER) is a graphical environment for programming using [SyncCharts](http://www-sop.inria.fr/members/Charles.Andre/CA%20Publis/SYNCCHARTS/overview.html) (see the [2010 paper](10.1007/978-3-642-16145-2_14)).
 
