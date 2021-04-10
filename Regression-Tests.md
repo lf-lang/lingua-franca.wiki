@@ -72,8 +72,8 @@ If you encounter a bug or add some enhancement to Lingua Franca, then you should
 
 ## Testing Architecture
 
-System tests can be put anywhere in the source repository.
-Any `.lf` file within a directory named `test` or any subdirectory will be treated as a system test.
+System tests can be put in any subdirectory of `$LF/test` or `$LF/example`.
+Any `.lf` file within these directories will be treated as a system test unless they are within a directory named `failing`, in which case they will be ignored.
 The tests are automatically indexed by our JUnit-based test infrastructure, which is located in the package `xtext/org.icyphy.linguafranca.tests`. Each target has its own class in the `runtime` package, with a number of test methods that correspond to particular test categories, such as `generic`, `concurrent`, `federated`, etc. A test can be associated with a particular category by placing it in a directory that matches its name. For instance, we can create a test (e.g., `Foo.lf`) in `test/C/src/concurrent`, which will then get indexed under the target `C` in the category `concurrent`. Files placed directly in `test/C/src` will be considered `generic` `C` tests, and a file in a directory `concurrent/federated` will be indexed as `federated` (corresponding to the nearest containing directory).
 
 **Caution**: adding a _new_ category requires updating an enum in `TestRegistry.java` and adding a `@test`-labeled method to `TestBase`. 
