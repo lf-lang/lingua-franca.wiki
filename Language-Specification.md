@@ -252,11 +252,12 @@ An output declaration has the form:
 
 The `Gain` reactor given above provides an example. The *type* is just like parameter types.
 
+An output port may have more than one **channel**. See [multiports documentation](Multiports-and-Banks-of-Reactors#multiports).
+
 ### Timer Declaration
 
 A timer, like an input and an action, causes reactions to be invoked. Unlike an action, it is triggered automatically by the scheduler. This declaration is used when you want to invoke reactions once at specific times or periodically. A timer declaration has the form:
 
-An output port may have more than one **channel**. See [multiports documentation](Multiports-and-Banks-of-Reactors#multiports).
 
 > **timer** *name*(*offset*, *period*);
 
@@ -270,7 +271,7 @@ This specifies a timer named `foo` that will first trigger 10 milliseconds after
 
 The times specified are logical times. Specifically, if two timers have the same *offset* and *period*, then they are logically simultaneous.  No observer will be able to see that one timer has triggered and the other has not. Even though these are logical times, the runtime system will make an effort to align those times to physical times. Such alignment can never be perfect, and its accuracy will depend on the execution platform.
 
-Both arguments are optional, with both having default value zero. An *offset* of zero or greater and specifies the minimum time delay between the time at the start of execution and when the action is triggered. The *period* is zero or greater, where a value of zero specifies that the reactions should be triggered exactly once,
+Both arguments are optional, with both having default value zero. An *offset* of zero or greater specifies the minimum time delay between the time at the start of execution and when the action is triggered. The *period* is zero or greater, where a value of zero specifies that the reactions should be triggered exactly once,
 whereas a value greater than zero specifies that they should be triggered repeatedly with the period given.
 
 To cause a reaction to be invoked at the start of execution, a special **startup** trigger is provided:
@@ -297,7 +298,7 @@ The *min_delay*, *min_spacing*, and *policy* are all optional. If only one argum
 
 An action will trigger at a logical time that depends on the arguments given to the schedule function, the *min_delay*, *min_spacing*, and *policy* arguments above, and whether the action is physical or logical.
 
-If the **logical** keyword is given, then the tag assigned to the event resulting from a call to [**schedule** function](#scheduling-future-reactions) function is computed as follows. First, let *t* be the *current logical time*. For a logical action, the `schedule` function must be invoked from within a reaction (synchronously), so *t* is just the logical time of that reaction.
+If the **logical** keyword is given, then the tag assigned to the event resulting from a call to [**schedule** function](#scheduling-future-reactions) is computed as follows. First, let *t* be the *current logical time*. For a logical action, the `schedule` function must be invoked from within a reaction (synchronously), so *t* is just the logical time of that reaction.
 
 The (preliminary) tag of the action is then just *t* plus *min_delay* plus the *offset* argument to [**schedule** function](#scheduling-future-reactions). 
 
