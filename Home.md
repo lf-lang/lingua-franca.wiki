@@ -10,6 +10,7 @@
 - [[Writing Reactors in C++|Writing-Reactors-in-Cpp]]
 - [[Writing Reactors in TypeScript]]
 - [[Writing Reactors in Python]]
+- [[Regression Tests]]
 - [[Contributing]]
 ## Capabilities Under Development
 - [[Distributed Execution]] (preliminary)
