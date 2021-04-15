@@ -1,7 +1,7 @@
 The Eclipse setup with Oomph allows to automatically create a fully configured Eclipse IDE for the development of Lingua Franca. Note that we recommend installing a new instance of Eclipse even if you already have one for other purposes. There is no problem having multiple Eclipse installations on the same machine, and separate installations help prevent cross-project problems.
 
 1. Go to the [Eclipse download site](https://www.eclipse.org/downloads/index.php) (https://www.eclipse.org/downloads/index.php) and download the Eclipse Installer for your platform. The site does not advertise that it ships the Oomph Eclipse Installer but downloading Eclipse with the orange download button will give you the installer.\
-You can skip this step if you already have the installer available on your system. 
+**You can skip this step if you already have the installer available on your system.**
 
 2. Starting the installer will open a window that looks like this.\
 [[img/oomph/simple_view.png | width=450px]]
