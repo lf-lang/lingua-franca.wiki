@@ -3,7 +3,7 @@ The Eclipse setup with Oomph allows to automatically create a fully configured E
 1. Go to the [Eclipse download site](https://www.eclipse.org/downloads/index.php) (https://www.eclipse.org/downloads/index.php) and download the Eclipse Installer for your platform. The site does not advertise that it ships the Oomph Eclipse Installer but downloading Eclipse with the orange download button will give you the installer.\
 **You can skip this step if you already have the installer available on your system.**
 
-2. Starting the installer will open a window that looks like this.\
+2. Starting the installer for the first time will open a window that looks like the following (if you have previously followed these steps, skip to step 4):\
 [[img/oomph/simple_view.png | width=450px]]
 
 3. Click the Hamburger button at the top right corner and switch to "Advanced Mode".
