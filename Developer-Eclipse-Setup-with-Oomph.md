@@ -3,7 +3,7 @@ The Eclipse setup with Oomph allows to automatically create a fully configured E
 1. Go to the [Eclipse download site](https://www.eclipse.org/downloads/index.php) (https://www.eclipse.org/downloads/index.php) and download the Eclipse Installer for your platform. The site does not advertise that it ships the Oomph Eclipse Installer but downloading Eclipse with the orange download button will give you the installer.\
 **You can skip this step if you already have the installer available on your system.**
 
-2. Starting the installer for the first time will open a window that looks like the following (if you have previously followed these steps, skip to step 4):\
+2. Starting the installer for the first time will open a window that looks like the following (**if you have previously followed these steps, skip to step 4**):\
 [[img/oomph/simple_view.png | width=450px]]
 
 3. Click the Hamburger button at the top right corner and switch to "Advanced Mode".
@@ -12,11 +12,11 @@ The Eclipse setup with Oomph allows to automatically create a fully configured E
 Then press Next to continue with the project section.\
 [[img/oomph/product_selection.png | width=550px]]
 
-5. Next, we need to register the Lingua Franca specific setup in Oomph **(only once per installer)**. Click the green Plus button at the top right corner. Select "Github Projects" as catalog and paste the following URL into the "Resource URI" field.\
+5. Next, we need to register the Lingua Franca specific setup in Oomph **(only the first time you use the installer)**. Click the green Plus button at the top right corner. Select "Github Projects" as catalog and paste the following URL into the "Resource URI" field.\
 `https://raw.githubusercontent.com/icyphy/lingua-franca/master/oomph/LinguaFranca.setup`\
 Then press OK.
 
-6. Now Oomph lists the Lingua Franca setup in the "<User>" directory of the "Github Projects" catalog. Check the Lingua Franca entry. A new entry for Lingua Franca will appear in the table at the bottom of the window. Once you're done, click Next.\
+6. Now Oomph lists the Lingua Franca setup in the "<User>" directory of the "Github Projects" catalog. Check the Lingua Franca entry. A new entry for Lingua Franca will appear in the table at the bottom of the window. Select Lingua Franca and click Next.\
 [[img/oomph/project_selection.png | width=550px]]
 
 7. Now you can further configure where and how your development Eclipse should be created. Check "Show all variables" to enable all possible configuration options. You can hover over the field labels to get a more detailed explanation of their effects.
