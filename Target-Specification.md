@@ -73,7 +73,21 @@ A boolean which, if true, specifies to execute as fast as possible without waiti
 
 ### files
 
-An array of files to be copied to the directory that contains the generated sources. These files are given relative to the directory containing the `.lf` file that has the **target** directive. For the C target (at least), the generated program will contain a line like this:
+An array of files to be copied to the directory that contains the generated sources. These files are given relative to the directory containing the `.lf` file that has the **target** directive. If a file begins with a slash `/`, then the path is assumed to be relative to the root directory of the Lingua Franca source tree.  For example, if you wish to use audio on a Mac, you can specify:
+```
+target C {
+    files: ["/lib/C/util/audio_loop_mac.c", "/lib/C/util/audio_loop.h"]
+}
+```
+Your preamble code can then include these files, for example:
+```
+preamble {= 
+    #include "audio_loop_mac.c"
+=}
+```
+Your reactions can then invoke functions defined in that `.c` file.
+
+Sometimes, you will need access to these files from target code in a reaction. For the C target (at least), the generated program will contain a line like this:
 ```
     #define TARGET_FILES_DIRECTORY "path"
 ```
