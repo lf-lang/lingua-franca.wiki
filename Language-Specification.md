@@ -48,10 +48,6 @@ An import statement has the form:
 
 where *path* specifies another Lingua Franca file relative to the location of the current file.
 
-For the use of foreign files we have specific target properties to handle them. The paths to foreign files are resolved the same way as native imports. We current have the following directives:
- - `files` to specify files to be copied to the directory that contains the generated sources
- - `protobufs` to specify .proto files that are to be compiled and included in the generated code
-
 ## Reactor Block
 
 A **reactor** is a software component that reacts to input events, timer events, and internal events. It has private state variables that are not visible to any other reactor. Its reactions can consist of altering its own state, sending messages to other reactors, or affecting the environment through some kind of actuation or side effect.
