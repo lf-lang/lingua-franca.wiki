@@ -61,7 +61,29 @@ target C {
 
 ### build
 
-A command to execute after code generation instead of the default compile command.  This is an array of strings.
+A command to execute after code generation instead of the default compile command.  This is either a single string or an array of strings. The specified command(s) will be executed an environment that has the following environment variables defined:
+
+* `LF_CURRENT_WORKING_DIRECTORY`: The directory in which the command is invoked.
+* `LF_SOURCE_DIRECTORY`: The directory containing the .lf file being compiled.
+* `LF_SOURCE_GEN_DIRECTORY`: The directory in which generated files are placed.
+* `LF_BIN_DIRECTORY`: The directory into which to put binaries.
+
+The command will be executed in the same directory as the `.lf` file being compiled. For example, if you specify
+```
+target C {
+    build: "./compile.sh Foo"
+}
+```
+then instead of invoking the C compiler after generating code, the code generator will invoke your `compile.sh` script, which could look something like this:
+```
+#!/bin/bash
+CC="gcc"
+$CC ${LF_SOURCE_GEN_DIRECTORY}/$1.c \
+    ${LF_SOURCE_GEN_DIRECTORY}/core/platform/lf_macos_support.c \
+    -o ${LF_BIN_DIRECTORY}/$1 \
+    -pthread -DNUMBER_OF_WORKERS=2
+```
+which will invoke the `gcc` compiler on the generated file `Foo.c`.
 
 ### compiler
 
