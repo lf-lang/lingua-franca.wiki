@@ -102,3 +102,89 @@ because there is no causal relationship between them. In fact, you might see gar
     target Cpp {threads: 1};
 
 A more interesting illustration of imports can be found in the [Import.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Import.lf) test case.
+
+## Reactions
+
+Recall that a reaction is defined within a reactor using the following syntax:
+
+> **reaction**(*triggers*) *uses* -> *effects* {=<br/>
+> &nbsp;&nbsp; ... target language code ... <br/>
+> =}
+
+In this section, we explain how **triggers**, **uses**, and **effects** variables work in the C++ target.
+
+### Inputs and Outputs
+
+In the body of a reaction in the C++ target, the value of an input is obtained using the syntax `*name.get()`, where `name` is the name of the input port. Note that `get()` always returns a pointer to the actual value, those the pointer needs to be dereferenced with `*` to obtain the value. 
+**TODO** Link to a discussion on value pointers
+To determine whether an input is present, `name.is_present()` can be used. Since `get()` returns a `nullptr` if no value is present, `name.get() != nullptr` can be used alternatively for checking presence.
+
+For example, the [Determinism.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Determinism.lf) test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/Cpp) includes the following reactor:
+
+    reactor Destination {
+   	    input x:int;
+        input y:int;
+        reaction(x, y) {=
+            int sum = 0;
+            if (x.is_present()) {
+                sum += *x.get();
+            }
+            if (y.is_present()) {
+                sum += *y.get();
+            }
+            std::cout << "Received " << sum << std::endl;
+        =}
+  	}
+    
+The reaction refers to the inputs `x` and `y` and tests for the presence of values using `x.is_present()` and `y.is_present()`.  If a reaction is triggered by just one input, then normally it is not necessary to test for its presence; it will always be present. But in the above example, there are two triggers, so the reaction has no assurance that both will be present.
+
+Inputs declared in the **uses** part of the reaction do not trigger the reaction. Consider this modification of the above reaction:
+
+    reaction(x) y {=
+        int sum = *x.get();
+        if (y.is_present()) {
+            sum += *y.get();
+        }
+        std::cout << "Received " << sum << std::endl;
+    =}
+    
+It is no longer necessary to test for the presence of `x` because that is the only trigger. The input `y`, however, may or may not be present at the logical time that this reaction is triggered. Hence, the code must test for its presence.
+
+The **effects** portion of the reaction specification can include outputs and actions. Actions will be described below. Outputs are set using a `set()` method on an output port. For example, we can further modify the above example as follows:
+
+    output z:int;
+    reaction(x) y -> z {=
+        int sum = *x.get();
+        if (y.is_present()) {
+            sum += *y.get();
+        }
+        z.set(sum);
+    =}
+
+If an output gets set more than once at any logical time, downstream reactors will see only the *final* value that is set. Since the order in which reactions of a reactor are invoked at a logical time is deterministic, and whether inputs are present depends only on their timestamps, the final value set for an output will also be deterministic.
+
+An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can check `name.is_present()` to determine whether the output has been set. For example, the following reactor (see [TestForPreviousOutput.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/TestForPreviousOutput.lf)) will always produce the output 42:
+
+
+```
+reactor Source {
+    output out:int;
+    reaction(startup) -> out {=
+        // Set a seed for random number generation based on the current time.
+        std::srand(std::time(nullptr));
+        // Randomly produce an output or not.
+        if (std::rand() % 2) {
+            out.set(21);
+        }
+    =}
+    reaction(startup) -> out {=
+        if (out.is_present()) {
+            int previous_output = *out.get();
+            out.set(2 * previous_output);
+        } else {
+            out.set(42);
+        }
+    =}
+}
+```
+The first reaction may or may not set the output to 21. The second reaction doubles the output if it has been previously produced and otherwise produces 42.
