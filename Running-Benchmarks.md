@@ -9,7 +9,7 @@ The runner is written in python and is based on [hydra](https://hydra.cc/docs/in
 
 The benchmark runner is written in Python and requires a working Python3 installation. It also requires a few python packages to be installed. Namely, `hydra-core`, `cogapp` and `pandas`.
 
-It is recommended to install the dependencies and execute the benchmark runner in a virtual environment. For instance, this can be setup with `virtualenv`:
+It is recommended to install the dependencies and execute the benchmark runner in a virtual environment. For instance, this can be done with `virtualenv`:
 ``` 
 virtualenv ~/virtualenvs/lfrunner -p python3
 source ~/virtualenvs/lfrunner/bin/activate
@@ -34,7 +34,9 @@ export LF_PATH=/path/to/lf
 
 ### Setup Savina
 
-For running Akka benchmarks from the original Savina benchmark suite, it needs to be downloaded and compiled. Note that we require a modified version here that expects a parameter specifying the number of worker threads.
+Currently all of our benchmarks are ported from the [Savina actor benchmark suite](https://doi.org/10.1145/2687357.2687368). In order to compare our LF implementations with actor based implementation, the Savina benchmark suite needs to be downloaded and compiled. Note that we require a modified version of the Savina suite, that adds support for specifying the number of worker threads and that includes CAF implementations of most benchmarks.
+
+To download and build savina, run the following commands:
 ```
 git clone https://github.com/tud-ccc/savina.git
 cd savina
@@ -45,22 +47,38 @@ Building Savina requires a Java 8 JDK. Depending on the local setup, `JAVA_HOME`
 export JAVA_HOME=/path/to/jdk8
 ```
 
-Also, the environment variable `SAVINA_PATH` needs to be set and point to the location of the savina repository using an absolute path.
+Before invoking the benchmark runner, the environment variable `SAVINA_PATH` needs to be set and point to the location of the savina repository using an absolute path.
 ```
 export SAVINA_PATH=/path/to/savina
 ``` 
+
+#### CAF
+
+To futher build the CAF benchmarks, CAF 0.16.5 needs to be downloaded, compiled and installed first:
+```
+git clone --branch "0.16.5" git@github.com:actor-framework/actor-framework.git
+mkdir actor-framework/build && cd actor-framework/build
+cmake -DCMAKE_INSTALL_PREFIX=<preferred/install/location> ..
+make install
+```
+
+Then, from within the savina directory, the CAF benchmarks can be build:
+```
+cmake -DCAF_ROOT_DIR=<path/to/caf/install/location> ..
+make
+```
 ## Running a benchmark
 
 A benchmark can simply be run by specifying a benchmark and a target. For instance
 ```
 cd benchmark/runner
-./run_benchmark.py benchmark=savina/micro/pingpong target=lf-c
+./run_benchmark.py benchmark=savina_micro_pingpong target=lf-c
 ```
-runs the Ping Pong benchmark from the Savina suite using the C-target of LF. Currently, supported targets are `lf-c`, `lf-cpp`, and `akka`, where `akka` corresponds to the Akka implementation in the original Savina suite.
+runs the Ping Pong benchmark from the Savina suite using the C-target of LF. Currently, supported targets are `lf-c`, `lf-cpp`, `akka`, and `caf` where `akka` corresponds to the Akka implementation in the original Savina suite and `caf` corresponds to a implementation using the [C++ Actor Framework](https://www.actor-framework.org/) .
 
 The benchmarks can also be configured. The `threads` and `iterations` parameters apply to every benchmark and specify the number of worker threads as well as how many times the benchmark should be run. Most benchmarks allow additional parameters. For instance, the Ping Pong benchmark sends a configurable number of pings that be set via the `benchmark.params.messages` configuration key. Running the Akka version of the Ping Pong benchmark for 1000 messages, 1 thread and 12 iterations could be done like this:
 ```
-./run_benchmark.py benchmark=savina/micro/pingpong target=akka threads=1 iterations=12 benchmark.params.messages=1000
+./run_benchmark.py benchmark=savina_micro_pingpong target=akka threads=1 iterations=12 benchmark.params.messages=1000
 ```
 
 Each benchmark run produces an output directory in the scheme `outputs/<date>/<time>/` (e.g. `outputs/2020-12-17/16-46-16/`). This directory contains a files `results.csv` which contains the measured execution time for each iteration and all the parameters used for running this particular benchmark. The csv file contains precisely one row per iteration.
@@ -69,7 +87,7 @@ Each benchmark run produces an output directory in the scheme `outputs/<date>/<t
 
 The runner also allows to automatically run a single benchmark or a series of benchmarks with a range of settings. The multirun feature is simply used by the `-m` switch. For instance:
 ```
-./run_benchmark.py -m benchmark=savina/micro/pingpong target="glob(*)" threads=1,2,4 iterations=12 benchmark.params.messages="range(1000000,10000000,1000000)"
+./run_benchmark.py -m benchmark=savina_micro_pingpong target="glob(*)" threads=1,2,4 iterations=12 benchmark.params.messages="range(1000000,10000000,1000000)"
 ```
 runs the Ping Pong benchmark for all targets using 1, 2 and 4 threads and for a number of messages ranging from 1M to 10M (in 1M steps).
 
