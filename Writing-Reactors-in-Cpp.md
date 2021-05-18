@@ -115,8 +115,7 @@ In this section, we explain how **triggers**, **uses**, and **effects** variable
 
 ### Inputs and Outputs
 
-In the body of a reaction in the C++ target, the value of an input is obtained using the syntax `*name.get()`, where `name` is the name of the input port. Note that `get()` always returns a pointer to the actual value, those the pointer needs to be dereferenced with `*` to obtain the value. 
-**TODO** Link to a discussion on value pointers
+In the body of a reaction in the C++ target, the value of an input is obtained using the syntax `*name.get()`, where `name` is the name of the input port. Note that `get()` always returns a pointer to the actual value. Thus the pointer needs to be dereferenced with `*` to obtain the value. (See [Sending and Receiving Large Data Types](#sending-and-receiving-large-data-types) for an explanation of the exact mechanisms behind this pointer access).
 To determine whether an input is present, `name.is_present()` can be used. Since `get()` returns a `nullptr` if no value is present, `name.get() != nullptr` can be used alternatively for checking presence.
 
 For example, the [Determinism.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Determinism.lf) test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/Cpp) includes the following reactor:
