@@ -188,3 +188,61 @@ reactor Source {
 }
 ```
 The first reaction may or may not set the output to 21. The second reaction doubles the output if it has been previously produced and otherwise produces 42.
+
+### Using State Variables
+
+A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor (see [Count.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/lib/Count.lf) and [CountTest.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/CountTest.lf)) will produce the output sequence 1, 2, 3, ... :
+
+```
+reactor Count {
+	state i:int(0);
+    output c:int;
+    timer t(0, 1 sec);
+    reaction(t) -> c {=
+        i++;
+        c.set(i);
+    =}
+}
+```
+
+The declaration on the second line gives the variable the name `count`, declares its type to be `int`, and initializes its value to 1. The type and initial value can be enclosed in the C++-code delimiters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
+
+In the body of the reaction, the state variable is automatically in scope and can be referenced directly by its name. Since all reactions, state variables and also parameters of a reactor are members of the same class, reactions can also reference state variables (or parameters) using the this pointer: `this->name`.
+
+A state variable may be a time value, declared as follows:
+```
+state time_value:time(100 msec);
+```
+The type of the generated `time_value` variable will be `reactor::Duration`, which is an alias for [`std::chrono::nanoseconds`](https://en.cppreference.com/w/cpp/chrono/duration).
+
+A state variable can have an array value. For example, the [MovingAverage] (https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/MovingAverage.lf) reactor computes the **moving average** of the last four inputs each time it receives an input:
+```
+reactor MovingAverageImpl {
+    state delay_line:double[3](0.0, 0.0, 0.0);
+    state index:int(0);
+    input in:double;
+    output out:double;
+
+    reaction(in) -> out {=
+        // Calculate the output.
+        double sum = *in.get();
+        for (int i = 0; i < 3; i++) {
+            sum += delay_line[i];
+        }
+        out.set(sum/4.0);
+
+        // Insert the input in the delay line.
+        delay_line[index] = *in.get();
+
+        // Update the index for the next input.
+        index++;
+        if (index >= 3) {
+            index = 0;
+        }
+    =}
+}
+```
+The second line declares that the type of the state variable is an fixed-size array of 3 `double`s with the initial value of the being filled with zeros. If the size is given in the type specification, then the code generator will declare the type of the state variable using [`std::array`](https://en.cppreference.com/w/cpp/container/array). In the example above, the type of `dekay_line` is `std::array<3, double>`. If the size specifier is omitted (e.g. `state x:double[]`). The code generator will produce a variable-sized array using [`std::vector`](https://en.cppreference.com/w/cpp/container/vector).
+
+
+State variables with more complex types such as classes or structs can be similiarly initialized. See [StructAsState.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructAsState.lf).
