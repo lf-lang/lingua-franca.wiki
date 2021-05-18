@@ -262,7 +262,7 @@ reactor Count {
     =}
 }
 ```
-The declaration on the second line gives the variable the name "count", declares its type to be `int`, and initializes its value to 1.  The type and initial value can be eclosed in the C-code delimitters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
+The declaration on the second line gives the variable the name "count", declares its type to be `int`, and initializes its value to 1. The type and initial value can be enclosed in the C-code delimiters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
 
 **NOTE**: String types in C are `char*`. But, as explained below, types ending with `*` are interpreted specially to provide automatic memory management, which we generally don't want with strings (a string that is a compile-time constant must not be freed). You could enclose the type as `{= char* =}`, but to avoid this awkwardness, the header files include a typedef that permits using `string` instead of `char*`. For an example using `string` data types, see [DelayString.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/DelayString.lf).
 
