@@ -246,3 +246,54 @@ The second line declares that the type of the state variable is an fixed-size ar
 
 
 State variables with more complex types such as classes or structs can be similiarly initialized. See [StructAsState.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructAsState.lf).
+
+### Using Parameters
+
+Reactor parameters work similar to state variables in C++. However, they are always declared as `const` and initialized during reactor instantiation. Thus, the value of a parameter may not be changed. For example, the [Stride](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Stride.lf) reactor modifies the above `Count` reactor so that its stride is a parameter:
+```
+reactor Count(stride:int(1)) {
+    state count:int(0);
+    output y:int;
+    timer t(0, 100 msec);
+    reaction(t) -> y {=
+        y.set(count);
+        count += stride;
+    =}
+}
+reactor Display {
+    input x:int;
+    reaction(x) {=
+    	std::cout << "Received " << *x.get() << std::endl;
+    =}
+}
+main reactor Stride {
+    c = new Count(stride = 2);
+    d = new Display();
+    c.y -> d.x;
+}
+```
+
+The first line defines the `stride` parameter, gives its type, and gives its initial value. As with state variables, the type and initial value can be enclosed in `{= ... =}` if necessary.
+
+When the reactor is instantiated, the default parameter value can be overridden. This is done in the above example near the bottom with the line:
+```
+c = new Count(stride = 2);
+```
+If there is more than one parameter, use a comma separated list of assignments.
+
+Also parameters can have fixed- or variable-sized ray values. The [ArrayAsParameter](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayAsParameter.lf) example  outputs the elements of an array as a sequence of individual messages:
+```
+reactor Source(sequence:int[](0, 1, 2)) {
+    output out:int;
+    state count:int(0);
+    logical action next:void;
+    reaction(startup, next) -> out, next {=
+        out.set(sequence[count]);
+        count++;
+        if (count < sequence.size()) {
+            next.schedule();
+        }
+    =}
+}
+```
+The **logical action** named `next` and the `schedule` method are explained below in [Scheduling Delayed Reactions](#Scheduling-Delayed-Reactions); here they are used simply to repeat the reaction until all elements of the array have been sent.
