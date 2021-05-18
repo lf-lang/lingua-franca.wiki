@@ -311,3 +311,67 @@ This program will print "Hello World!" by default. However, since `msg` is a mai
 bin/Hello --msg Earth
 ```
 will result in "Hello Earth!" being printed.
+
+### Sending and Receiving Arrays and Structs
+
+You can define your own datatypes in C++ or use types defined in a library and send and receive those. Consider the [StructAsType](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructAsType.lf) example:
+```
+reactor StructAsType {
+    public preamble {=
+        struct Hello {
+   		    std::string name;
+    		int value;
+ 		};
+    =}
+    
+    output out:Heloo;
+    reaction(startup) -> out {=
+        Hello hello{"Earth, 42};
+        out.set(hello);
+    =}
+}
+```
+The **preamble** code defines a struct datatype. In the reaction to **startup**, the reactor creates an instance of this struct on the stack (as a local variable named `hello`) and then copies that instance to the output using the `set()` method. For this reason, the C++ reactor runtime provides more sophisticated ways to allocate objects and send them via ports.
+
+The C++ library defines two types of smart pointers that the runtime uses internally to implement the exchange of data between ports. These are `reactor::MutableValuePtr<T>` and `reactor::ImmutableValuePtr<T>`. `reactor::MutableValuePtr<T>` is a wrapper around [`std::unique_ptr`](https://en.cppreference.com/w/cpp/memory/unique_ptr) and provides read and write access to the value hold, while ensuring that the value has a unique owner. In contrast, `reactor::ImmutableValuePtr<T>` is a wrapper around [`std::shared_pointer`](https://en.cppreference.com/w/cpp/memory/shared_ptr) and provides read only (const) access to the value it holds. This allows data to be shared between reactions of various reactors, while guarantee data consistency. Similar to `std::make_unique` and `std::make_shared`, the reactor library provides convenient function for creating mutable and immutable values pointers: `reactor::make_mutable_value<T>(...)` and `reactor::make_immutable_value<T>(...)`.
+
+In fact this code from the example above:
+```
+Hello hello{"Earth, 42};
+out.set(hello);
+```
+implicitly invokes `reactor::make_immutable_value<Hello>(hello)` and could be rewritten as
+```
+Hello hello{"Earth, 42};
+out.set(reactor::make_immutable_value<Hello>(hello));
+```
+This will invoke the copy constructor of `Hello`, copying its conten from the `hello` instance to the newly created `reactor::ImmutableValuePtr<Hello>`.
+
+Since copying large objects is inefficient, the move semantics of C++ can be used to move the ownership of object instead of copying it. This can be done in the following two ways. First, by directly creating a mutable or immutable value pointer, where a mutable pointer allows modification of the object after it has been created:
+```
+auto hello = reactor::make_mutable_value<Hello>("Earth", 42);
+hello->name = "Mars";
+out.set(std::move(hello));
+```
+An example of this can be found in [StructPrint.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructPrint.lf). Not that after the call to `std::move`, hello is `nullptr` and the reaction cannot modify the object anymore. Alternatively, if no modification is requires, the object can be instantiated directly in the call to `set()` as follows:
+```
+out.set({"Earth", 42});
+```
+An example of this can be found in [StructAsTypeDirect](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructAsTypeDirect.lf).
+
+Getting a value from an input port of type `T` via `get()` always returns an `reactor::ImmutableValuePtr<T>`. This ensures that the value cannot be modified by multiple reactors receiving the same value, as this could lead to an inconsistent state and nondeterminism in a multi-threaded execution. An immutable value pointer can be converted to a mutable pointer by calling `get_mutable_copy`. For instance, the [ArrayScale](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/ArrayScale.lf) reactor modifies elements of the array it receives before sending it to the next reactor:
+```
+reactor Scale(scale:int(2)) {
+    input in:int[3];
+    output out:int[3];
+
+    reaction(in) -> out {=
+        auto array = in.get().get_mutable_copy();
+        for(int i = 0; i < array->size(); i++) {
+            (*array)[i] = (*array)[i] * scale;
+        }
+        out.set(std::move(array));
+    =}
+}
+```
+Currently `get_mutable_copy()` always copies the contained value to safely create a mutable pointer. However, a future implementation could optimize this by checking if any other reaction is accessing the same value. If not, the value can simply be moved from the immutable pointer to a mutable one.
