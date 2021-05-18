@@ -312,7 +312,7 @@ bin/Hello --msg Earth
 ```
 will result in "Hello Earth!" being printed.
 
-### Sending and Receiving Arrays and Structs
+### Sending and Receiving Large Data Types
 
 You can define your own datatypes in C++ or use types defined in a library and send and receive those. Consider the [StructAsType](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructAsType.lf) example:
 ```
