@@ -72,7 +72,7 @@ If the main reactor declares parameters, these parameters will appear as additio
 
 ## Imports
 
-The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called HelloWorld.lf:
+The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called [HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/HelloWorld.lf):
 
     target Cpp;
     reactor HelloWorld {
@@ -101,4 +101,4 @@ because there is no causal relationship between them. In fact, you might see gar
 
     target Cpp {threads: 1};
 
-A more interesting illustration of imports can be found in the [Import.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/Import.lf) test case.
+A more interesting illustration of imports can be found in the [Import.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Import.lf) test case.
