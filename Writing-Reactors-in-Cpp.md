@@ -68,7 +68,7 @@ The generated C++ program understands the following command-line arguments, each
 * `-t, --threads <n>`: Use n worker threads for executing reactions.
 * `-h, --help`: Print the above information.
 
-If the main reactor declares parameters, these parameters will appear as additional CLI options that can be specified when invoking the binary.
+If the main reactor declares parameters, these parameters will appear as additional CLI options that can be specified when invoking the binary (see (Using Parameters)[### Using Parameters]).
 
 ## Imports
 
@@ -297,3 +297,17 @@ reactor Source(sequence:int[](0, 1, 2)) {
 }
 ```
 The **logical action** named `next` and the `schedule` method are explained below in [Scheduling Delayed Reactions](#Scheduling-Delayed-Reactions); here they are used simply to repeat the reaction until all elements of the array have been sent.
+
+Note that also the main reactor can be parameterized:
+```
+main reactor Hello(msg:string("World")) {
+    reaction(startup) {=
+        std::cout << "Hello " << msg << "!\n";
+    =}
+}
+```
+This program will print "Hello World!" by default. However, since `msg` is a main reactor parameter, the C++ code generator will extend the CLI argument parser and allow to overwrite `msg` when invoking the program. For instance,
+```
+bin/Hello --msg Earth
+```
+will result in "Hello Earth!" being printed.
