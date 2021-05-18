@@ -68,7 +68,7 @@ The generated C++ program understands the following command-line arguments, each
 * `-t, --threads <n>`: Use n worker threads for executing reactions.
 * `-h, --help`: Print the above information.
 
-If the main reactor declares parameters, these parameters will appear as additional CLI options that can be specified when invoking the binary (see (Using Parameters)[#using-parameters]).
+If the main reactor declares parameters, these parameters will appear as additional CLI options that can be specified when invoking the binary (see [Using Parameters](#using-parameters)).
 
 ## Imports
 
