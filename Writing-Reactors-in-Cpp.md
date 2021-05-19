@@ -456,3 +456,92 @@ The C++ code in reaction bodies has access to library functions that allow to re
   - `TimePoint get_logcial_time()`: Get the current logical time.
   - `Duration get_elapsed_physical_time()`: Get the physical time elapsed since program start.
   - `Duration get_elapsed_logical_time()`: Get the logical time elapsed since program start.
+
+A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider the [GetTime](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/GetTime.lf) example:
+```
+main reactor {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        auto logical = get_logical_time();
+        std::cout << "Logical time is " << logical << std::endl;
+    =}
+}
+```
+Note that the `<<` operator is overloaded for both `reactor::TimePoint` and `reactor::Duration` and will print the time information accordingly.
+
+When executing the above program, you will see something like this:
+```
+[INFO]  Starting the execution
+Logical time is 2021-05-19 14:06:09.496828396
+Logical time is 2021-05-19 14:06:10.496828396
+Logical time is 2021-05-19 14:06:11.496828396
+Logical time is 2021-05-19 14:06:11.496828396
+...
+```
+If you look closely, you will see that each printed logical time is one second larger than the previous one.
+
+You can also obtain the *elapsed* logical time since the start of execution:
+```
+main reactor {
+    timer t(0, 1 sec);
+    reaction(t) {=
+        auto elapsed = get_elapsed_logical_time();
+        std::cout << "Elapsed logical time is " << elapsed << std::endl;
+        std::cout << "In seconds: " <<  std::chrono::duration_cast<std::chrono::seconds>(elapsed) << std::endl;
+    =}
+}
+```
+Using `std::chrono` it is also possible to convert between time units and directly print the number of elapsed seconds as seen above. The resulting output of this program will be:
+```
+[INFO]  Starting the execution
+Elapsed logical time is 0 nsecs
+In seconds: 0 secs
+Elapsed logical time is 1000000000 nsecs
+In seconds: 1 secs
+Elapsed logical time is 2000000000 nsecs
+In seconds: 2 secs
+...
+```
+
+You can also get physical and elapsed physical time:
+```
+main reactor {
+    timer t(0, 1 sec);
+	reaction(t) {=
+        auto logical = get_logical_time();
+        auto physical = get_physical_time();
+		auto elapsed = get_elapsed_physical_time();
+        std::cout << "Physical time is " << physical << std::endl;
+        std::cout << "Elapsed physical time is " << elapsed << std::endl;
+        std::cout << "Time lag is " << physical - logical << std::endl;
+   =}
+}
+```
+
+Notice that the physical times are increasing by *roughly* one second in each reaction. The output also shows the lag between physical and logical time. If you set the `fast` target parameter to `true`, then physical time will elapse much faster than logical time. The above program will produce something like this:
+```
+[INFO]  Starting the execution
+Physical time is 2021-05-19 14:25:18.070523014
+Elapsed physical time is 2601601 nsecs
+Time lag is 2598229 nsecs
+Physical time is 2021-05-19 14:25:19.068038275
+Elapsed physical time is 1000113888 nsecs
+Time lag is 113490 nsecs
+[INFO]  Physical time is Terminating the execution
+2021-05-19 14:25:20.068153026
+Elapsed physical time is 2000228689 nsecs
+Time lag is 228241 nsecs
+```
+
+For specifying time durations in code [chrono](https://en.cppreference.com/w/cpp/header/chrono) provides convenient literal operators in `std::chrono_literals`. This namespace is automatically included for all reaction bodies. Thus, we can simply write:
+```
+std::cout << 42us << std::endl;
+std::cout << 1ms << std::endl;
+std::cout << 3s << std::endl;
+```
+which prints:
+```
+42 usecs
+1 msecs
+3 secs
+```
