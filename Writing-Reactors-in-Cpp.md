@@ -545,3 +545,86 @@ which prints:
 1 msecs
 3 secs
 ```
+
+### Scheduling Delayed Reactions
+
+The C++ provides a simple interface for scheduling actions via a `schedule()` method. Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the [Schedule](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Schedule.lf) reactor:
+```
+reactor Schedule {
+	input x:int;
+    logical action a;
+    reaction(a) {=
+         auto elapsed_time = get_elapsed_logical_time();
+         std::cout << "Action triggered at logical time " << elapsed_time.count()
+                  << " after start" << std::endl; elapsed_time);
+    =}
+    reaction(x) -> a {=
+        a.schedule(200ms);
+    =}
+}
+```
+
+When this reactor receives an input `x`, it calls `schedule()` on the action `a`, specifying a logical time offset of 200 milliseconds. The action `a` will be triggered at a logical time 200 milliseconds after the arrival of input `x`. At that logical time, the second reaction will trigger and will use the `get_elapsed_logical_time()` function to determine how much logical time has elapsed since the start of execution.
+
+Notice that after the logical time offset of 200 msec, there may be another input `x` simultaneous with the action `a`. Because the reaction to `a` is given first, it will execute first. This becomes important when such a reactor is put into a feedback loop (see below).
+
+### Zero-Delay Actions
+
+If the specified delay in a `schedule()` is omitted or is zero, then the action `a` will be triggered one **microstep** later in **superdense time** (see [Superdense Time](language-specification#superdense-time)). Hence, if the input `x` arrives at metric logical time *t*, and you call `schedule()` in one of the following ways:
+```
+a.schedule();
+a.schedule(0s);
+a.schedule(reactor::Duration::zero());
+```
+then when the reaction to `a` is triggered, the input `x` will be absent (it was present at the *previous* microstep). The reaction to `x` and the reaction to `a` occur at the same metric time *t*, but separated by one microstep, so these two reactions are *not* logically simultaneous.
+
+As discussed above the he metric time is visible to the rogrammer and can be obtained in a reaction using either `get_elapsed_logical_time()` or `get_logical_time()`.
+
+As described in the [Language Specification](language-specification#action-declaration) document, action declarations can have a *min_delay* parameter. This modifies the timestamp further. Also, the action declaration may be **physical** rather than **logical**, in which case, the assigned timestamp will depend on the physical clock of the executing platform.
+
+## Actions With Values
+
+If an action is declared with a data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action.  This is particularly useful for physical actions that are externally triggered because it enables the action to convey information to the reactor. This could be, for example, the body of an incoming network message or a numerical reading from a sensor.
+
+Recall from the [Contained Reactors](language-specification#Contained-Reactors) section in the Language Specification document that the **after** keyword on a connection between ports introduces a logical delay. This is actually implemented using a logical action. We illustrate how this is done using the [DelayInt](https://github.com/tud-ccc/reactor-cpp/blob/master/include/reactor-cpp/logical_time.hh) example:
+```
+reactor Delay(delay:time(100 msec)) {
+    input in:int;
+    output out:int;
+    logical action d:int;
+    reaction(in) -> d {=
+        d.schedule(in.get(), delay);
+    =}
+    reaction(d) -> out {=
+        if (d.is_present()) {
+            out.set(d.get());
+        }
+    =}
+}
+```
+
+Using this reactor as follows
+```
+    d = new Delay();
+    source.out -> d.in;
+    d.in -> sink.out
+```
+is equivalent to
+```
+    source.out -> sink.in after 100 msec
+```
+(except that our `Delay` reactor will only work with data type `int`).
+
+The action `d` is specified with a type `int`. The reaction to the input `in` declares as its effect the action `d`. This declaration makes it possible for the reaction to schedule a future triggering of `d`. In the C++ target, actions use the same mechanism for passing data via value pointers as do ports. In the example above, the `reactor::ImmutablValuePtr<int>` derived by the call to `in.get()` is passed directly to `schedule()`. Similarly, the value can later be retrieved from the action with `d.get()` and passed to the output port.
+
+The first reaction declares that it is triggered by `d` and has effect `out`. Because this reaction is first, the `out` at any logical time can be produced before the input `in` is even known to be present. Hence, this reactor can be used in a feedback loop, where `out` triggers a downstream reactor to send a message back to `in` of this same reactor. If the reactions were given in the opposite order, there would be causality loop and compilation would fail.
+
+If you are not sure whether an action carries a value, you can test for it using `is_present()`:
+
+```
+    reaction(d) -> out {=
+        if (d.is_present()) {
+            out.set(d.get());
+        }
+    =}
+```
