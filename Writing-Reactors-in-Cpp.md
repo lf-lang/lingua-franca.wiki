@@ -622,9 +622,9 @@ The first reaction declares that it is triggered by `d` and has effect `out`. Be
 If you are not sure whether an action carries a value, you can test for it using `is_present()`:
 
 ```
-    reaction(d) -> out {=
-        if (d.is_present()) {
-            out.set(d.get());
-        }
-    =}
+reaction(d) -> out {=
+    if (d.is_present()) {
+        out.set(d.get());
+    }
+=}
 ```
