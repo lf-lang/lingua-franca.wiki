@@ -1,6 +1,3 @@
-**This is a work in progress!**
-***
-
 In the C++ reactor target for Lingua Franca, reactions are written in C++ and the code generator generates a standalone C++ program that can be compiled and run on all major platforms. Our continous integration ensures compatibility with Windows, MacOS and Linux.
 The C++ target solely depends on a working C++ build system including a recent C++ compiler (supporting C++17) and [CMake](https://cmake.org/) (>= 3.5). It relies on the [reactor-cpp](https://github.com/tud-ccc/reactor-cpp) runtime, which is automatically fetched and compiled in the background by the Lingua Franca compiler.
 
@@ -628,3 +625,43 @@ reaction(d) -> out {=
     }
 =}
 ```
+
+It is possible to both be triggered by and schedule an action the same reaction. For example, this reactor will produce a counting sequence after it is triggered the first time:
+```
+reactor CountSelf(delay:time(100 msec)) {
+    output out:int;
+    logical action a:int;
+    reaction(startup) -> a, out {=
+        out.set(0);
+        a.schedule_int(1, delay);
+    =}
+    reaction(a) -> a, out {=
+        out.set(a.get());
+        a.schedule_int(*a.get() + 1, delay);
+    =}
+}
+```
+Of course, to produce a counting sequence, it would be more efficient to use a state variable.
+
+## Stopping Execution
+
+A reaction may request that the execution stops after all events with the current timestamp have been processed by calling `environment()->sync_shutdown()`. There is also a method `environment()->async_shutdown()`
+which may be invoked from outside an reaction, like an external thread.
+
+## Log and Debug Information
+
+The reactor-cpp library provides logging utilities in [logging.hh](https://github.com/tud-ccc/reactor-cpp/blob/master/include/reactor-cpp/logging.hh) for producing messages to be made visible when the generated program is run. Of course `std::cout` or `printf` can be used for the same purpose, but the logging mechanism provided by reactor-cpp is thread-safe ensuring that messages produced in parallel reactions are not interleaved with each other and provides common way for turning messages of a certain severity on and off.
+
+In particular, reactor-cpp provides the following logging interfaces:
+* `reactor::Debug()`: for verbose debug messages
+* `reactor:Info()`: for info messages of general interest, info is the default severity level
+* `reactor::Warning()`: for warning messages
+* `reactor::Error()`: for errors
+
+These utilities can be used analogues to `std::cout`. For instance:
+```
+reactor::Info() << "Hello World! It is " << get_physical_time();
+```
+Note that unlike `std::cout` the new line delimiter is automatically added to the end of the message.
+
+Which type of messages are actually produced by the compiled program can be controlled with the `log-level` target property.
