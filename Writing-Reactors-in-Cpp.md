@@ -103,6 +103,70 @@ because there is no causal relationship between them. In fact, you might see gar
 
 A more interesting illustration of imports can be found in the [Import.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Import.lf) test case.
 
+
+## Preamble
+
+Reactions may contain arbitrary C++ code, but often it is convenient for that code to invoke external libraries or to share type and/or method definitions.  For either purpose, a reactor may include a **preamble** section. For example, the following reactor uses `atoi` from the common `stdlib` C library to convert a string to an integer:
+
+```
+main reactor Preamble {
+    private preamble {=
+        include <cstdlib>
+    =}
+    timer t;
+    reaction(t) {=
+        char* s = "42";
+        int i = atoi(s);
+        std::cout << "Converted string << s << " to nt " << i << '\n';
+    =}
+}
+```
+
+This will print:
+
+```
+Converted string 42 to int 42.
+```
+
+By putting the `#include` in the **preamble**, the library becomes available in all reactions of this reactor. Note the **private** qualifier before the **preamble** keyword. This ensures that the preamble is only visible to the reactions defined in this reactor and not to any other reactors. In contrast, the **public** qualifier ensures that the preamble is also visible to other reactors in files that import the reactor defining the public preamble.
+
+See for instance the reactor in [Preamble.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Preamble.lf):
+```
+reactor Preamble {
+    public preamble {=
+        struct MyStruct {
+            int foo;
+            std::string bar;
+        };
+    =}
+    
+    private preamble {=
+        int add_42(int i) {
+            return i + 42;
+        }
+    =}
+
+    logical action a:MyStruct;
+    
+    reaction(startup) {=
+        a.schedule({add_42(42), "baz"});
+    =}
+
+    reaction(a) {=
+        auto& value = *a.get();
+        std::cout << "Received " << value.foo << " and '" << value.bar << "'\n"; 
+    =}
+}
+
+```
+It defines both, a public and a private preamble. The public preamble defines the type `MyStruct`. This type definition will be visible to all elements of the `Preamble` reactor as well as to all reactors defined in files that import `Preamble`. The private preamble defines the function `add_42(int i)`. This function will only be usable to reactions within the `Preamble` reactor.
+
+You can think of public and private preambles as the equivalent of header files and source files in C++. In fact, the public preamble will be translated to a header file and the private preamble to a source file. As a rule of thumb, all types that are used in port or action definitions as well as in state variables or parameters should be defined in a public preamble. Also declarations of functions to be shared across reactors should be placed in the public preamble. Everything else, like function definitions or types that are used only within reactions should be placed in a private preamble.
+
+Not that preambles can also be specified on the file level. These file level preambles are visible to all reactors within the file. An example of this can be found in [PreambleFile.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/target/PreambleFile.lf).
+
+Admittedly, the precise interactions of preambles and imports can become confusing. The preamble mechanism will likely be refined in future revisions.
+
 ## Reactions
 
 Recall that a reaction is defined within a reactor using the following syntax:
