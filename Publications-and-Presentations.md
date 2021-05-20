@@ -4,6 +4,8 @@
 
 In reverse chronological order: 
 
+* **TECS 21**: Marten Lohstroh, Christian Menard, Soroush Bateni, and Edward A. Lee, "[Toward a Lingua Franca for Deterministic Concurrent Systems](https://dl.acm.org/doi/10.1145/3448128)," *ACM Transactions on Embedded Computing Systems* (TECS), 20(4), May 2021.
+
 * **Doctoral Thesis**: Marten Lohstroh, "[Reactors: A Deterministic Model of Concurrent Computation for Reactive Systems](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2020/EECS-2020-235.html)", UC Berkeley, EECS Department.
 
 * **FDL'20:** Marten Lohstroh, Christian Menard, Alexander Schulz-Rosengarten, Matthew Weber, Jeronimo Castrillon, Edward A. Lee, "[A Language for Deterministic Coordination Across Multiple Timelines](https://people.eecs.berkeley.edu/~marten/pdf/Lohstroh_etAl_FDL20.pdf)," Forum on Design Languages (FDL), Kiel, Germany, September, 2020.
