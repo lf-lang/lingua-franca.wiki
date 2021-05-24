@@ -366,7 +366,7 @@ In targets that support multitasking, the ```schedule``` function, which schedul
 
 ### Superdense Time
 
-Lingua Franca uses a concept known as **superdense time**, where two time values that appear to be the same are not logically simultaneous. At every logical time value, for example midnight on January 1, 1970, there exist a logical sequence of **microsteps** that are not simultaneous. The [Microsteps](https://github.com/icyphy/lingua-franca/blob/master/test/C/Microsteps.lf) example illustrates this:
+Lingua Franca uses a concept known as **superdense time**, where two time values that appear to be the same are not logically simultaneous. At every logical time value, for example midnight on January 1, 1970, there exist a logical sequence of **microsteps** that are not simultaneous. The [Microsteps](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/Microsteps.lf) example illustrates this:
 ```
 target C;
 reactor Destination {
@@ -450,7 +450,7 @@ If the reaction produces outputs, then downstream reactors will also be invoked 
 
 ## Contained Reactors
 
-Reactors can contain instances of other reactors defined in the same file or in an imported file. Assuming the above [Count reactor](#state-declaration) is stored in a file [Count.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/Count.lf), then [CountTest](https://github.com/icyphy/lingua-franca/blob/master/test/C/CountTest.lf) is an example that imports and instantiates it to test the reactor:
+Reactors can contain instances of other reactors defined in the same file or in an imported file. Assuming the above [Count reactor](#state-declaration) is stored in a file [Count.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/lib/Count.lf), then [CountTest](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/CountTest.lf) is an example that imports and instantiates it to test the reactor:
 ```
 target C;
 import Count.lf;
@@ -509,7 +509,7 @@ This means that the logical time of the message delivered to the *input_port* wi
 
 When there are multiports or banks of reactors, several channels can be connected with a single connection statement. See [Multiports and Banks of Reactors](Multiports-and-Banks-of-Reactors#banks-of-reactors).
 
-The following example defines a reactor that adds a counting sequence to its input. It uses the above Count and Add reactors (see [Hierarchy2](https://github.com/icyphy/lingua-franca/blob/master/test/C/Hierarchy2.lf)):
+The following example defines a reactor that adds a counting sequence to its input. It uses the above Count and Add reactors (see [Hierarchy2](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/Hierarchy2.lf)):
 
 ```
 import Count.lf;
@@ -525,7 +525,7 @@ reactor AddCount {
 }
 ```
 
-A reactor that contains other reactors may, within a reaction, send data to the contained reactor. The following example illustrates this (see [SendingInside](https://github.com/icyphy/lingua-franca/blob/master/test/C/SendingInside.lf)):
+A reactor that contains other reactors may, within a reaction, send data to the contained reactor. The following example illustrates this (see [SendingInside](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/SendingInside.lf)):
 ```
 target C;
 reactor Printer {
@@ -548,7 +548,7 @@ Inside reactor received: 1
 
 ## Deadlines
 
-Lingua Franca includes a notion of a **deadline**, which is a relation between logical time and physical time. Specifically, a program may specify that the invocation of a reaction must occur within some physical-time interval of the logical timestamp of the message. If a reaction is invoked at logical time 12 noon, for example, and the reaction has a deadline of one hour, then the reaction is required to be invoked before the physical-time clock of the execution platform reaches 1 PM. If the deadline is violated, then the specified deadline handler is invoked instead of the reaction.  For example (see [Deadline](https://github.com/icyphy/lingua-franca/blob/master/test/C/Deadline.lf)):
+Lingua Franca includes a notion of a **deadline**, which is a relation between logical time and physical time. Specifically, a program may specify that the invocation of a reaction must occur within some physical-time interval of the logical timestamp of the message. If a reaction is invoked at logical time 12 noon, for example, and the reaction has a deadline of one hour, then the reaction is required to be invoked before the physical-time clock of the execution platform reaches 1 PM. If the deadline is violated, then the specified deadline handler is invoked instead of the reaction.  For example (see [Deadline](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/Deadline.lf)):
 ```
 reactor Deadline() {
     input x:int;
@@ -564,7 +564,7 @@ This reactor specifies a deadline of 10 milliseconds (this can be a parameter of
 
 The amount of the deadline, of course, can be given by a parameter.
 
-A sometimes useful pattern is when a container reactor reacts to deadline violations in a contained reactor. The [DeadlineHandledAbove](https://github.com/icyphy/lingua-franca/blob/master/test/C/DeadlineHandledAbove.lf) example illustrates this:
+A sometimes useful pattern is when a container reactor reacts to deadline violations in a contained reactor. The [DeadlineHandledAbove](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/DeadlineHandledAbove.lf) example illustrates this:
 ```
 target C;
 reactor Deadline() {
