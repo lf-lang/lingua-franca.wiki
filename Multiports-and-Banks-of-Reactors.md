@@ -7,7 +7,7 @@ To declare an input or output port to be a **multiport**, use the following synt
 > **input**[*width*] *name*:*type*;
 > **output**[*width*] *name*:*type*;
 
-where *width* is a positive integer constant or a parameter name. For example, (see [MultiportToMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToMultiport.lf)):
+where *width* is a positive integer constant or a parameter name. For example, (see [MultiportToMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToMultiport.lf)):
 
 ```
 target C;
@@ -96,7 +96,7 @@ reactor Source(width:int(4)) {
 }
 ```
 ## Connecting Reactors with Different Widths
-Assume that the `Source` and `Destination` reactors above both use a parameter `width` to specify the width of their ports. Then the following connection is valid  (see [MultiportToMultiport2](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToMultiport2.lf))
+Assume that the `Source` and `Destination` reactors above both use a parameter `width` to specify the width of their ports. Then the following connection is valid  (see [MultiportToMultiport2](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToMultiport2.lf))
 ```
 main reactor MultiportToMultiport2 {
     a1 = new Source(width = 3);
@@ -115,7 +115,7 @@ Any given port can appear only once on the right side of the `->` connection ope
 
 # Banks of Reactors
 
-Using a similar notation, it is possible to create a bank of reactors. For example, we can create a bank of four instances of `Source` and four instances of `Destination` and connect them as follows (see [MultiportToBankMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToBankMultiport.lf)):
+Using a similar notation, it is possible to create a bank of reactors. For example, we can create a bank of four instances of `Source` and four instances of `Destination` and connect them as follows (see [MultiportToBankMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToBankMultiport.lf)):
 
 ```
 main reactor BankToBankMultiport { 
@@ -137,7 +137,7 @@ main reactor BankToBankMultiport {
 
 There will be three instances of `Source`, each with an output of width four, and four instances of `Destination`, each with an input of width 3, for a total of 12 connections.
 
-To distinguish the instances in a bank of reactors, the reactor will automatically have a parameter called **bank_index** of type `int`. This will be assigned a number between 0 and *n*-1, where *n* is the number of reactor instances in the bank. For example, the following source reactor increments the output it produces by the value of `bank_index` on each reaction to the timer (see [BankToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/BankToBank.lf)):
+To distinguish the instances in a bank of reactors, the reactor will automatically have a parameter called **bank_index** of type `int`. This will be assigned a number between 0 and *n*-1, where *n* is the number of reactor instances in the bank. For example, the following source reactor increments the output it produces by the value of `bank_index` on each reaction to the timer (see [BankToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/BankToBank.lf)):
 
 ```
 reactor Source {
@@ -155,7 +155,7 @@ The width of a bank may also be given by a parameter.
 
 ## Combining Banks and Multiports
 
-Banks of reactors may be combined with multiports  (see [MultiportToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/MultiportToBank.lf)):
+Banks of reactors may be combined with multiports  (see [MultiportToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToBank.lf)):
 
 ```
 reactor Source {
@@ -186,7 +186,7 @@ The reactors in a bank may themselves have multiports. In all cases, the number 
 
 # Broadcast Connections
 
-Occasionally, you will want to have fewer ports on the left of a connection have their outputs broadcast to the ports on the right. In the [ThreadedThreaded](https://github.com/icyphy/lingua-franca/blob/master/test/C/ThreadedThreaded.lf) example, the outputs from an ordinary port are broadcast to the inputs of all instances of a bank of reactors:
+Occasionally, you will want to have fewer ports on the left of a connection have their outputs broadcast to the ports on the right. In the [ThreadedThreaded](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/concurrent/ThreadedThreaded.lf) example, the outputs from an ordinary port are broadcast to the inputs of all instances of a bank of reactors:
 
 ```
 reactor Source {
