@@ -341,7 +341,7 @@ c = new Count(stride = 2);
 ```
 If there is more than one parameter, use a comma separated list of assignments.
 
-Also parameters can have fixed- or variable-sized ray values. The [ArrayAsParameter](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayAsParameter.lf) example  outputs the elements of an array as a sequence of individual messages:
+Also parameters can have fixed- or variable-sized array values. The [ArrayAsParameter](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayAsParameter.lf) example  outputs the elements of an array as a sequence of individual messages:
 ```
 reactor Source(sequence:int[](0, 1, 2)) {
     output out:int;
