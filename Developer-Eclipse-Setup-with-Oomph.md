@@ -1,3 +1,10 @@
+## Prerequisites
+
+- Java 11 or up ([download from Oracle](https://www.oracle.com/java/technologies/javase-jdk11-downloads.html))
+- Each target language may have additional requirements. The [latest release](Downloading-and-Building) will provide the best guide.
+
+## Oomph Setup
+
 The Eclipse setup with Oomph allows to automatically create a fully configured Eclipse IDE for the development of Lingua Franca. Note that we recommend installing a new instance of Eclipse even if you already have one for other purposes. There is no problem having multiple Eclipse installations on the same machine, and separate installations help prevent cross-project problems.
 
 1. If you have previously installed Eclipse and you want to start fresh,  then remove or move a hidden directory called `.p2` in your home directory.  I do this:
