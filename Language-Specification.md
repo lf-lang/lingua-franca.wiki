@@ -1,6 +1,6 @@
 A Lingua Franca file, which has a .lf extension, contains the following:
 
-- One [**target** specifications](target-specification).
+- One [**target** specification](target-specification).
 - Zero or more [**import** statements](#import-statement).
 - One or more [**reactor**](#reactor-block) blocks, which contain [**reaction** declarations](#reaction-declaration).
 
