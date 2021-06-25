@@ -283,22 +283,6 @@ The initial value can be enclosed in the Python-code delimiters `{= ... =}` if t
 
 In the body of the reaction, the state variable is referenced using the syntax `self.count`. Here, `self` is a keyword that refers to the generated reactor class in Python and contains all the instance-specific data associated with an instance of the reactor. For more information regarding the implementation details of the Python target, see [Implementation Details](#implementation-details). Since each instance of a reactor has its own state variables, these variables are carried in the self object.
 
-Alternatively, one could conceivably use preambles to declare state variables:
-
-```python
-reactor Count {
-    preamble {=
-        count = 0
-    =}
-    output y;
-    timer t(0, 100 msec);
-    reaction(t) -> y {=
-        y.set(count)
-        count += 1
-    =}
-}
-```
-
 In certain cases, such as when more control is needed for initialization of certain class objects, this method might be preferable. Nonetheless, the code delimiters `{= ... =}` can also also be used. The following example, taken from [StructAsState.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/StructAsState.lf) demonstrates this usage:
 
 ```python
