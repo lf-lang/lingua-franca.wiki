@@ -347,7 +347,7 @@ If there is more than one parameter, use a comma separated list of assignments.
 
 Also parameters can have fixed- or variable-sized array values. The [ArrayAsParameter](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayAsParameter.lf) example  outputs the elements of an array as a sequence of individual messages:
 ```
-reactor Source(sequence:int[](0, 1, 2)) {
+reactor Source(sequence:int[]{0, 1, 2}) {
     output out:int;
     state count:int(0);
     logical action next:void;
@@ -360,7 +360,7 @@ reactor Source(sequence:int[](0, 1, 2)) {
     =}
 }
 ```
-The **logical action** named `next` and the `schedule` method are explained below in [Scheduling Delayed Reactions](#Scheduling-Delayed-Reactions); here they are used simply to repeat the reaction until all elements of the array have been sent.
+The **logical action** named `next` and the `schedule` method are explained below in [Scheduling Delayed Reactions](#Scheduling-Delayed-Reactions); here they are used simply to repeat the reaction until all elements of the array have been sent. Note that similiar aas for state variables, curly braces `{...}` can optionally be used for initialization.
 
 Note that also the main reactor can be parameterized:
 ```
