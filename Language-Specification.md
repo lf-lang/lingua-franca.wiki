@@ -157,6 +157,8 @@ reactor Gain(scale:int(2)) {
 
 This reactor, given any input event `x` will produce an output `y` with value equal to the input scaled by the `scale` parameter. The default value of the `scale` parameter is 2, but this can be changed when the `Gain` reactor is [instantiated](#contained-reactors). The `SET()` is the mechanism provided by the [C target](Writing-Reactors-in-C#reaction-body) for setting the value of outputs. The parameter `scale` and input `x` are just referenced in the C code as shown above.
 
+Note that in the C++ target, curly braces `{...}` can be used instead of the paranethesis `(...)` to initialize parameters. See the [C++ documentation for parameters](https://github.com/icyphy/lingua-franca/wiki/Writing-Reactors-in-Cpp#using-parameters).
+
 ### State Declaration
 
 A state declaration has one of the forms:
@@ -180,6 +182,8 @@ reactor Count {
 	=}
 }
 ```
+
+Note that in the C++ target, curly braces `{...}` can be used instead of the paranethesis `(...)` to specify the inital value. See the [C++ documentation for state variables](https://github.com/icyphy/lingua-franca/wiki/Writing-Reactors-in-Cpp#using-state-variables).
 
 ### Method Declaration
 
