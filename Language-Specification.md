@@ -57,6 +57,7 @@ The general structure of a reactor block is as follows:
 
 > **reactor** *name* (*[parameters](#parameter-declaration)*) {<br/>
 > &nbsp;&nbsp;*[state declarations](#state-declaration)*<br/>
+> &nbsp;&nbsp;*[method declarations](#method-declaration)*<br/>
 > &nbsp;&nbsp;*[input declarations](#input-declaration)*<br/>
 > &nbsp;&nbsp;*[output declarations](#output-declaration)*<br/>
 > &nbsp;&nbsp;*[timer declarations](#timer-declaration)*<br/>
@@ -160,9 +161,9 @@ This reactor, given any input event `x` will produce an output `y` with value eq
 
 A state declaration has one of the forms:
 
-> **state** *name*:*type*(*initial_value*);
-> **state** *name*(*parameter*);
-> **state** *name*:**time**(*number* *units*);
+> **state** *name*:*type*(*initial_value*);  
+> **state** *name*(*parameter*);  
+> **state** *name*:**time**(*number* *units*);  
 
 In the second form, the state variable inherits its type from the specified *parameter*, which also gives the initial value of the state variable. In the third form, the state variable represents a time, and the meaning of the *number* and *units* is the same as for parameters.
 
@@ -179,6 +180,21 @@ reactor Count {
 	=}
 }
 ```
+
+### Method Declaration
+
+A method declaration has one of the forms:
+
+> **method** *name*();  
+> **method** *name*():*type*;  
+> **method** *name*(*arg1_name*:arg1_type, *arg2_name*:arg2_type, ...);
+> **method** *name*(*arg1_name*:arg1_type, *arg2_name*:arg2_type, ...):*type*;  
+
+The first form defines a method with no arguments and no return value. The second form defines a method with the return type *type* but no arguments. The third form defines a method with arguments given by their name and type, but without a return value. Finally, the fourth form is similar to the third, but adds a return type.
+
+The **method** keywork can optionally be prefixed with the **const** qualifier, which indicates that the method is "read-only". This is relvant for some target languages such as C++.
+
+See the [C++ documentation](https://github.com/icyphy/lingua-franca/wiki/Writing-Reactors-in-Cpp#using-methods) for a usage example.
 
 ### Input Declaration
 
