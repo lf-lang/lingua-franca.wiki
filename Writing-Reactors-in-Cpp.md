@@ -164,6 +164,8 @@ Note that preambles can also be specified on the file level. These file level pr
 
 Admittedly, the precise interactions of preambles and imports can become confusing. The preamble mechanism will likely be refined in future revisions.
 
+Note that functions defined in the preamble cannot access members such as state variables of the reactor unless they are explicitly passed as arguments. If access to the inner state of a reactor is required, [methods](https://github.com/icyphy/lingua-franca/wiki/Writing-Reactors-in-Cpp#using-methods) present a viable and easy to use alternative.
+
 ## Reactions
 
 Recall that a reaction is defined within a reactor using the following syntax:
