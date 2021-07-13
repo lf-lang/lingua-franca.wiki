@@ -372,6 +372,30 @@ bin/Hello --msg Earth
 ```
 will result in "Hello Earth!" being printed.
 
+### Using Methods
+
+Sometimes reactors need to perform certain operations on state variables and/or parameters that are shared between reactions or that are too complex to be implemented in a single reaction. In such cases, methods can be defined within reactors to facilitate code reuse and enable a better structuring of the reactor's functionality. Analogous to class methods, methods in LF can access all state variables and parameters, and can be invoked from all reaction bodies or from other methods. Consdider the [Method](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/target/Method.lf) example:
+```
+main reactor {
+    state foo:int(2);
+  	 
+    const method getFoo(): int {=
+        return foo;
+    =}
+	
+    method add(x:int) {=
+        foo += x;
+    =}
+      
+    reaction(startup){=
+        std::cout << "Foo is initialized to " << getFoo() << '\n';
+        add(40);
+        std::cout << "2 + 40 = " << getFoo() << '\n';
+    =}
+}
+```
+This reactor defines two methods `getFoo` and `add`. `getFoo` is quailfied as a const method, which indicates that it has read-only access to the state variables. This is direclty translated to a C++ const method in the code generation process. `getFoo` receives no arguments and returns an integer (`int`) indicating the current value of the `foo` state variable. `add` returns nothing (`void`) and receives one interger argument, which it uses to increment `foo`. Both methods are visible in all reactions of the reactor. In this example, the reactio to startup calles both methods in order ro read and modify its state.
+
 ### Sending and Receiving Large Data Types
 
 You can define your own datatypes in C++ or use types defined in a library and send and receive those. Consider the [StructAsType](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructAsType.lf) example:
