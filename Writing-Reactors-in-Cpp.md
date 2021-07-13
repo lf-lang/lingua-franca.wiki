@@ -257,7 +257,7 @@ A reactor may declare state variables, which become properties of each instance 
 
 ```
 reactor Count {
-	state i:int(0);
+    state i:int(0);
     output c:int;
     timer t(0, 1 sec);
     reaction(t) -> c {=
@@ -277,10 +277,12 @@ state time_value:time(100 msec);
 ```
 The type of the generated `time_value` variable will be `reactor::Duration`, which is an alias for [`std::chrono::nanoseconds`](https://en.cppreference.com/w/cpp/chrono/duration).
 
-A state variable can have an array value. For example, the [MovingAverage] (https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/MovingAverage.lf) reactor computes the **moving average** of the last four inputs each time it receives an input:
+For the C++ target, Lingua Franca provides two alternative styles for initializing state variables. We can write `state foo:int(42)` or `state foo:int{42}`. This allows to distinguish between the different initialization styles in C++. `foo:int(42)` will be translated to `int foo(42)` and ` foo:int{42}` will be translated to `int foo{42}` in the generated code. Generally speaking, the `{...}` style should be preffered in C++, but it is not always applicable. Hence we allow the LF programmer to choose the style. Due to the peculiarities of C++, this is particularly important for more complex data types. For instance, `state foo:std::vector<int>(4,2)` would be initialized to the list `[2,2,2,2]` whereas `state foo:std::vector<int>{4,2}` would be initialized to the list `[4,2]`.
+
+State variables can have array values. For example, the [MovingAverage] (https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/MovingAverage.lf) reactor computes the **moving average** of the last four inputs each time it receives an input:
 ```
 reactor MovingAverageImpl {
-    state delay_line:double[3](0.0, 0.0, 0.0);
+    state delay_line:double[3]{0.0, 0.0, 0.0};
     state index:int(0);
     input in:double;
     output out:double;
@@ -304,7 +306,7 @@ reactor MovingAverageImpl {
     =}
 }
 ```
-The second line declares that the type of the state variable is an fixed-size array of 3 `double`s with the initial value of the being filled with zeros. If the size is given in the type specification, then the code generator will declare the type of the state variable using [`std::array`](https://en.cppreference.com/w/cpp/container/array). In the example above, the type of `dekay_line` is `std::array<3, double>`. If the size specifier is omitted (e.g. `state x:double[]`). The code generator will produce a variable-sized array using [`std::vector`](https://en.cppreference.com/w/cpp/container/vector).
+The second line declares that the type of the state variable is an fixed-size array of 3 `double`s with the initial value of the being filled with zeros (note the curly braces). If the size is given in the type specification, then the code generator will declare the type of the state variable using [`std::array`](https://en.cppreference.com/w/cpp/container/array). In the example above, the type of `delay_line` is `std::array<3, double>`. If the size specifier is omitted (e.g. `state x:double[]`). The code generator will produce a variable-sized array using [`std::vector`](https://en.cppreference.com/w/cpp/container/vector).
 
 
 State variables with more complex types such as classes or structs can be similiarly initialized. See [StructAsState.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructAsState.lf).
