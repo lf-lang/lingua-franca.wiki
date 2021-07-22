@@ -7,9 +7,11 @@ In the Rust reactor target for Lingua Franca, reactions are written in Rust and 
 
 ## Setup
 
-
 In order to compile the generated Rust source code, you need a recent version of [Cargo](https://doc.rust-lang.org/cargo/), the Rust package manager. See [How to Install Rust and Cargo](https://doc.rust-lang.org/cargo/getting-started/installation.html) if you don't have them on your system.
 
+You can use a development version of the runtime library by setting the environment variable `RUST_REACTOR_RT_PATH` to the root directory of the runtime library crate sources. If LFC sees this variable set while generating code, it will ask Cargo to fetch the runtime library from there. 
+
+For now the runtime crate is *not available on crates.io or publicly on Github*. Until then, the `RUST_REACTOR_RT_PATH` variable is the only way to use the Rust target.
 
 ## Proof of concept
 
