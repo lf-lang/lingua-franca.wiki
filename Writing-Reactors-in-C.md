@@ -50,7 +50,9 @@ For example, for the C target, in a source file named Foo.lf, you might specify:
         compiler: "cc",
         flags: "-g -I/usr/local/include -L/usr/local/lib -lpaho-mqtt3c",
         fast: true,
-        timeout: 10 secs
+        timeout: 10 secs,
+        cmake: true,
+        cmake-include: "foo.txt"
     };
 
 The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine.  **Important:** If the `threads` option is not given, then the generated C code makes no use of a thread library. In that case, everything runs in a single thread, and asynchronous calls to `schedule()` are not supported (the `schedule()` function will not be thread safe).  If the `threads` option is given, even if you request only one thread, then thread-safe code is generated and `schedule()` may be called from any thread or even from an interrupt service routine.
@@ -63,7 +65,23 @@ The `fast` option given above specifies to execute the file as fast as possible,
 
 The `timeout` option specifies to stop after 10 seconds of logical time have elapsed.
 
-These specify the *default* behavior of the generated code, the behavior it will exhibit if you give no command-line options. The `timeout`, `fast`, and `threads` options can be overridden on the command line when invoking the program as explained next.
+The `cmake` option allows you to enable or disable the CMake-based build system (the default is enabled). Enabling the CMake build system will result in a `CMakeLists.txt` being generated in the `src-gen` directory. This `CMakeLists.txt` is then used when `cmake` is invoked by the LF runtime (either the `lfc` or the IDE). Alternatively, the generated program can be built manually. To do so, in the `src-gen` directory, run:
+
+```
+mkdir build && cd build
+cmake ../
+make
+```
+
+The `cmake-include` option allows you to optionally append additional custom CMake instructions to the generated CMakeLists.txt. A CMake variable called `${LF_MAIN_TARGET}` is provided for convenience which will contain the name of the CMake target (i.e., the name of the main reactor). For example, `foo.txt` in the example above can contain:
+
+```
+find_package(m REQUIRED) # Finds the m library
+
+target_link_libraries( ${LF_MAIN_TARGET} m ) # Links the m library
+```
+
+These target specifications specify the *default* behavior of the generated code, the behavior it will exhibit if you give no command-line options. The `timeout`, `fast`, and `threads` options can be overridden on the command line when invoking the program as explained next.
 
 ## Command-Line Arguments
 
