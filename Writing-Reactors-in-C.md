@@ -73,7 +73,7 @@ cmake ../
 make
 ```
 
-The `cmake-include` option allows you to optionally append additional custom CMake instructions to the generated CMakeLists.txt. A CMake variable called `${LF_MAIN_TARGET}` is provided for convenience which will contain the name of the CMake target (i.e., the name of the main reactor). For example, `foo.txt` in the example above can contain:
+The `cmake-include` option allows you to optionally append additional custom CMake instructions to the generated `CMakeLists.txt`. A CMake variable called `${LF_MAIN_TARGET}` is provided for convenience which will contain the name of the CMake target (i.e., the name of the main reactor). For example, `foo.txt` in the example above can contain:
 
 ```
 find_package(m REQUIRED) # Finds the m library
