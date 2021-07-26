@@ -1,4 +1,4 @@
-This page describes a preliminary extension of the Lingua Franca language to support more scalable programs by providing a compact syntax for ports that can send or receive over multiple channels (tentatively called **multiports**) and multiple instances of a reactor class (tentatively called a **bank of reactors**). The examples given below include syntax of the C target for accessing the ports. Other targets will likely use different syntax with target code, delimited by `{= ... =}`, but will use the same syntax outside those delimitters.
+This page describes Lingua Franca language constructs support more scalable programs by providing a compact syntax for ports that can send or receive over multiple channels (called **multiports**) and multiple instances of a reactor class (called a **bank of reactors**). The examples given below include syntax of the C target for accessing the ports. Other targets use different syntax with target code, within the delimiters `{= ... =}`, but use the same syntax outside those delimiters.
 
 # Multiports
 
@@ -137,10 +137,12 @@ main reactor BankToBankMultiport {
 
 There will be three instances of `Source`, each with an output of width four, and four instances of `Destination`, each with an input of width 3, for a total of 12 connections.
 
-To distinguish the instances in a bank of reactors, the reactor will automatically have a parameter called **bank_index** of type `int`. This will be assigned a number between 0 and *n*-1, where *n* is the number of reactor instances in the bank. For example, the following source reactor increments the output it produces by the value of `bank_index` on each reaction to the timer (see [BankToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/BankToBank.lf)):
+To distinguish the instances in a bank of reactors, the reactor can define a parameter called **bank_index** with any type that can be assigned a non-negative integer value (in C, for example, `int`, `size_t`, or `uint32_t` will all work). If such a parameter is defined for the reactor, then when the reactor is instanced in a bank, each instance will be assigned a number between 0 and *n*-1, where *n* is the number of reactor instances in the bank. For example, the following source reactor increments the output it produces by the value of `bank_index` on each reaction to the timer (see [BankToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/BankToBank.lf)):
 
 ```
-reactor Source {
+reactor Source(
+    bank_index:int(0)
+) {
 	timer t(0, 200 msec);
 	output out:int;
 	state s:int(0);
@@ -151,7 +153,17 @@ reactor Source {
 }
 ```
 
-The width of a bank may also be given by a parameter.
+The width of a bank may also be given by a parameter, as in
+```
+main reactor BankToBankMultiport(
+    source_bank_width:int(3),
+    destination_bank_width:int(4)
+) { 
+	a = new[source_bank_width] Source(width = 4);
+	b = new[destination_bank_width] Destination(width = 3);
+	a.out -> b.in;
+}
+```
 
 ## Combining Banks and Multiports
 
@@ -166,7 +178,9 @@ reactor Source {
         }
     =}
 }
-reactor Destination {
+reactor Destination(
+    bank_index:int(0)
+) {
     input in:int;
     reaction(in) {=
         printf("Destination %d received %d.\n", self->bank_index, in->value);
@@ -209,11 +223,3 @@ main reactor ThreadedThreaded(width:int(4)) {
 ```
 
 The syntax `(a.out)+` means "repeat the output port `a.out` one or more times as needed to supply all the input ports of `d.in`."  The content inside the parentheses can be a comma-separated list of ports, the ports inside can be ordinary ports or multiports, and the reactors inside can be ordinary reactors or banks of reactors. In all cases, the number of ports inside the parentheses on the left must divide the number of ports on the right.
-
-# Alternative Names
-
-Terminology is important. Here are a few alternative names for concepts, where the first name (in bold) is the one used in the document above.
-
-* **multiport**: multiplex port, bank of ports, port bank.
-* **bank of reactors**: multireactor, reactor bank, multiplex reactor.
-* **instance**: bank_idx, bank_index, bank_id, id, index.
