@@ -7,7 +7,9 @@ To declare an input or output port to be a **multiport**, use the following synt
 > **input**[*width*] *name*:*type*;
 > **output**[*width*] *name*:*type*;
 
-where *width* is a positive integer constant or a parameter name. For example, (see [MultiportToMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToMultiport.lf)):
+where *width* is a positive integer. This can be given either as an integer literal or a parameter name. For targets that allow dynamic parametrization at runtime (like the C++ target), width can also be given by target code enclosed in `{=...=}`.
+
+For example, (see [MultiportToMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToMultiport.lf)):
 
 ```
 target C;
@@ -94,6 +96,8 @@ reactor Source(width:int(4)) {
         }
     =}
 }
+
+In some targets such as the C++ target, parameters to the main reactor can be overwritten at the command line interface, allowing for dynamically scalable applications.
 ```
 ## Connecting Reactors with Different Widths
 Assume that the `Source` and `Destination` reactors above both use a parameter `width` to specify the width of their ports. Then the following connection is valid  (see [MultiportToMultiport2](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToMultiport2.lf))
