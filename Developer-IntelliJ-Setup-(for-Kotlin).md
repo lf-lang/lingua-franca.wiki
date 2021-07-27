@@ -83,7 +83,7 @@ While debugging, you can run code step-by-step by using the debugger tools.
 
 [[img/intellij/debugger_screen.png | width=800px]]
 
-## Running Lingua Franca IDE (Epoch) with Kotlin-based Code Generation Enabled (without Eclipse Environment)
+## Running Lingua Franca IDE (Epoch) with Kotlin-based Code Generators Enabled (without Eclipse Environment)
 
 You can use the Lingua Franca IDE (Epoch) for Kotlin-based code generators even without the Eclipse-based setup. You need Maven (mvn command) installed on your machine a priori.
 
