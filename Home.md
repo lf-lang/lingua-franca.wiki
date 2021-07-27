@@ -7,7 +7,7 @@
   - [[Multiports and Banks of Reactors]]
 - [[Downloading and Building]]
   - [[Developer Eclipse setup with Oomph]]
-  - [[Developer IntelliJ Setup]]
+  - [[Developer IntelliJ Setup (for Kotlin)]]
 - [[Writing Reactors in C]]
 - [[Writing Reactors in C++|Writing-Reactors-in-Cpp]]
 - [[Writing Reactors in TypeScript]]
