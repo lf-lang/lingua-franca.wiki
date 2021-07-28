@@ -75,6 +75,8 @@ The `timeout` option specifies to stop after 10 seconds of logical time have ela
 
 These specify the _default_ behavior of the generated code, the behavior it will exhibit if you give no command-line option. FIXME: command-line options are not supported yet.
 
+> :warning: The LFC lexer does not support single-quoted strings in Python. This limitation also applies to target property values.
+
 ## Command-Line Arguments 
 
 The Python reactor target currently does not support dynamically changing arguments at runtime.

@@ -15,3 +15,7 @@ and
 ```
 pip3 uninstall typing
 ```
+
+#### Single-quoted strings (Python)
+
+The LFC lexer does not support single-quoted strings. This affects most strongly the Python target, where using single-quoted strings is very common. Please use double-quoted strings instead. This limitation will hopefully be lifted in the future.
