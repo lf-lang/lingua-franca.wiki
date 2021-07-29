@@ -96,9 +96,10 @@ reactor Source(width:int(4)) {
         }
     =}
 }
+```
 
 In some targets such as the C++ target, parameters to the main reactor can be overwritten at the command line interface, allowing for dynamically scalable applications.
-```
+
 ## Connecting Reactors with Different Widths
 Assume that the `Source` and `Destination` reactors above both use a parameter `width` to specify the width of their ports. Then the following connection is valid  (see [MultiportToMultiport2](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToMultiport2.lf))
 ```
