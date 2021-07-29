@@ -231,7 +231,7 @@ The syntax `(a.out)+` means "repeat the output port `a.out` one or more times as
 
 # Interleaved Connections
 
-Sometimes, we don't want to broadcast messages to all reactors, but need more fine-grained control as to which reactor within a bank receives a message. If we have separate source and destination reactors, this can be done by combining multiports and banks as was shown in [Combining Banks and Multiports](#Combining-Banks-and-Multiports). Setting a value on the index N of the output multiport, will result in a message to the Nth reactor instance within the destianation bank. However, this pattern gets slightly more complicated, if we want to exchange addressable messages between instances of the same bank. This pattern is shown in the [FullyConnected_01_Addressable](https://github.com/icyphy/lingua-franca/blob/master/example/C/src/Patterns/FullyConnected_01_Addressable.lf), which is simplified below:
+Sometimes, we don't want to broadcast messages to all reactors, but need more fine-grained control as to which reactor within a bank receives a message. If we have separate source and destination reactors, this can be done by combining multiports and banks as was shown in [Combining Banks and Multiports](#Combining-Banks-and-Multiports). Setting a value on the index N of the output multiport, will result in a message to the Nth reactor instance within the destianation bank. However, this pattern gets slightly more complicated, if we want to exchange addressable messages between instances of the same bank. This pattern is shown in the [FullyConnected_01_Addressable](https://github.com/icyphy/lingua-franca/blob/master/example/C/src/Patterns/FullyConnected_01_Addressable.lf) example, which is simplified below:
 ```
 reactor Node(
     num_nodes: size_t(4),
@@ -253,8 +253,10 @@ main reactor(num_nodes: size_t(4)) {
     nodes = new[num_nodes] Node(num_nodes=num_nodes);
     nodes.out -> interleaved(nodes.in);
 }
-``` 
-Note the new keyword **interleaved** which is used in the connection. Normally, a port reference such as `nodes.out` where `nodes` is a bank and `out` is a multiport, would list all the individual ports by first iterating over the banks and then the ports. If we consider the tuple (b,p) to denote the index b within the bank and the index p within the multiport, then the following list is created: (0,0), (0,1), (0,2), (0,3), (1,0), (1,1), (1,2), (1,3), (2,0), (2,1), (2,2), (2,3), (3,0), (3,1), (3,2), (3,3). However, if we use `interleaved(nodes.out)` instead, the connection logic will iterate over the ports first and then the banks, creating the following list: (0,0), (1,0), (2,0), (3,0), (0,1), (1,1), (2,1), (3,1), (0,2), (1,2), (2,2), (3,2), (0,3), (1,3), (2,3), (3,3). By combining a normal port reference with a interleaved reference, we can construct a fully connected network. The figure below visualizes this pattern and shows a desugared version with individual reactor and instances.
+```
+In the above program, four instance of `Node` are created, and, at startup, each instance sends 42 to its second (index 1) output channel.  The result is that the second bank member (`bank_index` 1) will receive the number 42 on each input channel of its multiport input. The 0-th channel will receive from `bank_index` 0, the 1-th channel from `bank_index` 1, etc.  In effect, the choice of output channel specifies the destination reactor in the bank, and the input channel specifies the source reactor.
+
+This style of connection is accomplished using the new keyword **interleaved** in the connection. Normally, a port reference such as `nodes.out` where `nodes` is a bank and `out` is a multiport, would list all the individual ports by first iterating over the banks and then the ports. If we consider the tuple (b,p) to denote the index b within the bank and the index p within the multiport, then the following list is created: (0,0), (0,1), (0,2), (0,3), (1,0), (1,1), (1,2), (1,3), (2,0), (2,1), (2,2), (2,3), (3,0), (3,1), (3,2), (3,3). However, if we use `interleaved(nodes.out)` instead, the connection logic will iterate over the ports first and then the banks, creating the following list: (0,0), (1,0), (2,0), (3,0), (0,1), (1,1), (2,1), (3,1), (0,2), (1,2), (2,2), (3,2), (0,3), (1,3), (2,3), (3,3). By combining a normal port reference with a interleaved reference, we can construct a fully connected network. The figure below visualizes this pattern and shows a desugared version constructed without banks or multiports:
 
 ![Addressable](https://user-images.githubusercontent.com/6460123/127457209-1ce3339e-53c1-4ac8-a379-5a8fbb5940d3.png)
 
@@ -262,4 +264,4 @@ If we would use a normal connection instead `nodes.out -> nodes.in;`, then the f
 
 ![Naive](https://user-images.githubusercontent.com/6460123/127457454-8e15d222-c9da-4a5b-8182-32f86546baa0.png)
 
-Effectively, this connects each reactor instance to itsel, which isn't all to useful.
+Effectively, this connects each reactor instance to itself, which isn't very useful.
