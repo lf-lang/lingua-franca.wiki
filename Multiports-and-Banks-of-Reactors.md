@@ -205,7 +205,7 @@ The reactors in a bank may themselves have multiports. In all cases, the number 
 
 # Broadcast Connections
 
-Occasionally, you will want to have fewer ports on the left of a connection have their outputs broadcast to the ports on the right. In the [ThreadedThreaded](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/concurrent/ThreadedThreaded.lf) example, the outputs from an ordinary port are broadcast to the inputs of all instances of a bank of reactors:
+Occasionally, you will want to have fewer ports on the left of a connection and have their outputs used repeatedly to broadcast to the ports on the right. In the [ThreadedThreaded](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/concurrent/ThreadedThreaded.lf) example, the outputs from an ordinary port are broadcast to the inputs of all instances of a bank of reactors:
 
 ```
 reactor Source {
