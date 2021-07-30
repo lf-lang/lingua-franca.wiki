@@ -61,7 +61,8 @@ The following worked for me on MacOS.
 
 Clone gRPC from Github:
 
-    git clone https://github.com/grpc/grpc.git && cd grpc
+    git clone https://github.com/grpc/grpc.git
+    cd grpc
     git submodule update --init --recursive
 
 Then build:
@@ -70,11 +71,12 @@ Then build:
 
 ## Install protobuf-c-rpc
 
-Clone protobuf-c-rpc from Github: https://github.com/protobuf-c/protobuf-c-rpc.git. Then build:
+Clone protobuf-c-rpc and build:
 
+    git clone https://github.com/protobuf-c/protobuf-c-rpc
     cd protobuf-c-rpc
     ./autogen.sh
-    ./configue
+    ./configure
     make
 
 FIXME: The above fails for me with this:
