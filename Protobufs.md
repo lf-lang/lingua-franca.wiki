@@ -61,7 +61,7 @@ The following worked for me on MacOS.
 
 Clone gRPC from Github:
 
-    git clone https://github.com/grpc/grpc.git
+    git clone https://github.com/grpc/grpc.git && cd grpc
     git submodule update --init --recursive
 
 Then build:
