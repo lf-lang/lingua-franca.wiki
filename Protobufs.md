@@ -48,7 +48,7 @@ Then build:
 
     cd protobuf-c
     ./autogen.sh
-    ./configue
+    ./configure
     make
     sudo make install
 
