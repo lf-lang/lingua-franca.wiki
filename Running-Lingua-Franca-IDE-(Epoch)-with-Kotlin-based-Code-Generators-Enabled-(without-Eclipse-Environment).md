@@ -18,10 +18,17 @@ In this case, forcibly clean all cached data from the previous build with the fo
 ./gradlew clean
 ```
 
-If the `mvn package` command succeeded, now you can find the built Lingua Franca IDE in the target directory. For macOS X, run the following command to locate and run the Lingua Franca IDE IDE.
+If the `mvn package` command succeeded, now you can find the built Lingua Franca IDE in the target directory. For macOS X, run the following command to locate and run the Lingua Franca IDE.
 
 ```
 cd org.lflang.rca/target/products/org.lflang.rca/macosx/cocoa/x86_64/lflang.app/Contents/MacOS
+./eclipse
+```
+
+In Linux, you can find the executable for the Lingua Franca IDE as follows.
+
+```
+cd org.lflang.rca/target/products/org.lflang.rca/linux/gtk/x86_64/lflang
 ./eclipse
 ```
 
