@@ -13,6 +13,10 @@ It is available, as well as installation instructions, in https://github.com/lf-
 
 * [Version 0.1.0-alpha](https://github.com/icyphy/lingua-franca/releases/tag/v0.1.0-alpha)
 
+## Nightly build
+
+[Nightly Build](https://github.com/icyphy/lingua-franca/releases/tag/nightly)
+
 ## See also:
 - [[Diagrams]]
 - [[Regression Tests]]
