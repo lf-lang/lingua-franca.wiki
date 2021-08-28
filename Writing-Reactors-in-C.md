@@ -47,8 +47,6 @@ For example, for the C target, in a source file named Foo.lf, you might specify:
 
     target C {
         threads: 4,
-        compiler: "cc",
-        flags: "-g -I/usr/local/include -L/usr/local/lib -lpaho-mqtt3c",
         fast: true,
         timeout: 10 secs,
         cmake: true,
@@ -56,10 +54,6 @@ For example, for the C target, in a source file named Foo.lf, you might specify:
     };
 
 The ```threads``` parameter requests that the generated code create four threads, a good choice for a four-core machine.  **Important:** If the `threads` option is not given, then the generated C code makes no use of a thread library. In that case, everything runs in a single thread, and asynchronous calls to `schedule()` are not supported (the `schedule()` function will not be thread safe).  If the `threads` option is given, even if you request only one thread, then thread-safe code is generated and `schedule()` may be called from any thread or even from an interrupt service routine.
-
-The ```compiler``` option here specifies to use cc rather than gcc. 
-
-The `flags` option specifies to include debug information in the compiled code (`-g`); a directory to search for include files (`-I/usr/local/include`); a directory to search for library files (`-L/usr/local/lib`); a library to link with (`-lpaho-mqtt3c`, which will link with file `libpaho-mqtt3c.so`).
 
 The `fast` option given above specifies to execute the file as fast as possible, ignoring timing delays.
 
@@ -80,6 +74,22 @@ find_package(m REQUIRED) # Finds the m library
 
 target_link_libraries( ${LF_MAIN_TARGET} m ) # Links the m library
 ```
+
+For a general tutorial on finding packages in CMake, see [this](https://cmake.org/cmake/help/latest/command/find_package.html) external documentation entry.
+
+If `cmake` is disabled, by default, `gcc` is directly invoked during compilation. Additional target properties can be used to gain finer control over the compilation process. For example, in a source file named `Bar.lf`, you might specify:
+
+```
+    target C {
+        cmake: false,
+        compiler: "cc",
+        flags: "-g -I/usr/local/include -L/usr/local/lib -lpaho-mqtt3c"
+    };
+```
+
+The ```compiler``` option here specifies to use `cc` rather than `gcc`.
+
+The `flags` option specifies to include debug information in the compiled code (`-g`); a directory to search for include files (`-I/usr/local/include`); a directory to search for library files (`-L/usr/local/lib`); a library to link with (`-lpaho-mqtt3c`, which will link with file `libpaho-mqtt3c.so`).
 
 These target specifications specify the *default* behavior of the generated code, the behavior it will exhibit if you give no command-line options. The `timeout`, `fast`, and `threads` options can be overridden on the command line when invoking the program as explained next.
 
