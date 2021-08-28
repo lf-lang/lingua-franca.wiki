@@ -43,6 +43,22 @@ A C target specification may optionally specify any of [standard parameters](Lan
 
 * **threads**: The number of threads to create to run reactions. This is required to be a non-negative integer. If this is not specified or a value 0 is given (the default), then a single thread is used, no thread library is included, and the `schedule()` function is not thread safe. Hence, unless you specify this, you cannot asynchronously schedule any actions. If the value given is 1 or more, then the specified number of worker threads will be created. On a multicore machine, these threads will typically be able to execute reactions in parallel if the program dependencies allow it.
 
+* **cmake**: Allows you to enable or disable the CMake-based build system (the default is enabled). Enabling the CMake build system will result in a `CMakeLists.txt` being generated in the `src-gen` directory. This `CMakeLists.txt` is then used when `cmake` is invoked by the LF runtime (either the `lfc` or the IDE). Alternatively, the generated program can be built manually. To do so, in the `src-gen` directory, run:
+    ```
+    mkdir build && cd build
+    cmake ../
+    make
+    ```
+    **Note**: Using the `flags` standard parameter when `cmake` is enabled is strongly discouraged, although supported. Compiler flags are compiler-specific, and thus interferes with CMake's ability to find the most suitable compiler for each platform.
+
+* **cmake-include**: Allows you to optionally append additional custom CMake instructions to the generated `CMakeLists.txt`. A CMake variable called `${LF_MAIN_TARGET}` is provided for convenience which will contain the name of the CMake target (i.e., the name of the main reactor). For example, `foo.txt` in the example above can contain:
+    ```
+    find_package(m REQUIRED) # Finds the m library
+
+    target_link_libraries( ${LF_MAIN_TARGET} m ) # Links the m library
+    ```
+    For a general tutorial on finding packages in CMake, see [this](https://cmake.org/cmake/help/latest/command/find_package.html) external documentation entry.
+
 For example, for the C target, in a source file named Foo.lf, you might specify:
 
     target C {
@@ -58,24 +74,6 @@ The ```threads``` parameter requests that the generated code create four threads
 The `fast` option given above specifies to execute the file as fast as possible, ignoring timing delays.
 
 The `timeout` option specifies to stop after 10 seconds of logical time have elapsed.
-
-The `cmake` option allows you to enable or disable the CMake-based build system (the default is enabled). Enabling the CMake build system will result in a `CMakeLists.txt` being generated in the `src-gen` directory. This `CMakeLists.txt` is then used when `cmake` is invoked by the LF runtime (either the `lfc` or the IDE). Alternatively, the generated program can be built manually. To do so, in the `src-gen` directory, run:
-
-```
-mkdir build && cd build
-cmake ../
-make
-```
-
-The `cmake-include` option allows you to optionally append additional custom CMake instructions to the generated `CMakeLists.txt`. A CMake variable called `${LF_MAIN_TARGET}` is provided for convenience which will contain the name of the CMake target (i.e., the name of the main reactor). For example, `foo.txt` in the example above can contain:
-
-```
-find_package(m REQUIRED) # Finds the m library
-
-target_link_libraries( ${LF_MAIN_TARGET} m ) # Links the m library
-```
-
-For a general tutorial on finding packages in CMake, see [this](https://cmake.org/cmake/help/latest/command/find_package.html) external documentation entry.
 
 If `cmake` is disabled, by default, `gcc` is directly invoked during compilation. Additional target properties can be used to gain finer control over the compilation process. For example, in a source file named `Bar.lf`, you might specify:
 
