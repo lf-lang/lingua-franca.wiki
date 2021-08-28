@@ -80,11 +80,11 @@ For a general tutorial on finding packages in CMake, see [this](https://cmake.or
 If `cmake` is disabled, by default, `gcc` is directly invoked during compilation. Additional target properties can be used to gain finer control over the compilation process. For example, in a source file named `Bar.lf`, you might specify:
 
 ```
-    target C {
-        cmake: false,
-        compiler: "cc",
-        flags: "-g -I/usr/local/include -L/usr/local/lib -lpaho-mqtt3c"
-    };
+target C {
+    cmake: false,
+    compiler: "cc",
+    flags: "-g -I/usr/local/include -L/usr/local/lib -lpaho-mqtt3c"
+};
 ```
 
 The ```compiler``` option here specifies to use `cc` rather than `gcc`.
