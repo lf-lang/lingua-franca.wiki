@@ -49,7 +49,7 @@ A C target specification may optionally specify any of [standard parameters](Lan
     cmake ../
     make
     ```
-    **Note**: Using the `flags` standard parameter when `cmake` is enabled is strongly discouraged, although supported. Flags are compiler-specific, and thus interferes with CMake's ability to find the most suitable compiler for each platform.
+    **Note**: Using the `flags` standard parameter when `cmake` is enabled is strongly discouraged, although supported. Flags are compiler-specific, and thus interferes with CMake's ability to find the most suitable compiler for each platform. In a similar fashion, we recommend avoiding the use of the `compiler` standard parameter for the same reason.
 
 * **cmake-include**: Allows you to optionally append additional custom CMake instructions to the generated `CMakeLists.txt`. A CMake variable called `${LF_MAIN_TARGET}` is provided for convenience which will contain the name of the CMake target (i.e., the name of the main reactor). For example, the included file can contain:
     ```
