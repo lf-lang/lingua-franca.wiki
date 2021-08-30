@@ -54,7 +54,7 @@ The `timeout` option specifies to stop after 10 seconds of logical time have ela
 In addition, the C target supports the following parameters:
 
 - [**threads**](#threads): The number of threads to create to run reactions.
-- [**cmake**](#cmake): Enable or disable the CMake-based build system (the default is enabled).
+- [**cmake**](#cmake): Enable or disable the CMake-based build system (the default is `true`).
 - [**cmake-include**](#cmake-include): Optionally append additional custom CMake instructions to the generated `CMakeLists.txt` from a text file.
 
 These target specifications specify the *default* behavior of the generated code, the behavior it will exhibit if you give no command-line options. The `timeout`, `fast`, and `threads` options can be overridden on the command line when invoking the program as explained in [Command-Line Arguments](#command-line-arguments).
@@ -85,14 +85,14 @@ target C {
 }; 
 ```
 
-Enable or disable the CMake-based build system (the default is enabled). Enabling the CMake build system will result in a `CMakeLists.txt` being generated in the `src-gen` directory. This `CMakeLists.txt` is then used when `cmake` is invoked by the LF runtime (either the `lfc` or the IDE). Alternatively, the generated program can be built manually. To do so, in the `src-gen` directory, run:
+Enable or disable the CMake-based build system (the default is `true`). Enabling the CMake build system will result in a `CMakeLists.txt` being generated in the `src-gen` directory. This `CMakeLists.txt` is then used when `cmake` is invoked by the LF runtime (either the `lfc` or the IDE). Alternatively, the generated program can be built manually. To do so, in the `src-gen/ProgramName` directory, run:
 ```
 mkdir build && cd build
 cmake ../
 make
 ```
 
-If `cmake` is disabled, by default, `gcc` is directly invoked during compilation. In this case, additional target properties can be used to gain finer control over the compilation process. For example, in a source file named `Bar.lf`, you might specify:
+If `cmake` is disabled, by default, `gcc` is directly invoked after code generation, by default. In this case, additional target properties can be used to gain finer control over the compilation process. For example, in a source file named `Bar.lf`, you might specify:
 
 ```
 target C {
@@ -107,7 +107,7 @@ The ```compiler``` option here specifies to use `cc` rather than `gcc`.
 The `flags` option specifies to include debug information in the compiled code (`-g`); a directory to search for include files (`-I/usr/local/include`); a directory to search for library files (`-L/usr/local/lib`); a library to link with (`-lpaho-mqtt3c`, which will link with file `libpaho-mqtt3c.so`).
 
 
-**Note**: Using the `flags` standard parameter when `cmake` is enabled is strongly discouraged, although supported. Flags are compiler-specific, and thus interfere with CMake's ability to find the most suitable compiler for each platform. In a similar fashion, we recommend against the use of the `compiler` standard parameter for the same reason.
+**Note**: Using the `flags` standard parameter when `cmake` is enabled is strongly discouraged, although supported. Flags are compiler-specific, and thus interfere with CMake's ability to find the most suitable compiler for each platform. In a similar fashion, we recommend against the use of the `compiler` standard parameter for the same reason. A better solution is to provide a `cmake-include` file, as described next.
 
 ### cmake-include
 ```
@@ -116,7 +116,7 @@ target C {
 };
 ```
 
-Optionally append additional custom CMake instructions to the generated `CMakeLists.txt` from a text file (e.g, `foo.txt`). This mechanism can be used, for example, to add dependencies for various packages (e.g., by using [`find_package()`](https://cmake.org/cmake/help/latest/command/find_package.html) and [`target_link_libraries`](https://cmake.org/cmake/help/latest/command/target_link_libraries.html) commands) and enable C++ (i.e., by using [`enable_language(CXX)`](https://cmake.org/cmake/help/latest/command/enable_language.html)). 
+Optionally append additional custom CMake instructions to the generated `CMakeLists.txt` from a text file (e.g, `foo.txt`). This mechanism can be used, for example, to add dependencies for various packages (e.g., by using [`find_package()`](https://cmake.org/cmake/help/latest/command/find_package.html) and [`target_link_libraries`](https://cmake.org/cmake/help/latest/command/target_link_libraries.html) commands) and to enable C++ (i.e., by using [`enable_language(CXX)`](https://cmake.org/cmake/help/latest/command/enable_language.html)). 
 
 A CMake variable called `${LF_MAIN_TARGET}` can be used in the text file for convenience. This variable will contain the name of the CMake target (i.e., the name of the main reactor).  For example, a `foo.txt` file can contain:
 ```
