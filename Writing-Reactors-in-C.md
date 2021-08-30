@@ -92,7 +92,7 @@ cmake ../
 make
 ```
 
-If `cmake` is disabled, by default, `gcc` is directly invoked after code generation, by default. In this case, additional target properties can be used to gain finer control over the compilation process. For example, in a source file named `Bar.lf`, you might specify:
+If `cmake` is disabled, `gcc` is directly invoked after code generation by default. In this case, additional target properties can be used to gain finer control over the compilation process. For example, in a source file named `Bar.lf`, you might specify:
 
 ```
 target C {
@@ -133,7 +133,7 @@ target C {
 ```
 In this case, "foo.txt" is in the same `src` folder as the main `.lf` file.
 
-**Note**: For a general tutorial on finding packages in CMake, see [this](https://cmake.org/cmake/help/latest/command/find_package.html) external documentation entry.
+**Note**: For a general tutorial on finding packages in CMake, see [this](https://cmake.org/cmake/help/latest/command/find_package.html) external documentation entry. For a list of CMake find modules, see [this](https://cmake.org/cmake/help/latest/manual/cmake-modules.7.html#find-modules).
 
 ## Command-Line Arguments
 
