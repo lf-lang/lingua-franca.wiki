@@ -412,7 +412,7 @@ reactor StructAsType {
         };
     =}
     
-    output out:Heloo;
+    output out:Hello;
     reaction(startup) -> out {=
         Hello hello{"Earth, 42};
         out.set(hello);
@@ -433,7 +433,7 @@ implicitly invokes `reactor::make_immutable_value<Hello>(hello)` and could be re
 Hello hello{"Earth, 42};
 out.set(reactor::make_immutable_value<Hello>(hello));
 ```
-This will invoke the copy constructor of `Hello`, copying its conten from the `hello` instance to the newly created `reactor::ImmutableValuePtr<Hello>`.
+This will invoke the copy constructor of `Hello`, copying its content from the `hello` instance to the newly created `reactor::ImmutableValuePtr<Hello>`.
 
 Since copying large objects is inefficient, the move semantics of C++ can be used to move the ownership of object instead of copying it. This can be done in the following two ways. First, by directly creating a mutable or immutable value pointer, where a mutable pointer allows modification of the object after it has been created:
 ```
