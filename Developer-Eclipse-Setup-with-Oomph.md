@@ -104,5 +104,11 @@ The source code for the compiler is in the package `org.icyphy.linguafranca`.
 
 ## Troubleshooting
 
-- If you are a Mac user running macOS Catalina, you may need JDK 14 (or above) to launch the Lingua Franca IDE. More information about JDK 14 and Catalina's hardened runtime can be found [here](https://www.oracle.com/technetwork/java/javase/using-jdk-jre-macos-catalina-5781620.html).
+- GitHub uses port `443` for its ssh connections. In some systems, the default expected port by `git` can be 22, causing a timeout when cloning the repo. This can be fixed by adding the following to `~/.ssh/config`:
+    
+    ```
+    Host github.com
+     Hostname ssh.github.com
+     Port 443
+    ```
 
