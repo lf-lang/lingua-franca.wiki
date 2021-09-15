@@ -25,9 +25,10 @@ mv ~/.p2 ~/.p2.bak
 Then press Next to continue with the project section.\
 [[img/oomph/product_selection.png | width=550px]]
 
-6. Next, we need to register the Lingua Franca specific setup in Oomph **(only the first time you use the installer)**. Click the green Plus button at the top right corner. Select "Github Projects" as catalog and paste the following URL into the "Resource URI" field.\
-`https://raw.githubusercontent.com/icyphy/lingua-franca/master/oomph/LinguaFranca.setup`\
+6. Next, we need to register the Lingua Franca specific setup in Oomph **(only the first time you use the installer)**. Click the green Plus button at the top right corner. Select "Github Projects" as catalog and paste the following URL into the "Resource URI" field:
+https://raw.githubusercontent.com/icyphy/lingua-franca/master/oomph/LinguaFranca.setup
 Then press OK.
+NOTE: to check out another branch instead, adjust the URL above accordingly. For instance, in order to install the setup from `foo-bar` branch, change the URL to https://raw.githubusercontent.com/icyphy/lingua-franca/foo-bar/oomph/LinguaFranca.setup
 
 7. Now Oomph lists the Lingua Franca setup in the "<User>" directory of the "Github Projects" catalog. Check the Lingua Franca entry. A new entry for Lingua Franca will appear in the table at the bottom of the window. Select Lingua Franca and click Next.\
 [[img/oomph/project_selection.png | width=550px]]
