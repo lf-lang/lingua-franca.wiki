@@ -38,7 +38,7 @@ Currently all of our benchmarks are ported from the [Savina actor benchmark suit
 
 To download and build savina, run the following commands:
 ```
-git clone https://github.com/tud-ccc/savina.git
+git clone https://github.com/lf-lang/savina.git
 cd savina
 mvn install
 ```
