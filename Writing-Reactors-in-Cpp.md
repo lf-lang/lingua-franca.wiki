@@ -684,7 +684,7 @@ The reactor-cpp library provides logging utilities in [logging.hh](https://githu
 
 In particular, reactor-cpp provides the following logging interfaces:
 * `reactor::Debug()`: for verbose debug messages
-* `reactor:Info()`: for info messages of general interest, info is the default severity level
+* `reactor::Info()`: for info messages of general interest, info is the default severity level
 * `reactor::Warning()`: for warning messages
 * `reactor::Error()`: for errors
 
