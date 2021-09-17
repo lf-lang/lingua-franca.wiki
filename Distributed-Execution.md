@@ -155,7 +155,7 @@ Enable means to always start the service at startup, whereas start means to just
 
 It will also be much more convenient if the launcher does not have to enter passwords to gain access to the remote machine.  This can be accomplished by installing your public key (typically found in `~/.ssh/id_rsa.pub`) in `~/.ssh/authorized_keys` on the remote host. 
 
-Second, the RTI must be installed on the remote machine. Instruction about installation of RTI can be found [here](https://github.com/icyphy/lingua-franca/blob/master/org.lflang/src/lib/core/federated/RTI/README.md).
+Second, the RTI must be installed on the remote machine. Instructions about installation of RTI can be found [here](https://github.com/icyphy/lingua-franca/blob/master/org.lflang/src/lib/core/federated/RTI/README.md).
 
 ## Specifying RTI Hosts
 
