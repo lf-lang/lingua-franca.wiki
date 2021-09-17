@@ -2,7 +2,9 @@
 
 A Lingua Franca program can be separated into separate programs called **federates** that communicate with one another. The federates will execute in separate processes and even on separate machines. They can be distributed across networks and can even be written in different target languages.
 
-There is always one federate named **RTI**, for **runtime infrastructure** that coordinates startup and shutdown and may, if the implementation is centralized, mediate communication. If there are *n* federates, then the code generator will generate *n* separate programs with names of the form *Name_Federate*, where *Name* is the name of the top-level Lingua Franca file (without the .lf extension) and *Federate* is the name of the federate reactor or the RTI. The code generator also produces a shell script that lauches all the federates and the RTI and a second shell script that distributes the generated code to the specified machines and compiles the code on that machine.
+There is always one federate named **RTI**, for **runtime infrastructure** that coordinates startup and shutdown and may, if the implementation is centralized, mediate communication. The RTI needs to be compiled and installed separately on the system before any federation can execute. The instruction on how to do so can be found [here](https://github.com/icyphy/lingua-franca/blob/master/org.lflang/src/lib/core/federated/RTI/README.md).
+
+Other than the RTI, if there are *n* federates, then the code generator will generate *n* separate programs with names of the form *Name_Federate*, where *Name* is the name of the top-level Lingua Franca file (without the .lf extension) and *Federate* is the name of the federate reactor. The code generator also produces a shell script that lauches all the federates and the RTI and a second shell script that distributes the generated code for the federates (not the RTI) to the specified machines and compiles the code on that machine.
 
 ## Minimal Example
 
@@ -18,10 +20,9 @@ federated reactor DistributedHelloWorld {
     source.message -> print.message;
 }
 ```
-The **federated** keyword tells the code generator that the program is to be split into several distinct programs, one for each top level reactor and one for the RTI. When you run the code generator on [example/C/Federated/HelloWorld/HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorld.lf), the following four programs will appear in the `bin` directory:
+The **federated** keyword tells the code generator that the program is to be split into several distinct programs, one for each top level reactor. When you run the code generator on [example/C/Federated/HelloWorld/HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorld.lf), the following three programs will appear in the `bin` directory:
 
 * HelloWorld
-* HelloWorld_RTI
 * HelloWorld_source
 * HelloWorld_print
 
@@ -33,7 +34,7 @@ In addition, one more `bash` shell scripts may be generated:
 
 * HelloWorld_distribute.sh
 
-This script is generated if any of the three programs are specified to be run on a remote machine (see below for how to do that). This script will copy the source files for the relevant program to the remote machine and compile them there.
+This script is generated if any of the two federates, or the RTI are specified to be run on a remote machine (see below for how to do that). This script will copy the source files for the relevant program (but not the RTI) to the remote machine and compile them there. The RTI needs to be separately installed on the remote machine.
 
 ## Coordinated Start
 
@@ -144,7 +145,7 @@ then what does this mean?  At the receiving end, the timestamp assigned to the i
 
 ## Prerequisites for Distributed Execution
 
-In the above example, all of the generated programs expect to run on localhost. This is the default. With these defaults, every federate has to run on the same machine as the RTI because localhost is not a host that is visible from other machines on the network. In order to run federates or the RTI on remote machines, you have specify a domain name or IP address for the RTI and/or federates.
+In the above example, all of the generated programs expect to run on localhost. This is the default. With these defaults, every federate has to run on the same machine as the RTI because localhost is not a host that is visible from other machines on the network. In order to run federates or the RTI on remote machines, you can specify a domain name or IP address for the RTI and/or federates.
 
 In order for a federated execution to work, there is some setup required on the machines to be used.  First, each machine must be running on `ssh` server.  On a Linux machine, this is typically done with a command like this:
 ```
@@ -153,6 +154,8 @@ In order for a federated execution to work, there is some setup required on the 
 Enable means to always start the service at startup, whereas start means to just start it this once. On MacOS, open System Preferences from the Apple menu and click on the "Sharing" preference panel. Select the checkbox  next to "Remote Login" to enable it. **FIXME**: Windows?
 
 It will also be much more convenient if the launcher does not have to enter passwords to gain access to the remote machine.  This can be accomplished by installing your public key (typically found in `~/.ssh/id_rsa.pub`) in `~/.ssh/authorized_keys` on the remote host. 
+
+Second, the RTI must be installed on the remote machine. Instruction about installation of RTI can be found [here](https://github.com/icyphy/lingua-franca/blob/master/org.lflang/src/lib/core/federated/RTI/README.md).
 
 ## Specifying RTI Hosts
 
@@ -259,3 +262,4 @@ The auth program, written by Hokeun Kim, comes from https://github.com/iotauth/i
 ## Protobufs
 
 Communication between hosts can only be accomplished on channels where the message types are either language primitives or [Protobufs](Protobufs). All other datatypes will be reject at code generation time.
+
