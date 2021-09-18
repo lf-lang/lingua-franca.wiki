@@ -4,7 +4,9 @@
 
 In reverse chronological order: 
 
-* **TECS 21**: Marten Lohstroh, Christian Menard, Soroush Bateni, and Edward A. Lee, "[Toward a Lingua Franca for Deterministic Concurrent Systems](https://dl.acm.org/doi/10.1145/3448128)," *ACM Transactions on Embedded Computing Systems* (TECS), 20(4), May 2021.
+* **CAL'21**: Edward A. Lee, Soroush Bateni, Shaokai Lin, Marten Lohstroh, Christian Menard, "[Quantifying and Generalizing the CAP Theorem](https://arxiv.org/abs/2109.07771)," arXiv:2109.07771 [cs.DC], Sep. 16, 2021.
+
+* **TECS'21**: Marten Lohstroh, Christian Menard, Soroush Bateni, and Edward A. Lee, "[Toward a Lingua Franca for Deterministic Concurrent Systems](https://dl.acm.org/doi/10.1145/3448128)," *ACM Transactions on Embedded Computing Systems* (TECS), 20(4), May 2021.
 
 * **Doctoral Thesis**: Marten Lohstroh, "[Reactors: A Deterministic Model of Concurrent Computation for Reactive Systems](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2020/EECS-2020-235.html)", UC Berkeley, EECS Department.
 
