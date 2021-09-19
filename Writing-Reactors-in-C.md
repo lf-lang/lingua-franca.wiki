@@ -1182,6 +1182,6 @@ main reactor {
 }
 ```
 
-**Note:** Unless some [feature](Support-Matrix) in the C target is needed, we recommend using the [Cpp target](Writing-Reactors-in-Cpp) that uses a runtime written natively in C++.
+**Note:** Unless some [feature](Support-Matrix) in the C target is needed, we recommend using the [Cpp target](Writing-Reactors-in-Cpp) that uses a runtime that is written natively in C++.
 
 **Note:** A `.lf` file that uses the `CCpp` target cannot and should not be imported to an `.lf` file that uses the `C` target. Although these two targets use essentially the same runtime, such a scenario can cause unintended compiler errors.
