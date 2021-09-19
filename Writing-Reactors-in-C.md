@@ -4,6 +4,8 @@ Note that C is not a safe language. There are many ways that a programmer can ci
 
 **NOTE:** On July 2, 2020, a change was pushed into the Lingua Franca repo that requires users to change their C code in reactions of reactors using the C target. Such non-backward-compatible changes are expected to be rare. If you have code that predates this change, see the [summary of the changes you must make to your C code to use the new syntax](syntax-change-in-c-reactions). The documentation below is for the syntax required after this change.
 
+**NOTE:** If you intend to use C++ code or import C++ libraries in the C target, we provide a special [CCpp target](#the-ccpp-target) that automatically uses a C++ compiler by default. Alternatively, you might want to look at the native [Cpp](Writing-Reactors-in-Cpp) target, built for C++ code if features such as [federated execution](Distributed-Execution) are not needed.
+
 ## A Minimal Example
 
 A "hello world" reactor for the C target looks like this:
@@ -1160,3 +1162,26 @@ tool ```platin``` and e.g., how to annotate loop bounds can be found in the
 Note, that the WCET analysis of a reaction does only include the code of the
 reaction function, not the cache miss cost of calling the function from
 the scheduler or the cache miss cost when returning to the scheduler.
+
+## The CCpp Target
+In some cases, it might be needed or desirable to mix C and C++ code, including in the body of reactions, or in included libraries and header files. The C target uses a C compiler by default, and will fail to compile mixed C/C++ language programs. As a remedy, we offer a `CCpp` target that uses the C runtime but employs a C++ compiler to compile your program. To use it, simply replace `target C` with `target CCpp`.
+
+[Here]() is a minimal example of a program written in the `CCpp` target:
+```
+target CCpp;
+reactor HelloWorld {
+    preamble {=
+        #include <iostream> // Note that no C++ header will be included by default.
+    =}
+    reaction(startup) {=
+        std::cout << "Hello World." << std::endl;
+    =}
+}
+main reactor {
+    a = new HelloWorld();
+}
+```
+
+**Note:** Unless some [feature](Support-Matrix) in the C target is needed, we recommend using the [Cpp target](Writing-Reactors-in-Cpp) that uses a runtime written natively in C++.
+
+**Note:** A `.lf` file that uses the `CCpp` target cannot and should not be imported to an `.lf` file that uses the `C` target. Although these two targets use essentially the same runtime, such a scenario can cause unintended compiler errors.
