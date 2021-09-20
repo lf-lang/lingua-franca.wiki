@@ -95,25 +95,49 @@ A boolean which, if true, specifies to execute as fast as possible without waiti
 
 ### files
 
-An array of files to be copied to the directory that contains the generated sources. These files are given relative to the directory containing the `.lf` file that has the **target** directive. If a file begins with a slash `/`, then the path is assumed to be relative to the root directory of the Lingua Franca source tree.  For example, if you wish to use audio on a Mac, you can specify:
+An array of files to be copied to the directory that contains the generated sources. 
+
+```
+target C {
+    files: ["file1", "file2", ...]
+}
+```
+
+The lookup procedure for these files is as follows, which are followed step by step as long as the provided file is not found:
+
+1- Assume that these files are given relative to the directory containing the `.lf` file that has the **target** directive. 
+
+2- Search in `LF_CLASSPATH`
+
+3- Search in `CLASSPATH`
+
+4- Search for the file as a resource. Specifically, if a file begins with a forward slash `/`, then the path is assumed to be relative to the root directory of the Lingua Franca source tree.  For example, if you wish to use audio on a Mac, you can specify:
+
 ```
 target C {
     files: ["/lib/C/util/audio_loop_mac.c", "/lib/C/util/audio_loop.h"]
 }
 ```
+
 Your preamble code can then include these files, for example:
+
 ```
 preamble {= 
     #include "audio_loop_mac.c"
 =}
 ```
+
 Your reactions can then invoke functions defined in that `.c` file.
 
 Sometimes, you will need access to these files from target code in a reaction. For the C target (at least), the generated program will contain a line like this:
+
 ```
     #define TARGET_FILES_DIRECTORY "path"
 ```
+
 where `path` is the full path to the directory containing these files. This can be used in reactions, for example, to read those files.
+
+Moreover, the `files` target specification works (in the C target for now) in conjunction with [[imports | Writing-Reactors-in-C#imports]]. If a `.lf` file is imported and has designated supporting files using the `files` target specification, they will be resolved relative to that `.lf` file and copied to the directory that contains the generated sources. This is done to make codes that import other `.lf` files more portable.
 
 ### flags
 
