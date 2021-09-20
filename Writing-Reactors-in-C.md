@@ -152,7 +152,9 @@ target C {
 };
 ```
 
-Optionally append additional custom CMake instructions to the generated `CMakeLists.txt` from text files (e.g, `foo.txt`). This mechanism can be used, for example, to add dependencies for various packages (e.g., by using [`find_package()`](https://cmake.org/cmake/help/latest/command/find_package.html) and [`target_link_libraries`](https://cmake.org/cmake/help/latest/command/target_link_libraries.html) commands) and to enable C++ (i.e., by using [`enable_language(CXX)`](https://cmake.org/cmake/help/latest/command/enable_language.html)). 
+Optionally append additional custom CMake instructions to the generated `CMakeLists.txt` from text files (e.g, `foo.txt`). The specified files are resolved using the file search algorithm documented [[here | Target-Specification#files]], and copied to the directory that contains the generated sources (only in the C target). This is done to make the generated code more portable (a feature that is useful in [[federated execution | Distributed-Execution]]).
+
+This target property can be used, for example, to add dependencies for various packages (e.g., by using [`find_package()`](https://cmake.org/cmake/help/latest/command/find_package.html) and [`target_link_libraries`](https://cmake.org/cmake/help/latest/command/target_link_libraries.html) commands) and to enable C++ (i.e., by using [`enable_language(CXX)`](https://cmake.org/cmake/help/latest/command/enable_language.html)). 
 
 An example of this can be found in the [Rhythm.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/src/Rhythm/Rhythm.lf) example.
 
@@ -169,13 +171,13 @@ target C {
     cmake-include: "foo.txt"
 };
 ```
-In this case, "foo.txt" is in the same `src` folder as the main `.lf` file. In general, the file search algorithm documented [[here | Target-Specification#files]] is used to find the file(s) specified in `cmake-include`.
+In this case, "foo.txt" is in the same `src` folder as the main `.lf` file.
 
 **Note**: For a general tutorial on finding packages in CMake, see [this](https://cmake.org/cmake/help/latest/command/find_package.html) external documentation entry. For a list of CMake find modules, see [this](https://cmake.org/cmake/help/latest/manual/cmake-modules.7.html#find-modules).
 
-Finally, `cmake-include` works in conjunction with [import](#imports). If any imported `.lf` file has a `cmake-include` in its target property, it will be resolved (relative to the imported `.lf` file using the aforementioned search procedure) and appended to the current list of `cmake-include`s. This will help resolve dependencies in imported reactors automatically. [Here]() is a test that uses this feature.
+Finally, `cmake-include` works in conjunction with [import](#imports). If any imported `.lf` file has `cmake-include` in its target property, it will be appended to the current list of `cmake-include`s. These files will be resolved relative to the imported `.lf` file using the [[file | Target-Specification#files]] search procedure and copied to the directory that contains the generated sources. This will help resolve dependencies in imported reactors automatically and make the code more portable. [Here]() is a test that uses this feature.
 
-**Note**: For [federated execution](Distributed-Execution), both `cmake-include` and `file` are kept separate for each federate as much as possible. This means that if one federate is imported, or uses an imported reactor that other federates don't use, it will only have access to `cmake-include`s and `file`s defined in the main `.lf` file, plus the selectively imported `.lf` files. [Here]() is a test that demonstrates this feature.
+**Note**: For [[federated execution | Distributed-Execution]], both `cmake-include` and `file` are kept separate for each federate as much as possible. This means that if one federate is imported, or uses an imported reactor that other federates don't use, it will only have access to `cmake-include`s and `file`s defined in the main `.lf` file, plus the selectively imported `.lf` files. [Here]() is a test that demonstrates this feature.
 
 ## Command-Line Arguments
 
