@@ -105,7 +105,7 @@ target C {
 
 The lookup procedure for these files is as follows, which are followed step by step as long as the provided file is not found:
 
-1- Assume that these files are given relative to the directory containing the `.lf` file that has the **target** directive. 
+1- Search in the directory containing the `.lf` file that has the **target** directive. 
 
 2- Search in `LF_CLASSPATH`
 
