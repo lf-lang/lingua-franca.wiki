@@ -154,9 +154,7 @@ target C {
 
 Optionally append additional custom CMake instructions to the generated `CMakeLists.txt` from text files (e.g, `foo.txt`). The specified files are resolved using the file search algorithm documented [[here | Target-Specification#files]], and copied to the directory that contains the generated sources (only in the C target). This is done to make the generated code more portable (a feature that is useful in [[federated execution | Distributed-Execution]]).
 
-This target property can be used, for example, to add dependencies for various packages (e.g., by using [`find_package()`](https://cmake.org/cmake/help/latest/command/find_package.html) and [`target_link_libraries`](https://cmake.org/cmake/help/latest/command/target_link_libraries.html) commands) and to enable C++ (i.e., by using [`enable_language(CXX)`](https://cmake.org/cmake/help/latest/command/enable_language.html)). 
-
-An example of this can be found in the [Rhythm.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/src/Rhythm/Rhythm.lf) example.
+This target property can be used, for example, to add dependencies for various packages (e.g., by using [`find_package()`](https://cmake.org/cmake/help/latest/command/find_package.html) and [`target_link_libraries`](https://cmake.org/cmake/help/latest/command/target_link_libraries.html) commands). [CMakeInclude.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/target/CMakeInclude.lf) is an example that uses this feature. A more sophisticated example of the usage of this target parameter can be found in [Rhythm.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/src/Rhythm/Rhythm.lf).
 
 A CMake variable called `${LF_MAIN_TARGET}` can be used in the included text file(s) for convenience. This variable will contain the name of the CMake target (i.e., the name of the main reactor).  For example, a `foo.txt` file can contain:
 ```
@@ -175,9 +173,9 @@ In this case, "foo.txt" is in the same `src` folder as the main `.lf` file.
 
 **Note**: For a general tutorial on finding packages in CMake, see [this](https://cmake.org/cmake/help/latest/command/find_package.html) external documentation entry. For a list of CMake find modules, see [this](https://cmake.org/cmake/help/latest/manual/cmake-modules.7.html#find-modules).
 
-Finally, `cmake-include` works in conjunction with [import](#imports). If any imported `.lf` file has `cmake-include` in its target property, it will be appended to the current list of `cmake-include`s. These files will be resolved relative to the imported `.lf` file using the [[files | Target-Specification#files]] search procedure and copied to the directory that contains the generated sources. This will help resolve dependencies in imported reactors automatically and make the code more portable. [Here]() is a test that uses this feature.
+Finally, `cmake-include` works in conjunction with [import](#imports). If any imported `.lf` file has `cmake-include` in its target property, it will be appended to the current list of `cmake-include`s. These files will be resolved relative to the imported `.lf` file using the [[files | Target-Specification#files]] search procedure and copied to the directory that contains the generated sources. This will help resolve dependencies in imported reactors automatically and make the code more portable. [DistributedCMakeInclude.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/target/DistributedCMakeInclude.lf) is a test that uses this feature.
 
-**Note**: For [[federated execution | Distributed-Execution]], both `cmake-include` and `file` are kept separate for each federate as much as possible. This means that if one federate is imported, or uses an imported reactor that other federates don't use, it will only have access to `cmake-include`s and `file`s defined in the main `.lf` file, plus the selectively imported `.lf` files. [Here]() is a test that demonstrates this feature.
+**Note**: For [[federated execution | Distributed-Execution]], both `cmake-include` and `file` are kept separate for each federate as much as possible. This means that if one federate is imported, or uses an imported reactor that other federates don't use, it will only have access to `cmake-include`s and `file`s defined in the main `.lf` file, plus the selectively imported `.lf` files. [DistributedCMakeIncludeSeparateCompile.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/target/DistributedCMakeIncludeSeparateCompile.lf) is a test that demonstrates this feature.
 
 ## Command-Line Arguments
 
@@ -1208,7 +1206,7 @@ the scheduler or the cache miss cost when returning to the scheduler.
 ## The CCpp Target
 In some cases, it might be needed or desirable to mix C and C++ code, including in the body of reactions, or in included libraries and header files. The C target uses a C compiler by default, and will fail to compile mixed C/C++ language programs. As a remedy, we offer a `CCpp` target that uses the C runtime but employs a C++ compiler to compile your program. To use it, simply replace `target C` with `target CCpp`.
 
-[Here]() is a minimal example of a program written in the `CCpp` target:
+Here is a minimal example of a program written in the `CCpp` target, taken from [HelloWorldCCPP.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/target/HelloWorldCCPP.lf):
 ```
 target CCpp;
 reactor HelloWorld {
