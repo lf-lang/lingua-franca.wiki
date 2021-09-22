@@ -82,7 +82,7 @@ The trace file is a binary file. It is not human readable. There are two utiliti
 
 These two programs are located in `lingua_franca/util/tracing`. Running `make install` in that directory will put executables into `lingua_franca/bin`, the same directory that houses `lfc`, the compiler.
 
-Consider for example the [ThreadedThreaded.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/ThreadedThreaded.lf) test, which executes a number of heavyweight computations in parallel on multiple cores. If you enable tracing as shown above and run the program, a `ThreadedTheread.lft` file will appear. Running
+Consider for example the [ThreadedThreaded.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/ThreadedThreaded.lf) test, which executes a number of heavyweight computations in parallel on multiple cores. If you enable tracing as shown above and run the program, a `ThreadedTheread.lft` file will appear. Running
 ```
    trace_to_csv ThreadedThreaded
 ```
@@ -149,7 +149,7 @@ You can also pass a value to the trace. The type of the value is `long long`, so
 	    ...
 	=}
 ```
-An example of a Chrome display of a run of the [Tracing regression test](https://github.com/icyphy/lingua-franca/blob/master/test/C/Tracing.lf) is here:
+An example of a Chrome display of a run of the [Tracing regression test](https://github.com/lf-lang/lingua-franca/blob/master/test/C/Tracing.lf) is here:
 
 ![Chrome tracing visualization](img/tracing/ChromeTracingInC2.png)
 

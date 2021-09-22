@@ -2,13 +2,13 @@
 
 A Lingua Franca program can be separated into separate programs called **federates** that communicate with one another. The federates will execute in separate processes and even on separate machines. They can be distributed across networks and can even be written in different target languages.
 
-There is always one federate named **RTI**, for **runtime infrastructure** that coordinates startup and shutdown and may, if the implementation is centralized, mediate communication. The RTI needs to be compiled and installed separately on the system before any federation can execute. The instruction on how to do so can be found [here](https://github.com/icyphy/lingua-franca/blob/master/org.lflang/src/lib/core/federated/RTI/README.md).
+There is always one federate named **RTI**, for **runtime infrastructure** that coordinates startup and shutdown and may, if the implementation is centralized, mediate communication. The RTI needs to be compiled and installed separately on the system before any federation can execute. The instruction on how to do so can be found [here](https://github.com/lf-lang/lingua-franca/blob/master/org.lflang/src/lib/core/federated/RTI/README.md).
 
 Other than the RTI, if there are *n* federates, then the code generator will generate *n* separate programs with names of the form *Name_Federate*, where *Name* is the name of the top-level Lingua Franca file (without the .lf extension) and *Federate* is the name of the federate reactor. The code generator also produces a shell script that lauches all the federates and the RTI and a second shell script that distributes the generated code for the federates (not the RTI) to the specified machines and compiles the code on that machine.
 
 ## Minimal Example
 
-A minimal federated execution is specified by using the **federated** keyword instead of **main**  for the main federate. An example is given in [example/C/Federated/HelloWorld/HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorld.lf), which looks like this:
+A minimal federated execution is specified by using the **federated** keyword instead of **main**  for the main federate. An example is given in [example/C/Federated/HelloWorld/HelloWorld.lf](https://github.com/lf-lang/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorld.lf), which looks like this:
 ```
 target C;
 reactor MessageGenerator { ... }
@@ -20,7 +20,7 @@ federated reactor DistributedHelloWorld {
     source.message -> print.message;
 }
 ```
-The **federated** keyword tells the code generator that the program is to be split into several distinct programs, one for each top level reactor. When you run the code generator on [example/C/Federated/HelloWorld/HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorld.lf), the following three programs will appear in the `bin` directory:
+The **federated** keyword tells the code generator that the program is to be split into several distinct programs, one for each top level reactor. When you run the code generator on [example/C/Federated/HelloWorld/HelloWorld.lf](https://github.com/lf-lang/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorld.lf), the following three programs will appear in the `bin` directory:
 
 * HelloWorld
 * HelloWorld_source
@@ -55,7 +55,7 @@ When one federate sends data to another, by default, the timestamp at the receiv
 ```
 	source.out -> print.in after 200 msec;
 ```
-then the timestamp at the receiving end will be incremented by 200 msec compared to the timestamp at the sender (see [example/C/Federated/HelloWorld/HelloWorldAfter.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldAfter.lf)).
+then the timestamp at the receiving end will be incremented by 200 msec compared to the timestamp at the sender (see [example/C/Federated/HelloWorld/HelloWorldAfter.lf](https://github.com/lf-lang/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldAfter.lf)).
 
 The preservation of timestamps across federates implies some constraints (see [physical connections](#physical-connections) below for a way to avoid these constraints). How these constraints are managed depends on whether you choose **centralized** or **decentralized** coordination.
 
@@ -89,9 +89,9 @@ An alternative is **decentralized** coordination, which uses a technique called 
 ```
 This technique has also been implemented in Google Spanner, a globally distributed database system. In decentralized coordination, each federate has a **safe-to-process** (**STP**) offset. In decentralized coordination, when one federate communicates with another, it does so directly through a dedicated socket without going through the RTI. Moreover, it does not consult the RTI to advance logical time. Instead, it can advance its logical time to *t* when its physical clock matches or exceeds *t* + STP. 
 
-By default, the STP is zero. This will work fine under the assumption that **every** logical connection between federates has a sufficiently large `after` clause. That is, the value of the logical delay must exceed the sum of the [clock synchronization](#clock-synchronization) error *E*, the network latency bound *L*, and the time lag on the sender *D* (the physical time at which it sends the message minus the timestamp of the message). The sender's time lag *D* can be enforced by using a **deadline**. See for example [example/C/Federated/HelloWorld/HelloWorldDecentralized.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldDecentralized.lf).
+By default, the STP is zero. This will work fine under the assumption that **every** logical connection between federates has a sufficiently large `after` clause. That is, the value of the logical delay must exceed the sum of the [clock synchronization](#clock-synchronization) error *E*, the network latency bound *L*, and the time lag on the sender *D* (the physical time at which it sends the message minus the timestamp of the message). The sender's time lag *D* can be enforced by using a **deadline**. See for example [example/C/Federated/HelloWorld/HelloWorldDecentralized.lf](https://github.com/lf-lang/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldDecentralized.lf).
 
-Of course, this assumption can be violated in practice. Analogous to a deadline violation, Lingua Franca provides a mechanism for handling such a violation that is called a `tardy` handlers as done in [example/C/Federated/HelloWorld/HelloWorldDecentralized.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldDecentralized.lf).(example/C/Federated/HelloWorld/HelloWorldDecentralized.lf). The pattern is:
+Of course, this assumption can be violated in practice. Analogous to a deadline violation, Lingua Franca provides a mechanism for handling such a violation that is called a `tardy` handlers as done in [example/C/Federated/HelloWorld/HelloWorldDecentralized.lf](https://github.com/lf-lang/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldDecentralized.lf).(example/C/Federated/HelloWorld/HelloWorldDecentralized.lf). The pattern is:
 
 ```
 reaction(in) {=
@@ -102,7 +102,7 @@ reaction(in) {=
 ```
 If the timestamp at which this reaction is to be invoked (the value returned by `get_current_tag`) cannot match the timestamp of an incoming message `in` (because the current tag has already advanced beyond the intended tag of `in`), then the `tardy` handler will be invoked instead of the normal reaction.  Within the body of the tardy handler, the code can access the intended tag of `in` using `in->intended_tag`, which has two fields, a timestamp `in->intended_tag.time` and a microstep `in->intended_tag.microstep`.  The code can then ascertain the severity of the error and act accordingly. If no tardy handler is provided at any reaction triggered by an input from another federate, then the normal reaction will be invoked at the earliest feasible logical time greater than or equal to the intended logical time of the message.
 
-One option available to the code is to increase the STP. This can be done simply by equipping a federate with a parameter of type **time** named `STP`.  See for example [example/C/Federated/HelloWorld/HelloWorldDecentralizedSTP.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldDecentralizedSTP.lf). This can be done as follows:
+One option available to the code is to increase the STP. This can be done simply by equipping a federate with a parameter of type **time** named `STP`.  See for example [example/C/Federated/HelloWorld/HelloWorldDecentralizedSTP.lf](https://github.com/lf-lang/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldDecentralizedSTP.lf). This can be done as follows:
 ```
 import PrintMessageWithDetector from "HelloWorldDecentralized.lf"
 reactor PrintMessageWithSTP(STP:time(10 msec)) extends PrintMessageWithDetector {}
@@ -129,7 +129,7 @@ The bottom line is that if there are cycles in your federation and/or you have p
 
 ## Physical Connections
 
-Coordinating the execution of the federates so that timestamps are preserved is tricky. If your application does not require the deterministic execution that results from preserving the timestamps, then you can alternatively specify a **physical connection** as follows (see [example/C/Federated/HelloWorld/HelloWorldPhysical.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldPhysical.lf):
+Coordinating the execution of the federates so that timestamps are preserved is tricky. If your application does not require the deterministic execution that results from preserving the timestamps, then you can alternatively specify a **physical connection** as follows (see [example/C/Federated/HelloWorld/HelloWorldPhysical.lf](https://github.com/lf-lang/lingua-franca/blob/master/example/C/Federated/HelloWorld/HelloWorldPhysical.lf):
 
 ```
 source.out ~> print.in;
@@ -155,7 +155,7 @@ Enable means to always start the service at startup, whereas start means to just
 
 It will also be much more convenient if the launcher does not have to enter passwords to gain access to the remote machine.  This can be accomplished by installing your public key (typically found in `~/.ssh/id_rsa.pub`) in `~/.ssh/authorized_keys` on the remote host. 
 
-Second, the RTI must be installed on the remote machine. Instructions about installation of RTI can be found [here](https://github.com/icyphy/lingua-franca/blob/master/org.lflang/src/lib/core/federated/RTI/README.md).
+Second, the RTI must be installed on the remote machine. Instructions about installation of RTI can be found [here](https://github.com/lf-lang/lingua-franca/blob/master/org.lflang/src/lib/core/federated/RTI/README.md).
 
 ## Specifying RTI Hosts
 

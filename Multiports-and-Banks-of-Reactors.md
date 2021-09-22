@@ -9,7 +9,7 @@ To declare an input or output port to be a **multiport**, use the following synt
 
 where *width* is a positive integer. This can be given either as an integer literal or a parameter name. For targets that allow dynamic parametrization at runtime (like the C++ target), width can also be given by target code enclosed in `{=...=}`.
 
-For example, (see [MultiportToMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToMultiport.lf)):
+For example, (see [MultiportToMultiport](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/multiport/MultiportToMultiport.lf)):
 
 ```
 target C;
@@ -101,7 +101,7 @@ reactor Source(width:int(4)) {
 In some targets such as the C++ target, parameters to the main reactor can be overwritten at the command line interface, allowing for dynamically scalable applications.
 
 ## Connecting Reactors with Different Widths
-Assume that the `Source` and `Destination` reactors above both use a parameter `width` to specify the width of their ports. Then the following connection is valid  (see [MultiportToMultiport2](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToMultiport2.lf))
+Assume that the `Source` and `Destination` reactors above both use a parameter `width` to specify the width of their ports. Then the following connection is valid  (see [MultiportToMultiport2](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/multiport/MultiportToMultiport2.lf))
 ```
 main reactor MultiportToMultiport2 {
     a1 = new Source(width = 3);
@@ -120,7 +120,7 @@ Any given port can appear only once on the right side of the `->` connection ope
 
 # Banks of Reactors
 
-Using a similar notation, it is possible to create a bank of reactors. For example, we can create a bank of four instances of `Source` and four instances of `Destination` and connect them as follows (see [MultiportToBankMultiport](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToBankMultiport.lf)):
+Using a similar notation, it is possible to create a bank of reactors. For example, we can create a bank of four instances of `Source` and four instances of `Destination` and connect them as follows (see [MultiportToBankMultiport](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/multiport/MultiportToBankMultiport.lf)):
 
 ```
 main reactor BankToBankMultiport { 
@@ -142,7 +142,7 @@ main reactor BankToBankMultiport {
 
 There will be three instances of `Source`, each with an output of width four, and four instances of `Destination`, each with an input of width 3, for a total of 12 connections.
 
-To distinguish the instances in a bank of reactors, the reactor can define a parameter called **bank_index** with any type that can be assigned a non-negative integer value (in C, for example, `int`, `size_t`, or `uint32_t` will all work). If such a parameter is defined for the reactor, then when the reactor is instanced in a bank, each instance will be assigned a number between 0 and *n*-1, where *n* is the number of reactor instances in the bank. For example, the following source reactor increments the output it produces by the value of `bank_index` on each reaction to the timer (see [BankToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/BankToBank.lf)):
+To distinguish the instances in a bank of reactors, the reactor can define a parameter called **bank_index** with any type that can be assigned a non-negative integer value (in C, for example, `int`, `size_t`, or `uint32_t` will all work). If such a parameter is defined for the reactor, then when the reactor is instanced in a bank, each instance will be assigned a number between 0 and *n*-1, where *n* is the number of reactor instances in the bank. For example, the following source reactor increments the output it produces by the value of `bank_index` on each reaction to the timer (see [BankToBank](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/multiport/BankToBank.lf)):
 
 ```
 reactor Source(
@@ -172,7 +172,7 @@ main reactor BankToBankMultiport(
 
 ## Combining Banks and Multiports
 
-Banks of reactors may be combined with multiports  (see [MultiportToBank](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/multiport/MultiportToBank.lf)):
+Banks of reactors may be combined with multiports  (see [MultiportToBank](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/multiport/MultiportToBank.lf)):
 
 ```
 reactor Source {
@@ -205,7 +205,7 @@ The reactors in a bank may themselves have multiports. In all cases, the number 
 
 # Broadcast Connections
 
-Occasionally, you will want to have fewer ports on the left of a connection and have their outputs used repeatedly to broadcast to the ports on the right. In the [ThreadedThreaded](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/concurrent/ThreadedThreaded.lf) example, the outputs from an ordinary port are broadcast to the inputs of all instances of a bank of reactors:
+Occasionally, you will want to have fewer ports on the left of a connection and have their outputs used repeatedly to broadcast to the ports on the right. In the [ThreadedThreaded](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/concurrent/ThreadedThreaded.lf) example, the outputs from an ordinary port are broadcast to the inputs of all instances of a bank of reactors:
 
 ```
 reactor Source {
@@ -231,7 +231,7 @@ The syntax `(a.out)+` means "repeat the output port `a.out` one or more times as
 
 # Interleaved Connections
 
-Sometimes, we don't want to broadcast messages to all reactors, but need more fine-grained control as to which reactor within a bank receives a message. If we have separate source and destination reactors, this can be done by combining multiports and banks as was shown in [Combining Banks and Multiports](#Combining-Banks-and-Multiports). Setting a value on the index N of the output multiport, will result in a message to the Nth reactor instance within the destianation bank. However, this pattern gets slightly more complicated, if we want to exchange addressable messages between instances of the same bank. This pattern is shown in the [FullyConnected_01_Addressable](https://github.com/icyphy/lingua-franca/blob/master/example/C/src/Patterns/FullyConnected_01_Addressable.lf) example, which is simplified below:
+Sometimes, we don't want to broadcast messages to all reactors, but need more fine-grained control as to which reactor within a bank receives a message. If we have separate source and destination reactors, this can be done by combining multiports and banks as was shown in [Combining Banks and Multiports](#Combining-Banks-and-Multiports). Setting a value on the index N of the output multiport, will result in a message to the Nth reactor instance within the destianation bank. However, this pattern gets slightly more complicated, if we want to exchange addressable messages between instances of the same bank. This pattern is shown in the [FullyConnected_01_Addressable](https://github.com/lf-lang/lingua-franca/blob/master/example/C/src/Patterns/FullyConnected_01_Addressable.lf) example, which is simplified below:
 ```
 reactor Node(
     num_nodes: size_t(4),

@@ -1,6 +1,6 @@
 In this page, we attempt to address known issues that could occur while deploying Lingua Franca.
 
-#### [ProtoNoPacking.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/ProtoNoPacking.lf) fails to compile in the Python target.
+#### [ProtoNoPacking.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/ProtoNoPacking.lf) fails to compile in the Python target.
 ```
 File "xxx/python3.7/site-packages/typing.py", line 1004, in __new__
 self._abc_registry = extra._abc_registry

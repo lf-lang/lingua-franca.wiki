@@ -51,7 +51,7 @@ A "hello world" reactor for the C target looks like this:
         =}
     }
 
-The `startup` trigger causes the reaction to execute at the logical start time of the program. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/C), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), then a generated file called Minimal.c plus supporting files will be put into a subdirectory called `src-gen`. In addition, the compiled C code will be put into a file called `Minimal` in a subdirectory called `bin`.  If you are in the test directory, you can run this code in a shell as follows:
+The `startup` trigger causes the reaction to execute at the logical start time of the program. This program can be found in a file called [Minimal.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/Minimal.lf) in the [test directory](https://github.com/lf-lang/lingua-franca/tree/master/test/C), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), then a generated file called Minimal.c plus supporting files will be put into a subdirectory called `src-gen`. In addition, the compiled C code will be put into a file called `Minimal` in a subdirectory called `bin`.  If you are in the test directory, you can run this code in a shell as follows:
 
     bin/Minimal
 
@@ -154,7 +154,7 @@ target C {
 
 Optionally append additional custom CMake instructions to the generated `CMakeLists.txt` from text files (e.g, `foo.txt`). The specified files are resolved using the file search algorithm documented [[here | Target-Specification#files]], and copied to the directory that contains the generated sources (only in the C target). This is done to make the generated code more portable (a feature that is useful in [[federated execution | Distributed-Execution]]).
 
-This target property can be used, for example, to add dependencies for various packages (e.g., by using [`find_package()`](https://cmake.org/cmake/help/latest/command/find_package.html) and [`target_link_libraries`](https://cmake.org/cmake/help/latest/command/target_link_libraries.html) commands). [CMakeInclude.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/target/CMakeInclude.lf) is an example that uses this feature. A more sophisticated example of the usage of this target parameter can be found in [Rhythm.lf](https://github.com/icyphy/lingua-franca/blob/master/example/C/src/Rhythm/Rhythm.lf).
+This target property can be used, for example, to add dependencies for various packages (e.g., by using [`find_package()`](https://cmake.org/cmake/help/latest/command/find_package.html) and [`target_link_libraries`](https://cmake.org/cmake/help/latest/command/target_link_libraries.html) commands). [CMakeInclude.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/target/CMakeInclude.lf) is an example that uses this feature. A more sophisticated example of the usage of this target parameter can be found in [Rhythm.lf](https://github.com/lf-lang/lingua-franca/blob/master/example/C/src/Rhythm/Rhythm.lf).
 
 A CMake variable called `${LF_MAIN_TARGET}` can be used in the included text file(s) for convenience. This variable will contain the name of the CMake target (i.e., the name of the main reactor).  For example, a `foo.txt` file can contain:
 ```
@@ -190,7 +190,7 @@ Any other command-line arguments result in printing the above information.
 
 ## Imports
 
-The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called [HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/HelloWorld.lf):
+The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called [HelloWorld.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/HelloWorld.lf):
 
     target C;
     reactor HelloWorld {
@@ -221,7 +221,7 @@ because there is no causal relationship between them. In fact, if you modify the
 
 then you might see garbled output if the implementation of `printf` on your machine is not thread safe (most modern implementations *are* thread safe, so you are not likely to see this behavior).
 
-A more interesting illustration of imports can be found in the [Import.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/Import.lf) test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/C).
+A more interesting illustration of imports can be found in the [Import.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/Import.lf) test case in the [test directory](https://github.com/lf-lang/lingua-franca/tree/master/test/C).
 
 ## Preamble
 
@@ -249,7 +249,7 @@ Converted string 42 to int 42.
 
 By putting the `#include` in the **preamble**, the library becomes available in all reactions of this reactor. Oddly, it also becomes available in all subsequently defined reactors in the same file or in files that include this file.
 
-You can also use the preamble to define functions that are shared across reactions and reactors (this is [Preamble.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/Preamble.lf) in the test suite):
+You can also use the preamble to define functions that are shared across reactions and reactors (this is [Preamble.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/Preamble.lf) in the test suite):
 
 ```
 main reactor Preamble {
@@ -283,7 +283,7 @@ In this section, we explain how **triggers**, **uses**, and **effects** variable
 
 ### Inputs and Outputs
 
-In the body of a reaction in the C target, the value of an input is obtained using the syntax `name->value`, where `name` is the name of the input port. To determine whether an input is present, use `name->is_present`. For example, the [Determinism.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/Determinism.lf) test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/C) includes the following reactor:
+In the body of a reaction in the C target, the value of an input is obtained using the syntax `name->value`, where `name` is the name of the input port. To determine whether an input is present, use `name->is_present`. For example, the [Determinism.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/Determinism.lf) test case in the [test directory](https://github.com/lf-lang/lingua-franca/tree/master/test/C) includes the following reactor:
 
     reactor Destination {
         input x:int;
@@ -337,7 +337,7 @@ There are several variants of the `SET` macro, and the one you should use depend
 
 If an output gets set more than once at any logical time, downstream reactors will see only the *final* value that is set. Since the order in which reactions of a reactor are invoked at a logical time is deterministic, and whether inputs are present depends only on their timestamps, the final value set for an output will also be deterministic.
 
-An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can check `name->is_present` to determine whether the output has been set.  For example, the following reactor (see [TestForPreviousOutput.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/TestForPreviousOutput.lf)) will always produce the output 42:
+An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can check `name->is_present` to determine whether the output has been set.  For example, the following reactor (see [TestForPreviousOutput.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/TestForPreviousOutput.lf)) will always produce the output 42:
 ```
 reactor TestForPreviousOutput {
     output out:int;
@@ -362,7 +362,7 @@ The first reaction may or may not set the output to 21. The second reaction doub
 
 ### Using State Variables
 
-A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor (see [Count.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/lib/src/Count.lf) and [CountTest.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/Count.lf)) will produce the output sequence 1, 2, 3, ... :
+A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor (see [Count.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/lib/src/Count.lf) and [CountTest.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/Count.lf)) will produce the output sequence 1, 2, 3, ... :
 
 ```
 reactor Count {
@@ -376,7 +376,7 @@ reactor Count {
 ```
 The declaration on the second line gives the variable the name "count", declares its type to be `int`, and initializes its value to 1. The type and initial value can be enclosed in the C-code delimiters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
 
-**NOTE**: String types in C are `char*`. But, as explained below, types ending with `*` are interpreted specially to provide automatic memory management, which we generally don't want with strings (a string that is a compile-time constant must not be freed). You could enclose the type as `{= char* =}`, but to avoid this awkwardness, the header files include a typedef that permits using `string` instead of `char*`. For an example using `string` data types, see [DelayString.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/DelayString.lf).
+**NOTE**: String types in C are `char*`. But, as explained below, types ending with `*` are interpreted specially to provide automatic memory management, which we generally don't want with strings (a string that is a compile-time constant must not be freed). You could enclose the type as `{= char* =}`, but to avoid this awkwardness, the header files include a typedef that permits using `string` instead of `char*`. For an example using `string` data types, see [DelayString.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/DelayString.lf).
 
 In the body of the reaction, the state variable is referenced using the syntax `self->count`. Here, **self** is a keyword that is provided by Lingua Franca. It refers to a struct that contains all the instance-specific data associated with an instance of the reactor. Since each instance of a reactor has its own state variables, these variables are carried in the **self** struct.
 
@@ -397,14 +397,14 @@ reactor FlawedCount {
 
 This will produce a sequence of integers, but if there is more than one instance of the reactor, those instances will share the same variable count. Hence, **don't do this**! Sharing variables across instances of reactors violates a basic principle, which is that reactors communicate only by sending messages to one another. Sharing variables will make your program nondeterministic. If you have multiple instances of the above FlawedCount reactor, the outputs produced by each instance will not be predictable, and in a multithreaded implementation, will also not be repeatable.
 
-A state variable may be a time value, declared as follows (see for example [SlowingClock.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/SlowingClock.lf)):
+A state variable may be a time value, declared as follows (see for example [SlowingClock.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/SlowingClock.lf)):
 
 ```
     state time_value:time(100 msec);
 ```
 The `self->time_value` variable will be of type `instant_t`, which is a `long long` and the same type as `interval_t`. The value of the variable is a number in units of nanoseconds.
 
-A state variable can have an array value. For example, the [MovingAverage] (https://github.com/icyphy/lingua-franca/blob/master/test/C/src/MovingAverage.lf) reactor computes the **moving average** of the last four inputs each time it receives an input:
+A state variable can have an array value. For example, the [MovingAverage] (https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/MovingAverage.lf) reactor computes the **moving average** of the last four inputs each time it receives an input:
 ```
 reactor MovingAverageImpl {
     state delay_line:double[](0.0, 0.0, 0.0);
@@ -432,11 +432,11 @@ reactor MovingAverageImpl {
 ```
 The second line declares that the type of the state variable is an array of `double`s with the initial value of the array being a three-element array filled with zeros.
 
-States whose type are structs can similarly be initialized. See [StructAsState.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/StructAsState.lf).
+States whose type are structs can similarly be initialized. See [StructAsState.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/StructAsState.lf).
 
 ### Using Parameters
 
-Reactor parameters are also referenced in the C code using the **self** struct. The [Stride](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/Stride.lf) example modifies the above `Count` reactor so that its stride is a parameter:
+Reactor parameters are also referenced in the C code using the **self** struct. The [Stride](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/Stride.lf) example modifies the above `Count` reactor so that its stride is a parameter:
 
 ```
 target C;
@@ -472,7 +472,7 @@ When the reactor is instantiated, the default parameter value can be overridden.
 
 If there is more than one parameter, use a comma separated list of assignments.
 
-Parameters can have array values, though some care is needed. The [ArrayAsParameter](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/ArrayAsParameter.lf) example  outputs the elements of an array as a sequence of individual messages:
+Parameters can have array values, though some care is needed. The [ArrayAsParameter](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/ArrayAsParameter.lf) example  outputs the elements of an array as a sequence of individual messages:
 ```
 reactor Source(sequence:int[](0, 1, 2), n_sequence:int(3)) {
     output out:int;
@@ -498,7 +498,7 @@ Above, the parameter default value is an array with three elements, `[0, 1, 2]`.
 
 ### Sending and Receiving Arrays and Structs
 
-You can define your own datatypes in C and send and receive those. Consider the [StructAsType](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/StructAsType.lf) example:
+You can define your own datatypes in C and send and receive those. Consider the [StructAsType](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/StructAsType.lf) example:
 ```
 reactor StructAsType {
     preamble {=
@@ -516,7 +516,7 @@ reactor StructAsType {
 ```
 The **preamble** code defines a struct datatype. In the reaction to **startup**, the reactor creates an instance of this struct on the stack (as a local variable named `temp`) and then copies that struct to the output using the `SET` macro.
 
-For large structs, it may be inefficient to create a struct on the stack and copy it to the output, as done above. You can instead write directly to the fields of the struct. For example, the above reaction could be rewritten as follows (see [StructAsTypeDirect](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/StructAsTypeDirect.lf)):
+For large structs, it may be inefficient to create a struct on the stack and copy it to the output, as done above. You can instead write directly to the fields of the struct. For example, the above reaction could be rewritten as follows (see [StructAsTypeDirect](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/StructAsTypeDirect.lf)):
 ```
     reaction(startup) -> out {=
         out->value.name = "Earth";
@@ -537,7 +537,7 @@ reactor Print() {
 ```
 The preamble should not be repeated in this reactor definition if the two reactors are defined together because this will trigger an error when the compiler thinks that hello_t is being redefined.
 
-Arrays that have fixed sizes are handled similarly. Consider the [ArrayAsType](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/ArrayAsType.lf) example:
+Arrays that have fixed sizes are handled similarly. Consider the [ArrayAsType](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/ArrayAsType.lf) example:
 ```
 reactor ArrayAsType {
     output out:int[3];
@@ -568,7 +568,7 @@ reactor Print() {
 
 #### Dynamically Allocated Arrays
 
-For arrays where the size is variable, it may be necessary to dynamically allocate memory.  But when should that memory be freed? A reactor cannot know when downstream reactors are done with the data. Lingua Franca provides utilities for managing this using reference counting. You can pass a pointer to a dynamically allocated object as illustrated in the [ArrayPrint](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/ArrayPrint.lf) example:
+For arrays where the size is variable, it may be necessary to dynamically allocate memory.  But when should that memory be freed? A reactor cannot know when downstream reactors are done with the data. Lingua Franca provides utilities for managing this using reference counting. You can pass a pointer to a dynamically allocated object as illustrated in the [ArrayPrint](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/ArrayPrint.lf) example:
 ```
 reactor ArrayPrint {
     output out:int[];
@@ -600,7 +600,7 @@ reactor Print {
 ```
 In the body of the reaction, `in->value` is a pointer to first element of the array, so it can be indexed as usual with arrays in C, `in->value[i]`. Moreover, a variable `in->length` is bound to the length of the array.
 
-Although it cannot be enforced in C, the receiving reactor should not modify the values stored in the array. Inputs are logically *immutable* because there may be several recipients. Any recipient that wishes to modify the array should make a copy of it. Fortunately, a utility is provided for this pattern. Consider the [ArrayScale](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/ArrayScale.lf) example:
+Although it cannot be enforced in C, the receiving reactor should not modify the values stored in the array. Inputs are logically *immutable* because there may be several recipients. Any recipient that wishes to modify the array should make a copy of it. Fortunately, a utility is provided for this pattern. Consider the [ArrayScale](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/ArrayScale.lf) example:
 ```
 reactor ArrayScale(scale:int(2)) {
     mutable input in:int[];
@@ -641,20 +641,20 @@ In all of the following, *out* is the name of the output and *value* is the valu
     Set the specified output (or input of a contained reactor) to the specified value. This version is used for primitive type such as `int`, `double`, etc. as well as the built-in types `bool` and `string` (but only if the string is a statically allocated constant; otherwise, see `SET_NEW_ARRAY`). It can also be used for structs with a type defined by a `typedef` so that the type designating string does not end in '*'. The value is copied and therefore the variable carrying the value can be subsequently modified without changing the output.
 
 > **SET_ARRAY**(*out*, *value*, *element_size*, *length*);
-    This version is used for outputs with a type declaration ending with `[]` or `*`, such as `int[]`. This version is for use when the *value* to be sent is in dynamically allocated memory that will need to be freed downstream. The allocated memory will be automatically freed when all recipients of the outputs are done with it. Since C does not encode array sizes as part of the array, the *length* and *element_size* must be given (the latter is the size of each element in bytes). See [SetArray.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/SetArray.lf).
+    This version is used for outputs with a type declaration ending with `[]` or `*`, such as `int[]`. This version is for use when the *value* to be sent is in dynamically allocated memory that will need to be freed downstream. The allocated memory will be automatically freed when all recipients of the outputs are done with it. Since C does not encode array sizes as part of the array, the *length* and *element_size* must be given (the latter is the size of each element in bytes). See [SetArray.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/SetArray.lf).
 
 > **SET_NEW**(*out*);
-   This version is used for outputs with a type declaration ending with `*` (see example below). This sets the `out` variable to point to newly allocated memory for storing the specified output type. After calling this function, the reaction should populate that memory with the content it intends to send to downstream reactors. This macro is equivalent to `SET_NEW_ARRAY(out, 1)`. See [StructPrint.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/StructPrint.lf)
+   This version is used for outputs with a type declaration ending with `*` (see example below). This sets the `out` variable to point to newly allocated memory for storing the specified output type. After calling this function, the reaction should populate that memory with the content it intends to send to downstream reactors. This macro is equivalent to `SET_NEW_ARRAY(out, 1)`. See [StructPrint.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/StructPrint.lf)
 
 > **SET_NEW_ARRAY**(*out*, *length*);
-    This version is used for outputs with a type declaration ending with `[]` or `*`. This sets the *out* variable to point to newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors.  See [ArrayPrint.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/ArrayPrint.lf).
-    **Dynamically allocated strings:** If an output is to be a dynamically allocated string, as opposed to a static string constant, then you can use `SET_NEW_ARRAY` to allocate the memory, and the memory will be automatically freed downstream after the all users have read the string. To do this, set the output type to `char[]` or `char*` rather than `string` and call `SET_NEW_ARRAY` with the desired length. After this, *out* will point to a char array of the required length. You can then populate it with your desired string, e.g. using `snprintf()`. See [DistributedToken.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/federated/DistributedToken.lf)
+    This version is used for outputs with a type declaration ending with `[]` or `*`. This sets the *out* variable to point to newly allocated memory sufficient to hold an array of the specified length containing the output type in each element. The caller should subsequently populate the array with the contents that it intends to send to downstream reactors.  See [ArrayPrint.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/ArrayPrint.lf).
+    **Dynamically allocated strings:** If an output is to be a dynamically allocated string, as opposed to a static string constant, then you can use `SET_NEW_ARRAY` to allocate the memory, and the memory will be automatically freed downstream after the all users have read the string. To do this, set the output type to `char[]` or `char*` rather than `string` and call `SET_NEW_ARRAY` with the desired length. After this, *out* will point to a char array of the required length. You can then populate it with your desired string, e.g. using `snprintf()`. See [DistributedToken.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/federated/DistributedToken.lf)
 
 >**SET_PRESENT**(*out*);
-    This version just sets the *out*->is_present variable corresponding to the specified output  to true. This is normally used with array outputs with fixed sizes and statically allocated structs.  In these cases, the values in the output are normally written directly to the array or struct. See [ArrayAsType.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/ArrayAsType.lf)
+    This version just sets the *out*->is_present variable corresponding to the specified output  to true. This is normally used with array outputs with fixed sizes and statically allocated structs.  In these cases, the values in the output are normally written directly to the array or struct. See [ArrayAsType.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/ArrayAsType.lf)
 
 > **SET_TOKEN**(*out*, *value*);
-    This version is used for outputs with a type declaration ending with `*` (any pointer) or `[]` (any array). The *value* argument should be a struct of type `token_t`. This can be the trickiest form to use, but it is rarely necessary for the programmer to create their own (dynamically allocated) instance of `token_t`. Consider the [SetToken.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/SetToken.lf) example:
+    This version is used for outputs with a type declaration ending with `*` (any pointer) or `[]` (any array). The *value* argument should be a struct of type `token_t`. This can be the trickiest form to use, but it is rarely necessary for the programmer to create their own (dynamically allocated) instance of `token_t`. Consider the [SetToken.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/SetToken.lf) example:
 ```
     reactor Source {
         output out:int*;
@@ -723,7 +723,7 @@ reactor Fixed {
     =}
 }
 ```
-The `string` type is equivalent to `char*`, but since it doesn't end with `*`, it does not signal to Lingua Franca that the type is dynamically allocated. Lingua Franca only handles allocation and deallocation for types that are specified literally with a final `*` in the type name. The same trick can be used for any type where you don't want automatic allocation and deallocation. E.g., the [SendsPointer](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/SendsPointerTest.lf) example looks like this:
+The `string` type is equivalent to `char*`, but since it doesn't end with `*`, it does not signal to Lingua Franca that the type is dynamically allocated. Lingua Franca only handles allocation and deallocation for types that are specified literally with a final `*` in the type name. The same trick can be used for any type where you don't want automatic allocation and deallocation. E.g., the [SendsPointer](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/SendsPointerTest.lf) example looks like this:
 ```
 reactor SendsPointer  {
     preamble {=
@@ -744,11 +744,11 @@ Timers are specified exactly as in the [Lingua Franca language specification](La
 
 In the C target, the value of a time instant or interval is an integer specifying a number of nanoseconds. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system. (On some embedded platforms without real-time clocks, it will be set instead to zero.)
 
-Time in the C target is a `long long`, which is (normally) a 64 bit signed number. Since a 64-bit number has a limited range, this measure of time instants will overflow in approximately the year 2262.  For better code clarity, two types are defined in [tag.h](https://github.com/icyphy/lingua-franca/blob/master/org.lflang/src/lib/core/tag.h), `instant_t` and `interval_t`, which you can use for time instants and intervals respectively. These are both equivalent to `long long`, but using those types will insulate your code against changes and platform-specific customizations.
+Time in the C target is a `long long`, which is (normally) a 64 bit signed number. Since a 64-bit number has a limited range, this measure of time instants will overflow in approximately the year 2262.  For better code clarity, two types are defined in [tag.h](https://github.com/lf-lang/lingua-franca/blob/master/org.lflang/src/lib/core/tag.h), `instant_t` and `interval_t`, which you can use for time instants and intervals respectively. These are both equivalent to `long long`, but using those types will insulate your code against changes and platform-specific customizations.
 
 Lingua Franca uses a superdense model of time. A reaction is invoked at a logical **tag**, a struct consists of a `time` value (an `instant_t`, which is a `long long`) and a `microstep` value (a `microstep_t`, which is an unsigned `int`). The tag is guaranteed to not increase during the execution of a reaction.  Outputs produced by a reaction have the same tag as the inputs, actions, or timers that trigger the reaction, and hence are **logically simultaneous**.
 
-The time structs and functions for working with time are defined in [tag.h](https://github.com/icyphy/lingua-franca/blob/master/org.lflang/src/lib/core/tag.h).  The most useful functions are:
+The time structs and functions for working with time are defined in [tag.h](https://github.com/lf-lang/lingua-franca/blob/master/org.lflang/src/lib/core/tag.h).  The most useful functions are:
 
 * `tag_t get_current_tag()`: Get the current tag at which this reaction has been invoked.
 * `instant_t get_logical_time()`: Get the current logical time (the first part of the current tag).
@@ -764,7 +764,7 @@ There are also some useful functions for accessing physical time:
 
 The last of these is both a physical and logical time because, at the start of execution, the starting logical time is set equal to the current physical time as measured by a local clock.
 
-A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider the [GetTime](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/GetTime.lf) example:
+A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider the [GetTime](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/GetTime.lf) example:
 
 ```
 main reactor GetTime {
@@ -861,7 +861,7 @@ Working with nanoseconds in C code can be tedious if you are interested in longe
 
 ### Scheduling Delayed Reactions
 
-The C target provides a variety of `schedule()` functions to trigger an action at a future logical time. Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the [Schedule](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/Schedule.lf) reactor:
+The C target provides a variety of `schedule()` functions to trigger an action at a future logical time. Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the [Schedule](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/Schedule.lf) reactor:
 
     target C;
     reactor Schedule {
@@ -897,7 +897,7 @@ As described in the [Language Specification](language-specification#action-decla
 
 If an action is declared with a data type, then it can carry a **value**, a data value that becomes available to any reaction triggered by the action.  This is particularly useful for physical actions that are externally triggered because it enables the action to convey information to the reactor. This could be, for example, the body of an incoming network message or a numerical reading from a sensor.
 
-Recall from the [Contained Reactors](language-specification#Contained-Reactors) section in the Language Specification document that the **after** keyword on a connection between ports introduces a logical delay. This is actually implemented using a logical action. We illustrate how this is done using the [DelayInt](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/DelayInt.lf) example:
+Recall from the [Contained Reactors](language-specification#Contained-Reactors) section in the Language Specification document that the **after** keyword on a connection between ports introduces a logical delay. This is actually implemented using a logical action. We illustrate how this is done using the [DelayInt](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/DelayInt.lf) example:
 
     reactor DelayInt(delay:time(100 msec)) {
         input in:int;
@@ -937,7 +937,7 @@ If you are not sure whether an action carries a value, you can test for it as fo
     =}
 ```
 
-It is possible to both be triggered by and schedule an action the same reaction. For example, this [CountSelf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/CountSelf.lf) reactor will produce a counting sequence after it is triggered the first time:
+It is possible to both be triggered by and schedule an action the same reaction. For example, this [CountSelf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/CountSelf.lf) reactor will produce a counting sequence after it is triggered the first time:
 
 ```
 reactor CountSelf(delay:time(100 msec)) {
@@ -964,7 +964,7 @@ Actions with values can be rather tricky to use because the value must usually b
     This version carries an `int` value. The datatype of the action is required to be `int`.
 
 > **schedule_token**(*action*, *offset*, *value*);
-    This version carries a **token**, which has type `token_t` and points to the value, which can have any type. There is a `create_token()` function that can be used to create a token, but programmers will rarely need to use this.  Instead, you can use `schedule_value()` (see below), which will automatically create a token. Alternatively, for inputs with types ending in `*` or `[]`, the value is wrapped in a token, and the token can be obtained using the syntax `inputname->token` in a reaction and then forwarded using `schedule_token()` (see section [Dynamically Allocated Structs](#Dynamically-Allocated-Structs) above). If the input is mutable, the reaction can then even modify the value pointed to by the token and/or use `schedule_token()` to send the token to a future logical time. For example, the [DelayPointer](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/DelayPointer.lf) reactor realizes a logical delay for any datatype carried by a token:
+    This version carries a **token**, which has type `token_t` and points to the value, which can have any type. There is a `create_token()` function that can be used to create a token, but programmers will rarely need to use this.  Instead, you can use `schedule_value()` (see below), which will automatically create a token. Alternatively, for inputs with types ending in `*` or `[]`, the value is wrapped in a token, and the token can be obtained using the syntax `inputname->token` in a reaction and then forwarded using `schedule_token()` (see section [Dynamically Allocated Structs](#Dynamically-Allocated-Structs) above). If the input is mutable, the reaction can then even modify the value pointed to by the token and/or use `schedule_token()` to send the token to a future logical time. For example, the [DelayPointer](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/DelayPointer.lf) reactor realizes a logical delay for any datatype carried by a token:
 ```
 reactor DelayPointer(delay:time(100 msec)) {
     input in:void*;
@@ -984,12 +984,12 @@ reactor DelayPointer(delay:time(100 msec)) {
 ```
 
 >  **schedule_value**(*action*, *offset*, *value*, *length*);
-    This version is used to send into the future a value that has been dynamically allocated malloc. It will be automatically freed when it is no longer needed. The *value* argument is a pointer to the memory containing the value. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly. See [ScheduleValue.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/ScheduleValue.lf).
+    This version is used to send into the future a value that has been dynamically allocated malloc. It will be automatically freed when it is no longer needed. The *value* argument is a pointer to the memory containing the value. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly. See [ScheduleValue.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/ScheduleValue.lf).
 
 > **schedule_copy**(*action*, *offset*, *value*, *length*);
     This version is for sending a copy of some data pointed to by the *value* argument. The data is assumed to be a scalar or array of type matching the *action* type. The *length* argument should be 1 if it is a not an array and the array length otherwise. This length will be needed downstream to interpret the data correctly.
 
-Occasionally, an action payload may not be dynamically allocated nor freed. For example, it could be a pointer to a statically allocated string. If you know this to be the case, the  [DelayString](https://github.com/icyphy/lingua-franca/blob/master/test/C/src/DelayString.lf) reactor will realize a logical time delay on such a string:
+Occasionally, an action payload may not be dynamically allocated nor freed. For example, it could be a pointer to a statically allocated string. If you know this to be the case, the  [DelayString](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/DelayString.lf) reactor will realize a logical time delay on such a string:
 
 ```
 reactor DelayString(delay:time(100 msec)) {
@@ -1013,7 +1013,7 @@ A reaction may request that the execution stop after all events with the current
 
 ## Log and Debug Information
 
-A suite of useful functions is provided in [util.h](https://github.com/icyphy/lingua-franca/blob/master/org.lflang/src/lib/core/util.h) for producing messages to be made visible when the generated program is run.  Of course, you can always use `printf`, but this is not a good choice for logging or debug information, and it is not a good choice when output needs to be redirected to a window or some other user interface (see for example the [sensor simulator](https://github.com/icyphy/lingua-franca/blob/master/org.lflang/src/lib/C/util/sensor_simulator.h)).  These functions are listed below. The arguments for all of these are identical to `printf` with the exception that a trailing newline is automatically added and therefore need not be included in the format string.
+A suite of useful functions is provided in [util.h](https://github.com/lf-lang/lingua-franca/blob/master/org.lflang/src/lib/core/util.h) for producing messages to be made visible when the generated program is run.  Of course, you can always use `printf`, but this is not a good choice for logging or debug information, and it is not a good choice when output needs to be redirected to a window or some other user interface (see for example the [sensor simulator](https://github.com/lf-lang/lingua-franca/blob/master/org.lflang/src/lib/C/util/sensor_simulator.h)).  These functions are listed below. The arguments for all of these are identical to `printf` with the exception that a trailing newline is automatically added and therefore need not be included in the format string.
 
 * `DEBUG_PRINT(format, ...)`: Use this for verbose messages that are only needed during debugging. Nothing is printed unless the [target](Language-Specification#Target-Specification) parameter `logging` is set to `debug`. This is a macro so that overhead is minimized when nothing is to be printed.
 
@@ -1147,7 +1147,7 @@ of Patmos is simulated cycle-accurate.
 ### Worst-Case Execution Time Analysis
 
 Following example is a code fragment from
-[Wcet.lf](https://github.com/icyphy/lingua-franca/blob/master/xtext/org.icyphy.linguafranca/src/test/C/src/Wcet.lf).
+[Wcet.lf](https://github.com/lf-lang/lingua-franca/blob/master/xtext/org.icyphy.linguafranca/src/test/C/src/Wcet.lf).
 
 ```
 reactor Work {

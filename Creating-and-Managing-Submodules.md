@@ -1,10 +1,10 @@
-Lingua-Franca uses [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules) to incorporate third-party projects that are needed for some targets and features. For example, the TypeScript target requires the  [reactor-ts repository](https://github.com/icyphy/reactor-ts).
+Lingua-Franca uses [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules) to incorporate third-party projects that are needed for some targets and features. For example, the TypeScript target requires the  [reactor-ts repository](https://github.com/lf-lang/reactor-ts).
 
 ## Using Submodules
 
 When initially cloning the Lingua Franca repository, use the `--recursive` flag to get all included submodules:
 ```
-git clone --recursive https://github.com/icyphy/lingua-franca.git
+git clone --recursive https://github.com/lf-lang/lingua-franca.git
 ```
 
 ## Pulling a New or Updated Submodule

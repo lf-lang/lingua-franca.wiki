@@ -43,7 +43,7 @@ For a federated Lingua Franca program, one Dockerfile is created for each federa
 ```
 docker build -t distributedcount_rti -f src-gen/DistributedCount_RTI.Dockerfile .
 ```
-(This is for the [DistributedCount.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/DistributedCount.lf) test program).
+(This is for the [DistributedCount.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/DistributedCount.lf) test program).
 
 Now, there are several options for how to proceed.  One is to create a named network on which to run your federation. For example, to create a network named `lf`, do this:
 ```
@@ -55,7 +55,7 @@ You can then run the RTI on this network and assign the RTI a name that the fede
 ```
 Here, the assigned name is not quite the same as the tag that was specified when building the image (the last argument is the tag of the image to run in a container) because a host name is not allowed to have an underscore in it.
 
-Currently, you will also have to specify this host name in the LF source file so that the federates know where to find the RTI. E.g., in [DistributedCount.lf](https://github.com/icyphy/lingua-franca/blob/master/test/C/DistributedCount.lf), change the end of the file to read as follows:
+Currently, you will also have to specify this host name in the LF source file so that the federates know where to find the RTI. E.g., in [DistributedCount.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/C/DistributedCount.lf), change the end of the file to read as follows:
 ```
 federated reactor DistributedCount at distributedcount-rti {
     c = new Count();

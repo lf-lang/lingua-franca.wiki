@@ -2,7 +2,7 @@
 Lingua Franca comes with an extensive set of regression tests that are executed on various platforms automatically whenever an update is pushed to the LF repository. There are three categories of tests:
 
 * **System tests** are complete Lingua Franca programs that are compiled and executed automatically. A test passes if it successfully compiles and runs to completion with normal termination (return code 0). These tests are located in the `test` directory at the root of the LF repo, with one subdirectory per target language.
-* **Unit tests** are Java or Xtend methods in the [`compiler` package](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca.tests/src/org/icyphy/tests/compiler) that are labeled with the `@test` directive in the comment just before the method. These tests check individual functions of the code generation infrastructure and/or IDE. The system tests are also executed through JUnit using methods with `@test` directives, but these tests are located in the [`runtime` package](https://github.com/icyphy/lingua-franca/tree/master/xtext/org.icyphy.linguafranca.tests/src/org/icyphy/tests/runtime) (because their goal is not only to successfully generate code, but also to execute it and test for expected results).
+* **Unit tests** are Java or Xtend methods in the [`compiler` package](https://github.com/lf-lang/lingua-franca/tree/master/xtext/org.icyphy.linguafranca.tests/src/org/icyphy/tests/compiler) that are labeled with the `@test` directive in the comment just before the method. These tests check individual functions of the code generation infrastructure and/or IDE. The system tests are also executed through JUnit using methods with `@test` directives, but these tests are located in the [`runtime` package](https://github.com/lf-lang/lingua-franca/tree/master/xtext/org.icyphy.linguafranca.tests/src/org/icyphy/tests/runtime) (because their goal is not only to successfully generate code, but also to execute it and test for expected results).
 * **Examples** are complete Lingua Franca programs that are compiled but not executed automatically.  These are not executed automatically because they are typically interactive and may not terminate.
 
 To learn about Lingua Franca, browsing the system tests and examples could be very useful.
@@ -130,4 +130,4 @@ Code coverage is automatically recorded when running tests. After completing a t
 ./gradlew test --tests org.icyphy.tests.runtime.compiler.CodeGenCoverage.*
 ```
 ## Continuous Integration
-Each push or pull request will trigger all tests to be run on Github Actions. It's configuration can be found [here](https://github.com/icyphy/lingua-franca/blob/master/.github/workflows/build.yml).
+Each push or pull request will trigger all tests to be run on Github Actions. It's configuration can be found [here](https://github.com/lf-lang/lingua-franca/blob/master/.github/workflows/build.yml).

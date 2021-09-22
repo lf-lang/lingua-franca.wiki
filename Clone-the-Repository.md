@@ -11,7 +11,7 @@ We recommend cloning the repository into a directory called `git` in your home d
 Sadly, there two ways to clone a repo, using https or ssh, and many people are dogmatic about which they use. Using https:
 
 ```
- git clone --recursive https://github.com/icyphy/lingua-franca.git
+ git clone --recursive https://github.com/lf-lang/lingua-franca.git
 ```
 
 Or, using ssh (requires [setting up your github account](https://help.github.com/en/articles/connecting-to-github-with-ssh)):

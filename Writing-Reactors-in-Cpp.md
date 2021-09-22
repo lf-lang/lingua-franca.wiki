@@ -22,7 +22,7 @@ main reactor {
 }
 ```
 
-The `startup` action is a special [action](https://github.com/icyphy/lingua-franca/wiki/Language-Specification#Action-Declaration) that triggers at the start of the program execution causing the [reaction](https://github.com/icyphy/lingua-franca/wiki/Language-Specification#Reaction-Declaration) to execute. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Minimal.lf) in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/Cpp), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), then generated source files will be put into a subdirectory called `src-gen/Minimal`. In addition, an executable binary will be compiled using your system's C++ compiler. The resulting executable will be called `Minimial` and be put in a subdirectory called `bin`. If you are in the C++ test directory, you can execute it in a shell as follows:
+The `startup` action is a special [action](https://github.com/lf-lang/lingua-franca/wiki/Language-Specification#Action-Declaration) that triggers at the start of the program execution causing the [reaction](https://github.com/lf-lang/lingua-franca/wiki/Language-Specification#Reaction-Declaration) to execute. This program can be found in a file called [Minimal.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/Minimal.lf) in the [test directory](https://github.com/lf-lang/lingua-franca/tree/master/test/Cpp), where you can also find quite a few more interesting examples. If you compile this using the [`lfc` command-line compiler](downloading-and-building#Command-Line-Tools) or the [Eclipse-based IDE](downloading-and-building#Download-the-Integrated-Development-Environment), then generated source files will be put into a subdirectory called `src-gen/Minimal`. In addition, an executable binary will be compiled using your system's C++ compiler. The resulting executable will be called `Minimial` and be put in a subdirectory called `bin`. If you are in the C++ test directory, you can execute it in a shell as follows:
 ```
  bin/Minimal
 ```
@@ -43,7 +43,7 @@ To have Lingua Franca generate C++ code, start your `.lf` file with the followin
 A C++ target specification may optionally include the following parameters:
 
 * ```build-type "type"```: The *build type* to be used by the C++ compiler. This can be any of Release, Debug, RelWithDebInfo and MinSizeRel. It defaults to Release.
-* ```cmake-include "file"```: An optional *file* to be included by the generated cmake build system. This gives control over the way LF programs are build and allows for instance to include and link to external libraries. (See [`AsyncCallvack.lf`](https://github.com/icyphy/lingua-franca/blob/master/xtext/org.icyphy.linguafranca/src/test/Cpp/AsyncCallback.lf) for an example)
+* ```cmake-include "file"```: An optional *file* to be included by the generated cmake build system. This gives control over the way LF programs are build and allows for instance to include and link to external libraries. (See [`AsyncCallvack.lf`](https://github.com/lf-lang/lingua-franca/blob/master/xtext/org.icyphy.linguafranca/src/test/Cpp/AsyncCallback.lf) for an example)
 * ```compiler "command"```: The *command* to use to compile the generated code. Normally CMake selects the best compiler for your system, but you can use this parameter to point it to your preferred compiler.
 * ```external-runtime-path "path"```: When specified, the resulting binary links to a pre-compiled external runtime library located in *path*  instead of the default one.
 * ```fast [true|false]```: Whether to execute as fast as possible ignoring real time. This defaults to false.
@@ -69,7 +69,7 @@ If the main reactor declares parameters, these parameters will appear as additio
 
 ## Imports
 
-The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called [HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/HelloWorld.lf):
+The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called [HelloWorld.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/HelloWorld.lf):
 
     target Cpp;
     reactor HelloWorld {
@@ -98,7 +98,7 @@ because there is no causal relationship between them. In fact, you might see gar
 
     target Cpp {threads: 1};
 
-A more interesting illustration of imports can be found in the [Import.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Import.lf) test case.
+A more interesting illustration of imports can be found in the [Import.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/Import.lf) test case.
 
 
 ## Preamble
@@ -127,7 +127,7 @@ Converted string 42 to int 42.
 
 By putting the `#include` in the **preamble**, the library becomes available in all reactions of this reactor. Note the **private** qualifier before the **preamble** keyword. This ensures that the preamble is only visible to the reactions defined in this reactor and not to any other reactors. In contrast, the **public** qualifier ensures that the preamble is also visible to other reactors in files that import the reactor defining the public preamble.
 
-See for instance the reactor in [Preamble.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Preamble.lf):
+See for instance the reactor in [Preamble.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/Preamble.lf):
 ```
 reactor Preamble {
     public preamble {=
@@ -160,11 +160,11 @@ It defines both, a public and a private preamble. The public preamble defines th
 
 You can think of public and private preambles as the equivalent of header files and source files in C++. In fact, the public preamble will be translated to a header file and the private preamble to a source file. As a rule of thumb, all types that are used in port or action definitions as well as in state variables or parameters should be defined in a public preamble. Also declarations of functions to be shared across reactors should be placed in the public preamble. Everything else, like function definitions or types that are used only within reactions should be placed in a private preamble.
 
-Note that preambles can also be specified on the file level. These file level preambles are visible to all reactors within the file. An example of this can be found in [PreambleFile.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/target/PreambleFile.lf).
+Note that preambles can also be specified on the file level. These file level preambles are visible to all reactors within the file. An example of this can be found in [PreambleFile.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/target/PreambleFile.lf).
 
 Admittedly, the precise interactions of preambles and imports can become confusing. The preamble mechanism will likely be refined in future revisions.
 
-Note that functions defined in the preamble cannot access members such as state variables of the reactor unless they are explicitly passed as arguments. If access to the inner state of a reactor is required, [methods](https://github.com/icyphy/lingua-franca/wiki/Writing-Reactors-in-Cpp#using-methods) present a viable and easy to use alternative.
+Note that functions defined in the preamble cannot access members such as state variables of the reactor unless they are explicitly passed as arguments. If access to the inner state of a reactor is required, [methods](https://github.com/lf-lang/lingua-franca/wiki/Writing-Reactors-in-Cpp#using-methods) present a viable and easy to use alternative.
 
 ## Reactions
 
@@ -181,7 +181,7 @@ In this section, we explain how **triggers**, **uses**, and **effects** variable
 In the body of a reaction in the C++ target, the value of an input is obtained using the syntax `*name.get()`, where `name` is the name of the input port. Note that `get()` always returns a pointer to the actual value. Thus the pointer needs to be dereferenced with `*` to obtain the value. (See [Sending and Receiving Large Data Types](#sending-and-receiving-large-data-types) for an explanation of the exact mechanisms behind this pointer access).
 To determine whether an input is present, `name.is_present()` can be used. Since `get()` returns a `nullptr` if no value is present, `name.get() != nullptr` can be used alternatively for checking presence.
 
-For example, the [Determinism.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Determinism.lf) test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/Cpp) includes the following reactor:
+For example, the [Determinism.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/Determinism.lf) test case in the [test directory](https://github.com/lf-lang/lingua-franca/tree/master/test/Cpp) includes the following reactor:
 
     reactor Destination {
    	    input x:int;
@@ -225,7 +225,7 @@ The **effects** portion of the reaction specification can include outputs and ac
 
 If an output gets set more than once at any logical time, downstream reactors will see only the *final* value that is set. Since the order in which reactions of a reactor are invoked at a logical time is deterministic, and whether inputs are present depends only on their timestamps, the final value set for an output will also be deterministic.
 
-An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can check `name.is_present()` to determine whether the output has been set. For example, the following reactor (see [TestForPreviousOutput.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/TestForPreviousOutput.lf)) will always produce the output 42:
+An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can check `name.is_present()` to determine whether the output has been set. For example, the following reactor (see [TestForPreviousOutput.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/TestForPreviousOutput.lf)) will always produce the output 42:
 
 
 ```
@@ -253,7 +253,7 @@ The first reaction may or may not set the output to 21. The second reaction doub
 
 ### Using State Variables
 
-A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor (see [Count.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/lib/Count.lf) and [CountTest.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/CountTest.lf)) will produce the output sequence 1, 2, 3, ... :
+A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor (see [Count.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/lib/Count.lf) and [CountTest.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/CountTest.lf)) will produce the output sequence 1, 2, 3, ... :
 
 ```
 reactor Count {
@@ -279,7 +279,7 @@ The type of the generated `time_value` variable will be `reactor::Duration`, whi
 
 For the C++ target, Lingua Franca provides two alternative styles for initializing state variables. We can write `state foo:int(42)` or `state foo:int{42}`. This allows to distinguish between the different initialization styles in C++. `foo:int(42)` will be translated to `int foo(42)` and ` foo:int{42}` will be translated to `int foo{42}` in the generated code. Generally speaking, the `{...}` style should be preffered in C++, but it is not always applicable. Hence we allow the LF programmer to choose the style. Due to the peculiarities of C++, this is particularly important for more complex data types. For instance, `state foo:std::vector<int>(4,2)` would be initialized to the list `[2,2,2,2]` whereas `state foo:std::vector<int>{4,2}` would be initialized to the list `[4,2]`.
 
-State variables can have array values. For example, the [MovingAverage] (https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/MovingAverage.lf) reactor computes the **moving average** of the last four inputs each time it receives an input:
+State variables can have array values. For example, the [MovingAverage] (https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/MovingAverage.lf) reactor computes the **moving average** of the last four inputs each time it receives an input:
 ```
 reactor MovingAverageImpl {
     state delay_line:double[3]{0.0, 0.0, 0.0};
@@ -309,11 +309,11 @@ reactor MovingAverageImpl {
 The second line declares that the type of the state variable is an fixed-size array of 3 `double`s with the initial value of the being filled with zeros (note the curly braces). If the size is given in the type specification, then the code generator will declare the type of the state variable using [`std::array`](https://en.cppreference.com/w/cpp/container/array). In the example above, the type of `delay_line` is `std::array<3, double>`. If the size specifier is omitted (e.g. `state x:double[]`). The code generator will produce a variable-sized array using [`std::vector`](https://en.cppreference.com/w/cpp/container/vector).
 
 
-State variables with more complex types such as classes or structs can be similiarly initialized. See [StructAsState.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructAsState.lf).
+State variables with more complex types such as classes or structs can be similiarly initialized. See [StructAsState.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/StructAsState.lf).
 
 ### Using Parameters
 
-Reactor parameters work similar to state variables in C++. However, they are always declared as `const` and initialized during reactor instantiation. Thus, the value of a parameter may not be changed. For example, the [Stride](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Stride.lf) reactor modifies the above `Count` reactor so that its stride is a parameter:
+Reactor parameters work similar to state variables in C++. However, they are always declared as `const` and initialized during reactor instantiation. Thus, the value of a parameter may not be changed. For example, the [Stride](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/Stride.lf) reactor modifies the above `Count` reactor so that its stride is a parameter:
 ```
 reactor Count(stride:int(1)) {
     state count:int(0);
@@ -345,7 +345,7 @@ c = new Count(stride = 2);
 ```
 If there is more than one parameter, use a comma separated list of assignments.
 
-Also parameters can have fixed- or variable-sized array values. The [ArrayAsParameter](https://github.com/icyphy/lingua-franca/blob/master/test/C/ArrayAsParameter.lf) example  outputs the elements of an array as a sequence of individual messages:
+Also parameters can have fixed- or variable-sized array values. The [ArrayAsParameter](https://github.com/lf-lang/lingua-franca/blob/master/test/C/ArrayAsParameter.lf) example  outputs the elements of an array as a sequence of individual messages:
 ```
 reactor Source(sequence:int[]{0, 1, 2}) {
     output out:int;
@@ -378,7 +378,7 @@ will result in "Hello Earth!" being printed.
 
 ### Using Methods
 
-Sometimes reactors need to perform certain operations on state variables and/or parameters that are shared between reactions or that are too complex to be implemented in a single reaction. In such cases, methods can be defined within reactors to facilitate code reuse and enable a better structuring of the reactor's functionality. Analogous to class methods, methods in LF can access all state variables and parameters, and can be invoked from all reaction bodies or from other methods. Consdider the [Method](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/target/Method.lf) example:
+Sometimes reactors need to perform certain operations on state variables and/or parameters that are shared between reactions or that are too complex to be implemented in a single reaction. In such cases, methods can be defined within reactors to facilitate code reuse and enable a better structuring of the reactor's functionality. Analogous to class methods, methods in LF can access all state variables and parameters, and can be invoked from all reaction bodies or from other methods. Consdider the [Method](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/target/Method.lf) example:
 ```
 main reactor {
     state foo:int(2);
@@ -402,7 +402,7 @@ This reactor defines two methods `getFoo` and `add`. `getFoo` is quailfied as a 
 
 ### Sending and Receiving Large Data Types
 
-You can define your own datatypes in C++ or use types defined in a library and send and receive those. Consider the [StructAsType](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructAsType.lf) example:
+You can define your own datatypes in C++ or use types defined in a library and send and receive those. Consider the [StructAsType](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/StructAsType.lf) example:
 ```
 reactor StructAsType {
     public preamble {=
@@ -441,13 +441,13 @@ auto hello = reactor::make_mutable_value<Hello>("Earth", 42);
 hello->name = "Mars";
 out.set(std::move(hello));
 ```
-An example of this can be found in [StructPrint.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructPrint.lf). Not that after the call to `std::move`, hello is `nullptr` and the reaction cannot modify the object anymore. Alternatively, if no modification is requires, the object can be instantiated directly in the call to `set()` as follows:
+An example of this can be found in [StructPrint.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/StructPrint.lf). Not that after the call to `std::move`, hello is `nullptr` and the reaction cannot modify the object anymore. Alternatively, if no modification is requires, the object can be instantiated directly in the call to `set()` as follows:
 ```
 out.set({"Earth", 42});
 ```
-An example of this can be found in [StructAsTypeDirect](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/StructAsTypeDirect.lf).
+An example of this can be found in [StructAsTypeDirect](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/StructAsTypeDirect.lf).
 
-Getting a value from an input port of type `T` via `get()` always returns an `reactor::ImmutableValuePtr<T>`. This ensures that the value cannot be modified by multiple reactors receiving the same value, as this could lead to an inconsistent state and nondeterminism in a multi-threaded execution. An immutable value pointer can be converted to a mutable pointer by calling `get_mutable_copy`. For instance, the [ArrayScale](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/ArrayScale.lf) reactor modifies elements of the array it receives before sending it to the next reactor:
+Getting a value from an input port of type `T` via `get()` always returns an `reactor::ImmutableValuePtr<T>`. This ensures that the value cannot be modified by multiple reactors receiving the same value, as this could lead to an inconsistent state and nondeterminism in a multi-threaded execution. An immutable value pointer can be converted to a mutable pointer by calling `get_mutable_copy`. For instance, the [ArrayScale](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/ArrayScale.lf) reactor modifies elements of the array it receives before sending it to the next reactor:
 ```
 reactor Scale(scale:int(2)) {
     input in:int[3];
@@ -482,7 +482,7 @@ The C++ code in reaction bodies has access to library functions that allow to re
   - `Duration get_elapsed_physical_time()`: Get the physical time elapsed since program start.
   - `Duration get_elapsed_logical_time()`: Get the logical time elapsed since program start.
 
-A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider the [GetTime](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/GetTime.lf) example:
+A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider the [GetTime](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/GetTime.lf) example:
 ```
 main reactor {
     timer t(0, 1 sec);
@@ -573,7 +573,7 @@ which prints:
 
 ### Scheduling Delayed Reactions
 
-The C++ provides a simple interface for scheduling actions via a `schedule()` method. Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the [Schedule](https://github.com/icyphy/lingua-franca/blob/master/test/Cpp/src/Schedule.lf) reactor:
+The C++ provides a simple interface for scheduling actions via a `schedule()` method. Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the [Schedule](https://github.com/lf-lang/lingua-franca/blob/master/test/Cpp/src/Schedule.lf) reactor:
 ```
 reactor Schedule {
 	input x:int;

@@ -2,8 +2,8 @@
 
 ## Using Lingua Franca
 To get started with Lingua Franca immediately, download `epoch` (our IDE) and/or `lfc` (our command-line compiler) from one of the following releases:
-* [Nightly Build](https://github.com/icyphy/lingua-franca/releases/tag/nightly)
-* [Version 0.1.0-alpha](https://github.com/icyphy/lingua-franca/releases/tag/v0.1.0-alpha)
+* [Nightly Build](https://github.com/lf-lang/lingua-franca/releases/tag/nightly)
+* [Version 0.1.0-alpha](https://github.com/lf-lang/lingua-franca/releases/tag/v0.1.0-alpha)
 
 **IMPORTANT NOTE**: MacOS will report that `lflang.app` is broken because it was not signed. To execute it, please run `xattr -cr lflang.app` first on the command line. Eventually, we will provide a signed download.
 

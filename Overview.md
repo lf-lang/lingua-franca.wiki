@@ -60,4 +60,4 @@ Reactions may have delays and deadlines associated with them. This information c
 
 ## To Do List
 
-Lingua Franca is a work in progress. See our [project page](https://github.com/icyphy/lingua-franca/projects) for an overview of ongoing and future work.
+Lingua Franca is a work in progress. See our [project page](https://github.com/lf-lang/lingua-franca/projects) for an overview of ongoing and future work.

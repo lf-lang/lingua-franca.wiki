@@ -1,6 +1,6 @@
 ## Published Papers
 
-**NOTE:** Lingua Franca is an evolving language, and the older papers below may use a syntax that does not match the current syntax. Nevertheless, these papers are useful for understanding the principles. The definitive language reference is [on the wiki](https://github.com/icyphy/lingua-franca/wiki).
+**NOTE:** Lingua Franca is an evolving language, and the older papers below may use a syntax that does not match the current syntax. Nevertheless, these papers are useful for understanding the principles. The definitive language reference is [on the wiki](https://github.com/lf-lang/lingua-franca/wiki).
 
 In reverse chronological order: 
 
@@ -27,7 +27,7 @@ In reverse chronological order:
 
 * [Video recording](https://www.youtube.com/watch?v=6YBtnBO7wdg) of talk by Marten Lohstroh on Making Mainstream Programming Languages Deterministic Again, at 27th International Open Workshop on Synchronous Programming (Synchron), November 25-27, 2020
 
-* Marten Lohstroh, Christian Menard, Alexander Schulz-Rosengarten, Matthew Weber, Jeronimo Castrillon, Edward A. Lee, "[A Language for Deterministic Coordination Across Multiple Timelines](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lohstroh_etAl_FDL20.pdf)," (Slides only) Forum on Design Languages (FDL), Kiel, Germany, September, 2020.
+* Marten Lohstroh, Christian Menard, Alexander Schulz-Rosengarten, Matthew Weber, Jeronimo Castrillon, Edward A. Lee, "[A Language for Deterministic Coordination Across Multiple Timelines](https://github.com/lf-lang/lingua-franca/blob/master/presentations/Lohstroh_etAl_FDL20.pdf)," (Slides only) Forum on Design Languages (FDL), Kiel, Germany, September, 2020.
 
 * [Video recording](https://www.youtube.com/watch?v=DkUjmbUU1zc) of a presentation by Christian Menard, Achieving Determinism in Adaptive AUTOSAR, at virtual 23rd DATE conference 2020.
 
@@ -35,13 +35,13 @@ In reverse chronological order:
 
 * [Video recording](https://youtu.be/TsE3vEzZFpI) of a presentation by Edward A. Lee of two Lingua Franca examples, Reflex Game and Distributed, at "virtual" group lunch on 04-15-20.
 
-* Marten Lohstroh, I&ntilde;igo Incer Romeo, Andr&eacute;s Goens, Patricia Derler, Jeronimo Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli, "[Reactors: A Deterministic Model for Composable Reactive Systems](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lohstroh_etAl_CyPhy19.pdf)," (Slides only) Model-Based Design of Cyber Physical Systems (CyPhy'19), Held in conjunction with ESWEEK 2019, New York, NY, Oct. 18. 
+* Marten Lohstroh, I&ntilde;igo Incer Romeo, Andr&eacute;s Goens, Patricia Derler, Jeronimo Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli, "[Reactors: A Deterministic Model for Composable Reactive Systems](https://github.com/lf-lang/lingua-franca/blob/master/presentations/Lohstroh_etAl_CyPhy19.pdf)," (Slides only) Model-Based Design of Cyber Physical Systems (CyPhy'19), Held in conjunction with ESWEEK 2019, New York, NY, Oct. 18. 
 
-* Marten Lohstroh, Martin Schoeberl, Mathieu Jan, Edward Wang, Edward A. Lee "[Work-in-Progress: Programs with Ironclad Timing Guarantees](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lohstroh_etAl_EMSOFT19.pdf)," (Slides only) ACM SIGBED International Conference on Embedded Software (EMSOFT), New York, NY, October 14.
+* Marten Lohstroh, Martin Schoeberl, Mathieu Jan, Edward Wang, Edward A. Lee "[Work-in-Progress: Programs with Ironclad Timing Guarantees](https://github.com/lf-lang/lingua-franca/blob/master/presentations/Lohstroh_etAl_EMSOFT19.pdf)," (Slides only) ACM SIGBED International Conference on Embedded Software (EMSOFT), New York, NY, October 14.
 
-* Marten Lohstroh and Edward A. Lee "[Deterministic Actors](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lohstroh_Lee_FDL19.pdf)," (Slides only) Forum on Design Languages (FDL), Southampton, UK, September 3, 2019.
+* Marten Lohstroh and Edward A. Lee "[Deterministic Actors](https://github.com/lf-lang/lingua-franca/blob/master/presentations/Lohstroh_Lee_FDL19.pdf)," (Slides only) Forum on Design Languages (FDL), Southampton, UK, September 3, 2019.
  
-* Edward A. Lee, "[Actors Revisited for Predictable Systems](https://github.com/icyphy/lingua-franca/blob/master/presentations/Lee_ActorsRevisited_CyPhy.pdf)," (Slides only) Model-Based Design of Cyber-Physical Systems (CyPhy), New York, Oct. 17, 2019.
+* Edward A. Lee, "[Actors Revisited for Predictable Systems](https://github.com/lf-lang/lingua-franca/blob/master/presentations/Lee_ActorsRevisited_CyPhy.pdf)," (Slides only) Model-Based Design of Cyber-Physical Systems (CyPhy), New York, Oct. 17, 2019.
 
 ## Press Coverage
 

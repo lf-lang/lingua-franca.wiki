@@ -16,7 +16,7 @@ The Python reactor target relies on `pip` and `setuptools` to be able to univers
 pip3 install setuptools
 ```
 
-Note that a C extension is currently generated for each Lingua Franca program. To ensure cross-compatibility across multiple platforms, this extension is installed in the user space once code generation is finished (see [Implementation Details](#implementation-details)). This package will have the name LinguaFranca[your_module]. There is a handy script [here](https://github.com/icyphy/lingua-franca/blob/master/test/Python/uninstallAllLinguaFrancaTestPackages.sh) that can uninstall all packages installed automatically by the Lingua Franca generator.
+Note that a C extension is currently generated for each Lingua Franca program. To ensure cross-compatibility across multiple platforms, this extension is installed in the user space once code generation is finished (see [Implementation Details](#implementation-details)). This package will have the name LinguaFranca[your_module]. There is a handy script [here](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/uninstallAllLinguaFrancaTestPackages.sh) that can uninstall all packages installed automatically by the Lingua Franca generator.
 
 ## A Minimal Example
 
@@ -31,7 +31,7 @@ main reactor Minimal {
 }
 ```
 
-The `startup` trigger causes the reaction to execute at the logical start time of the program. This program can be found in a file called [Minimal.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/Minimal.lf) in the [test directory], where you can also find quite a few more interesting examples. If you compile this using the `lfc` [command-line compiler](https://github.com/icyphy/lingua-franca/wiki/downloading-and-building#Command-Line-Tools) or the [Eclipse-base IDE], then a generated file called `Minimal.py` plus supporting files will be put into a subdirectory called `src-gen/Minimal`. If you are in the test directory, you can run the generated `Minimal.py` by running the following code in a shell:
+The `startup` trigger causes the reaction to execute at the logical start time of the program. This program can be found in a file called [Minimal.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/Minimal.lf) in the [test directory], where you can also find quite a few more interesting examples. If you compile this using the `lfc` [command-line compiler](https://github.com/lf-lang/lingua-franca/wiki/downloading-and-building#Command-Line-Tools) or the [Eclipse-base IDE], then a generated file called `Minimal.py` plus supporting files will be put into a subdirectory called `src-gen/Minimal`. If you are in the test directory, you can run the generated `Minimal.py` by running the following code in a shell:
 
 ```bash
 python3 src-gen/Minimal/Minimal.py
@@ -83,7 +83,7 @@ The Python reactor target currently does not support dynamically changing argume
 
 ## Imports 
 
-The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called [HelloWorld.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/HelloWorld.lf):
+The [import statement](Language-Specification#import-statement) can be used to share reactor definitions across several applications. Suppose for example that we modify the above Minimal.lf program as follows and store this in a file called [HelloWorld.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/HelloWorld.lf):
 
 ```python
 target Python;
@@ -114,7 +114,7 @@ This will create two instances of the HelloWorld reactor, and when executed, wil
 
 Note that in the above example, the order in which the two reactions are invoked is undefined because there is no causal relationship between them.
 
-A more interesting illustration of imports can be found in the [Import.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/Import.lf) test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/Python).
+A more interesting illustration of imports can be found in the [Import.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/Import.lf) test case in the [test directory](https://github.com/lf-lang/lingua-franca/tree/master/test/Python).
 
 ## Preamble
 
@@ -148,7 +148,7 @@ Your platform is Linux
 
 By putting import in the **preamble**, the module becomes available in all reactions of this reactor using the self modifier. Note that preambles will be put in the generated Python class for the given reactor, and thus is part of the instance of the reactor (and cannot be shared between different instantiations of the reactor). For more information about implementation details of the Python target, see [Implementation Details](#implementation-details).
 
-Alternatively, top level preambles could be used that don't belong to any particular reactor. These preambles can be used for functions such as import. The following example shows importing the [hello](https://github.com/icyphy/lingua-franca/blob/master/test/Python/include/hello.py) module:
+Alternatively, top level preambles could be used that don't belong to any particular reactor. These preambles can be used for functions such as import. The following example shows importing the [hello](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/include/hello.py) module:
 
 ```python
 target Python {
@@ -164,7 +164,7 @@ Notice the usage of the `files` target property to move the `hello.py` module lo
 
 ## Reactions
 
-[Recall](https://github.com/icyphy/lingua-franca/wiki/Language-Specification#reaction-declaration) that a reaction is defined within a reactor using the following syntax:
+[Recall](https://github.com/lf-lang/lingua-franca/wiki/Language-Specification#reaction-declaration) that a reaction is defined within a reactor using the following syntax:
 
 > **reaction**(*triggers*) *uses* -> *effects* {=<br/>
 > &nbsp;&nbsp; ... target language code ... <br/>
@@ -178,7 +178,7 @@ In the Python target, reactor elements like inputs, outputs, actions, parameters
 
 ### Inputs and Outputs
 
-In the body of a reaction in the Python target, the value of an in put is obtained using the syntax `name.value`, where `name` is the name of the input port. To determine whether an input is present, use `name.is_present`. For example, the [Determinism.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/Determinism.lf) test case in the [test directory](https://github.com/icyphy/lingua-franca/tree/master/test/Python) includes the following reactor:
+In the body of a reaction in the Python target, the value of an in put is obtained using the syntax `name.value`, where `name` is the name of the input port. To determine whether an input is present, use `name.is_present`. For example, the [Determinism.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/Determinism.lf) test case in the [test directory](https://github.com/lf-lang/lingua-franca/tree/master/test/Python) includes the following reactor:
 
 ```python
 reactor Destination {
@@ -236,7 +236,7 @@ The `set` function can be used to set any valid Python object. For more informat
 
 If an output gets set more than once at any logical time, downstream reactors will see only the _final_ value that is set. Since the order in which reactions of a reactor are invoked at a logical time is deterministic, and whether inputs are present depends only on their timestamp, the final value set for an output will also be deterministic.
 
-An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can check `name.is_present` to determine whether the output has been set. For example, the following reactor (see [TestForPreviousOutput.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/TestForPreviousOutput.lf)) will always produce the output 42:
+An output may even be set in different reactions of the same reactor at the same logical time. In this case, one reaction may wish to test whether the previously invoked reaction has set the output. It can check `name.is_present` to determine whether the output has been set. For example, the following reactor (see [TestForPreviousOutput.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/TestForPreviousOutput.lf)) will always produce the output 42:
 
 ```python
 reactor Source {
@@ -265,7 +265,7 @@ The first reaction may or may not set the output to 21. The second reaction doub
 
 ### Using State Variables
 
-A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor (see [Count.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/lib/Count.lf)) will produce the output sequence 1, 2, 3, ... :
+A reactor may declare state variables, which become properties of each instance of the reactor. For example, the following reactor (see [Count.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/lib/Count.lf)) will produce the output sequence 1, 2, 3, ... :
 
 ```python
 reactor Count {
@@ -285,7 +285,7 @@ The initial value can be enclosed in the Python-code delimiters `{= ... =}` if t
 
 In the body of the reaction, the state variable is referenced using the syntax `self.count`. Here, `self` is a keyword that refers to the generated reactor class in Python and contains all the instance-specific data associated with an instance of the reactor. For more information regarding the implementation details of the Python target, see [Implementation Details](#implementation-details). Since each instance of a reactor has its own state variables, these variables are carried in the self object.
 
-In certain cases, such as when more control is needed for initialization of certain class objects, this method might be preferable. Nonetheless, the code delimiters `{= ... =}` can also also be used. The following example, taken from [StructAsState.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/StructAsState.lf) demonstrates this usage:
+In certain cases, such as when more control is needed for initialization of certain class objects, this method might be preferable. Nonetheless, the code delimiters `{= ... =}` can also also be used. The following example, taken from [StructAsState.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/StructAsState.lf) demonstrates this usage:
 
 ```python
 main reactor StructAsState {
@@ -307,7 +307,7 @@ main reactor StructAsState {
 
  Notice that a class `hello` is defined in the preamble. The state variable `s` is then initialized as an object of `hello` and initialized in the `{= ... =}` delimiters.
 
-Another example of versatility of types in the Python target can be found in [MovingAverage.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/MovingAverage.lf), where an array can be used to the initialize a state variable. The following reactor from the aforementioned example computes the **moving average** of the last four inputs each time it receives an input:
+Another example of versatility of types in the Python target can be found in [MovingAverage.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/MovingAverage.lf), where an array can be used to the initialize a state variable. The following reactor from the aforementioned example computes the **moving average** of the last four inputs each time it receives an input:
 
 ```python
 reactor MovingAverageImpl {
@@ -338,7 +338,7 @@ The second line will result in an initialization of a Python `tuple` that is mod
 
 ### Using Parameters
 
-Reactor parameters are also referenced in the Python code using the `self` object. The [Stride.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/Stride.lf) example modifies the above `Count` reactor so that its stride is a parameter:
+Reactor parameters are also referenced in the Python code using the `self` object. The [Stride.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/Stride.lf) example modifies the above `Count` reactor so that its stride is a parameter:
 
 ```python
 target Python;
@@ -378,7 +378,7 @@ c = new Count(stride = 2);
 
 If there is more than one parameter, use comma separated list of assignments.
 
-Parameters can have array values (which [translate](#implementation-details) to immutable Python lists for parameters). The [ArrayAsParamater](https://github.com/icyphy/lingua-franca/blob/master/test/Python/ArrayAsParameter.lf) example outputs the elements of an array as a sequence of individual messages:
+Parameters can have array values (which [translate](#implementation-details) to immutable Python lists for parameters). The [ArrayAsParamater](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/ArrayAsParameter.lf) example outputs the elements of an array as a sequence of individual messages:
 
 ```python
 reactor Source(sequence(0, 1, 2)) {
@@ -394,7 +394,7 @@ reactor Source(sequence(0, 1, 2)) {
 }
 ```
 
-The [**logical action**](https://github.com/icyphy/lingua-franca/wiki/Language-Specification#action-declaration) named `next` and the `schedule` function are explained below in [Scheduling Delayed Reactions](#scheduling-delayed-reactions); here, they are used simply to repeat the reaction until all elements of the array have been sent.
+The [**logical action**](https://github.com/lf-lang/lingua-franca/wiki/Language-Specification#action-declaration) named `next` and the `schedule` function are explained below in [Scheduling Delayed Reactions](#scheduling-delayed-reactions); here, they are used simply to repeat the reaction until all elements of the array have been sent.
 
 Notice that as any ordinary Python list, `len(self.sequence)` has been used in the code to deduce the length of the list.
 
@@ -425,7 +425,7 @@ reactor Source {
 }
 ```
 
-The top-level preamble has imported the [hello](https://github.com/icyphy/lingua-franca/blob/master/test/Python/include/hello.py) module, which contains the following class:
+The top-level preamble has imported the [hello](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/include/hello.py) module, which contains the following class:
 
 ```python
 class hello:
@@ -436,7 +436,7 @@ class hello:
 
 In the reaction to **startup**, the reactor has created an instance object of this class (as local variable named `temp`) and passed it downstream using the `set` method on output port `out`.
 
-Alternatively, you can forego the variable and pass an instance object of the class directly to the port value, as is used in the [StructAsTypeDirect](https://github.com/icyphy/lingua-franca/blob/master/test/Python/StructAsTypeDirect.lf) example:
+Alternatively, you can forego the variable and pass an instance object of the class directly to the port value, as is used in the [StructAsTypeDirect](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/StructAsTypeDirect.lf) example:
 
 ```python
 reactor Source {
@@ -478,7 +478,7 @@ In the Python target, similar to the C target, the value of a time instant or in
 
 Time in the Python target is an `int`, which is unbounded. For better clarity, two derived types are defined in `LinguaFrancaBase`, `instant_t` and `interval_t`, which you can use for time instants and intervals respectively. These are both equivalent to `int`, but using those types will insulate your code against changes and platform-specific customizations.
 
-A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider the [GetTime.lf](https://github.com/icyphy/lingua-franca/blob/master/test/Python/GetTime.lf) example:
+A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider the [GetTime.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/GetTime.lf) example:
 
 ```python
 main reactor GetTime {
@@ -578,7 +578,7 @@ Working with nanoseconds in the Python code can be tedious if you are interested
 
 ### Scheduling Delayed Reactions
 
-The Python target provides a `.schedule()` method to trigger an action at a future logical time. Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the [Schedule](https://github.com/icyphy/lingua-franca/blob/master/test/Python/Schedule.lf) reactor:
+The Python target provides a `.schedule()` method to trigger an action at a future logical time. Actions are described in the [Language Specification](language-specification#action-declaration) document. Consider the [Schedule](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/Schedule.lf) reactor:
 
 ```python
 target Python;
@@ -601,7 +601,7 @@ Notice that after the logical time offset of 200 msec, there may be another inpu
 
 ### Zero-Delay actions
 
-If the specified delay in a `.schedule()` call is zero, then the action `a` will be triggered one **microstep** later in **superdense time** (see [Superdense Time](https://github.com/icyphy/lingua-franca/wiki/language-specification#superdense-time)). Hence, if the input `x` arrives at metric logical time t, and you call `.schedule()` as follows:
+If the specified delay in a `.schedule()` call is zero, then the action `a` will be triggered one **microstep** later in **superdense time** (see [Superdense Time](https://github.com/lf-lang/lingua-franca/wiki/language-specification#superdense-time)). Hence, if the input `x` arrives at metric logical time t, and you call `.schedule()` as follows:
 
 ```
 a.schedule(0)
@@ -611,13 +611,13 @@ then when a reaction to `a` is triggered, the input `x` will be absent (it was p
 
 The metric time is visible to the Python programmer and can be obtained in a reaction using either `get_elapsed_logical_time()`, as above or `get_logical_time()`. The latter function also returns an `int` (aka `instant_t`), but its meaning is now the time elapsed since January 1, 1970 in nanoseconds.
 
-As described in the [Language Specification](https://github.com/icyphy/lingua-franca/wiki/language-specification#action-declaration) document, action declarations can have a _min_delay_ parameter. This modifies the timestamp further. Also, the action declaration may be **physical** rather than **logical**, in which case the assigned timestap will depend on the physical clock of the executing platform.
+As described in the [Language Specification](https://github.com/lf-lang/lingua-franca/wiki/language-specification#action-declaration) document, action declarations can have a _min_delay_ parameter. This modifies the timestamp further. Also, the action declaration may be **physical** rather than **logical**, in which case the assigned timestap will depend on the physical clock of the executing platform.
 
 ## Actions With Values
 
 Actions can also carry a **value**, a Python object that becomes available to any reaction triggered by the action. This is particularly useful for physical actions that are externally triggered because it enables the action to convey information to the reactor. This could be, for example, the body of an incoming network message or a numerical reading from a sensor.
 
-Recall from the [Contained Reactors](https://github.com/icyphy/lingua-franca/wiki/language-specification#Contained-Reactors) section in the Language Specification document that the **after** keyword on a connection between ports introduces a logical delay. This is actually implemented using a logical action. We illustrate how this is done using the [DelayInt](https://github.com/icyphy/lingua-franca/blob/master/test/Python/DelayInt.lf) example:
+Recall from the [Contained Reactors](https://github.com/lf-lang/lingua-franca/wiki/language-specification#Contained-Reactors) section in the Language Specification document that the **after** keyword on a connection between ports introduces a logical delay. This is actually implemented using a logical action. We illustrate how this is done using the [DelayInt](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/DelayInt.lf) example:
 
 ```python
 reactor Delay(delay(100 msec)) {

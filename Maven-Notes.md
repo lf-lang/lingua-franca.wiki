@@ -174,7 +174,7 @@ After the above changes, it seems like the Maven build works in the example.
 
 Created a branch:
 ```
-    git clone https://github.com/icyphy/lingua-franca.git
+    git clone https://github.com/lf-lang/lingua-franca.git
     cd linguafranca
     git checkout -b cxb-maven-1
 ```
