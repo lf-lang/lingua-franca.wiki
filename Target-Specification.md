@@ -139,6 +139,8 @@ where `path` is the full path to the directory containing these files. This can 
 
 Moreover, the `files` target specification works (in the C target for now) in conjunction with [[imports | Writing-Reactors-in-C#imports]]. If a `.lf` file is imported and has designated supporting files using the `files` target specification, they will be resolved relative to that `.lf` file and copied to the directory that contains the generated sources. This is done to make codes that import other `.lf` files more portable.
 
+[Rhythm.lf](https://github.com/lf-lang/lingua-franca/blob/master/example/C/src/Rhythm/Rhythm.lf) is an example that demonstrates most of these features.
+
 ### flags
 
 An arrays of strings giving options to be passed to the target compiler. If there is just one flag, this can be an ordinary string.
