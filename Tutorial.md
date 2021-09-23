@@ -14,6 +14,8 @@
 
 * Flashy demos (Interspersed throughout... Do one at the start)
   * Rhythm
+  * Distributed database
+  * Alex's Python with plotter
   * Carla, LGSVL
   * Autoware/ROS
   * ...
