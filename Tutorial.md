@@ -12,7 +12,7 @@
 
 ...
 
-* Flashy demos
+* Flashy demos (Interspersed throughout... Do one at the start)
   * Rhythm
   * Carla, LGSVL
   * Autoware/ROS
