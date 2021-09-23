@@ -3,6 +3,7 @@
 ## Topics
 - [[Overview]]
 - [[Publications and Presentations]]
+- [[Tutorial]]
 - [[Language Specification]]
   - [[Multiports and Banks of Reactors]]
 - [[Downloading and Building]]
