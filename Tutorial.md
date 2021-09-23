@@ -14,4 +14,6 @@
 
 * Flashy demos
   * Rhythm
+  * Carla, LGSVL
+  * Autoware
   * ...
