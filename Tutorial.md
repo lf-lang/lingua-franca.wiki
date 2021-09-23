@@ -9,3 +9,9 @@
   * [Reaction Ordering]
   * [Physical Time vs. Logical Time]
 * [Composition]  Based on Composition project template (C only)
+
+...
+
+* Flashy demos
+  * Rhythm
+  * ...
