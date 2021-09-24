@@ -23,7 +23,7 @@
 Last sequence we discussed:
 
 * Demo: Reflex Game
-(* Demo: Python plotter)
+* (Demo: Python plotter)
 * Demo: Federated Database
 * Demo: Rhythm
 * Demo: Carla/LGSVL
