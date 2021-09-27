@@ -1,33 +1,42 @@
-**This is a work in progress for now, being built. **
+__This is a work in progress for now, being built.__
 
-* Introduction [Edward?]
+* Introduction [Edward]
 * Prerequisites [Marten]
   * Downloading (Epoch, lfc, and/or VM)
   * New Tutorial Project (Hello World)
-* Hello World and Introducing the Team (C: Shaokai?, C++: Christian, Python: Soroush, TypeScript: Marten, Rust?: Clément)
+* Hello World [Marten]
   * Reaction to startup
+  * Show generated code
   * State Variables
   * Timers
+  * Simple composition
+  * Parameters
+  * Diagrams [Alex]
+* Other Targets
+  * C++ [Christian]
+  * Python [Soroush]
+  * Demo: Python with plotter [Alex]
+  * TypeScript [Marten]
+  * Rust [Clément]
 * Demo: Reflex Game [Edward]
 * Basic Concepts [Edward]
-  * Concurrency
   * Reaction Ordering
+  * Causality Loops
   * Physical Time vs. Logical Time
-* Composition  Based on Composition project template (C only) [Marten?]
-
-...
-
-* Flashy demos (Interspersed throughout... Do one at the start)
-  * Rhythm
-  * Distributed database
-  * Alex's Python with plotter
-  * Carla, LGSVL
-  * Autoware/ROS
-  * ...
-
-Last sequence we discussed:
-
-* (Demo: Python plotter)
-* Demo: Federated Database
-* Demo: Rhythm
-* Demo: Carla/LGSVL
+* Concurrency
+  * Multicore demo [Marten]
+  * Tracing [Edward
+  * Performance [Christian]
+  * Federated execution [Soroush]
+* Demo: Rhythm [Soroush]
+* Demo: Distributed database [Edward]
+* Ongoing Research (5 min each)
+  * Introduction [Marten]
+  * Modal models [Alex]
+  * FlexPRET [Efsane]
+  * Verification [Shaokai]
+  * Security [Hokeun]
+  * AUTOSAR [Christian]
+  * Carla, LGSVL [Soroush]
+  * Autoware/ROS [Soroush]
+* Closing remarks [Edward]
