@@ -4,11 +4,11 @@
 * Prerequisites [Marten]
   * Downloading (Epoch, lfc, and/or VM)
   * New Tutorial Project (Hello World)
-* Demo: Reflex Game [Edward]
 * Hello World and Introducing the Team (C: Shaokai?, C++: Christian, Python: Soroush, TypeScript: Marten, Rust?: Clément)
   * Reaction to startup
   * State Variables
   * Timers
+* Demo: Reflex Game [Edward]
 * Basic Concepts [Edward]
   * Concurrency
   * Reaction Ordering
