@@ -13,7 +13,7 @@ __This is a work in progress for now, being built.__
   * Simple composition
   * Parameters
 * Diagrams [Alex] (5)
-* Other Targets (35)
+* Other Targets (40)
   * C++ [Christian] (8)
   * Python [Soroush] (8)
   * Demo: Python with plotter [Alex] (8)
