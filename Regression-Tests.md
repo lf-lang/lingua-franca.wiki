@@ -54,6 +54,12 @@ cd $LF/xtext
 ./gradlew test --tests org.icyphy.tests.runtime.PythonTest.*
 ./gradlew test --tests org.icyphy.tests.runtime.TypeScriptTest.*
 ```
+
+To run a single test case, use the `runSingleTest` gradle task along with the path to the test source file:
+```
+./gradlew runSingleTest --args test/C/src/Minimal.lf
+```
+
 It is also possible to run a subset of the tests. For example, the C tests are organized into the following categories:
 
 * **generic** tests are `.lf` files located in `$LF/test/C/src`.
@@ -66,6 +72,7 @@ To invoke only the tests in the `concurrent` category, for example, do this:
 cd $LF/xtext
 ./gradlew test --tests org.icyphy.tests.runtime.CTest.runConcurrentTests
 ```
+
 
 ### Reporting Bugs
 If you encounter a bug or add some enhancement to Lingua Franca, then you should create a regression test either as a system test or a unit test and issue a pull request. System tests are particularly easy to create since they are simply Lingua Franca programs that either compile and execute successfully (the test passes) or fail either to compile or execute.
