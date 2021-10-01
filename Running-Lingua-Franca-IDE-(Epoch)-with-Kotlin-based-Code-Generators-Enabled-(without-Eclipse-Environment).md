@@ -22,7 +22,7 @@ If the `mvn package` command succeeded, now you can find the built Lingua Franca
 
 ```
 cd org.lflang.rca/target/products/org.lflang.rca/macosx/cocoa/x86_64/epoch.app/Contents/MacOS
-./eclipse
+./epoch
 ```
 
 In Linux, you can find the executable for the Lingua Franca IDE as follows.
