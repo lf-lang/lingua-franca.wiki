@@ -21,6 +21,7 @@ __This is a work in progress for now, being built.__
   * Rust (mutability, Rust typesystem) [Clément] (8)
 * Q&A (5)
 * Demo: Reflex Game [Edward] (5)
+* **90-minute mark**
 * Basic Concepts [Edward] (10)
   * Reaction Ordering
   * Causality Loops
@@ -33,8 +34,8 @@ __This is a work in progress for now, being built.__
   * Performance [Christian] (5)
   * Federated execution [Soroush] (10)
 * Demo: Distributed database (10)
+* **150-minute mark**
 * Q&A (5)
-* 120-minute mark
 * Ongoing Research (5 min each)
   * Introduction (slides) [Marten]
   * AUTOSAR (slides) [Christian]
@@ -46,4 +47,4 @@ __This is a work in progress for now, being built.__
   * LSP (1 slide + demo?) [Peter]
 * Q&A (10)
 * Closing remarks [Edward] (5)
-* 185-minute mark (40 mins slack)
+* 215-minute mark (15 mins slack)
