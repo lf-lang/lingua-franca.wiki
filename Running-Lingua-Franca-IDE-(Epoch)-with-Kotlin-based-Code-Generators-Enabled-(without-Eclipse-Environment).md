@@ -28,7 +28,7 @@ cd org.lflang.rca/target/products/org.lflang.rca/macosx/cocoa/x86_64/epoch.app/C
 In Linux, you can find the executable for the Lingua Franca IDE as follows.
 
 ```
-cd org.lflang.rca/target/products/org.lflang.rca/linux/gtk/x86_64/lflang
+cd org.lflang.rca/target/products/org.lflang.rca/linux/gtk/x86_64/epoch
 ./epoch
 ```
 
