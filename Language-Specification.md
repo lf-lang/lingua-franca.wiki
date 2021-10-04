@@ -75,74 +75,55 @@ If the **reactor** keyword is preceded by **main**,  then this reactor will be i
 
 A reactor class definition can define parameters as follows:
 
-> **reactor** *ClassName*(*paramName1*:*type*(*value*), *paramName2*:*type*(*value*)) {<br/>
+> **reactor** *ClassName*(*paramName1*:*type*(*expr*), *paramName2*:*type*(*expr*)) {<br/>
 > &nbsp;&nbsp; ... <br/>
 > }
 
-The *type* of the parameter is a type in the target language, with one exception, the **time** type. If the type is **time**, then the *value* is either `0` or a number annotated with time units. For example,
+Each parameter may have a *type annotation*, written `:type`, and must have a *default value*, written `(expr)`. 
 
+The type annotation specifies a type in the target language, which is necessary for some target languages. For instance in C you might write
 ```
-reactor Foo(period:time(100 msec)) {
+reactor Foo(size: int(100)) {
     ...
 }
 ```
 
-The following units are allowed:
+<details>
+<summary>Introduction to basic LF types and expressions... click to expand</summary>
 
-- **nsec**: nanoseconds
-- **usec**: microseconds
-- **msec**: milliseconds
-- **sec** or **secs**: seconds
-- **minute** or **minutes**: 60 seconds
-- **hour** or **hours**: 60 minutes
-- **day** or **days**: 24 hours
-- **week** or **weeks**: 7 days
+One useful type predefined by LF is the `time` type, which represents time durations. Values of this type may be written with *time expressions*, like `100 msec` or `1 second` (see [Basic expressions](#basic-expressions) for a reference).
 
-Lingua Franca also provides a convenient syntax for initializing arrays and lists. If the type in the target language is an array, vector, or list of some sort, then its initial value can be given as a list of values. For example, in the C target, you can initialize an array parameter as follows:
+For instance, you can write the following in any target language:
+
+```
+reactor Foo(period: time(100 msec)) {
+    ...
+}
+```
+
+Container types may also be written eg `int[]`, which is translated to a target-specific array or list type. The acceptable expressions for these types vary across targets (see [Complex expressions](#complex-expressions)), for instance in C, you can initialize an array parameter as follows:
 ```
 reactor Foo(my_array:int[](1, 2, 3)) {
    ...
 }
 ```
-For all types other than **time** and arrays, if the type designation is a simple identifier string, like 'int' or 'double', then it can be given simply using that string. For example:
+
+If the type or expression uses syntax that Lingua Franca does not support, you can use `{= ... =}` delimiters to enclose them and escape them. For instance to have a 2-dimensional array as a parameter in C:
 
 ```
-reactor Foo(size:int(100)) {
+reactor Foo(param:{= int[][] =}({= { {1}, {2} } =})) {
     ...
 }
 ```
+Both `int[][]` and `{{1}, {2}}` are C fragments here, not LF.
 
-If, however, the type requires syntax special to the target language, then the type designator must be enclosed in the target-code delimiters `{= ... =}`. For example, the following can be used for the C target language to declare a parameter with a string type:
+</details>
 
-```
-reactor Foo(message:{=char*=}("Hello World")) {
-    ...
-}
-```
 
-Because of the awkwardness of this specification, however, the Lingua Franca C target defines a `string` datatype that is equivalent to `char*`, so you can write instead:
-```
-reactor Foo(message:string("Hello World")) {
-    ...
-}
-```
-(Types ending with a `*` are treated specially by the C target. See [Sending and Receiving Arrays and Structs](Writing-Reactors-in-C#sending-and-receiving-arrays-and-structs) in the C target documentation.)
-Similarly, if the value requires particular syntax from the target language, then it should also be enclosed in target-code delimiters `{= ... =}`. For example, to specify an array-valued parameter in the C target, you can write:
+Other forms for types and expressions are described in [LF types](#appendix-lf-types) and [LF expressions](#appendix-lf-expressions).
 
-```
-reactor Foo(param:int[]({= {1, 2, 3, 4} =})) {
-    ...
-}
-```
-The datatype here is `int[]`, an array of integers of unspecified length, and the default value `{1, 2, 3, 4}` is C syntax for a static initializer for an array of length 4. Again, however, this syntax is awkward, and the pattern is rather common. Lingua Franca supports a **list** type for initializers, so the above can be written more cleanly as:
-```
-reactor Foo(param:int[](1, 2, 3, 4)) {
-    ...
-}
-```
-The code generator will convert this into a C static initializer for the array.
 
-How a parameter is used in the body of a reaction depends on the target. For example, in the [C target](writing-reactors-in-c#using-parameters), a `self` struct is provided that contains the parameter values. The following example illustrates this:
+How parameters may be used in the body of a reaction depends on the target. For example, in the [C target](writing-reactors-in-c#using-parameters), a `self` struct is provided that contains the parameter values. The following example illustrates this:
 
 ```
 target C;
@@ -157,19 +138,18 @@ reactor Gain(scale:int(2)) {
 
 This reactor, given any input event `x` will produce an output `y` with value equal to the input scaled by the `scale` parameter. The default value of the `scale` parameter is 2, but this can be changed when the `Gain` reactor is [instantiated](#contained-reactors). The `SET()` is the mechanism provided by the [C target](Writing-Reactors-in-C#reaction-body) for setting the value of outputs. The parameter `scale` and input `x` are just referenced in the C code as shown above.
 
-Note that in the C++ target, curly braces `{...}` can be used instead of the paranethesis `(...)` to initialize parameters. See the [C++ documentation for parameters](https://github.com/lf-lang/lingua-franca/wiki/Writing-Reactors-in-Cpp#using-parameters).
-
 ### State Declaration
 
 A state declaration has one of the forms:
 
 > **state** *name*:*type*(*initial_value*);  
-> **state** *name*(*parameter*);  
-> **state** *name*:**time**(*number* *units*);  
+> **state** *name*(*parameter*);
 
-In the second form, the state variable inherits its type from the specified *parameter*, which also gives the initial value of the state variable. In the third form, the state variable represents a time, and the meaning of the *number* and *units* is the same as for parameters.
+In the first form, the [type annotation](#appendix-lf-types) is only required in some targets. The initial value may be any [expression](#appendix-lf-expressions), including a special [initializer forms](#initializer-pseudo-expressions).
 
-How a parameter is used in the body of a reaction depends on the target. For example, in the [C target](writing-reactors-in-c#using-state-variables), a `self` struct is provided that contains the state values. The following example illustrates this:
+In the second form, the state variable inherits its type from the specified *parameter*, which also provides the initial value for the state variable. 
+
+How state variables may be used in the body of a reaction depends on the target. For example, in the [C target](writing-reactors-in-c#using-state-variables), a `self` struct is provided that contains the state values. The following example illustrates this:
 
 ```
 reactor Count {
@@ -182,8 +162,6 @@ reactor Count {
 	=}
 }
 ```
-
-Note that in the C++ target, curly braces `{...}` can be used instead of the paranethesis `(...)` to specify the inital value. See the [C++ documentation for state variables](https://github.com/lf-lang/lingua-franca/wiki/Writing-Reactors-in-Cpp#using-state-variables).
 
 ### Method Declaration
 
@@ -621,8 +599,21 @@ Lingua Franca files can have C/C++/Java-style comments and/or Python-style comme
     '''
 ```
 
+## Appendix: LF types
 
-## LF expressions
+Type annotations may be written in many places in LF, including [parameter declarations](#Parameter-declaration), [state variable declarations](#State-declaration), [input](#Input-declaration) and [output declarations](#Output-declaration). In some targets, they are required, because the target language requires them too.
+
+Assigning meaning to type annotations is entirely offloaded to the target compiler, as LF does not feature a type system (yet?). However, LF's syntax for types supports a few idioms that have target-specific meaning. Types may have the following forms:
+- the **time** type is reserved by LF, its values represent time durations. The **time** type accepts *time expressions* for values, eg `100 msec`, or `0` (see [Basic expressions](#basic-expressions) for a reference).
+- identifiers are valid types (eg `int`, `size_t`), and may be followed by type arguments (eg `vector<int>`).
+- the syntactic forms `type[]` and `type[integer]` correspond to target-specific array types. The second form is available only in languages which support fixed-size array types (eg in C++, `std::array<5>`).
+- the syntactic form `{= some type =}` allows writing an arbitrary type as target code. This is useful in target languages which have complex type grammar (eg in TypeScript, `{= int | null =}`).
+
+Also note that to use strings conveniently in the C target, the "type" `string` is an alias for `{=char*=}`.
+
+(Types ending with a `*` are treated specially by the C target. See [Sending and Receiving Arrays and Structs](Writing-Reactors-in-C#sending-and-receiving-arrays-and-structs) in the C target documentation.)
+
+## Appendix: LF expressions
 
 A subset of LF syntax is used to write *expressions*, which represent target language values. Expressions are used in [state variable](#State-declaration) initializers, default values for [parameters](#Parameter-declarations), and [parameter assignments](#Contained-reactors).
 
