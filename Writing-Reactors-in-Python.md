@@ -283,7 +283,7 @@ The declaration on the second line gives the variable the name "count", and init
 
 The initial value is given by the expression enclosed in parentheses. Many different 
 
-The initial value can be enclosed in the Python-code delimiters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
+The initial value can be enclosed in the Python-code delimiters `{= ... =}` if they are not simple [LF expressions](Language-Specification.md#appendix-lf-expressions), but in this case, that is not necessary.
 
 In the body of the reaction, the state variable is referenced using the syntax `self.count`. Here, `self` is a keyword that refers to the generated reactor class in Python and contains all the instance-specific data associated with an instance of the reactor. For more information regarding the implementation details of the Python target, see [Implementation Details](#implementation-details). Since each instance of a reactor has its own state variables, these variables are carried in the self object.
 
@@ -299,7 +299,7 @@ main reactor StructAsState {
     =}
     state s ({=self.hello("Earth", 42) =});
     reaction(startup) {=
-        print('State s.name="{:s}", value={:d}.'.format(self.s.name, self.s.value))
+        print("State s.name='{:s}', value={:d}.".format(self.s.name, self.s.value))
         if self.s.value != 42:
             sys.stderr.write("FAILED: Expected 42.\n")
             exit(1)
@@ -307,36 +307,22 @@ main reactor StructAsState {
 }
 ```
 
- Notice that a class `hello` is defined in the preamble. The state variable `s` is then initialized as an object of `hello` and initialized in the `{= ... =}` delimiters.
+Notice that a class `hello` is defined in the preamble. The state variable `s` is then initialized as an object of `hello` and initialized in the `{= ... =}` delimiters.
 
-Another example of versatility of types in the Python target can be found in [MovingAverage.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/MovingAverage.lf), where an array can be used to the initialize a state variable. The following reactor from the aforementioned example computes the **moving average** of the last four inputs each time it receives an input:
-
+State variables may be initialized with lists or tuples without requiring `{==}` delimiters. The following illustrates the difference:
 ```python
-reactor MovingAverageImpl {
-    state delay_line(0.0, 0.0, 0.0);
-    state index(0);
-    input m_in;
-    output out;
-    
-    reaction(m_in) -> out {=
-        # Calculate the output.
-        sm = m_in.value
-        sm += sum(self.delay_line)
-        
-        out.set(sm/4.0)
-
-        # Insert the input in the delay line.
-        self.delay_line[self.index] = m_in.value
-
-        # Update the index for the next input.
-        self.index +=1
-        if self.index >= 3:
-            self.index = 0
+target Python;
+main reactor Foo {
+    state a_tuple(1, 2, 3);
+    state a_list([1, 2, 3]);
+    reaction(startup) {=
+        # will print "{0} != {1} <class 'tuple'> <class 'list'>"
+        print("{0} != {1}", type(self.a_tuple), type(self.a_list))
     =}
 }
 ```
 
-The second line will result in an initialization of a Python `tuple` that is modifiable (mutable) in target code.
+In Python, tuples are immutable, while lists can be modified. Be aware also that the syntax for declaring tuples in the Python target is the same syntax as to declare an array in the C target, so you immutability might be a surprise.
 
 ### Using Parameters
 
@@ -378,12 +364,12 @@ When the reactor is instantiated, the default parameter value can be overridden.
 c = new Count(stride = 2);
 ```
 
-If there is more than one parameter, use comma separated list of assignments.
+If there is more than one parameter, use a comma-separated list of assignments.
 
-Parameters can have array values (which [translate](#implementation-details) to immutable Python lists for parameters). The [ArrayAsParamater](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/ArrayAsParameter.lf) example outputs the elements of an array as a sequence of individual messages:
+Like state variables, parameters can have list or tuple values. In the following example, the parameter `sequence` has as default value the list `[0, 1, 2]`:
 
 ```python
-reactor Source(sequence(0, 1, 2)) {
+reactor Source(sequence([0, 1, 2])) {
     output out;
     state count(0);
     logical action next;
@@ -395,16 +381,15 @@ reactor Source(sequence(0, 1, 2)) {
     =}
 }
 ```
+That default value can be overridden when instantiating the reactor using a similar syntax:
 
-The [**logical action**](https://github.com/lf-lang/lingua-franca/wiki/Language-Specification#action-declaration) named `next` and the `schedule` function are explained below in [Scheduling Delayed Reactions](#scheduling-delayed-reactions); here, they are used simply to repeat the reaction until all elements of the array have been sent.
+```
+s = new Source(sequence = [1, 2, 3, 4]);
+```
 
 Notice that as any ordinary Python list, `len(self.sequence)` has been used in the code to deduce the length of the list.
 
-Above, the parameter default value is a list with three elements, `[0, 1, 2]`. The syntax for giving this default value is that of a Lingua Franca list, `(0, 1, 2)`, which gets converted by the code generator into a Python list. The default value can be overridden when instantiating the reactor using a similar syntax:
-
-```
-s = new Source(sequence = (1, 2, 3, 4));
-```
+In the above example, the [**logical action**](https://github.com/lf-lang/lingua-franca/wiki/Language-Specification#action-declaration) named `next` and the `schedule` function are explained below in [Scheduling Delayed Reactions](#scheduling-delayed-reactions); here, they are used simply to repeat the reaction until all elements of the array have been sent.
 
 ### Sending and Receiving Objects
 
