@@ -1,0 +1,19 @@
+For convenience, we have prepared a VM image that has Lingua Franca and all of its dependencies installed. We provide a base image, which is more compact and intended for quick experimentation with LF, and a development image, which is set up as a full development environment for (new) LF contributors.
+
+# Base Image
+
+## Steps followed to produce this image
+* Create a new VirtualBox image with 4 GB RAM, 32 GB disk space (dynamically allocated), 128 MB video
+* Install 20.04.3 LTS Desktop (mimimal)
+* User: `lfvmu` (LF VM User) Password: `lfvmu` (auto login)
+* Disable automatic screen lock
+* Set screen resolution to 1360x768 (16:9)
+### Install packages
+* `sudo apt install openjdk-11-jre g++ cmake python3-pip curl libprotobuf-c-dev protobuf-c-compiler protobuf-compiler libprotobuf-dev maven`
+### Install nodejs
+* `curl https://raw.githubusercontent.com/creationix/nvm/master/install.sh | bash`
+* `nvm install 14.18.0`
+* `npm install -g pnpm`
+
+
+## Development Image
