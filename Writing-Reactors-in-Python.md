@@ -281,9 +281,7 @@ reactor Count {
 
 The declaration on the second line gives the variable the name "count", and initializes its value to 1.
 
-The initial value is given by the expression enclosed in parentheses. Many different 
-
-The initial value can be enclosed in the Python-code delimiters `{= ... =}` if they are not simple [LF expressions](Language-Specification.md#appendix-lf-expressions), but in this case, that is not necessary.
+The initial value is the expression enclosed within the parentheses. It may be any [LF expression](Language-Specification.md#appendix-lf-expressions), including an integer like seen above. LF supports only simple expression forms, if you need an arbitrary Python expression, you can enclose it within the Python-code delimiters `{= ... =}` (see example below).
 
 In the body of the reaction, the state variable is referenced using the syntax `self.count`. Here, `self` is a keyword that refers to the generated reactor class in Python and contains all the instance-specific data associated with an instance of the reactor. For more information regarding the implementation details of the Python target, see [Implementation Details](#implementation-details). Since each instance of a reactor has its own state variables, these variables are carried in the self object.
 
@@ -307,22 +305,22 @@ main reactor StructAsState {
 }
 ```
 
-Notice that a class `hello` is defined in the preamble. The state variable `s` is then initialized as an object of `hello` and initialized in the `{= ... =}` delimiters.
+Notice that a class `hello` is defined in the preamble. The state variable `s` is then initialized to an instance of `hello` constructed within the `{= ... =}` delimiters.
 
-State variables may be initialized with lists or tuples without requiring `{==}` delimiters. The following illustrates the difference:
+State variables may be initialized to lists or tuples without requiring `{==}` delimiters. The following illustrates the difference:
 ```python
 target Python;
 main reactor Foo {
     state a_tuple(1, 2, 3);
     state a_list([1, 2, 3]);
     reaction(startup) {=
-        # will print "{0} != {1} <class 'tuple'> <class 'list'>"
-        print("{0} != {1}", type(self.a_tuple), type(self.a_list))
+        # will print "<class 'tuple'> != <class 'list'>"
+        print("{0} != {1}".format(type(self.a_tuple), type(self.a_list)))
     =}
 }
 ```
 
-In Python, tuples are immutable, while lists can be modified. Be aware also that the syntax for declaring tuples in the Python target is the same syntax as to declare an array in the C target, so you immutability might be a surprise.
+In Python, tuples are immutable, while lists can be modified. Be aware also that the syntax for declaring tuples in the Python target is the same syntax as to declare an array in the C target, so the immutability might be a surprise.
 
 ### Using Parameters
 
