@@ -149,7 +149,7 @@ You can also pass a value to the trace. The type of the value is `long long`, so
 	    ...
 	=}
 ```
-An example of a Chrome display of a run of the [Tracing regression test](https://github.com/lf-lang/lingua-franca/blob/master/test/C/Tracing.lf) is here:
+An example of a Chrome display of a run of the [Tracing regression test](https://github.com/lf-lang/lingua-franca/blob/master/test/C/src/concurrent/Tracing.lf) is here:
 
 ![Chrome tracing visualization](img/tracing/ChromeTracingInC2.png)
 
