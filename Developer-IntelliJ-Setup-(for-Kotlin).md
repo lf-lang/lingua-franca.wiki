@@ -12,7 +12,7 @@ Clone the lingua-franca repository into your working directory.
 For example, into a directory called `lingua-franca-intellij` using the following command:
 
 ```
-$ git clone git@github.com:icyphy/lingua-franca.git lingua-franca-intellij
+$ git clone git@github.com:lf-lang/lingua-franca.git lingua-franca-intellij
 ```
 
 ## Opening lingua-franca as IntelliJ Project
