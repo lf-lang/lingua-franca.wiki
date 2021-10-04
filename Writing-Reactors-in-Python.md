@@ -279,7 +279,9 @@ reactor Count {
 }
 ```
 
-The declaration on the second line give the variable the name "count", and initializes its value to 1.
+The declaration on the second line gives the variable the name "count", and initializes its value to 1.
+
+The initial value is given by the expression enclosed in parentheses. Many different 
 
 The initial value can be enclosed in the Python-code delimiters `{= ... =}` if they are not simple identifiers, but in this case, that is not necessary.
 
