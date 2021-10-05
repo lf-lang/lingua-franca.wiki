@@ -4,7 +4,7 @@ For convenience, we have prepared a VM image that has Lingua Franca and all of i
 
 ## Steps followed to produce this image
 * Create a new VirtualBox image with 4 GB RAM, 32 GB disk space (dynamically allocated), 96 MB video, 4 CPUs
-* Install 20.04.3 LTS Desktop (mimimal)
+* Install 20.04.3 LTS Desktop (minimal installation)
 * User: `lfvmu` (LF VM User) Password: `lfvmu` (auto login)
 * Disable automatic screen lock
 * Set screen resolution to 1360x768 (16:9)
