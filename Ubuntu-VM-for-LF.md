@@ -51,4 +51,12 @@ Copy/paste between the host and VM (and vice versa) do not seems to work, even t
  * Increase size of `Ubuntu-for-LF-dev.vdi` to 96GB
  * `sudo apt install gparted` and `sudo gparted`; increase `/dev/sda2` (ext. partition) and `/dev/sda5` (primary partition mounted as `/`) to 96GB
 ### Install packages
-* ```sudo apt install autoconf automake autotools-dev bc build-essential bison curl device-tree-compiler flex gawk gperf libmpc-dev libmpfr-dev libgmp-dev libusb-1.0-0-dev libexpat-dev libtool patchutils pkg-config texinfo zlib1g-dev```
+* ```
+sudo apt install autoconf automake autotools-dev bc build-essential bison curl device-tree-compiler flex gawk gperf libmpc-dev libmpfr-dev libgmp-dev libusb-1.0-0-dev libexpat-dev libtool patchutils pkg-config texinfo verilator zlib1g-dev
+```
+### Install `riscv-gnu-toolchain`
+ * `git clone https://github.com/riscv/riscv-gnu-toolchain`
+ * `./configure --prefix=/opt/riscv --enable-multilib`
+ * `make`
+### Install `riscv-tools`
+ * Add to `~/.profile`: `export RISCV="$HOME/riscv-tools"`
