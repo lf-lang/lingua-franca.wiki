@@ -37,7 +37,7 @@ Terminal=false
 ### Known Issues
 Copy/paste between the host and VM (and vice versa) do not seems to work, even though the machine is configured with bidirectional copy/paste.
 
-## Development Image
+# Development Image
 * Download: [https://vm-dev.lf-lang.org/](https://vm-dev.lf-lang.org/)
 ## Steps followed to produce this image
 ### Change hostname to `lfvm-dev`
