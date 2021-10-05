@@ -14,6 +14,7 @@ For convenience, we have prepared a VM image that has Lingua Franca and all of i
 * `curl https://raw.githubusercontent.com/creationix/nvm/master/install.sh | bash`
 * `nvm install 14.18.0`
 * `npm install -g pnpm`
+ * Add `PATH="$HOME/.nvm/versions/node/v14.18.0/bin:$PATH"` to `~/.profile`
 ### Install `lfc` and `epoch`
 * Download artifacts from [release page](https://github.com/lf-lang/lingua-franca/releases/tag/nightly) 
 * Add `lfc` and `epoch` to `$PATH` by adding these two lines to `~/.profile`:
