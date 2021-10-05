@@ -32,6 +32,7 @@ Exec=/home/lfvmu/lf-tools/epoch/epoch
 Icon=/home/lfvmu/lf-tools/epoch/icon.xpm
 Terminal=false
 ```
+ * `chmod +x epoch.desktop`
 ### Known Issues
 Copy/paste between the host and VM (and vice versa) do not seems to work, even though the machine is configured with bidirectional copy/paste.
 
