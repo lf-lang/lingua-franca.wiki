@@ -37,5 +37,8 @@ Terminal=false
 Copy/paste between the host and VM (and vice versa) do not seems to work, even though the machine is configured with bidirectional copy/paste.
 
 ## Development Image
+### Increase disk size
+ * Increase size of `Ubuntu-for-LF-dev.vdi` to 96GB
+ * `sudo apt install gparted` and `sudo gparted`; increase `/dev/sda2` (ext. partition) and `/dev/sda5` (primary partition mounted as `/`) to 96GB
 ### Install packages
 * ```sudo apt install autoconf automake autotools-dev bc build-essential bison curl device-tree-compiler flex gawk gperf libmpc-dev libmpfr-dev libgmp-dev libusb-1.0-0-dev libexpat-dev libtool patchutils pkg-config texinfo zlib1g-dev```
