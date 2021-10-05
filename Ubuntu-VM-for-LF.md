@@ -1,7 +1,7 @@
 For convenience, we have prepared a VM image that has Lingua Franca and all of its dependencies installed. We provide a base image, which is more compact and intended for quick experimentation with LF, and a development image, which is set up as a full development environment for (new) LF contributors.
 
 # Base Image
-
+* Download: [https://vm.lf-lang.org/](https://vm.lf-lang.org/)
 ## Steps followed to produce this image
 * Create a new VirtualBox image with 4 GB RAM, 32 GB disk space (dynamically allocated), 96 MB video, 4 CPUs
 * Install 20.04.3 LTS Desktop (minimal installation)
@@ -38,6 +38,8 @@ Terminal=false
 Copy/paste between the host and VM (and vice versa) do not seems to work, even though the machine is configured with bidirectional copy/paste.
 
 ## Development Image
+* Download: [https://vm-dev.lf-lang.org/](https://vm-dev.lf-lang.org/)
+## Steps followed to produce this image
 ### Change hostname to `lfvm-dev`
  * Change entry in `/etc/hostname`
  * Change entry in `/etc/hosts`
