@@ -37,6 +37,9 @@ Terminal=false
 Copy/paste between the host and VM (and vice versa) do not seems to work, even though the machine is configured with bidirectional copy/paste.
 
 ## Development Image
+### Change hostname to `lfvm-dev`
+ * Change entry in `/etc/hostname`
+ * Change entry in `/etc/hosts`
 ### Increase disk size
  * Increase size of `Ubuntu-for-LF-dev.vdi` to 96GB
  * `sudo apt install gparted` and `sudo gparted`; increase `/dev/sda2` (ext. partition) and `/dev/sda5` (primary partition mounted as `/`) to 96GB
