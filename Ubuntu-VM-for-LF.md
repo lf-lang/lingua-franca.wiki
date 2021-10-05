@@ -18,6 +18,8 @@ For convenience, we have prepared a VM image that has Lingua Franca and all of i
 * Download artifacts from [release page](https://github.com/lf-lang/lingua-franca/releases/tag/nightly) 
 * Add `lfc` and `epoch` to `$PATH` by adding these two lines to `~/.profile`:
 ```
+PATH="$HOME/lf-tools/epoch:$PATH"
+PATH="$HOME/lf-tools/lfc/bin:$PATH"
 ```
 * Create epoch.desktop in `~/.local/share/applications` (or `/usr/share/applications`) with following contents:
 ```
@@ -30,4 +32,7 @@ Exec=/home/lfvmu/lf-tools/epoch/epoch
 Icon=/home/lfvmu/lf-tools/epoch/icon.xpm
 Terminal=false
 ```
+### Known Issues
+Copy/paste between the host and VM (and vice versa) do not seems to work, even though the machine is configured with bidirectional copy/paste.
+
 ## Development Image
