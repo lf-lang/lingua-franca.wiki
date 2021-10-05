@@ -14,6 +14,18 @@ For convenience, we have prepared a VM image that has Lingua Franca and all of i
 * `curl https://raw.githubusercontent.com/creationix/nvm/master/install.sh | bash`
 * `nvm install 14.18.0`
 * `npm install -g pnpm`
-
-
+### Install `lfc` and `epoch`
+* Download artifacts from [release page](https://github.com/lf-lang/lingua-franca/releases/tag/nightly) 
+* Add `lfc` and `epoch` to `$PATH`
+* Create epoch.desktop in `~/.local/share/applications` (or `/usr/share/applications`) with following contents:
+```
+[Desktop Entry]
+Type=Application
+Encoding=UTF-8
+Name=Epoch IDE
+Comment=IDE for Lingua Franca
+Exec=/home/lfvmu/lf-tools/epoch/epoch
+Icon=/home/lfvmu/lf-tools/epoch/icon.xpm
+Terminal=false
+```
 ## Development Image
