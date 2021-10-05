@@ -9,7 +9,7 @@ For convenience, we have prepared a VM image that has Lingua Franca and all of i
 * Disable automatic screen lock
 * Set screen resolution to 1360x768 (16:9)
 ### Install packages
-* `sudo apt install openjdk-11-jre g++ cmake python3-pip curl libprotobuf-c-dev protobuf-c-compiler protobuf-compiler libprotobuf-dev maven`
+* `sudo apt install cmake curl g++ git libprotobuf-c-dev libprotobuf-dev maven openjdk-11-jre protobuf-c-compiler protobuf-compiler python3-pip`
 ### Install nodejs
 * `curl https://raw.githubusercontent.com/creationix/nvm/master/install.sh | bash`
 * `nvm install 14.18.0`
