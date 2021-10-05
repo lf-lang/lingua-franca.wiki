@@ -43,8 +43,10 @@ Terminal=false
  * clear Firefox history
  * set Firefox homepage to `https://wiki.lf-lang.org/`
 
-### Known Issues
-Copy/paste between the host and VM (and vice versa) do not seems to work, even though the machine is configured with bidirectional copy/paste.
+### Known Issues (VirtualBox)
+ * Problem (1): Copy/paste between the host and VM (and vice versa) do not seems to work, even though the machine is configured with bidirectional copy/paste.
+ * Problem (2): The resolution does not match the host OS.
+ * Solution: Install "VirtualBox Guest Additions" (i.e., find the specific iso provided for your guest OS, load it in the virtual CD drive, and then install it on the guest OS).
 
 # Development Image
 ## Steps followed to produce this image
