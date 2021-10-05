@@ -72,5 +72,5 @@ autoconf automake autotools-dev bc build-essential bison curl device-tree-compil
 ```
 $ git submodule update --init --recursive
 $ export RISCV=/opt/riscv/tools
-$ sudo ./build.sh
+$ ./build.sh
 ``` 
