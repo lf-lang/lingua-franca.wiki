@@ -65,6 +65,12 @@ autoconf automake autotools-dev bc build-essential bison curl device-tree-compil
  * `git clone https://github.com/riscv/riscv-gnu-toolchain`
  * `./configure --prefix=/opt/riscv --enable-multilib`
  * `make`
- * Add `/opt/riscv/bin` to `$PATH`
+ * Add `/opt/riscv/bin` to `$PATH` (`/etc/profile` since the install is global as well)
 ### Install `riscv-tools`
- * Add to `~/.profile`: `export RISCV="$HOME/riscv-tools"`
+ * `git clone https://github.com/riscv-software-src/riscv-tools.git`
+ * `cd riscv-tools`, then:
+```
+$ git submodule update --init --recursive
+$ export RISCV=/opt/riscv/tools
+$ sudo ./build.sh
+``` 
