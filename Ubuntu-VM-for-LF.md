@@ -16,7 +16,9 @@ For convenience, we have prepared a VM image that has Lingua Franca and all of i
 * `npm install -g pnpm`
 ### Install `lfc` and `epoch`
 * Download artifacts from [release page](https://github.com/lf-lang/lingua-franca/releases/tag/nightly) 
-* Add `lfc` and `epoch` to `$PATH`
+* Add `lfc` and `epoch` to `$PATH` by adding these two lines to `~/.profile`:
+```
+```
 * Create epoch.desktop in `~/.local/share/applications` (or `/usr/share/applications`) with following contents:
 ```
 [Desktop Entry]
