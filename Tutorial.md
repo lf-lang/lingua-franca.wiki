@@ -16,7 +16,7 @@ __This is a work in progress for now, being built.__
 * Other Targets (40)
   * C++ [Christian] (8)
   * Python [Soroush] (8)
-  * Demo: Python with plotter [Alex] (8)
+  * Demo: Piano Synth [Steven] (8)
   * TypeScript (simple webserver) [Marten] (8)
   * Rust (mutability, Rust typesystem) [Clément] (8)
 * Q&A (5)
