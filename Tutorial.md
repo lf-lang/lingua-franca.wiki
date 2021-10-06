@@ -22,7 +22,7 @@ __This is a work in progress for now, being built.__
 * Q&A (5)
 * Demo: Reflex Game [Edward] (5)
 * **90-minute mark**
-* Basic Concepts [Edward] (10)
+* Basic Concepts (using Reflex Game) [Edward] (10)
   * Reaction Ordering
   * Causality Loops
   * Physical Time vs. Logical Time
