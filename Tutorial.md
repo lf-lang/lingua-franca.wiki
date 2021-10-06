@@ -29,12 +29,13 @@ __This is a work in progress for now, being built.__
 * Demo: Rhythm [Soroush] (10)
 * Q&A (5)
 * Concurrency
+  * Banks and multiports [Christian] (5)
   * Multicore demo [Marten] (5)
   * Tracing [Hokeun] (5)
   * Performance [Christian] (5)
   * Federated execution [Soroush] (10)
 * Demo: Distributed database (10)
-* **150-minute mark**
+* **155-minute mark**
 * Q&A (5)
 * Ongoing Research (5 min each)
   * Introduction (slides) [Marten]
@@ -47,4 +48,4 @@ __This is a work in progress for now, being built.__
   * LSP (1 slide + demo?) [Peter]
 * Q&A (10)
 * Closing remarks [Edward] (5)
-* 215-minute mark (15 mins slack)
+* 215-minute mark (10 mins slack)
