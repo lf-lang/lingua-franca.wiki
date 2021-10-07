@@ -25,7 +25,7 @@ See: [https://reqs.lf-lang.org/](https://reqs.lf-lang.org/) for information on w
 The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
 
 * [Introduction](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gefdf7066c3_0_10) (9:00) [Edward A. Lee] 
-* Getting Started (9:05) [Marten Lohstroh]
+* [Getting Started](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf4fb9a6a5c_0_177) (9:05) [Marten Lohstroh]
 * 5-minute Q&A (9:15)
 * Hello World (9:20) [Marten Lohstroh]
   * Reaction to startup
