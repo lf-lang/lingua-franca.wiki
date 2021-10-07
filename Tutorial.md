@@ -36,11 +36,11 @@ The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
   * Parameters
 * [Diagrams](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_37) (9:35) [Alexander Schulz-Rosengarten]
 * Other Targets (9:40)
-  * [C++](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/presentt#slide=id.gf6dc7b9043_3_47) (9:40) [Christian Menard]
-  * Python (9:48) [Soroush Bateni]
-  * Demo: Piano Synth (9:56) [Steven Wong]
-  * TypeScript [Marten] (10:04) [Marten Lohstroh]
-  * Rust (10:12) [Clément Fournier]
+  * [C++](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_47) (9:40) [Christian Menard]
+  * [Python](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_56) (9:48) [Soroush Bateni]
+  * [Demo: Piano Synth](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_64) (9:56) [Steven Wong]
+  * [TypeScript](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_215 (10:04) [Marten Lohstroh]
+  * [Rust](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_75) (10:12) [Clément Fournier]
 * 5-minute Q&A (10:20)
 * Basic Concepts (10:25) (using Reflex Game) [Edward] (15)
   * Reaction Ordering
