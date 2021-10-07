@@ -1,5 +1,3 @@
-__This is a work in progress for now, being built.__
-
 # Getting Started
 If you are participating in the tutorial, we ask that you prepare by completing __one__ of the following tasks (ordered by increasing difficulty):
 1. __Easy__: Download and Import VM Image
