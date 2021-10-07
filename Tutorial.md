@@ -23,7 +23,7 @@ The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
 
 * Introduction (9:00) [Edward A. Lee] 
 * Getting Started [Marten] (9:05) [Marten Lohstroh]
-* Q&A (5) (9:15)
+* 5-minute Q&A (9:15)
 * Hello World (9:20) [Marten Lohstroh]
   * Reaction to startup
   * Show generated code
@@ -38,14 +38,14 @@ The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
   * Demo: Piano Synth (9:56) [Steven Wong]
   * TypeScript [Marten] (10:04) [Marten Lohstroh]
   * Rust (10:12) [Clément Fournier]
-* Q&A (10:20)
+* 5-minute Q&A (10:20)
 * Demo: Reflex Game [Edward] (10:25)
 * Basic Concepts (10:30) (using Reflex Game) [Edward] (10)
   * Reaction Ordering
   * Causality Loops
   * Physical Time vs. Logical Time
 * Demo: Rhythm [Soroush] (10)
-* Q&A (5)
+* 5-minute Q&A (5)
 * Concurrency & Performance
   * Banks and multiports [Christian] (5)
   * Multicore demo [Marten] (5)
@@ -53,16 +53,16 @@ The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
   * Performance [Christian] (5)
   * Federated execution [Soroush] (10)
 * **155-minute mark**
-* Q&A (5)
+* 5-minute Q&A (5)
 * Ongoing Research (5 min each)
-  * Introduction (slides) [Marten]
-  * AUTOSAR (slides) [Christian]
-  * Carla, LGSVL, Autoware/ROS (slides + video) [Soroush] (10)
-  * Bare Iron (demo + PRET slides + also mention Patmos) [Efsane]
-  * Modal models (demo) [Alex]
-  * Verification (centralized intersection UCLID demo) [Shaokai]
-  * Security (slides) [Hokeun]
-  * LSP (1 slide + demo?) [Peter]
-* Q&A (10)
-* Closing remarks [Edward] (5)
+  * Overview [Marten Lohstroh]
+  * AUTOSAR [Christian Menard]
+  * Carla, LGSVL, Autoware/ROS [Soroush Bateni] (10)
+  * Bare Iron Platforms [Efsane Soyer]
+  * Modal models [Alexander Schulz-Rosengarten]
+  * Verification (centralized intersection UCLID demo) [Shaokai Lin]
+  * Security (slides) [Hokeun Kim]
+  * LSP [Peter Donovan]
+* 10-minute Q&A (10)
+* Closing remarks (5) [Edward A. Lee]
 * 215-minute mark (10 mins slack)
