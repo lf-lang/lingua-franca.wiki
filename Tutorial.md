@@ -66,4 +66,4 @@ The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
   * [Secure Federated Execution](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf4fb9a6a5c_0_7) (11:50) [Hokeun Kim]
   * [LF Language Server](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf4fb9a6a5c_0_171) [Peter Donovan] (11:55)
 * 15-minute Q&A (12:00)
-* Closing remarks (12:20) [Edward A. Lee]
+* [Closing remarks](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_14) (12:20) [Edward A. Lee]
