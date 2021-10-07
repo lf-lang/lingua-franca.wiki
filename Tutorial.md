@@ -18,6 +18,9 @@ During the tutorial, we only go over task 1 and 2.
 2. __(Optional)__ Add `lfc` (and `epoch`) to `$PATH`.
 3. Run Epoch IDE.
 
+### Install Target Language Dev Tools
+See: [https://reqs.lf-lang.org/](https://reqs.lf-lang.org/) for information on what target development tools to install. Most of the material we cover uses the C target.
+
 # Tutorial Outline
 The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
 
