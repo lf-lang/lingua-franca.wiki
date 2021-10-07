@@ -22,7 +22,7 @@ During the tutorial, we only go over task 1 and 2.
 The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
 
 * [Introduction](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gefdf7066c3_0_10) (9:00) [Edward A. Lee] 
-* Getting Started [Marten] (9:05) [Marten Lohstroh]
+* Getting Started (9:05) [Marten Lohstroh]
 * 5-minute Q&A (9:15)
 * Hello World (9:20) [Marten Lohstroh]
   * Reaction to startup
