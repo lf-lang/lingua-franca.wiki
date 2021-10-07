@@ -47,7 +47,7 @@ During the tutorial itself, we only go over step 1 and 2.
   * Physical Time vs. Logical Time
 * Demo: Rhythm [Soroush] (10)
 * Q&A (5)
-* Concurrency
+* Concurrency & Performance
   * Banks and multiports [Christian] (5)
   * Multicore demo [Marten] (5)
   * Tracing [Hokeun] (5)
