@@ -42,27 +42,28 @@ The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
   * [TypeScript](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_215) (10:04) [Marten Lohstroh]
   * [Rust](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_75) (10:12) [Clément Fournier]
 * 5-minute Q&A (10:20)
-* Basic Concepts (10:25) (using Reflex Game) [Edward] (15)
+* [Basic Concepts](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_87) (10:25) (using Reflex Game) [Edward A. Lee] (15)
   * Reaction Ordering
   * Causality Loops
   * Physical Time vs. Logical Time
-* Demo: Rhythm (10:40) [Soroush]
+* [Demo: Reflex Game in Python](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf1e472d539_2_31) [Steven Wong]
+* [Demo: Rhythm](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_184) (10:40) [Soroush Bateni]
 * 5-minute Q&A
 * Concurrency & Performance (10:45)
-  * Banks and multiports (10:45) [Christian]
-  * Multicore demo (10:50) [Marten]
-  * Tracing (10:55) [Hokeun]
-  * Performance 11:00 [Christian]
-  * Federated execution 11:15 [Soroush]
+  * [Banks and multiports](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_104) (10:45) [Christian]
+  * [Utilizing multicore](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_112) (10:50) [Marten]
+  * [Tracing](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6d993a620_10_6) (10:55) [Hokeun]
+  * [Performance](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_136) 11:00 [Christian]
+  * [Federated execution](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_128) 11:15 [Soroush]
 * 5-minute Q&A
 * Ongoing Research (11:20)
-  * Overview (11:20) [Marten Lohstroh]
-  * AUTOSAR (11:25) [Christian Menard]
-  * Carla, LGSVL, Autoware/ROS (11:30) [Soroush Bateni] (10)
-  * Bare Iron Platforms (11:35) [Efsane Soyer]
-  * Modal models (11:40) [Alexander Schulz-Rosengarten]
-  * Automated Verification (11:45) [Shaokai Lin]
-  * Secure Federated Execution (11:50) [Hokeun Kim]
-  * LSP [Peter Donovan] (11:55)
+  * [Overview](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf568927142_0_0) (11:20) [Marten Lohstroh]
+  * [AUTOSAR integrations](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf60493705e_1_10) (11:25) [Christian Menard]
+  * [Autoware/ROS integrations]https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6d993a620_5_13 (11:30) [Soroush Bateni] (10)
+  * [Bare Iron Platforms](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf60493705e_1_20) (11:35) [Efsane Soyer]
+  * [Modal models](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf60493705e_1_25) (11:40) [Alexander Schulz-Rosengarten]
+  * [Automated Verification](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf60493705e_1_30) (11:45) [Shaokai Lin]
+  * [Secure Federated Execution](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf4fb9a6a5c_0_7) (11:50) [Hokeun Kim]
+  * [LF Language Server](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf4fb9a6a5c_0_171) [Peter Donovan] (11:55)
 * 15-minute Q&A (12:00)
 * Closing remarks (12:20) [Edward A. Lee]
