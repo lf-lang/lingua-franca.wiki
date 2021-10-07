@@ -27,16 +27,16 @@ The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
 * [Introduction](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gefdf7066c3_0_10) (9:00) [Edward A. Lee] 
 * [Getting Started](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf4fb9a6a5c_0_177) (9:05) [Marten Lohstroh]
 * 5-minute Q&A (9:15)
-* Hello World (9:20) [Marten Lohstroh]
+* [Hello World](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_29) (9:20) [Marten Lohstroh]
   * Reaction to startup
   * Show generated code
   * State Variables
   * Timers
   * Simple composition
   * Parameters
-* Diagrams (9:35) [Alexander Schulz-Rosengarten]
+* [Diagrams](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_37) (9:35) [Alexander Schulz-Rosengarten]
 * Other Targets (9:40)
-  * C++ (9:40) [Christian Menard]
+  * [C++](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/presentt#slide=id.gf6dc7b9043_3_47) (9:40) [Christian Menard]
   * Python (9:48) [Soroush Bateni]
   * Demo: Piano Synth (9:56) [Steven Wong]
   * TypeScript [Marten] (10:04) [Marten Lohstroh]
