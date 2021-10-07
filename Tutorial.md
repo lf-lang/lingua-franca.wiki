@@ -1,12 +1,12 @@
 __This is a work in progress for now, being built.__
 
 # Getting Started
-If you are participating in the tutorial, we ask that you prepare by completing __one__ of the following steps (ordered by increasing difficulty):
+If you are participating in the tutorial, we ask that you prepare by completing __one__ of the following tasks (ordered by increasing difficulty):
 1. __Easy__: Download and Import VM Image
 2. __Medium__: Download and Install Pre-built Epoch/Lfc
 3. __Advanced__: [[Download and Initialize LF Developer Environment|Downloading and Building]]
 
-During the tutorial itself, we only go over step 1 and 2.
+During the tutorial, we only go over task 1 and 2.
 
 ## Download and Import VM Image
 1. Go to [[https://vm.lf-lang.org/]] and download the `Ubuntu-for-LF.ova` image.
