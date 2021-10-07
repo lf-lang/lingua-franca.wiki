@@ -19,29 +19,28 @@ During the tutorial itself, we only go over step 1 and 2.
 3. Run Epoch IDE.
 
 # Outline
-* Introduction [Edward] (5)
-* Prerequisites [Marten] (10)
+* Introduction [Edward] (9:00)
+* Prerequisites [Marten] (9:05)
   * Downloading (Epoch, lfc, and/or VM)
   * New Tutorial Project (Hello World)
-* Q&A (5)
-* Hello World [Marten] (15)
+* Q&A (5) (9:15)
+* Hello World [Marten] (9:20)
   * Reaction to startup
   * Show generated code
   * State Variables
   * Timers
   * Simple composition
   * Parameters
-* Diagrams [Alex] (5)
-* Other Targets (40)
-  * C++ [Christian] (8)
-  * Python [Soroush] (8)
-  * Demo: Piano Synth [Steven] (8)
-  * TypeScript (simple webserver) [Marten] (8)
-  * Rust (mutability, Rust typesystem) [Clément] (8)
-* Q&A (5)
-* Demo: Reflex Game [Edward] (5)
-* **90-minute mark**
-* Basic Concepts (using Reflex Game) [Edward] (10)
+* Diagrams [Alex] (9:35)
+* Other Targets (9:40)
+  * C++ [Christian] (9:40)
+  * Python [Soroush] (9:48)
+  * Demo: Piano Synth [Steven] (9:56)
+  * TypeScript (simple webserver) [Marten] (10:04)
+  * Rust (mutability, Rust typesystem) [Clément] (10:12)
+* Q&A (10:20)
+* Demo: Reflex Game [Edward] (10:25)
+* Basic Concepts (10:30) (using Reflex Game) [Edward] (10)
   * Reaction Ordering
   * Causality Loops
   * Physical Time vs. Logical Time
@@ -53,7 +52,6 @@ During the tutorial itself, we only go over step 1 and 2.
   * Tracing [Hokeun] (5)
   * Performance [Christian] (5)
   * Federated execution [Soroush] (10)
-* Demo: Distributed database (10)
 * **155-minute mark**
 * Q&A (5)
 * Ongoing Research (5 min each)
