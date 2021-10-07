@@ -11,9 +11,12 @@ During the tutorial itself, we only go over step 1 and 2.
 ## Download and Import VM Image
 1. Go to [[https://vm.lf-lang.org/]] and download the `Ubuntu-for-LF.ova` image.
 2. Open your favorite virtualization software (e.g., VirtualBox or VMWare Player) and import the image.
+3. Start the VM and run Epoch IDE by clicking on the icon on the left. 
 
 ## Download and Install Pre-built Epoch/Lfc
 1. Go to [[https://releases.lf-lang.org/]] and download the latest build artifacts that are compatible with your system.
+2. __(Optional)__ Add `lfc` (and `epoch`) to `PATH`.
+3 Run Epoch IDE.
 
 # Outline
 * Introduction [Edward] (5)
