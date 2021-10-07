@@ -18,26 +18,24 @@ During the tutorial itself, we only go over step 1 and 2.
 2. __(Optional)__ Add `lfc` (and `epoch`) to `$PATH`.
 3. Run Epoch IDE.
 
-# Outline
-* Introduction [Edward] (9:00)
-* Prerequisites [Marten] (9:05)
-  * Downloading (Epoch, lfc, and/or VM)
-  * New Tutorial Project (Hello World)
+# Tutorial Outline
+* Introduction (9:00) [Edward A. Lee] 
+* Getting Started [Marten] (9:05) [Marten Lohstroh]
 * Q&A (5) (9:15)
-* Hello World [Marten] (9:20)
+* Hello World (9:20) [Marten Lohstroh]
   * Reaction to startup
   * Show generated code
   * State Variables
   * Timers
   * Simple composition
   * Parameters
-* Diagrams [Alex] (9:35)
+* Diagrams (9:35) [Alexander Schulz-Rosengarten]
 * Other Targets (9:40)
-  * C++ [Christian] (9:40)
-  * Python [Soroush] (9:48)
-  * Demo: Piano Synth [Steven] (9:56)
-  * TypeScript (simple webserver) [Marten] (10:04)
-  * Rust (mutability, Rust typesystem) [Clément] (10:12)
+  * C++ (9:40) [Christian Menard]
+  * Python (9:48) [Soroush Bateni]
+  * Demo: Piano Synth (9:56) [Steven Wong]
+  * TypeScript [Marten] (10:04) [Marten Lohstroh]
+  * Rust (10:12) [Clément Fournier]
 * Q&A (10:20)
 * Demo: Reflex Game [Edward] (10:25)
 * Basic Concepts (10:30) (using Reflex Game) [Edward] (10)
