@@ -1,5 +1,20 @@
 __This is a work in progress for now, being built.__
 
+# Getting Started
+If you are participating in the tutorial, we ask that you prepare by completing __one__ of the following steps (ordered by increasing difficulty):
+1. __Easy__: Download and Import VM Image
+2. __Medium__: Download and Install Pre-built Epoch/Lfc
+3. __Advanced__: [[Download and Initialize LF Developer Environment|Downloading and Building]]:
+  - [[Developer Eclipse setup with Oomph]]
+  - [[Developer IntelliJ Setup (for Kotlin)]]
+
+During the tutorial itself, we only go over step 1 and 2.
+
+## Download and Import VM Image
+
+## Download and Install Pre-built Epoch/Lfc
+
+# Outline
 * Introduction [Edward] (5)
 * Prerequisites [Marten] (10)
   * Downloading (Epoch, lfc, and/or VM)
