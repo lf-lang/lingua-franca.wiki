@@ -60,8 +60,8 @@ The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
   * Carla, LGSVL, Autoware/ROS [Soroush Bateni] (10)
   * Bare Iron Platforms [Efsane Soyer]
   * Modal models [Alexander Schulz-Rosengarten]
-  * Verification (centralized intersection UCLID demo) [Shaokai Lin]
-  * Security (slides) [Hokeun Kim]
+  * Automated Verification [Shaokai Lin]
+  * Secure Federated Execution[Hokeun Kim]
   * LSP [Peter Donovan]
 * 10-minute Q&A (10)
 * Closing remarks (5) [Edward A. Lee]
