@@ -16,7 +16,7 @@ During the tutorial itself, we only go over step 1 and 2.
 ## Download and Install Pre-built Epoch/Lfc
 1. Go to [[https://releases.lf-lang.org/]] and download the latest build artifacts that are compatible with your system.
 2. __(Optional)__ Add `lfc` (and `epoch`) to `PATH`.
-3 Run Epoch IDE.
+3. Run Epoch IDE.
 
 # Outline
 * Introduction [Edward] (5)
