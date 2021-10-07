@@ -19,6 +19,8 @@ During the tutorial itself, we only go over step 1 and 2.
 3. Run Epoch IDE.
 
 # Tutorial Outline
+The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
+
 * Introduction (9:00) [Edward A. Lee] 
 * Getting Started [Marten] (9:05) [Marten Lohstroh]
 * Q&A (5) (9:15)
