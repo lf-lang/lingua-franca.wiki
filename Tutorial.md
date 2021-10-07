@@ -39,30 +39,27 @@ The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
   * TypeScript [Marten] (10:04) [Marten Lohstroh]
   * Rust (10:12) [Clément Fournier]
 * 5-minute Q&A (10:20)
-* Demo: Reflex Game [Edward] (10:25)
-* Basic Concepts (10:30) (using Reflex Game) [Edward] (10)
+* Basic Concepts (10:25) (using Reflex Game) [Edward] (15)
   * Reaction Ordering
   * Causality Loops
   * Physical Time vs. Logical Time
-* Demo: Rhythm [Soroush] (10)
-* 5-minute Q&A (5)
-* Concurrency & Performance
-  * Banks and multiports [Christian] (5)
-  * Multicore demo [Marten] (5)
-  * Tracing [Hokeun] (5)
-  * Performance [Christian] (5)
-  * Federated execution [Soroush] (10)
-* **155-minute mark**
-* 5-minute Q&A (5)
-* Ongoing Research (5 min each)
-  * Overview [Marten Lohstroh]
-  * AUTOSAR [Christian Menard]
-  * Carla, LGSVL, Autoware/ROS [Soroush Bateni] (10)
-  * Bare Iron Platforms [Efsane Soyer]
-  * Modal models [Alexander Schulz-Rosengarten]
-  * Automated Verification [Shaokai Lin]
-  * Secure Federated Execution[Hokeun Kim]
-  * LSP [Peter Donovan]
-* 10-minute Q&A (10)
-* Closing remarks (5) [Edward A. Lee]
-* 215-minute mark (10 mins slack)
+* Demo: Rhythm (10:40) [Soroush]
+* 5-minute Q&A
+* Concurrency & Performance (10:45)
+  * Banks and multiports (10:45) [Christian]
+  * Multicore demo (10:50) [Marten]
+  * Tracing (10:55) [Hokeun]
+  * Performance 11:00 [Christian]
+  * Federated execution 11:15 [Soroush]
+* 5-minute Q&A
+* Ongoing Research (11:20)
+  * Overview (11:20) [Marten Lohstroh]
+  * AUTOSAR (11:25) [Christian Menard]
+  * Carla, LGSVL, Autoware/ROS (11:30) [Soroush Bateni] (10)
+  * Bare Iron Platforms (11:35) [Efsane Soyer]
+  * Modal models (11:40) [Alexander Schulz-Rosengarten]
+  * Automated Verification (11:45) [Shaokai Lin]
+  * Secure Federated Execution (11:50) [Hokeun Kim]
+  * LSP [Peter Donovan] (11:55)
+* 15-minute Q&A (12:00)
+* Closing remarks (12:20) [Edward A. Lee]
