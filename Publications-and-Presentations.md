@@ -14,9 +14,11 @@ In reverse chronological order:
 
 * **DATE'20:** Christian Menard, Andrés Goens, Marten Lohstroh, Jeronimo Castrillon, "[Achieving Determinism in Adaptive AUTOSAR](https://arxiv.org/pdf/1912.01367)," Proceedings of the 2020 Design, Automation and Test in Europe Conference (DATE), EDA Consortium, Mar 2020, doi: [10.23919/DATE48585.2020.9116430](https://doi.org/10.23919/DATE48585.2020.9116430).
 
-* **CyPhy'19:** Marten Lohstroh, I&ntilde;igo Incer Romeo, Andr&eacute;s Goens, Patricia Derler, Jeronimo Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli, "[Reactors: A Deterministic Model for Composable Reactive Systems](https://people.eecs.berkeley.edu/~marten/pdf/Lohstroh_etAl_CyPhy19.pdf)," Model-Based Design of Cyber Physical Systems (CyPhy'19), Held in conjunction with ESWEEK 2019, New York, NY, Oct. 17-18. 
+* **RTSS'19:** Marten Lohstroh and Edward A. Lee, "[Work-in-Progress: Real-Time Reactors in C](https://ieeexplore.ieee.org/document/9052189)," Proceedings of the Real-Time Systems Symposium (RTSS), Hong Kong, Dec. 2019. doi: [DOI: 10.1109/RTSS46320.2019.00067](https://doi.org/DOI: 10.1109/RTSS46320.2019.00067).
 
-* **EMSOFT'19:** Marten Lohstroh, Martin Schoeberl, Mathieu Jan, Edward Wang, Edward A. Lee "[Work-in-Progress: Programs with Ironclad Timing Guarantees](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_IroncladTiming_EMSOFT_2019.pdf)," ACM SIGBED International Conference on Embedded Software (EMSOFT), New York, NY, October 13-18.
+* **CyPhy'19:** Marten Lohstroh, I&ntilde;igo Incer Romeo, Andr&eacute;s Goens, Patricia Derler, Jeronimo Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli, "[Reactors: A Deterministic Model for Composable Reactive Systems](https://people.eecs.berkeley.edu/~marten/pdf/Lohstroh_etAl_CyPhy19.pdf)," Model-Based Design of Cyber Physical Systems (CyPhy'19), Held in conjunction with ESWEEK 2019, New York, NY, Oct. 17-18, 2019.
+
+* **EMSOFT'19:** Marten Lohstroh, Martin Schoeberl, Mathieu Jan, Edward Wang, Edward A. Lee "[Work-in-Progress: Programs with Ironclad Timing Guarantees](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_IroncladTiming_EMSOFT_2019.pdf)," ACM SIGBED International Conference on Embedded Software (EMSOFT), New York, NY, October 13-18, 2019.
 
 * **FDL'19:** Marten Lohstroh and Edward A. Lee, "[Deterministic Actors](https://ptolemy.berkeley.edu/publications/papers/19/Lohstroh_Lee_DeterministicActors_FDL_2019.pdf)," Forum on Design Languages (FDL), Southampton, UK, September, 2019.
 
