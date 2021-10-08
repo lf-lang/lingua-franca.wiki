@@ -45,7 +45,7 @@ The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
   * Causality Loops
   * Physical Time vs. Logical Time
 * [Demo: Reflex Game in Python](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf1e472d539_2_31) [Steven Wong]
-* [Demo: Rhythm](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_184) (10:40) [Soroush Bateni]
+* [Demo: Rhythm](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_184) (10:40) ([download sources](https://rhythm.lf-lang.org/)) [Soroush Bateni]
 * 5-minute Q&A
 * Concurrency & Performance
   * [Banks and Multiports](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gf6dc7b9043_3_104) (10:55) [Christian Menard]
