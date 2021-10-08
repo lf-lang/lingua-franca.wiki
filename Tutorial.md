@@ -7,7 +7,7 @@ If you are participating in the tutorial, we ask that you prepare by completing 
 During the tutorial, we only go over task 1 and 2.
 
 ## Download and Import VM Image
-1. Go to [[https://vm.lf-lang.org/]] and download the `Ubuntu-for-LF.ova` image.
+1. Go to [[https://vm.lf-lang.org/]] and download the `Ubuntu-for-LF.ova` image. For more info about the image, see [[this page|Ubuntu-VM-for-LF]].
 2. Open your favorite virtualization software (e.g., VirtualBox or VMWare Player) and import the image.
 3. Start the VM and run Epoch IDE by clicking on the icon on the left.
 
