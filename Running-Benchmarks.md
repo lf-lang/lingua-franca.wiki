@@ -127,7 +127,7 @@ The configuration is split into two big parts: the benchmark configuration and t
 
 ## Adding new benchmarks
 
-In order to add new benchmarks, a new configuration file needs to be created in the `conf/benchmark` subdirectory. Note that further subdirectories can be used to group benchmarks. For instance, the PingPong benchmark is part of the micro-benchmarks of the Savina suite, and consequently its configuration file is located in `conf/benchmark/savina/micro/pingpong.yaml`. This allows to later specify `benchmark=savina/micro/pingpong` on the command line. Below you can see the contents of `pingpong.yaml` which we will break down in the following.
+In order to add new benchmarks, a new configuration file needs to be created in the `conf/benchmark` subdirectory. Benchmarks may be grouped by the underscore-delimited segments in their file name. For instance, the PingPong benchmark is part of the micro-benchmarks of the Savina suite, and consequently its configuration file is named in `conf/benchmark/savina_micro_pingpong.yaml`. This allows to later specify `benchmark=savina/micro/pingpong` on the command line. Below you can see the contents of `savina_micro_pingpong.yaml` which we will break down in the following.
 
 ```yaml
 # @package benchmark
