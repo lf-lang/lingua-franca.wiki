@@ -129,7 +129,7 @@ The configuration is split into two big parts: the benchmark configuration and t
 
 In order to add new benchmarks, a new configuration file needs to be created in the `conf/benchmark` subdirectory. Note that further subdirectories can be used to group benchmarks. For instance, the PingPong benchmark is part of the micro-benchmarks of the Savina suite, and consequently its configuration file is located in `conf/benchmark/savina/micro/pingpong.yaml`. This allows to later specify `benchmark=savina/micro/pingpong` on the command line. Below you can see the contents of `pingpong.yaml` which we will break down in the following.
 
-```
+```yaml
 # @package benchmark
 name: "Ping Pong"
 params:
@@ -142,27 +142,31 @@ targets:
     class: "edu.rice.habanero.benchmarks.pingpong.PingPongAkkaActorBenchmark"
     run_args:
       pings: ["-n", "<value>"]
+  caf:
+    bin: "caf_01_pingpong"
+    run_args:
+      pings: ["-n", "<value>"]
   lf-cpp:
     copy_sources:
-      - "${lf_path}/benchmark/Cpp/Savina/BenchmarkRunner.lf"
-      - "${lf_path}/benchmark/Cpp/Savina/pingpong"
-    lf_file: "pingpong/PingPongBenchmark.lf"
-    binary: "PingPongBenchmark"
+      - "${lf_path}/benchmark/Cpp/Savina/src/BenchmarkRunner.lf"
+      - "${lf_path}/benchmark/Cpp/Savina/src/micro"
+    lf_file: "micro/PingPong.lf"
+    binary: "PingPong"
     gen_args: null
     run_args:
       pings: ["--count", "<value>"]
   lf-c:
     copy_sources:
-      - "${lf_path}/benchmark/C/Savina/PingPongGenerator.lf"
-    lf_file: "PingPongGenerator.lf"
-    binary: "PingPongGenerator"
+      - "${lf_path}/benchmark/C/Savina/src/micro/PingPong.lf"
+    lf_file: "PingPong.lf"
+    binary: "PingPong"
     gen_args:
       pings: ["-D", "count=<value>"]
 ```
 
 The first line `# @package benchmark` is hydra specific. It specifies that this configuration is part of the benchmark package. Essentially this enables the configuration to be assigned to `benchmark` on the command line.
 
-```
+```yaml
 name: "Ping Pong"
 params:
   pings: 1000000
@@ -170,7 +174,7 @@ params:
 This part sets the benchmark name to "Ping Pong" and declares that there is one benchmark specific parameter: `pings`. This configuration also set the default value for `pings` to 1000000. Note that the `params` dictionary may specify an arbitrary number of parameters.
 
 The remainder of the configuration file contains target specific configurations that provide instructions on how the particular benchmark can be run for the various targets. This block
-``` 
+```yaml
 # target specific configuration
 targets:
   akka:
@@ -184,28 +188,28 @@ specifies how the benchmark is executed using Akka. The `jar` and `class` config
 The `run_args` configuration key allows specification of further arguments that are added to the command to be executed when running the benchmark. It expects a dictionary, where the keys are names of parameters as specified above in the `params` configuration key, and the values are a list of arguments to be added to the executed command. In the case of the `pings` parameter, the Akka implementation of the benchmark expects the `-n` flag followed by the parameter value. Note that the special string `<value>` is automatically resolved by the runner to the actual parameter value when executing the command.
 
 Instructions for the C++ target are specified as follows.
-```
+```yaml
   lf-cpp:
     copy_sources:
-      - "${lf_path}/benchmark/Cpp/Savina/BenchmarkRunner.lf"
-      - "${lf_path}/benchmark/Cpp/Savina/pingpong"
-    lf_file: "pingpong/PingPongBenchmark.lf"
-    binary: "PingPongBenchmark"
+      - "${lf_path}/benchmark/Cpp/Savina/src/BenchmarkRunner.lf"
+      - "${lf_path}/benchmark/Cpp/Savina/src/micro"
+    lf_file: "micro/PingPong.lf"
+    binary: "PingPong"
     gen_args: null
     run_args:
       pings: ["--count", "<value>"]
 ```
 For C and C++ programs, we cannot run a precompiled program as it is the case for Akka, but we need to compile the benchmark first. The benchmark handler automatically performs the build in a temporary directory, so that it doesn't interfere with the source tree. First, it copies all files listed under `copy_sources` to the temporary directory. If the specified source  path is a directory, the whole directory is copied recursively. The `lf_file` configuration file specifies the file to be compiled with `lfc`. `binary` indicates the name of the binary file resulting from the compilation process. 
 
-For some benchmarks, not all parameters can be applied at runtime. In such cases, the `gen_args` configuration key can be used to provide additional arguments that should be passed to cog. cog then applies the parameters to the source file (assuming that the source LF file uses cog directives to generate code according to the configuration). Similiarly `run_args` specifies anu additional arguments that should be passet to binary when running the benchmark. In the case of the C++ configuration for the Ping Pong benchmark, the number of pings is a runtime parameter and specified with `--count`. Since this particular benchmark does not have any paremeter that beed to be set during generation, `gen_args` is set to `null`.
+For some benchmarks, not all parameters can be applied at runtime. In such cases, the `gen_args` configuration key can be used to provide additional arguments that should be passed to cog. cog then applies the parameters to the source file (assuming that the source LF file uses cog directives to generate code according to the configuration). Similiarly `run_args` specifies any additional arguments that should be passed to the binary when running the benchmark. In the case of the C++ configuration for the Ping Pong benchmark, the number of pings is a runtime parameter and specified with `--count`. Since this particular benchmark does not have any paremeter that need to be set during generation, `gen_args` is set to `null`.
 
 Finally, we have the C part of the target configuration.
-```
+```yaml
   lf-c:
     copy_sources:
-      - "${lf_path}/benchmark/C/Savina/PingPongGenerator.lf"
-    lf_file: "PingPongGenerator.lf"
-    binary: "PingPongGenerator"
+      - "${lf_path}/benchmark/C/Savina/src/micro/PingPong.lf"
+    lf_file: "PingPong.lf"
+    binary: "PingPong"
     gen_args:
       pings: ["-D", "count=<value>"]
 ```
