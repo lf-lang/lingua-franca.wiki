@@ -85,7 +85,7 @@ A C target specification may optionally specify any of [standard parameters](Lan
 
 The `fast` option given above specifies to execute the file as fast as possible, ignoring timing delays.
 
-The `timeout` option specifies to stop after 10 seconds of logical time have elapsed.
+The `timeout` option specifies to stop after 10 seconds of logical time have elapsed. All events at logical time 10 seconds that have microstep 0 will be processed, but not events with later tags. If any reactor calls `request_stop` before this logical time, then the program may stop at an earlier logical time. If no timeout is specified and `request_stop` is not called, then the program will continue to run until stopped by some other mechanism (such as Control-C).
 
 In addition, the C target supports the following parameters:
 
