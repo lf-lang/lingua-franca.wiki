@@ -11,8 +11,6 @@ In order to compile the generated Rust source code, you need a recent version of
 
 You can use a development version of the runtime library by setting the LFC option `--external-runtime-path` to the root directory of the runtime library crate sources. If this variable is mentioned, LFC will ask Cargo to fetch the runtime library from there.
 
-For now the runtime crate is *not available on crates.io or publicly on Github*. Until then, if you don't have SSH access to the private repo, the `--external-runtime-path` option is the only way to use the Rust target.
-
 
 ## A Minimal Example
 
@@ -46,17 +44,48 @@ To have Lingua Franca generate Rust code, start your .lf file with the following
 target Rust;
 ```
 
+LF-Rust generates a Cargo project per compiled main reactor. This specification assumes in some places that the user is somewhat familiar with how Cargo works.
+If you're not, here's a primer:
+- a Rust project (and its library artifact) are called a *crate*.
+- Cargo is the Rust package manager and build tool. LF/Rust uses Cargo to build the generated project.
+- Rust has extensive support for conditional compilation. Cargo *features* are commonly used to enable or disable the compilation of parts of a crate. A feature may also pull in additional dependencies. Cargo features only influence the compilation process; if you don't mention the correct feature flags at compilation time, those features cannot be made available at runtime. The Rust reactor runtime crate uses Cargo features to conditionally enable some features, eg, command-line argument parsing.
+
 ### Target properties summary
+
+Target properties may be mentioned like so:
+```
+target Rust {
+    // enables single-file project layout
+    single-file-project: false,
+    // timeout for the execution. The program will shutdown at most after the specified duration.
+    timeout: 3 sec,
+    
+    cargo-features: ["cli"]
+}
+```
+
+The full list of supported target properties:
 
 - `single-file-project: [true|false]`  - enables [single-file project layout](#single-file-layout)
 - `timeout: <time value>` - timeout for the execution. The program will shutdown the specified amount of (logical) time after the start of its execution.
-- `keepalive: [true|false]` - WIP, this doesn't work anymore
+- `keepalive: [true|false]` - supported for compatiblity with "standard parameters" but is ignored in the Rust target.
+- `cargo-features: <string array>` - list of features of the generated crate. Supported are:
+  - "cli" - enable [command-line argument parsing](#cli)
 
 ### The executable
 
 The executable name is the name of the main reactor *transformed to snake_case*: `main reactor RustProgram` will generate `rust_program`.
 
-Currently, any CLI arguments are ignored. Parsing arguments is future work.
+#### CLI
+
+The generated executable may feature a command-line interface (CLI), if it uses the `cargo-features: ["cli"]` target property. When that feature is enabled:
+- some target properties become settable at runtime:
+  - `--timeout <time value>`: override the default timeout mentioned as a target property. The syntax for times is just like the LF one (eg `1msec`, `"2 seconds"`).
+- parameters of the main reactor are translated to CLI parameters. 
+  - Each LF parameter named `param` corresponds to a CLI parameter named `--main-param`. Underscores in the LF parameter name are replaced by hyphens. 
+  - The type of each parameters must implement the trait [`FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html).
+
+When the `cli` feature is disabled, the parameters of the main reactor will each assume their default value.
 
 #### Logging levels
 
@@ -133,63 +162,90 @@ struct SomeReactor {
 </table>
 
 
-Another corresponding struct is generated for constructor parameters.
+In the following we refer to that struct as the *state struct*.
 
+#### Reactions
 
+Reactions are each generated in a separate method of the reactor struct. Reaction names are unspecified and may be mangled to prevent explicit calling. The parameters of that method are
+- `&mut self`: the state struct described above,
+- `ctx: &mut ReactionCtx`: the context object for the reaction execution,
+- For each dependency, a parameter is generated.
+  - If the dependency is a component of this reactor, the name of the parameter is just the name of the component
+  - If the dependency is a port of a child reactor, the name of the parameter is `<name of the child instance>__<name of the port>`, e.g. `child__out` for `child.out`.
+  - The type of the parameter depends on the kind of dependency and of component:
 <table>
 <thead>
 <tr>
-<th>LF</th>
-<th>Generated Rust</th>
+<th>Component</th>
+<th>Use/trigger dependency</th>
+<th>Effect dependency</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Port of type `T`</td>
 <td>
 
-```rust
-reactor SomeReactor(
-  param1: i32(0),
-  param2: {= &'static str =}) {
-
-}
-``` 
+`&ReadablePort<T>`
 
 </td>
 
 <td>
 
-```rust
-// this reactor has no state variables
-struct SomeReactor { }
-// the parameters are on this struct
-struct SomeReactorParams { 
-  param1: i32,
-  param2: &'static str 
-}
-```
+`WritablePort<T>`
 
 </td>
 
 </tr>
+
+<tr>
+<td>Logical action of type `T`</td>
+<td>
+
+`&LogicalAction<T>`
+
+</td>
+
+<td>
+
+`&mut LogicalAction<T>`
+
+</td>
+
+</tr>
+
+<tr>
+<td>Physical action of type `T`</td>
+<td>
+
+`&PhysicalActionRef<T>`
+
+</td>
+
+<td>
+
+`&mut PhysicalActionRef<T>`
+
+</td>
+</tr>
+
+<tr>
+<td>Timer</td>
+<td>
+
+`&Timer`
+
+</td>
+
+<td>
+
+n/a
+
+</td>
+</tr>
+
 </tbody>
 </table>
-
-
-In the following we refer to those as the *state struct* and the *param struct*, respectively.
-
-#### Reactions
-
-> :warning: Part of the following is a statement of intention and is not yet implemented, or uses different names.
-
-Reactions are each generated in a separate method of the reactor struct whose name is unspecified and may be mangled to prevent explicit calling. The parameters of that method are
-- `&mut self`: the state struct described above,
-- `ctx: &mut ReactionCtx`: the context object for the reaction execution,
-- <code>params: & <i>&lt;param struct&gt;</i></code>: a reference to the param struct,
-- for each declared trigger on a port of type `T`: `name: &ValueSource<T>`,
-- for each declared effect on a port of type `T`: `name: &mut ValueSink<T>`,
-- for each declared trigger on an action of type `T`: `name: &Action<T>`,
-- for each declared effect on an action of type `T`: `name: &mut Action<T>`.
 
 Undeclared dependencies, and dependencies on timers and `startup` or `shutdown`, do not generate a parameter.
 
@@ -216,6 +272,8 @@ Within a reaction, actions may be scheduled using the [`schedule`](TODO_link) fu
 // schedule without additional delay
 ctx.schedule(act, Asap);
 // schedule with an additional delay
+ctx.schedule(act, after!(20 ms));
+// that's shorthand for
 ctx.schedule(act, After(Duration.of_millis(20)));
 ```
 
