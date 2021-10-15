@@ -75,7 +75,7 @@ To have Lingua Franca generate C code, start your `.lf` file with the following 
 
     target C;
 
-A C target specification may optionally specify any of [standard parameters](Language-Specification#target-specification) that are supported by all targets. For example, for the C target, in a source file named Foo.lf, you might specify:
+A C target specification may optionally specify any of the parameters given in the [[target specification]]. For example, for the C target, in a source file named Foo.lf, you might specify:
 
     target C {
         fast: true,
@@ -89,7 +89,7 @@ The `timeout` option specifies to stop after 10 seconds of logical time have ela
 
 In addition, the C target supports the following parameters:
 
-- [**threads**](#threads): The number of threads to create to run reactions.
+- [**threads**](#threads): The number of worker threads to create to run reactions.
 - [**cmake**](#cmake): Enable or disable the CMake-based build system (the default is `true`).
 - [**cmake-include**](#cmake-include): Optionally append additional custom CMake instructions to the generated `CMakeLists.txt` from a text file.
 
@@ -102,7 +102,7 @@ target C {
 };
 ```
 
-The number of threads to create to run reactions. This is required to be a non-negative integer. If this is not specified or a value 0 is given (the default), then a single thread is used, no thread library is included, and the `schedule()` function is not thread safe. Hence, unless you specify this, you cannot asynchronously schedule any actions. If the value given is 1 or more, then the specified number of worker threads will be created. On a multicore machine, these threads will typically be able to execute reactions in parallel if the program dependencies allow it.
+The number of threads to create to run reactions. This is required to be a non-negative integer. If this is not specified or a value 0 is given (the default), then a single thread is used, no thread library is included, and the `schedule()` function is not thread safe. Hence, unless you specify this, you cannot asynchronously schedule any actions. If the value given is 1 or more, then the specified number of worker threads will be created. On a multicore machine, these threads will typically be able to execute reactions in parallel if the program dependencies allow it. If a program contains physical actions, then a value of 1 or more will be forced; i.e., a threaded runtime will be used even if only one worker thread is created because the physical action needs the threading infrastructure to be able to safely asynchronous schedule events.
 
 For example, the following
 ```
