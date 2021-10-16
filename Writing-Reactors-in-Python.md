@@ -666,7 +666,7 @@ A reaction may request that the execution stop after all events with the current
 Note that the [[ timeout | Target-Specification#timeout ]] target specification will take precedence over this function. For example, if a program has a timeout of `2 seconds` and `request_stop()` is called at the `(2 seconds, 0)` tag, the last tag will still be `(2 seconds, 0)`.
 
 ## Log and Debug Information
-The Python supports the [[ logging | Target-Specification#logging ]] target specification. This will cause the runtime to produce more or less information about the execution. However, user-facing functions for different logging levels are not yet implemented (see #619).
+The Python supports the [[ logging | Target-Specification#logging ]] target specification. This will cause the runtime to produce more or less information about the execution. However, user-facing functions for different logging levels are not yet implemented (see issue [#619](https://github.com/lf-lang/lingua-franca/issues/619)).
 
 ## Implementation Details
 The Python target is built on top of the C runtime to enable maximum efficiency where possible. The Python target uses the [[ single threaded C runtime | Writing-Reactors-in-C#single-threaded-implementation ]] by default but will switch to the [[ multithreaded C runtime | Writing-Reactors-in-C#multithreaded-implementation ]] if a physical action is detected. The [[ threads | Writing-Reactors-in-C#threads ]] target specification can be used to override this behavior.
