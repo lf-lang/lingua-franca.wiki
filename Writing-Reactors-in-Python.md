@@ -476,7 +476,7 @@ reactor Print(expected(42)) {
 }
 ```
 
-> :spiral_notepad: The `hello` module has been imported using a top-level preamble, therefore, the contents of the module are available to are reactors defined in the current Lingua Franca file (similar situation arises if the `hello` class itself was in the top-level preamble).
+> :spiral_notepad: The `hello` module has been imported using a top-level preamble, therefore, the contents of the module are available to all reactors defined in the current Lingua Franca file (similar situation arises if the `hello` class itself was in the top-level preamble).
 
 
 
