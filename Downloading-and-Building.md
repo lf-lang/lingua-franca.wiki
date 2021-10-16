@@ -1,5 +1,3 @@
-# Downloading and Building
-
 ## Using Lingua Franca
 To get started with Lingua Franca immediately, download `epoch` (our IDE) and/or `lfc` (our command-line compiler) from one of the following releases:
 * [Nightly Build](https://github.com/lf-lang/lingua-franca/releases/tag/nightly)
