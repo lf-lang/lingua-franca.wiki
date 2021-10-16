@@ -697,6 +697,7 @@ The `XXX.py` file contains all the reactor definitions in the form of Python cla
  - Each **Parameter** will be converted to a class [property](https://docs.python.org/3/library/functions.html?highlight=property#property) to make it read-only.
  - Each **State** variable will be converted to an [instance object](https://docs.python.org/3/tutorial/classes.html#instance-objects)
  - Each trigger and effect will be converted to an object passed as a method function argument to reaction methods, allowing the body of the reaction to access them.
+ - Each reactor **Preamble** will be put in the class definition verbatim.
 
 Finally, each reactor class instantiation will be converted to a Python object class instantiation.
 
@@ -705,11 +706,15 @@ For example, imagine the following program:
 # src/XXX.lf
 target Python;
 reactor Foo(bar(0)) {
+    preamble {=
+        import random
+    =}
     state baz
     input _in
     logical action act
     reaction(_in, act) {=
         # Body of the reaction
+        self.random.seed() # Note the use of self
     =}
 }
 main reactor {
@@ -724,6 +729,8 @@ Th reactor `Foo` and its instance, `foo`, will be converted to
 # Python class for reactor Foo
 class _Foo:
 
+    # From the preamble, verbatim:
+    import random
     def __init__(self, **kwargs):
         #Define parameters and their default values
         self._bar = 0
@@ -739,6 +746,7 @@ class _Foo:
             
     def reaction_function_0(self , _in, act):
         # Body of the reaction
+        self.random.seed() # Note the use of self
         return 0
                     
         
