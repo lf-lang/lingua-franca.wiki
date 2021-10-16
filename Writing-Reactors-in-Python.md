@@ -700,7 +700,7 @@ Finally, each reactor class instantiation will be converted to a Python object c
 
 For example, imagine the following program:
 ```Python
-// XXX.lf
+# src/XXX.lf
 target Python;
 reactor Foo(bar(0)) {
     state baz
@@ -716,7 +716,7 @@ main reactor {
 ```
 Th reactor `Foo` and its instance, `foo`, will be converted to
 ```Python
-# XXX.py
+# src-gen/XXX/XXX.py
 ...
                 
 # Python class for reactor Foo
@@ -747,7 +747,7 @@ xxx_foo_lf = \
 
 ...
 ```
-The rest of the files (other than `src-gen/XXX.py`) in `src-gen/XXX` form a [Python C extension module](https://docs.python.org/3/extending/building.html#building-c-and-c-extensions) that can be installed using `python3 -m pip install .`. In this case, `pip` will read the instructions in the `setup.py` file and install a `LinguaFrancaXXX` module in your local Python module installation directory. This module is imported in `src-gen/XXX.py`:
+The rest of the files (other than `src-gen/XXX/XXX.py`) in `src-gen/XXX` form a [Python C extension module](https://docs.python.org/3/extending/building.html#building-c-and-c-extensions) that can be installed by executing `python3 -m pip install .` in the `src-gen/XXX/` folder. In this case, `pip` will read the instructions in the `setup.py` file and install a `LinguaFrancaXXX` module in your local Python module installation directory. This module is imported in `src-gen/XXX.py`:
 ```
 from LinguaFrancaXXX import *
 from LinguaFrancaBase.constants import * #Useful constants
