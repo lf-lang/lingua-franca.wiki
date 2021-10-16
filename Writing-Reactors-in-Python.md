@@ -758,7 +758,7 @@ import copy
 ```
 You might also notice [LinguaFrancaBase](https://pypi.org/project/LinguaFrancaBase/). This is a module that contains several helper methods and definitions that are necessary for the Python target to work. This module is installable via `python3 -m pip install LinguaFrancaBase` but is automatically installed if needed during the installation of `LinguaFrancaXXX`. The source code of this package can be found [here](https://github.com/lf-lang/reactor-c-py).
 
-Finally, there is a main function in `src-gen/XXX.py` that simply calls `start()`, which is part of the generated (and installed) `LinguaFrancaXXX` module. This function will start the main event handling loop of the C runtime.
+Finally, there is a main function in `src-gen/XXX/XXX.py` that simply calls `start()`, which is part of the generated (and installed) `LinguaFrancaXXX` module. This function will start the main event handling loop of the C runtime.
 
 ## Examples
 To see a few interactive examples written using the Python target, see [here](https://github.com/lf-lang/lingua-franca/tree/master/example/Python/src).
