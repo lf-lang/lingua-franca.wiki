@@ -414,7 +414,7 @@ In the above example, the [**logical action**](https://github.com/lf-lang/lingua
 
 ### Sending and Receiving Objects
 
-You can define your own data types in Python and send and receive those. Consider the [StructAsType]() example:
+You can define your own data types in Python and send and receive those. Consider the [StructAsType](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/src/StructAsType.lf) example:
 
 ```
 target Python {files: include/hello.py};
