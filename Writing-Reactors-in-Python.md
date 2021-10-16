@@ -747,7 +747,7 @@ xxx_foo_lf = \
 
 ...
 ```
-The rest of the files (other than `src-gen/XXX/XXX.py`) in `src-gen/XXX` form a [Python C extension module](https://docs.python.org/3/extending/building.html#building-c-and-c-extensions) that can be installed by executing `python3 -m pip install .` in the `src-gen/XXX/` folder. In this case, `pip` will read the instructions in the `setup.py` file and install a `LinguaFrancaXXX` module in your local Python module installation directory. This module is imported in `src-gen/XXX.py`:
+The rest of the files (other than `src-gen/XXX/XXX.py`) in `src-gen/XXX` form a [Python C extension module](https://docs.python.org/3/extending/building.html#building-c-and-c-extensions) that can be installed by executing `python3 -m pip install .` in the `src-gen/XXX/` folder. In this case, `pip` will read the instructions in the `src-gen/XXX/setup.py` file and install a `LinguaFrancaXXX` module in your local Python module installation directory. This module is imported in `src-gen/XXX/XXX.py`:
 ```
 from LinguaFrancaXXX import *
 from LinguaFrancaBase.constants import * #Useful constants
