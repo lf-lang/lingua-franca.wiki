@@ -21,6 +21,10 @@ Nonetheless, in comparison to the C reactor target, the Python target can be up 
   * [Scheduling Delayed Reactions](#scheduling-delayed-reactions)
   * [Zero-Delay actions](#zero-delay-actions)
 - [Actions With Values](#actions-with-values)
+- [Stopping Execution](#stopping-execution)
+- [Log and Debug Information](#log-and-debug-information)
+- [Implementation Details](#implementation-details)
+- [Examples](#examples)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -655,3 +659,108 @@ source.out -> sink.in after 100 msec;
 The reaction to the input `in` declares as its effect the action `a`. This declaration makes it possible for the reaction to schedule a future triggering of `a`. As with other constructs in the Python reactor target, types are avoided.
 
 The first reaction declares that it is triggered by `a` and has effect `out`. To read the value, it uses the `a.value` class variable. Because this reaction is first, the `out` at any logical time can be produced before the input `_in` is even known to be present. Hence, this reactor can be used in a feedback loop, where `out` triggers a downstream reactor to send a message back to `_in` of this same reactor. If the reactions were given in the opposite order, there would be causality loop and compilation would fail.
+
+## Stopping Execution
+A reaction may request that the execution stop after all events with the current timestamp have been processed by calling the build-in function `request_stop()`, which takes no arguments. In a non-federated execution, the actual last tag of the program will be one microstep later than the tag at which `request_stop()` was called. For example, if the current tag is `(2 seconds, 0)`, the stop time will be `(2 seconds, 1)`.
+
+Note that the [[ `timeout` | Target-Specification#timeout ]] target specification will take precedence over this function. For example, if a program has a timeout of `2 seconds` and `request_stop()` is called at the `(2 seconds, 0)` tag, the last tag will still be `(2 seconds, 0)`.
+
+## Log and Debug Information
+The Python supports the [[ `logging` | Target-Specification#logging ]] target specification. This will cause the runtime to produce more or less information about the execution. However, user-facing functions for different logging levels are not yet implemented (see #619).
+
+## Implementation Details
+The Python target is built on top of the C runtime to enable maximum efficiency where possible. The Python target uses the [[ single threaded C runtime | Writing-Reactors-in-C#single-threaded-implementation ]] by default but will switch to the [[ multithreaded C runtime | Writing-Reactors-in-C#multithreaded-implementation ]] if a physical action is detected. The [[ threads | Writing-Reactors-in-C#threads ]] target specification can be used to override this behavior.
+
+Running [[ lfc | downloading-and-building#Command-Line-Tools ]] on a `XXX.lf` program that uses the Python target specification will create the following files:
+```
+├── src
+│   └── XXX.lf
+└── src-gen
+    └── XXX
+        ├── core
+        │   ...             # C runtime files
+        ├── ctarget.c       # C target API implementations
+        ├── ctarget.h       # C target API definitions
+        ├── pythontarget.c  # Python target API implementations
+        ├── pythontarget.h  # Python target API definitions
+        ├── setup.py        # Setup file used to install the Python C extension
+        ├── XXX.c           # Source code of the Python C extension
+        └── XXX.py          # Actual Python code containing reactors and reaction code
+```
+
+There are two major components in the `src-gen/XXX` directory that together enable the execution of a Python target application: A `.py` file containing user code and a Python C extension containing the C runtime, as well as hooks to execute user-defined reactions.
+
+The `XXX.py` file contains all the reactor definitions in the form of Python classes. The contents of a reactor are converted as follows:
+ - Each **Reaction** in a reactor definition will be converted to a Python method [object](https://docs.python.org/3/tutorial/classes.html#method-objects).
+ - Each **Parameter** will be converted to a class [property](https://docs.python.org/3/library/functions.html?highlight=property#property) to make it read-only.
+ - Each **State** variable will be converted to an [instance object](https://docs.python.org/3/tutorial/classes.html#instance-objects)
+ - Each trigger and effect will be converted to an object passed as a method function argument to reaction methods, allowing the body of the reaction to access them.
+
+Finally, each reactor class instantiation will be converted to a Python object class instantiation.
+
+For example, imagine the following program:
+```Python
+// XXX.lf
+target Python;
+reactor Foo(bar(0)) {
+    state baz
+    input _in
+    logical action act
+    reaction(_in, act) {=
+        # Body of the reaction
+    =}
+}
+main reactor {
+    foo = new Foo()
+}
+```
+Th reactor `Foo` and its instance, `foo`, will be converted to
+```Python
+# XXX.py
+...
+                
+# Python class for reactor Foo
+class _Foo:
+
+    def __init__(self, **kwargs):
+        #Define parameters and their default values
+        self._bar = 0
+        # Handle parameters that are set in instantiation
+        self.__dict__.update(kwargs)
+        
+        # Define state variables
+        self.baz = None
+        
+    @property
+    def bar(self):
+        return self._bar
+            
+    def reaction_function_0(self , _in, act):
+        # Body of the reaction
+        return 0
+                    
+        
+# Instantiate classes
+xxx_foo_lf = \
+    [_Foo(bank_index = 0, \
+        _bar=0)]
+
+...
+```
+The rest of the files (other than `src-gen/XXX.py`) in `src-gen/XXX` form a [Python C extension module](https://docs.python.org/3/extending/building.html#building-c-and-c-extensions) that can be installed using `python3 -m pip install .`. In this case, `pip` will read the instructions in the `setup.py` file and install a `LinguaFrancaXXX` module in your local Python module installation directory. This module is imported in `src-gen/XXX.py`:
+```
+from LinguaFrancaXXX import *
+from LinguaFrancaBase.constants import * #Useful constants
+from LinguaFrancaBase.functions import * #Useful helper functions
+from LinguaFrancaBase.classes import * #Useful classes
+import sys
+import copy
+```
+You might also notice [LinguaFrancaBase](https://pypi.org/project/LinguaFrancaBase/). This is a module that contains several helper methods and definitions that are necessary for the Python target to work. This module is installable via `python3 -m pip install LinguaFrancaBase` but is automatically installed if needed during the installation of `LinguaFrancaXXX`. The source code of this package can be found [here](https://github.com/lf-lang/reactor-c-py).
+
+Finally, there is a main function in `src-gen/XXX.py` that simply calls `start()`, which is part of the generated (and installed) `LinguaFrancaXXX` module. This function will start the main event handling loop of the C runtime.
+
+## Examples
+To see a few interactive examples written using the Python target, see [here](https://github.com/lf-lang/lingua-franca/tree/master/example/Python/src).
+
+The [Python CI tests](https://github.com/lf-lang/lingua-franca/tree/master/test/Python) might also act as a reference in some cases for the capabilities of the Python target.
