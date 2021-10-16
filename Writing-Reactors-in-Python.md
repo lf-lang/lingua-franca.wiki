@@ -2,7 +2,7 @@ In the Python reactor target for Lingua Franca, reactions are written in Python.
 
 Python reactors can bring the vast library of scientific modules that exist for Python into a Lingua Franca program. Moreover, since the Python reactor target is based on a fast and efficient C runtime library, Lingua Franca programs can execute much faster than native equivalent Python programs in many cases. Finally, interoperability with C reactors is planned for the future.
 
-Nonetheless, in comparison to the C reactor target, the Python target can be up to an order of magnitude slower. However, depending on the type of application and the implementation optimizations in Python, you can achieve an on-par performance to the C target in many applications.
+> :spiral_notepad: In comparison to the C reactor target, the Python target can be up to an order of magnitude slower. However, depending on the type of application and the implementation optimizations in Python, you can achieve an on-par performance to the C target in many applications.
 
 ## Table of Contents
 - [Setup](#setup)
@@ -39,7 +39,7 @@ The Python reactor target relies on `pip` and `setuptools` to be able to univers
 pip3 install setuptools
 ```
 
-Note that a C extension is currently generated for each Lingua Franca program. To ensure cross-compatibility across multiple platforms, this extension is installed in the user space once code generation is finished (see [Implementation Details](#implementation-details)). This package will have the name LinguaFranca[your_module]. There is a handy script [here](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/uninstallAllLinguaFrancaTestPackages.sh) that can uninstall all packages installed automatically by the Lingua Franca generator.
+> :spiral_notepad: A C extension is currently generated for each Lingua Franca program. To ensure cross-compatibility across multiple platforms, this extension is installed in the user space once code generation is finished (see [Implementation Details](#implementation-details)). This package will have the name LinguaFranca[your_module]. There is a handy script [here](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/uninstallAllLinguaFrancaTestPackages.sh) that can uninstall all packages installed automatically by the Lingua Franca generator.
 
 ## A Minimal Example
 
@@ -135,7 +135,7 @@ main reactor TwoHelloWorlds {
 
 This will create two instances of the HelloWorld reactor, and when executed, will print “Hello World” twice.
 
-Note that in the above example, the order in which the two reactions are invoked is undefined because there is no causal relationship between them.
+> :spiral_notepad: In the above example, the order in which the two reactions are invoked is undefined because there is no causal relationship between them.
 
 A more interesting illustration of imports can be found in the [Import.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/src/Import.lf) test case in the [test directory](https://github.com/lf-lang/lingua-franca/tree/master/test/Python).
 
@@ -169,7 +169,9 @@ Converted string 42 to int 42.
 Your platform is Linux
 ```
 
-By putting import in the **preamble**, the module becomes available in all reactions of this reactor using the self modifier. Note that preambles will be put in the generated Python class for the given reactor, and thus is part of the instance of the reactor (and cannot be shared between different instantiations of the reactor). For more information about implementation details of the Python target, see [Implementation Details](#implementation-details).
+By putting import in the **preamble**, the module becomes available in all reactions of this reactor using the self modifier.
+
+> :spiral_notepad: Preambles will be put in the generated Python class for the given reactor, and thus is part of the instance of the reactor (and cannot be shared between different instantiations of the reactor). For more information about implementation details of the Python target, see [Implementation Details](#implementation-details).
 
 Alternatively, top level preambles could be used that don't belong to any particular reactor. These preambles can be used for functions such as import. The following example shows importing the [hello](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/src/include/hello.py) module:
 
@@ -474,7 +476,7 @@ reactor Print(expected(42)) {
 }
 ```
 
-Note that the `hello` module has been imported using a top-level preamble, therefore, the contents of the module are available to are reactors defined in the current Lingua Franca file (similar situation arises if the `hello` class itself was in the top-level preamble).
+> :spiral_notepad: The `hello` module has been imported using a top-level preamble, therefore, the contents of the module are available to are reactors defined in the current Lingua Franca file (similar situation arises if the `hello` class itself was in the top-level preamble).
 
 
 
@@ -663,7 +665,7 @@ The first reaction declares that it is triggered by `a` and has effect `out`. To
 ## Stopping Execution
 A reaction may request that the execution stop after all events with the current timestamp have been processed by calling the built-in function `request_stop()`, which takes no arguments. In a non-federated execution, the actual last tag of the program will be one microstep later than the tag at which `request_stop()` was called. For example, if the current tag is `(2 seconds, 0)`, the last (stop) tag will be `(2 seconds, 1)`.
 
-Note that the [[ timeout | Target-Specification#timeout ]] target specification will take precedence over this function. For example, if a program has a timeout of `2 seconds` and `request_stop()` is called at the `(2 seconds, 0)` tag, the last tag will still be `(2 seconds, 0)`.
+> :spiral_notepad: The [[ timeout | Target-Specification#timeout ]] target specification will take precedence over this function. For example, if a program has a timeout of `2 seconds` and `request_stop()` is called at the `(2 seconds, 0)` tag, the last tag will still be `(2 seconds, 0)`.
 
 ## Log and Debug Information
 The Python supports the [[ logging | Target-Specification#logging ]] target specification. This will cause the runtime to produce more or less information about the execution. However, user-facing functions for different logging levels are not yet implemented (see issue [#619](https://github.com/lf-lang/lingua-franca/issues/619)).
