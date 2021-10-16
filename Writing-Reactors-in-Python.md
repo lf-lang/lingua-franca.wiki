@@ -197,7 +197,7 @@ In this section, we explain how **triggers**, **uses**, and **effects** variable
 
 ## Types
 
-In the Python target, reactor elements like inputs, outputs, actions, parameters, and state variables are not typed. This effectively allows for any valid Python object to be passed on these elements. For more details and examples on using various Python object types, see[Sending and Receiving Python Objects](#sending-and-receiving-python-objects).
+In the Python target, reactor elements like inputs, outputs, actions, parameters, and state variables are not typed. This effectively allows for any valid Python object to be passed on these elements. For more details and examples on using various Python object types, see [Sending and Receiving Objects](#sending-and-receiving-objects).
 
 ### Inputs and Outputs
 
@@ -255,7 +255,7 @@ z.value = sm
 z.is_present = True
 ```
 
-The `set` function can be used to set any valid Python object. For more information, see [Sending and Receiving Python Objects](#sending-and-receiving-python-objects).
+The `set` function can be used to set any valid Python object. For more information, see [Sending and Receiving Objects](#sending-and-receiving-objects).
 
 If an output gets set more than once at any logical time, downstream reactors will see only the _final_ value that is set. Since the order in which reactions of a reactor are invoked at a logical time is deterministic, and whether inputs are present depends only on their timestamp, the final value set for an output will also be deterministic.
 
