@@ -28,7 +28,7 @@ Nonetheless, in comparison to the C reactor target, the Python target can be up 
 
 First, make sure that Python 3 is installed on your machine. See [downloading python](https://wiki.python.org/moin/BeginnersGuide/Download).
 
-The Python reactor target relies on `pip` and `setuptools` to be able to universally generate the C extension used in the target code. To install `pip3`, you can follow instructions [here](https://pip.pypa.io/en/stable/installing/).
+The Python reactor target relies on `pip` and `setuptools` to be able to universally generate the C extension used in the target code. To install `pip3`, you can follow instructions [here](https://pip.pypa.io/en/stable/installation/).
 `setuptools` can be installed using `pip3`:
 
 ```bash
