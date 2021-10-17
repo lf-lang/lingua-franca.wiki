@@ -25,7 +25,10 @@ In reverse chronological order:
 * **DAC'19** Marten Lohstroh, Martin Schoeberl, Andres Goens, Armin Wasicek, Christopher Gill, Marjan Sirjani, Edward A. Lee, "[Invited: Actors Revisited for Time-Critical Systems](https://ptolemy.berkeley.edu/publications/papers/19/LohstrohEtAl_Reactors_DAC_2019.pdf)," Design Automation Conference (DAC), June, 2019.
 
 ## Presentations
+
 * [Video recording](https://www.youtube.com/watch?v=vMIrJgZz4G8) of talk by Marten Lohstroh on "[Deterministic Reactive Software for Embedded, Edge, and Cloud Systems](https://www.tecosa.center.kth.se/event/tecosa-seminar-deterministic-reactive-software-for-embedded-edge-and-cloud-systems/)," at KTH, Center for Trustworthy Edge Computing Systems and Applications (TECoSA), June 3, 2021.
+
+* [Video recording](https://youtu.be/46OXz55qhFA) of talk by Efsane Soyer on "[Hardware-Supported Timing-Critical Software in Lingua Franca," at [NSF CPS PI Meeting](https://cps-vo.org/group/cps-pimtg21/program-agenda), June 2, 2021. (**Received best graduate student presentation award!**)
 
 * [Video recording](https://www.youtube.com/watch?v=6YBtnBO7wdg) of talk by Marten Lohstroh on Making Mainstream Programming Languages Deterministic Again, at 27th International Open Workshop on Synchronous Programming (Synchron), November 25-27, 2020
 
