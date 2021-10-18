@@ -68,9 +68,12 @@ The full list of supported target properties:
 
 - `single-file-project: [true|false]`  - enables [single-file project layout](#single-file-layout)
 - `timeout: <time value>` - timeout for the execution. The program will shutdown the specified amount of (logical) time after the start of its execution.
-- `keepalive: [true|false]` - supported for compatiblity with "standard parameters" but is ignored in the Rust target.
+- `keepalive: [true|false]` - supported for compatiblity with standard parameters but is ignored in the Rust target. The runtime framework is smart enough to stay put when some threads may push asynchronous events, and only shutdown when we know the event queue will remain empty forever.
 - `cargo-features: <string array>` - list of features of the generated crate. Supported are:
   - "cli" - enable [command-line argument parsing](#cli)
+- `cargo-runtime: <dependency-spec>` - configuration for the runtime crate. The runtime is the crate [reactor_rt](https://github.com/lf-lang/reactor-rust), the default configuration is picked by LFC (we use a version of the runtime
+- `cargo-dependencies: { ... }` - list of dependencies to include in the generated Cargo.toml file. The value of this parameter is a map of package name to *dependency-spec*.
+
 
 ### The executable
 
@@ -96,7 +99,7 @@ Error logs are on by default. Enabling a level enables all greater levels (ie, `
 
 ### File layout
 
-The Rust code generator *generates a Cargo project* with a classical layout: 
+The Rust code generator generates a Cargo project with a classical layout: 
 ```
 ├── Cargo.lock
 ├── Cargo.toml
@@ -123,6 +126,27 @@ The Rust target supports an alternative file layout, where all reactors are gene
 Set the target property `single-file-project: true` to use this layout.
 
 Note: this alternative layout is provided for the purposes of making self-contained benchmark files. Generating actual runnable benchmarks from an LF file may be explored in the future.
+
+### Specifying dependencies
+
+The Rust code generator leverages Cargo to allow LF programs to profit from Rust's large package ecosystem. The code generator may also link support files written in pure Rust into the generated crate. Target properties are used to achieve all this.
+
+#### Adding cargo dependencies
+
+The `cargo-dependencies` target property may be used to specify dependencies on crates coming from `crates.io`. Here's an example:
+```json
+target Rust {
+   cargo-dependencies: {
+      termcolor: "0.8"
+   }
+};
+```
+
+TODO
+
+#### Linking support files
+
+TODO
 
 ### Generation scheme
 
