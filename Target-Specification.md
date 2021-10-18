@@ -7,7 +7,7 @@ where *name* gives the name of some Lingua Franca target language. The target la
 - [**C**](writing-reactors-in-c): The target language is C, and the runtime framework is provided by the code generator to be linked with the generated code.
 - [**Cpp**](Writing-Reactors-in-C＋＋): The target language is C++.
 - [**Python**](Writing-Reactors-in-Python): The target language is Python.
-- [**TS**](Writing-Reactors-in-TypeScript): The target language is TypeScript, a typed extension of JavaScript.
+- [**TypeScript**](Writing-Reactors-in-TypeScript): The target language is TypeScript, a typed extension of JavaScript.
 
 A target specification may have optional parameters, the names and values of which depend on which specific target you are using.  The syntax for specifying parameters is:
 
