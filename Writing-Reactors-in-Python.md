@@ -778,7 +778,7 @@ from LinguaFrancaXXX import *
 
 This is done to enable the main function in `src-gen/XXX/XXX.py` to make a call to the `start()` function, which is part of the generated (and installed) `LinguaFrancaXXX` module. This function will start the main event handling loop of the C runtime.
 
-From then on, `LinguaFrancaXXX` will call reactions that are defined `src-gen/XXX/XXX.py` when needed.
+From then on, `LinguaFrancaXXX` will call reactions that are defined in `src-gen/XXX/XXX.py` when needed.
 
 ### The LinguaFrancaBase package
 [LinguaFrancaBase](https://pypi.org/project/LinguaFrancaBase/) is a package that contains several helper methods and definitions that are necessary for the Python target to work. This module is installable via `python3 -m pip install LinguaFrancaBase` but is automatically installed if needed during the installation of `LinguaFrancaXXX`. The source code of this package can be found [here](https://github.com/lf-lang/reactor-c-py).
