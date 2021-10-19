@@ -24,10 +24,14 @@ Python reactors can bring the vast library of scientific modules that exist for 
 - [Stopping Execution](#stopping-execution)
 - [Log and Debug Information](#log-and-debug-information)
 - [Implementation Details](#implementation-details)
+  * [The `XXX.py` file containing user code](#the--xxxpy--file-containing-user-code)
+  * [The generated LinguaFrancaXXX Python module (a C extension module)](#the-generated-linguafrancaxxx-python-module--a-c-extension-module-)
+  * [Interactions between XXX.py and LinguaFrancaXXX](#interactions-between-xxxpy-and-linguafrancaxxx)
+  * [The LinguaFrancaBase package](#the-linguafrancabase-package)
+  * [Already imported Python modules](#already-imported-python-modules)
 - [Examples](#examples)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 ## Setup
 
 First, make sure that Python 3 is installed on your machine. See [downloading python](https://wiki.python.org/moin/BeginnersGuide/Download).
