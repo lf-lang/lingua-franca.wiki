@@ -690,8 +690,9 @@ Running [[ lfc | downloading-and-building#Command-Line-Tools ]] on a `XXX.lf` pr
         └── XXX.py          # Actual Python code containing reactors and reaction code
 ```
 
-There are two major components in the `src-gen/XXX` directory that together enable the execution of a Python target application: A `.py` file containing user code and a Python C extension containing the C runtime, as well as hooks to execute user-defined reactions.
+There are two major components in the `src-gen/XXX` directory that together enable the execution of a Python target application: A [[ XXX.py | the-xxxpy-file-containing-user-code ]] file containing the user code (e.g., reactor definitions and reactions) and the source code for a [[ Python C extension module | the-generated-linguafrancaxxx-python-module-a-c-extension-module ]] called `LinguaFrancaXXX` containing the C runtime, as well as hooks to execute the user-defined reactions. The interactions between the `src-gen/XXX/XXX.py` file and the `LinguaFrancaXXX` module are explained [[ here | interactions-between-xxxpy-and-linguafrancaxxx ]].
 
+### The `XXX.py` file containing user code
 The `XXX.py` file contains all the reactor definitions in the form of Python classes. The contents of a reactor are converted as follows:
  - Each **Reaction** in a reactor definition will be converted to a Python method [object](https://docs.python.org/3/tutorial/classes.html#method-objects).
  - Each **Parameter** will be converted to a class [property](https://docs.python.org/3/library/functions.html?highlight=property#property) to make it read-only.
@@ -757,7 +758,18 @@ xxx_foo_lf = \
 
 ...
 ```
-The rest of the files (other than `src-gen/XXX/XXX.py`) in `src-gen/XXX` form a [Python C extension module](https://docs.python.org/3/extending/building.html#building-c-and-c-extensions) that can be installed by executing `python3 -m pip install .` in the `src-gen/XXX/` folder. In this case, `pip` will read the instructions in the `src-gen/XXX/setup.py` file and install a `LinguaFrancaXXX` module in your local Python module installation directory. This module is imported in `src-gen/XXX/XXX.py`:
+
+### The generated LinguaFrancaXXX Python module (a C extension module)
+The rest of the files in `src-gen/XXX` form a [Python C extension module](https://docs.python.org/3/extending/building.html#building-c-and-c-extensions) called `LinguaFrancaXXX` that can be installed by executing `python3 -m pip install .` in the `src-gen/XXX/` folder. 
+
+> :spiral_notepad: LinguaFrancaXXX does not necessarily have to be installed if you have installed Python (CPython) directly. You could simply use `python3 setup.py build` to build the module in the `src-gen/XXX` folder. However, we have found that [other Python implementations](https://www.python.org/download/alternatives/) such as Anaconda will not work with this kind of local module.
+
+In this case, `pip` will read the instructions in the `src-gen/XXX/setup.py` file and install a `LinguaFrancaXXX` module in your local Python module installation directory. 
+
+This module is separate from `src-gen/XXX/XXX.py` but interacts with it. Next, we explain this interaction.
+
+### Interactions between XXX.py and LinguaFrancaXXX
+This module is imported in `src-gen/XXX/XXX.py`:
 ```
 from LinguaFrancaXXX import *
 from LinguaFrancaBase.constants import * #Useful constants
