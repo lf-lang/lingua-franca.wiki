@@ -34,7 +34,9 @@ Python reactors can bring the vast library of scientific modules that exist for 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 ## Setup
 
-First, make sure that Python 3 is installed on your machine. See [downloading python](https://wiki.python.org/moin/BeginnersGuide/Download).
+First, install Python 3 on your machine. See [downloading python](https://wiki.python.org/moin/BeginnersGuide/Download).
+
+> :spiral_notepad: The Python target implementation requires a C implementation of Python (nicknamed CPython). This is what you will get if you use the above link, or most alternative Python installations such as Anaconda. See [this](https://www.python.org/download/alternatives/) for more details.
 
 The Python reactor target relies on `pip` and `setuptools` to be able to universally generate the C extension used in the target code. To install `pip3`, you can follow instructions [here](https://pip.pypa.io/en/stable/installation/).
 `setuptools` can be installed using `pip3`:
