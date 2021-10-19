@@ -690,7 +690,7 @@ Running [[ lfc | downloading-and-building#Command-Line-Tools ]] on a `XXX.lf` pr
         └── XXX.py          # Actual Python code containing reactors and reaction code
 ```
 
-There are two major components in the `src-gen/XXX` directory that together enable the execution of a Python target application: A [[ XXX.py | the-xxxpy-file-containing-user-code ]] file containing the user code (e.g., reactor definitions and reactions) and the source code for a [[ Python C extension module | the-generated-linguafrancaxxx-python-module-a-c-extension-module ]] called `LinguaFrancaXXX` containing the C runtime, as well as hooks to execute the user-defined reactions. The interactions between the `src-gen/XXX/XXX.py` file and the `LinguaFrancaXXX` module are explained [[ here | interactions-between-xxxpy-and-linguafrancaxxx ]].
+There are two major components in the `src-gen/XXX` directory that together enable the execution of a Python target application: A [[ XXX.py | #the-xxxpy-file-containing-user-code ]] file containing the user code (e.g., reactor definitions and reactions) and the source code for a [[ Python C extension module | #the-generated-linguafrancaxxx-python-module-a-c-extension-module ]] called `LinguaFrancaXXX` containing the C runtime, as well as hooks to execute the user-defined reactions. The interactions between the `src-gen/XXX/XXX.py` file and the `LinguaFrancaXXX` module are explained [[ here | #interactions-between-xxxpy-and-linguafrancaxxx ]].
 
 ### The `XXX.py` file containing user code
 The `XXX.py` file contains all the reactor definitions in the form of Python classes. The contents of a reactor are converted as follows:
