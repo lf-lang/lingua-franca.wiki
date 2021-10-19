@@ -24,5 +24,4 @@ If you plan to contribute to Lingua Franca, or if you want to keep up to date as
 - [[Regression Tests]]
 - [[Legacy Eclipse Instructions]]
 - [[Web Based Editor]]
-- [[Using Maven]]
 
