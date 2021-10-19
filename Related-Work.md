@@ -11,7 +11,7 @@ Here, we list most closely related work first, then other work with which it may
 
 * [Rebecca](https://rebeca-lang.org).
 
-* **[KIELER](https://www.rtsys.informatik.uni-kiel.de/en/research/kieler/welcome-to-the-kieler-project)**: The Kiel Integrated Environment for Layout Eclipse Rich Client (KIELER) is a graphical environment for programming using [SyncCharts](http://www-sop.inria.fr/members/Charles.Andre/CA%20Publis/SYNCCHARTS/overview.html) (see the [2010 paper](10.1007/978-3-642-16145-2_14)).
+* The [Kiel Integrated Environment for Layout Eclipse Rich Client](https://www.rtsys.informatik.uni-kiel.de/en/research/kieler/welcome-to-the-kieler-project) (**KIELER**) is a graphical environment for programming using [SCCharts](https://rtsys.informatik.uni-kiel.de/confluence/display/KIELER/SCCharts) (see the [2014 PLDI paper](https://doi.org/10.1145/2594291.2594310)).
 
 * **[RTMAPS](https://intempora.com/products/rtmaps#about-rtmaps)**: From Intempora. It has a graphical syntax in a UI and advertises "data is acquired asynchronously and each data sample is captured along with its time stamp at its own pace." You can build your own blocks in C++ or Python. It does, however, look like its not deterministic.
 
