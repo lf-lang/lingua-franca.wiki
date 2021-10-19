@@ -18,4 +18,4 @@ To run the tests in just one file:
 mvn -Dtest=CTest test
 ```
 
-For more details, see [[Maven Notes]].
+For more details, see [[Maven Notes]] (outdated).
