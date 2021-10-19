@@ -690,7 +690,7 @@ Running [[ lfc | downloading-and-building#Command-Line-Tools ]] on a `XXX.lf` pr
         └── XXX.py          # Actual Python code containing reactors and reaction code
 ```
 
-There are two major components in the `src-gen/XXX` directory that together enable the execution of a Python target application: A [[ XXX.py | #the-xxxpy-file-containing-user-code ]] file containing the user code (e.g., reactor definitions and reactions) and the source code for a [[ Python C extension module | #the-generated-linguafrancaxxx-python-module-a-c-extension-module ]] called `LinguaFrancaXXX` containing the C runtime, as well as hooks to execute the user-defined reactions. The interactions between the `src-gen/XXX/XXX.py` file and the `LinguaFrancaXXX` module are explained [[ here | #interactions-between-xxxpy-and-linguafrancaxxx ]].
+There are two major components in the `src-gen/XXX` directory that together enable the execution of a Python target application: A [[ XXX.py | Writing-Reactors-in-Python#the-xxxpy-file-containing-user-code ]] file containing the user code (e.g., reactor definitions and reactions) and the source code for a [[ Python C extension module | Writing-Reactors-in-Python#the-generated-linguafrancaxxx-python-module-a-c-extension-module ]] called `LinguaFrancaXXX` containing the C runtime, as well as hooks to execute the user-defined reactions. The interactions between the `src-gen/XXX/XXX.py` file and the `LinguaFrancaXXX` module are explained [[ here | Writing-Reactors-in-Python#interactions-between-xxxpy-and-linguafrancaxxx ]].
 
 ### The `XXX.py` file containing user code
 The `XXX.py` file contains all the reactor definitions in the form of Python classes. The contents of a reactor are converted as follows:
@@ -760,27 +760,37 @@ xxx_foo_lf = \
 ```
 
 ### The generated LinguaFrancaXXX Python module (a C extension module)
-The rest of the files in `src-gen/XXX` form a [Python C extension module](https://docs.python.org/3/extending/building.html#building-c-and-c-extensions) called `LinguaFrancaXXX` that can be installed by executing `python3 -m pip install .` in the `src-gen/XXX/` folder. 
+The rest of the files in `src-gen/XXX` form a [Python C extension module](https://docs.python.org/3/extending/building.html#building-c-and-c-extensions) called `LinguaFrancaXXX` that can be installed by executing `python3 -m pip install .` in the `src-gen/XXX/` folder. In this case, `pip` will read the instructions in the `src-gen/XXX/setup.py` file and install a `LinguaFrancaXXX` module in your local Python module installation directory. 
 
-> :spiral_notepad: LinguaFrancaXXX does not necessarily have to be installed if you have installed Python (CPython) directly. You could simply use `python3 setup.py build` to build the module in the `src-gen/XXX` folder. However, we have found that [other Python implementations](https://www.python.org/download/alternatives/) such as Anaconda will not work with this kind of local module.
+> :spiral_notepad: LinguaFrancaXXX does not necessarily have to be installed if you are using the "traditional" Python implementation (CPython) directly. You could simply use `python3 setup.py build` to build the module in the `src-gen/XXX` folder. However, we have found that [other C Python implementations](https://www.python.org/download/alternatives/) such as Anaconda will not work with this kind of local module.
 
-In this case, `pip` will read the instructions in the `src-gen/XXX/setup.py` file and install a `LinguaFrancaXXX` module in your local Python module installation directory. 
-
-This module is separate from `src-gen/XXX/XXX.py` but interacts with it. Next, we explain this interaction.
+As mentioned before, the LinguaFrancaXXX module is separate from `src-gen/XXX/XXX.py` but interacts with it. Next, we explain this interaction.
 
 ### Interactions between XXX.py and LinguaFrancaXXX
-This module is imported in `src-gen/XXX/XXX.py`:
+The LinguaFrancaXXX module is imported in `src-gen/XXX/XXX.py`:
 ```
 from LinguaFrancaXXX import *
+```
+
+This is done to enable the main function in `src-gen/XXX/XXX.py` to make a call to the `start()` function, which is part of the generated (and installed) `LinguaFrancaXXX` module. This function will start the main event handling loop of the C runtime.
+
+From then on, `LinguaFrancaXXX` will call reactions that are defined `src-gen/XXX/XXX.py` when needed.
+
+### The LinguaFrancaBase package
+[LinguaFrancaBase](https://pypi.org/project/LinguaFrancaBase/) is a package that contains several helper methods and definitions that are necessary for the Python target to work. This module is installable via `python3 -m pip install LinguaFrancaBase` but is automatically installed if needed during the installation of `LinguaFrancaXXX`. The source code of this package can be found [here](https://github.com/lf-lang/reactor-c-py).
+
+This package's modules are imported in the `XXX.py` program:
+```
 from LinguaFrancaBase.constants import * #Useful constants
 from LinguaFrancaBase.functions import * #Useful helper functions
 from LinguaFrancaBase.classes import * #Useful classes
+```
+### Already imported Python modules
+The following packages are already imported and thus do not need to be re-imported by the user:
+```
 import sys
 import copy
 ```
-You might also notice [LinguaFrancaBase](https://pypi.org/project/LinguaFrancaBase/). This is a module that contains several helper methods and definitions that are necessary for the Python target to work. This module is installable via `python3 -m pip install LinguaFrancaBase` but is automatically installed if needed during the installation of `LinguaFrancaXXX`. The source code of this package can be found [here](https://github.com/lf-lang/reactor-c-py).
-
-Finally, there is a main function in `src-gen/XXX/XXX.py` that simply calls `start()`, which is part of the generated (and installed) `LinguaFrancaXXX` module. This function will start the main event handling loop of the C runtime.
 
 ## Examples
 To see a few interactive examples written using the Python target, see [here](https://github.com/lf-lang/lingua-franca/tree/master/example/Python/src).
