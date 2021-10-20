@@ -3,6 +3,8 @@
 
 In the Rust reactor target for Lingua Franca, reactions are written in Rust and the code generator generates a standalone Rust program that can be compiled and run on platforms supported by rustc. The program depends on a runtime library distributed as the crate [reactor_rt](https://github.com/lf-lang/reactor-rust), and depends on the Rust standard library.
 
+Documentation for the runtime API is available here: https://lf-lang.github.io/reactor-rust/ 
+
 <!-- Note that C++ is not a safe language. There are many ways that a programmer can circumvent the semantics of Lingua Franca and introduce nondeterminism and illegal memory accesses. For example, it is easy for a programmer to mistakenly send a message that is a pointer to data on the stack. The destination reactors will very likely read invalid data. It is also easy to create memory leaks, where memory is allocated and never freed. Note, however, that the C++ reactor library is designed to prevent common errors and to encourage a safe modern C++ style. Here, we introduce the specifics of writing Reactor programs in C++ and present some guidelines for a style that will be safe. -->
 
 ## Setup
@@ -66,13 +68,14 @@ target Rust {
 
 The full list of supported target properties:
 
-- `single-file-project: [true|false]`  - enables [single-file project layout](#single-file-layout)
-- `timeout: <time value>` - timeout for the execution. The program will shutdown the specified amount of (logical) time after the start of its execution.
-- `keepalive: [true|false]` - supported for compatiblity with standard parameters but is ignored in the Rust target. The runtime framework is smart enough to stay put when some threads may push asynchronous events, and only shutdown when we know the event queue will remain empty forever.
+- `cargo-profile: [DEV | RELEASE]` - profile to use for the cargo build command. The default is the *dev* profile, which is adapted for development.
 - `cargo-features: <string array>` - list of features of the generated crate. Supported are:
   - "cli" - enable [command-line argument parsing](#cli)
 - `cargo-runtime: <dependency-spec>` - configuration for the runtime crate. The runtime is the crate [reactor_rt](https://github.com/lf-lang/reactor-rust), the default configuration is picked by LFC (we use a version of the runtime
 - `cargo-dependencies: { ... }` - list of dependencies to include in the generated Cargo.toml file. The value of this parameter is a map of package name to *dependency-spec*.
+- `single-file-project: [true|false]`  - enables [single-file project layout](#single-file-layout)
+- `timeout: <time value>` - timeout for the execution. The program will shutdown the specified amount of (logical) time after the start of its execution.
+- `keepalive: [true|false]` - supported for compatiblity with standard parameters but is ignored in the Rust target. The runtime framework is smart enough to stay put when some threads may push asynchronous events, and only shutdown when we know the event queue will remain empty forever.
 
 
 ### The executable
@@ -268,12 +271,28 @@ n/a
 </td>
 </tr>
 
+<tr>
+<td>Port bank of type `T`</td>
+<td>
+
+`&ReadablePortBank<T>`
+
+</td>
+
+<td>
+
+`WritablePortBank<T>`
+
+</td>
+
+</tr>
+
 </tbody>
 </table>
 
 Undeclared dependencies, and dependencies on timers and `startup` or `shutdown`, do not generate a parameter.
 
-The `ReactionCtx` object is a mediator to manipulate all those dependency objects. It has methods to set ports, schedule actions, retrieve the current logical time, etc.
+The [`ReactionCtx`](https://lf-lang.github.io/reactor-rust/docs/struct.ReactionCtx.html) object is a mediator to manipulate all those dependency objects. It has methods to set ports, schedule actions, retrieve the current logical time, etc.
 
 For instance:
 ```rust
@@ -291,7 +310,7 @@ In this example, the context object `ctx` is used to set a port to a value. The 
 
 #### Actions
 
-Within a reaction, actions may be scheduled using the [`schedule`](TODO_link) function:
+Within a reaction, actions may be scheduled using the [`schedule`](https://lf-lang.github.io/reactor-rust/docs/struct.ReactionCtx.html#method.schedule) function:
 ```rust
 // schedule without additional delay
 ctx.schedule(act, Asap);
