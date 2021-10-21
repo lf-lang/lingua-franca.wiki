@@ -700,7 +700,7 @@ There are two major components in the `src-gen/XXX` directory that together enab
 
 ### The `XXX.py` file containing user code
 The `XXX.py` file contains all the reactor definitions in the form of Python classes. The contents of a reactor are converted as follows:
- - Each **Reaction** in a reactor definition will be converted to a Python method [object](https://docs.python.org/3/tutorial/classes.html#method-objects).
+ - Each **Reaction** in a reactor definition will be converted to a class method.
  - Each **Parameter** will be converted to a class [property](https://docs.python.org/3/library/functions.html?highlight=property#property) to make it read-only.
  - Each **State** variable will be converted to an [instance variable](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables).
  - Each trigger and effect will be converted to an object passed as a method function argument to reaction methods, allowing the body of the reaction to access them.
