@@ -5,13 +5,13 @@ A [video playlist](https://youtube.com/playlist?list=PL4zzL7roKtfXyKE3k8lOwPub9Y
 
 * This page: [[https://esweek.lf-lang.org/]]
 * [Complete video playlist](https://youtube.com/playlist?list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o)
-* [Slides](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present#slide=id.gefdf7066c3_0_10)
 * [Part I: Introduction](#introduction)
 * [Part II: Hello World](#hello)
 * [Part III: Target Languages](#target)
 * [Part IV: Basic Concepts](#concepts)
 * [Part V: Concurrency and Performance](#concurrency)
 * [Part VI: Research Overview](#research)
+* [Slides](https://docs.google.com/presentation/d/14cfIMmkBFwt6NOj2ujVs7YXPAXYsoHgLS2rUgBM-Deg/present?slide=id.g623f095f12_0_0)
 
 <a name="introduction"></a>
 ## Part I: Introduction
