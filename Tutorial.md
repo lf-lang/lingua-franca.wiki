@@ -14,7 +14,7 @@ This part briefly describes the background of the project and explains how to ge
 
 **Useful links:**
 * [Complete video of part I](https://youtu.be/7vkhX5tS_oI). 
-**Contents:**
+
 <img style="float: right;" src="img/tutorial/vm.png" width=50%>
 
 | Contents |
