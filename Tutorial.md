@@ -1,23 +1,35 @@
-# Getting Started
-If you are participating in the tutorial, we ask that you prepare by completing __one__ of the following tasks (ordered by increasing difficulty):
-1. __Easy__: Download and Import VM Image
-2. __Medium__: Download and Install Pre-built Epoch/Lfc
-3. __Advanced__: [[Download and Initialize LF Developer Environment|Downloading and Building]]
+Lingua Franca (LF) is a polyglot coordination language for concurrent and possibly time-sensitive applications ranging from low-level embedded code to distributed cloud and edge applications. On Oct. 8, 2021, we offered a tutorial on Lingua Franca for the EMSOFT conference, a part of ESWEEK.
+A [video playlist](https://youtube.com/playlist?list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o) recording is available in six segments, as detailed below.
 
-During the tutorial, we only go over task 1 and 2.
+**Useful links:**
 
-## Download and Import VM Image
-1. Go to [[https://vm.lf-lang.org/]] and download the `Ubuntu-for-LF.ova` image. For more info about the image, see [[this page|Ubuntu-VM-for-LF]].
-2. Open your favorite virtualization software (e.g., VirtualBox or VMWare Player) and import the image.
-3. Start the VM and run Epoch IDE by clicking on the icon on the left.
+* This page: [[https://esweek.lf-lang.org/]]
+* [Complete video playlist](https://youtube.com/playlist?list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o)
+* [Part I: Introduction](#introduction)
 
-## Download and Install Pre-built Epoch/Lfc
-1. Go to [[https://releases.lf-lang.org/]] and download the latest build artifacts that are compatible with your system.
-2. __(Optional)__ Add `lfc` (and `epoch`) to `$PATH`.
-3. Run Epoch IDE.
+<a name="introduction"></a>
+# Part I: Introduction
 
-### Install Target Language Dev Tools
-See: [https://reqs.lf-lang.org/](https://reqs.lf-lang.org/) for information on what target development tools to install. Most of the material we cover uses the C target.
+This part briefly describes the background of the project and explains how to get started with the software.
+
+**Useful links:**
+* [Complete video of part I](https://youtu.be/7vkhX5tS_oI). 
+**Contents:**
+<img style="float: right;" src="img/tutorial/vm.png" width=50%>
+| [Introduction](https://www.youtube.com/watch?v=7vkhX5tS_oI&list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o&index=1&t=0s) |
+| ------------------------------------------------------------ |
+| [Motivation](https://www.youtube.com/watch?v=7vkhX5tS_oI&list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o&index=1&t=61s) |
+| [Overview of this tutorial](https://www.youtube.com/watch?v=7vkhX5tS_oI&list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o&index=1&t=185s) |
+| [History of the project](https://www.youtube.com/watch?v=7vkhX5tS_oI&list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o&index=1&t=668s) |
+| [Participating](https://www.youtube.com/watch?v=7vkhX5tS_oI&list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o&index=1&t=897s) |
+| [Getting started](https://www.youtube.com/watch?v=7vkhX5tS_oI&list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o&index=1&t=925s) |
+| [Native releases (Epoch IDE and lfc)](https://www.youtube.com/watch?v=7vkhX5tS_oI&list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o&index=1&t=1063s) |
+| [Virtual Machine with LF pre-installed](https://www.youtube.com/watch?v=7vkhX5tS_oI&list=PL4zzL7roKtfXyKE3k8lOwPub9YEjulS4o&index=1&t=1311s) |
+
+
+* Virtual machine image: [[https://vm.lf-lang.org/]]: download the `Ubuntu-for-LF.ova` image and import into your favorite virtualization software (e.g., VirtualBox or VMWare Player). Start the VM and run Epoch IDE by clicking on the icon on the left.
+* Epoch IDE and lfc command-line compiler: [[https://releases.lf-lang.org/]]. Add `lfc` (and `epoch`) to your `$PATH` environment variable.
+* Requirements for each target language: [[https://reqs.lf-lang.org/]] (we use the C target here).
 
 # Tutorial Outline
 The tutorial starts at 9 AM EST (6AM PST). All times are given in EST.
