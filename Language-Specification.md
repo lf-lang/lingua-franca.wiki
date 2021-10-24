@@ -629,14 +629,14 @@ The most basic expression forms, which are supported by all target languages, ar
   - Boolean literals: `true`, `false`, `True`, `False`. The latter two are there for Python.
 - Parameter references, which are simple identifiers (eg `foo`). Any identifier in expression position must refer to a parameter of the enclosing reactor.
 - Time values, eg `1 msec` or `10 seconds`. The syntax of time values is `integer time_unit`, where `time_unit` is one of the following
-  - **nsec** or **nsecs**: nanoseconds
-  - **usec** or **usecs**: microseconds
-  - **msec** or **msecs**: milliseconds
-  - **sec**, **secs**, **second**, or **seconds**: seconds
-  - **minute** or **minutes**: 60 seconds
-  - **hour** or **hours**: 60 minutes
-  - **day** or **days**: 24 hours
-  - **week** or **weeks**: 7 days
+  - **nsec**: nanoseconds
+  - **usec**: microseconds
+  - **msec**: milliseconds
+  - **sec** or **second**: seconds
+  - **minute**: 60 seconds
+  - **hour**: 60 minutes
+  - **day**: 24 hours
+  - **week**: 7 days
 
   Each of these units also support a pluralized version (eg `nsecs`, `minutes`, `days`), which means the same thing.
 
