@@ -48,11 +48,11 @@ cd $LF/xtext
 ```
 You can also selectively run just some of the tests. For example, to run the system tests for an individual target language, do this:
 ```
-cd $LF/xtext
-./gradlew test --tests org.icyphy.tests.runtime.CTest.*
-./gradlew test --tests org.icyphy.tests.runtime.CppTest.*
-./gradlew test --tests org.icyphy.tests.runtime.PythonTest.*
-./gradlew test --tests org.icyphy.tests.runtime.TypeScriptTest.*
+cd $LF
+./gradlew test --tests org.lflang.tests.runtime.CTest.*
+./gradlew test --tests org.lflang.tests.runtime.CppTest.*
+./gradlew test --tests org.lflang.tests.runtime.PythonTest.*
+./gradlew test --tests org.lflang.tests.runtime.TypeScriptTest.*
 ```
 
 To run a single test case, use the `runSingleTest` gradle task along with the path to the test source file:
