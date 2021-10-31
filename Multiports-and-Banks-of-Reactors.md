@@ -110,7 +110,7 @@ main reactor MultiportToMultiport2 {
     a1.out, a2.out -> b.in;
 }
 ```
-The first three ports of `b` will received input from `a1`, and the last three ports will receive input from `a2`.  Parallel composition can appear on either side of a connection. For example:
+The first three ports of `b` will received input from `a1`, and the last two ports will receive input from `a2`.  Parallel composition can appear on either side of a connection. For example:
 ```
     a1.out, a2.out -> b1.out, b2.out, b3.out;
 ```
