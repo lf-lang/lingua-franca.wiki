@@ -137,7 +137,7 @@ The Rust code generator leverages Cargo to allow LF programs to profit from Rust
 #### Adding cargo dependencies
 
 The `cargo-dependencies` target property may be used to specify dependencies on crates coming from `crates.io`. Here's an example:
-```json
+```ruby
 target Rust {
    cargo-dependencies: {
       termcolor: "0.8"
@@ -210,7 +210,11 @@ Reactions are each generated in a separate method of the reactor struct. Reactio
 </thead>
 <tbody>
 <tr>
-<td>Port of type `T`</td>
+<td>
+
+Port of type `T`
+
+</td>
 <td>
 
 `&ReadablePort<T>`
@@ -226,7 +230,11 @@ Reactions are each generated in a separate method of the reactor struct. Reactio
 </tr>
 
 <tr>
-<td>Logical action of type `T`</td>
+<td>
+
+Logical action of type `T`
+
+</td>
 <td>
 
 `&LogicalAction<T>`
@@ -242,7 +250,11 @@ Reactions are each generated in a separate method of the reactor struct. Reactio
 </tr>
 
 <tr>
-<td>Physical action of type `T`</td>
+<td>
+
+Physical action of type `T`
+
+</td>
 <td>
 
 `&PhysicalActionRef<T>`
@@ -272,7 +284,11 @@ n/a
 </tr>
 
 <tr>
-<td>Port bank of type `T`</td>
+<td>
+
+Port bank of type `T`
+
+</td>
 <td>
 
 `&ReadablePortBank<T>`
