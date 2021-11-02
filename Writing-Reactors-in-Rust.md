@@ -308,7 +308,7 @@ Port bank of type `T`
 
 Undeclared dependencies, and dependencies on timers and `startup` or `shutdown`, do not generate a parameter.
 
-The [`ReactionCtx`](https://lf-lang.github.io/reactor-rust/docs/struct.ReactionCtx.html) object is a mediator to manipulate all those dependency objects. It has methods to set ports, schedule actions, retrieve the current logical time, etc.
+The [`ReactionCtx`](https://lf-lang.github.io/reactor-rust/reactor_rt/struct.ReactionCtx.html) object is a mediator to manipulate all those dependency objects. It has methods to set ports, schedule actions, retrieve the current logical time, etc.
 
 For instance:
 ```rust
@@ -326,7 +326,7 @@ In this example, the context object `ctx` is used to set a port to a value. The 
 
 #### Actions
 
-Within a reaction, actions may be scheduled using the [`schedule`](https://lf-lang.github.io/reactor-rust/docs/struct.ReactionCtx.html#method.schedule) function:
+Within a reaction, actions may be scheduled using the [`schedule`](https://lf-lang.github.io/reactor-rust/reactor_rt/struct.ReactionCtx.html#method.schedule) function:
 ```rust
 // schedule without additional delay
 ctx.schedule(act, Asap);
