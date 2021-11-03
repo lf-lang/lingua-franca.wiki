@@ -151,7 +151,9 @@ A boolean value true or false to indicate whether to keep executing even if the 
 
 ### logging
 
-By default, when executing a generated Lingua Franca program, error messages, warnings, and informational messages are printed to standard out. You can get additional information printed by setting this parameter to `LOG` or `DEBUG`. The latter is more verbose. Some targets also support [tracing](Tracing), which outputs binary traces of an execution rather than human-readable text and is designed to have minimal impact on performance.
+By default, when executing a generated Lingua Franca program, error messages, warnings, and informational messages are printed to standard out. You can get additional information printed by setting the `logging` parameter to `LOG` or `DEBUG` (or `log` or `debug`). The latter is more verbose. If you set the `logging` parameter to `warn`, then warnings and errors will be printed, but informational messages will not (e.g. message produced using the `info_print` function in the C target). If you set `logging` to `error`, then warning messages will also not be printed.
+
+Some targets also support [tracing](Tracing), which outputs binary traces of an execution rather than human-readable text and is designed to have minimal impact on performance.
 
 ### no-compile
 
