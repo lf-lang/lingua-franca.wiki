@@ -1013,17 +1013,17 @@ A reaction may request that the execution stop after all events with the current
 
 ## Log and Debug Information
 
-A suite of useful functions is provided in [util.h](https://github.com/lf-lang/lingua-franca/blob/master/org.lflang/src/lib/core/util.h) for producing messages to be made visible when the generated program is run.  Of course, you can always use `printf`, but this is not a good choice for logging or debug information, and it is not a good choice when output needs to be redirected to a window or some other user interface (see for example the [sensor simulator](https://github.com/lf-lang/lingua-franca/blob/master/org.lflang/src/lib/C/util/sensor_simulator.h)).  These functions are listed below. The arguments for all of these are identical to `printf` with the exception that a trailing newline is automatically added and therefore need not be included in the format string.
+A suite of useful functions is provided in [util.h](https://github.com/lf-lang/lingua-franca/blob/master/org.lflang/src/lib/core/util.h) for producing messages to be made visible when the generated program is run.  Of course, you can always use `printf`, but this is not a good choice for logging or debug information, and it is not a good choice when output needs to be redirected to a window or some other user interface (see for example the [sensor simulator](https://github.com/lf-lang/lingua-franca/blob/master/org.lflang/src/lib/C/util/sensor_simulator.h)). Also, [[Distributed Execution]], these functions identify which federate is producing the message. The functions are listed below. The arguments for all of these are identical to `printf` with the exception that a trailing newline is automatically added and therefore need not be included in the format string.
 
 * `DEBUG_PRINT(format, ...)`: Use this for verbose messages that are only needed during debugging. Nothing is printed unless the [target](Language-Specification#Target-Specification) parameter `logging` is set to `debug`. This is a macro so that overhead is minimized when nothing is to be printed.
 
-* `LOG_PRINT(format, ...)`: Use this for messages that are useful logs of the execution. Nothing is printed unless the [target](Language-Specification#Target-Specification) parameter `logging` is set to `log` or `debug`. This is a macro so that overhead is minimized when nothing is to be printed.
+* `LOG_PRINT(format, ...)`: Use this for messages that are useful logs of the execution. Nothing is printed unless the [target parameter `logging`](https://github.com/lf-lang/lingua-franca/wiki/Target-Specification#logging) is set to `log` or `debug`. This is a macro so that overhead is minimized when nothing is to be printed.
 
-* `info_print(format, ...)`: Use this for messages that should always be printed but may need to be redirected to a user interface such as a window or terminal (see `register_print_function` below).
+* `info_print(format, ...)`: Use this for messages that should normally be printed but may need to be redirected to a user interface such as a window or terminal (see `register_print_function` below). These messages can be suppressed by setting the [logging target property](https://github.com/lf-lang/lingua-franca/wiki/Target-Specification#logging) to `warn` or `error`.
 
-* `warning_print(format, ...)`: Use this for warning messages.
+* `warning_print(format, ...)`: Use this for warning messages. These messages can be suppressed by setting the [logging target property](https://github.com/lf-lang/lingua-franca/wiki/Target-Specification#logging) to `error`.
 
-* `error_print(format, ...)`: Use this for error messages.
+* `error_print(format, ...)`: Use this for error messages. These messages are not suppressed by any [logging target property](https://github.com/lf-lang/lingua-franca/wiki/Target-Specification#logging).
 
 * `error_print_and_exit(format, ...)`: Use this for catastrophic errors.
 
