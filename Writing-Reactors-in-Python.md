@@ -494,9 +494,9 @@ In the Python target, similar to the C target, the value of a time instant or in
 
 Time in the Python target is an `int`, which is unbounded. For better clarity, two derived types are defined in `LinguaFrancaBase`, `instant_t` and `interval_t`, which you can use for time instants and intervals respectively. These are both equivalent to `int`, but using those types will insulate your code against changes and platform-specific customizations. 
 
-Lingua Franca uses a superdense model of time. A reaction is invoked at a logical **tag**, a struct consists of a `time` value (an int) and a `microstep` value (an unsigned int). The tag is guaranteed to not increase during the execution of a reaction.  Outputs produced by a reaction have the same tag as the inputs, actions, or timers that trigger the reaction, and hence are **logically simultaneous**.
+Lingua Franca uses a superdense model of time. A reaction is invoked at a logical **Tag**, an object consists of a `time` value (an int) and a `microstep` value (an unsigned int). The tag is guaranteed to not increase during the execution of a reaction.  Outputs produced by a reaction have the same tag as the inputs, actions, or timers that trigger the reaction, and hence are **logically simultaneous**.
 
-The Python target provides a `Tag` class, which is a (time, microstep) pair. It has attributes "time" and "microstep" and can be compared with other Tag instances using rich operators (ex. <, >, ==). A Tag instance can be initialized using `Tag(time=some_number, microstep=some_other_number)`.
+`Tag`s can be compared with other Tag instances using rich operators (ex. `<`, `>`, `==`) and can be initialized using `Tag(time=some_number, microstep=some_other_number)`.
 
 The functions for working with time are defined in [pythontarget.c](https://github.com/lf-lang/reactor-c-py/blob/main/lib/pythontarget.c#L971).  The most useful functions are:
 
