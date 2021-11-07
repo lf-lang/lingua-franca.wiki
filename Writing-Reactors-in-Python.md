@@ -492,7 +492,27 @@ Timers are specified exactly as in the [Lingua Franca language specification](La
 
 In the Python target, similar to the C target, the value of a time instant or interval is an integer specifying a number of nanoseconds. An instant is the number of nanoseconds that have elapsed since January 1, 1970. An interval is the difference between two instants. When an LF program starts executing, logical time is (normally) set to the instant provided by the operating system (on some embedded platforms without real-time clocks, it will be set to zero instead).
 
-Time in the Python target is an `int`, which is unbounded. For better clarity, two derived types are defined in `LinguaFrancaBase`, `instant_t` and `interval_t`, which you can use for time instants and intervals respectively. These are both equivalent to `int`, but using those types will insulate your code against changes and platform-specific customizations.
+Time in the Python target is an `int`, which is unbounded. For better clarity, two derived types are defined in `LinguaFrancaBase`, `instant_t` and `interval_t`, which you can use for time instants and intervals respectively. These are both equivalent to `int`, but using those types will insulate your code against changes and platform-specific customizations. 
+
+Lingua Franca uses a superdense model of time. A reaction is invoked at a logical **tag**, a struct consists of a `time` value (an int) and a `microstep` value (an unsigned int). The tag is guaranteed to not increase during the execution of a reaction.  Outputs produced by a reaction have the same tag as the inputs, actions, or timers that trigger the reaction, and hence are **logically simultaneous**.
+
+The Python target provides a `Tag` class, which is a (time, microstep) pair. It has attributes "time" and "microstep" and can be compared with other Tag instances using rich operators (ex. <, >, ==). A Tag instance can be initialized using `Tag(time=some_number, microstep=some_other_number)`.
+
+The functions for working with time are defined in [pythontarget.c](https://github.com/lf-lang/reactor-c-py/blob/main/lib/pythontarget.c#L971).  The most useful functions are:
+
+* `get_current_tag() -> Tag`: Returns a Tag instance of the current tag at which this reaction has been invoked. 
+* `get_logical_time() -> int`: Get the current logical time (the first part of the current tag).
+* `get_microstep() -> unsigned int`: Get the current microstep (the second part of the current tag).
+* `get_elapsed_logical_time() -> int`: Get the logical time elapsed since program start.
+* `compare_tags(Tag, Tag) -> int`: Compare two Tag instances, returning -1, 0, or 1 for less than, equal, and greater than.
+
+There are also some useful functions for accessing physical time:
+
+* `get_physical_time() -> int`: Get the current physical time.
+* `get_elapsed_physical_time() -> int`: Get the physical time elapsed since program start.
+* `get_start_time() -> int`: Get the starting physical and logical time.
+
+The last of these is both a physical and logical time because, at the start of execution, the starting logical time is set equal to the current physical time as measured by a local clock.
 
 A reaction can examine the current logical time (which is constant during the execution of the reaction). For example, consider the [GetTime.lf](https://github.com/lf-lang/lingua-franca/blob/master/test/Python/src/GetTime.lf) example:
 
