@@ -496,7 +496,7 @@ Time in the Python target is an `int`, which is unbounded. For better clarity, t
 
 Lingua Franca uses a superdense model of time. A reaction is invoked at a logical **Tag**, an object consists of a `time` value (an int) and a `microstep` value (an unsigned int). The tag is guaranteed to not increase during the execution of a reaction.  Outputs produced by a reaction have the same tag as the inputs, actions, or timers that trigger the reaction, and hence are **logically simultaneous**.
 
-`Tag`s can be compared with other Tag instances using rich operators (ex. `<`, `>`, `==`) and can be initialized using `Tag(time=some_number, microstep=some_other_number)`.
+`Tag`s can be compared with other `Tag`s using rich operators (ex. `<`, `>`, `==`) and can be initialized using `Tag(time=some_number, microstep=some_other_number)`.
 
 The functions for working with time are defined in [pythontarget.c](https://github.com/lf-lang/reactor-c-py/blob/main/lib/pythontarget.c#L971).  The most useful functions are:
 
