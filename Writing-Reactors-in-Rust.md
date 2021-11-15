@@ -72,7 +72,9 @@ The full list of supported target properties:
 - `cargo-features: <string array>` - list of features of the generated crate. Supported are:
   - "cli" - enable [command-line argument parsing](#cli)
 - `cargo-runtime: <dependency-spec>` - configuration for the runtime crate. The runtime is the crate [reactor_rt](https://github.com/lf-lang/reactor-rust), the default configuration is picked by LFC (we use a version of the runtime
-- `cargo-dependencies: { ... }` - list of dependencies to include in the generated Cargo.toml file. The value of this parameter is a map of package name to *dependency-spec*.
+- `cargo-dependencies: { ... }` - list of dependencies to include in the generated Cargo.toml file. The value of this parameter is a map of package name to *dependency-spec* (see [Specifying dependencies](#specifying-dependencies)).
+- `export-dependency-graph: [true|false]`  - dump the dependency graph to a file in DOT format before starting the execution. If a [CLI](#cli) is generated, the target property is ignored, and the user should instead use the `--export-graph` flag of the generated program.
+- `rust-include: <string array>`  - includes a set of Rust modules in the generated project. See [Linking support files](#linking-support-files).
 - `single-file-project: [true|false]`  - enables [single-file project layout](#single-file-layout)
 - `timeout: <time value>` - timeout for the execution. The program will shutdown the specified amount of (logical) time after the start of its execution.
 - `keepalive: [true|false]` - supported for compatiblity with standard parameters but is ignored in the Rust target. The runtime framework is smart enough to stay put when some threads may push asynchronous events, and only shutdown when we know the event queue will remain empty forever.
@@ -145,11 +147,77 @@ target Rust {
 };
 ```
 
-TODO
+The value of the *cargo-dependencies* property is a map of crate identifiers to a *dependency-spec*. An informal example follows:
+```js
+cargo-dependencies: {
+   // Name-of-the-crate: "version"
+   rand: "0.8",
+   // Equivalent to using an explicit map:
+   rand: {
+     version: "0.8"
+   },
+   // The map allows specifying more details
+   rand: {
+     // A path to a local unpublished crate.
+     // Note 'path' is mutually exclusive with 'git'.
+     path: "/home/me/Git/local-rand-clone"
+   },
+   rand: {
+     // A URL to a git repo
+     git: "https://github.com/me/rand",
+     // Specify an explicit Git revision number
+     rev: "abcdef1234"
+   },
+   rand: {
+     version: "0.8",
+     // you can specify cargo features
+     features: ["some-cargo-feature",]
+   }
+}
+```
+When a *dependency-spec* is specified as an object, its key-value pairs correspond directly to those of a [Cargo dependency specification](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#specifying-dependencies-from-git-repositories). For instance for the following dependency spec:
+```js
+   rand: {
+     version: "0.8",
+     // you can specify cargo features
+     features: ["some-cargo-feature",]
+   }
+```
+we add the following to the generated `Cargo.toml`:
+```toml
+[dependencies.rand]
+version = "0.8"
+features = ["some-cargo-feature"]
+```
+
+Not all keys are necessarily supported though, eg the `registry` key is not supported (yet).
+
+#### Configuring the runtime
+
+The runtime crate can be configured just like other crates, using the `cargo-dependencies` target property, eg:
+```js
+cargo-dependencies: {
+   reactor_rt: {
+     features: ["parallel-runtime"]
+   }
+}
+```
+The location information (*path*/*git*/*version* key) for this *dependency-spec* is optional as LFC has some sensible defaults for them.
+
 
 #### Linking support files
 
-TODO
+You can link-in additional rust modules using the `rust-include` target property:
+```ruby
+target Rust {
+  rust-include: ["foo.rs"]
+};
+```
+
+The property is a list of paths (relative to the directory containing the `.lf` file). Each path should either point to a Rust file (`.rs`), or a directory that contains a `mod.rs` file. Each of those will be copied to the `src` directory of the generated Cargo project, and linked in to the `main.rs` file.
+
+To refer to the included module, you can use e.g. `crate::foo` if your module is named `foo`.
+
 
 ### Generation scheme
 
