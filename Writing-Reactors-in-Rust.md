@@ -68,7 +68,7 @@ target Rust {
 
 The full list of supported target properties:
 
-- `build-type: [Debug | Release | RelWithDebInfo | RelMinSize]` - profile to use for the cargo build command. This property uses the CMake names: `Debug` corresponds to Cargo's `dev` profile, and `Release` is self-explanatory. The other two profiles also exist and are special cases of `Release`.
+- `build-type: [Debug | Release | RelWithDebInfo | RelMinSize]` - profile to use for the cargo build command. This property uses the CMake names: `Debug` corresponds to Cargo's `dev` profile, and `Release` is self-explanatory. The other two profiles are mapped to custom Cargo profiles, and are special cases of `Release`.
 - `cargo-features: <string array>` - list of features of the generated crate. Supported are:
   - "cli" - enable [command-line argument parsing](#cli)
 - `cargo-dependencies: { ... }` - list of dependencies to include in the generated Cargo.toml file. The value of this parameter is a map of package name to *dependency-spec* (see [Specifying dependencies](#specifying-dependencies)).
