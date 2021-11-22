@@ -16,6 +16,8 @@ How to use this depends on whether your application is federated. You will need 
 
 ## Unfederated Execution
 
+### Run container using `docker build` followed by `docker run`
+
 Suppose your LF source file is `Foo.lf`.  When you run `lfc` or use the IDE to generate code, a file called `Foo.Dockerfile` will appear in the `src_gen` directory.  You can use this file to build a Docker image as follows. First, make sure you are in the same directory as the source file. Then issue the command:
 ```
    docker build -t foo -f src-gen/Foo.Dockerfile . 
@@ -37,9 +39,16 @@ The above run command can include any supported command-line arguments to the LF
     docker run -t --rm foo --timeout 20 sec
 ```
 
+### Run container using `docker compose up`
+
+When you use `lfc` to compile `Foo.lf`, a file called `docker-compose.yml` will also appear in the same directory where `Foo.Dockerfile` is located. `cd` to that directory. Then, use `docker compose up` to automatically build and run the container. Once the container finishes execution, use `docker compose down` in the same directory where `docker-compose.yml` is located to remove the container. 
+
+
 ## Federated Execution
 
-For a federated Lingua Franca program, one Dockerfile is created for each federate plus an additional one for the RTI.  You will need to run `docker build` for each of these. For example, to build the image for the RTI, you can do this:
+### Run container using `docker build` followed by `docker run`
+
+For a federated Lingua Franca program, one Dockerfile is created for each federate plus an additional one for the RTI. The Dockerfile for the RTI will be generated at `src-gen/RTI`.  You will need to run `docker build` for each of these. For example, to build the image for the RTI, you can do this:
 ```
 docker build -t distributedcount_rti -f src-gen/DistributedCount_RTI.Dockerfile .
 ```
@@ -73,3 +82,12 @@ and
 ```
 docker run -t --rm --network lf distributedcount_p
 ```
+
+### Run container using `docker compose up`
+
+For a federated Lingua Franca program, once you use `lfc` to compile `Foo.lf`, on top of the `docker-compose.yml` for the reactors, an additional `docker-compose.yml` will be generated for the RTI and placed in `src-gen/RTI`.
+ 
+To run the federated program, open two terminals. In the first terminal, go to `src-gen/RTI` and use `docker compose up` to build and run the containerized RTI. Wait until the RTI is booted up. Then, open a second terminal and `cd` to the top level folder of the program (this is the folder that contains one folder for each of the federated reactors). You should see a `docker-compose.yml` there. Run `docker compose up` to build and run the containers. 
+
+Once the program finished executing, run `docker compose down` in both the folder that contains the `docker-compose.yml` for the RTI as well as the folder that contains the `docker-compose.yml` for the reactors to remove the containers. 
+
