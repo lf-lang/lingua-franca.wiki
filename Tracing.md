@@ -15,8 +15,15 @@ Tracing in the Cpp target of Lingua Franca is based on three third-party tools. 
 
 Some helper scripts that we will use below, can be found in the [reactor-cpp repository](https://github.com/tud-ccc/reactor-cpp/tree/master/tracing).
 
-1. Build and install the user space tools of LTTng (lttng-ust) as described [here](https://lttng.org/docs/#doc-installing-lttng). On Arch, there is a community package available `pacman -Sy lttng-ust`.
-2. Build and install Babeltrace2 and its python bindings as described [here](https://github.com/efficios/babeltrace/blob/stable-2.0/README.adoc).
+1. Build and install the user space tools of LTTng (lttng-ust) as described [here](https://lttng.org/docs/#doc-installing-lttng). On Arch, there is a community package available `pacman -Sy lttng-ust`. On Ubuntu, you need to install `lttng-tools`, `lttng-modules-dkms`, and `liblttng-ust-dev`
+
+2. Build and install Babeltrace2 and its python bindings as described [here](https://github.com/efficios/babeltrace/blob/stable-2.0/README.adoc). In most cases, the following steps should work:
+    1. `git clone --branch v2.0.4 git@github.com:efficios/babeltrace.git`
+    2. `cd babeltrace`
+    3. `./bootstrap`
+    4. `./configure --prefix=/path/to/preferred/install/location --enable-python-bindings --disable-debug-info --disable-man-pages`
+    5. `make install`
+
 3. Modify the target declaration of your Lingua Franca program to enable tracing:
 ```
 target Cpp {
@@ -27,8 +34,11 @@ target Cpp {
 5. Start a LTTng user space session by simply running the `start_tracing.sh` script. This will print the directory in which the recorded traces will be placed.
 6. Run your instrumented Lingua Franca application.
 7. Stop the LTTng session using `stop_tracing.sh`.
-8. Convert the recorded CTF trace to a json file using `ctf_to_json.py <lttng-session-dir>`. `<lttng-session-dir>` is the output directory reported by `start_tracing.sh`. By default, this produces a file `trace.json`. Optionally, the default output file can be overridden using `-o` or `--output`.
-9. Open Chrome (or Chromium) and go to `about://tracing`. Load the previously generated json file to visualize it.
+8. Make sure babeltrace is available on your path:
+    1. `export PYTHONPATH=${PYTHONPATH}://path/to/preferred/install/location/lib/python3.8/site-packages`
+    2. `export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/net/home/cmenard/projects/babeltrace/install/lib`
+9. Convert the recorded CTF trace to a json file using `ctf_to_json.py <lttng-session-dir>`. `<lttng-session-dir>` is the output directory reported by `start_tracing.sh`. By default, this produces a file `trace.json`. Optionally, the default output file can be overridden using `-o` or `--output`.
+10. Open Chrome (or Chromium) and go to `about://tracing`. Load the previously generated json file to visualize it.
 
 ## The Trace View
 
