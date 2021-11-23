@@ -13,7 +13,7 @@ Tracing in the Cpp target of Lingua Franca is based on three third-party tools. 
 
 ## Usage
 
-Some helper scripts that we will use below, can be found in the [reacor-cpp repository](https://github.com/tud-ccc/reactor-cpp/tree/master/tracing).
+Some helper scripts that we will use below, can be found in the [reactor-cpp repository](https://github.com/tud-ccc/reactor-cpp/tree/master/tracing).
 
 1. Build and install the user space tools of LTTng (lttng-ust) as described [here](https://lttng.org/docs/#doc-installing-lttng). On Arch, there is a community package available `pacman -Sy lttng-ust`.
 2. Build and install Babeltrace2 and its python bindings as described [here](https://github.com/efficios/babeltrace/blob/stable-2.0/README.adoc).
