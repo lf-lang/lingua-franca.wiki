@@ -365,7 +365,7 @@ The **logical action** named `next` and the `schedule` method are explained belo
 
 Note that also the main reactor can be parameterized:
 ```
-main reactor Hello(msg:string("World")) {
+main reactor Hello(msg: std::string("World")) {
     reaction(startup) {=
         std::cout << "Hello " << msg << "!\n";
     =}
