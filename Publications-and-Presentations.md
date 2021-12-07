@@ -28,6 +28,8 @@ In reverse chronological order:
 
 ## Presentations
 
+* [Video recordings](https://github.com/lf-lang/lingua-franca/wiki/Tutorial) of a four-hour Lingua Franca Tutorial offered at EMSOFT, Oct. 8, 2021.
+
 * [Video recording](https://www.youtube.com/watch?v=vMIrJgZz4G8) of talk by Marten Lohstroh on "[Deterministic Reactive Software for Embedded, Edge, and Cloud Systems](https://www.tecosa.center.kth.se/event/tecosa-seminar-deterministic-reactive-software-for-embedded-edge-and-cloud-systems/)," at KTH, Center for Trustworthy Edge Computing Systems and Applications (TECoSA), June 3, 2021.
 
 * [Video recording](https://youtu.be/46OXz55qhFA) of talk by Efsane Soyer on "[Hardware-Supported Timing-Critical Software in Lingua Franca," at [NSF CPS PI Meeting](https://cps-vo.org/group/cps-pimtg21/program-agenda), June 2, 2021. (**Received best graduate student presentation award!**)
