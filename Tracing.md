@@ -33,7 +33,7 @@ target Cpp {
     tracing: true
 };
 ```
-5. Build the Lingua Franca program. The current build process is not very robust and does not automatically rebuild the reactor-cpp framework with tracing support if an earlier build exist. Be sure to remove all build artifacts `rm -r bin build include lib share src-gen` before triggering a new build. Alternatively, if you compile with `lfc`, you can add `-c` to the command to clean befor building.
+5. Build the Lingua Franca program. The current build process is not very robust and does not automatically rebuild the reactor-cpp framework with tracing support if an earlier build exist. Be sure to remove all build artifacts `rm -r bin build include lib share src-gen` before triggering a new build. Alternatively, if you compile with `lfc`, you can add `-c` to the command to clean before building.
 6. Start a LTTng user space session by simply running the `start_tracing.sh` script. This will print the directory in which the recorded traces will be placed.
 7. Run your instrumented Lingua Franca application.
 8. Stop the LTTng session using `stop_tracing.sh`.
