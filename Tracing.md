@@ -35,8 +35,8 @@ target Cpp {
 6. Run your instrumented Lingua Franca application.
 7. Stop the LTTng session using `stop_tracing.sh`.
 8. Make sure babeltrace is available on your path:
-    1. `export PYTHONPATH=${PYTHONPATH}://path/to/preferred/install/location/lib/python3.8/site-packages`
-    2. `export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/net/home/cmenard/projects/babeltrace/install/lib`
+    1. `export PYTHONPATH=${PYTHONPATH}:/path/to/preferred/install/location/lib/python3.8/site-packages`
+    2. `export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/path/to/preferred/install/location/lib`
 9. Convert the recorded CTF trace to a json file using `ctf_to_json.py <lttng-session-dir>`. `<lttng-session-dir>` is the output directory reported by `start_tracing.sh`. By default, this produces a file `trace.json`. Optionally, the default output file can be overridden using `-o` or `--output`.
 10. Open Chrome (or Chromium) and go to `about://tracing`. Load the previously generated json file to visualize it.
 
