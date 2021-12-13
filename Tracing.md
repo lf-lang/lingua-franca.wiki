@@ -23,20 +23,20 @@ Some helper scripts that we will use below, can be found in the [reactor-cpp rep
     3. `./bootstrap`
     4. `./configure --prefix=/path/to/preferred/install/location --enable-python-bindings --disable-debug-info --disable-man-pages`
     5. `make install`
+3. Make sure babeltrace is available on your path:
+    1. `export PYTHONPATH=${PYTHONPATH}:/path/to/preferred/install/location/lib/python3.8/site-packages`
+    2. `export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/path/to/preferred/install/location/lib`
 
-3. Modify the target declaration of your Lingua Franca program to enable tracing:
+4. Modify the target declaration of your Lingua Franca program to enable tracing:
 ```
 target Cpp {
     tracing: true
 };
 ```
-4. Build the Lingua Franca program. The current build process is not very robust and does not automatically rebuild the reactor-cpp framework with tracing support if an earlier build exist. Be sure to remove all build artifacts `rm -r bin build include lib share src-gen` before triggering a new build. Alternatively, if you compile with `lfc`, you can add `-c` to the command to clean befor building.
-5. Start a LTTng user space session by simply running the `start_tracing.sh` script. This will print the directory in which the recorded traces will be placed.
-6. Run your instrumented Lingua Franca application.
-7. Stop the LTTng session using `stop_tracing.sh`.
-8. Make sure babeltrace is available on your path:
-    1. `export PYTHONPATH=${PYTHONPATH}:/path/to/preferred/install/location/lib/python3.8/site-packages`
-    2. `export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/path/to/preferred/install/location/lib`
+5. Build the Lingua Franca program. The current build process is not very robust and does not automatically rebuild the reactor-cpp framework with tracing support if an earlier build exist. Be sure to remove all build artifacts `rm -r bin build include lib share src-gen` before triggering a new build. Alternatively, if you compile with `lfc`, you can add `-c` to the command to clean befor building.
+6. Start a LTTng user space session by simply running the `start_tracing.sh` script. This will print the directory in which the recorded traces will be placed.
+7. Run your instrumented Lingua Franca application.
+8. Stop the LTTng session using `stop_tracing.sh`.
 9. Convert the recorded CTF trace to a json file using `ctf_to_json.py <lttng-session-dir>`. `<lttng-session-dir>` is the output directory reported by `start_tracing.sh`. By default, this produces a file `trace.json`. Optionally, the default output file can be overridden using `-o` or `--output`.
 10. Open Chrome (or Chromium) and go to `about://tracing`. Load the previously generated json file to visualize it.
 
