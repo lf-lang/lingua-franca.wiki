@@ -4,6 +4,8 @@
 
 In reverse chronological order: 
 
+* **Rust'21**: Clément Fournier, "[A Rust Backend for Lingua Franca](https://cfaed.tu-dresden.de/publications?pubId=3247), Diploma Thesis, Technical University of Dresden, Faculty of Computer Science, Dec. 26, 2021.
+
 * **ISoLA'21**: Edward A. Lee and Marten Lohstroh, "[Time for All Programs, Not Just Real-Time Programs](https://doi.org/10.1007/978-3-030-89159-6_15)," Proc. Int. Symp. on Leveraging Applications of Formal Methods (ISoLA), Rhodes, Greece, October 17-29, 2021.
 
 * **CAL'21**: Edward A. Lee, Soroush Bateni, Shaokai Lin, Marten Lohstroh, Christian Menard, "[Quantifying and Generalizing the CAP Theorem](https://arxiv.org/abs/2109.07771)," arXiv:2109.07771 [cs.DC], Sep. 16, 2021.
