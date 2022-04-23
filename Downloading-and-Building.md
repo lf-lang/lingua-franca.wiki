@@ -5,9 +5,10 @@ To get started with Lingua Franca immediately, download `Epoch` (our IDE) and/or
 
 **IMPORTANT NOTE**: MacOS will report that `lflang.app` is broken because it was not signed. To execute it, please run
 ```
-    xattr -cr epoch.app
+    xattr -cr Epoch.app
 ```
-first on the command line. Eventually, we will provide a signed download.
+first on the command line. This must be run in the directory where you have Epoch.app (or you can provide a full path).
+Eventually, we will provide a signed download.
 
 If you plan to just use the command-line compiler, you may want a language plugin for Vim and Neovim.
 See the [installation instructions](https://github.com/lf-lang/lingua-franca.vim).
