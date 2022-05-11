@@ -5,7 +5,17 @@ For macOS X, inside the Lingua Franca repository (in this example, `lingua-franc
 mvn package
 ```
 
-This may fail with errors that look like due to cached Java code generated from Xtend, for example:
+You may need to clean first:
+```
+mvn clean
+```
+
+This may still fail with missing packages, in which case you can force updating all packages like this:
+```
+mvn -U package
+```
+
+If you have some Xtend code (which we no longer have in the LF repo), then `mvn` may also fail with errors due to cached Java code generated from Xtend, for example:
 
 ```
 [ERROR] /Users/hokeunkim/Development/lingua-franca-intellij/org.lflang/xtend-gen/org/lflang/generator/CGenerator.java:[652]
@@ -13,7 +23,7 @@ This may fail with errors that look like due to cached Java code generated from 
 [ERROR] 	                              ^^^^^^^^^^^^^^^^^
 ```
 
-In this case, forcibly clean all cached data from the previous build with the following command:
+In this case, you can use gradle to forcibly clean all cached data from the previous build with the following command:
 ```
 ./gradlew clean
 ```
