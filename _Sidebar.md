@@ -1,9 +1,5 @@
 ## Contents Highlights
-### [[Overview]]
-### [[Language Specification]]
-### [[Downloading and Building]]
-### [[Writing Reactors in C]]
-### [[Writing Reactors in C++|Writing Reactors in Cpp]]
-### [[Writing Reactors in TypeScript]]
-### [[Writing Reactors in Python]]
-### [[Writing Reactors in Rust (WIP)|Writing Reactors in Rust]]
+### [LF Web Page](https://lf-lang.org)
+### [Download](https://www.lf-lang.org/download)
+### [Handbook](https://www.lf-lang.org/docs/handbook/overview)
+### [Publications](https://www.lf-lang.org/publications-and-presentations)
