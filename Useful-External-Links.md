@@ -1,0 +1,1 @@
+* IDE integration: See [Language Server Protocol (LSP)](https://langserver.org/)
