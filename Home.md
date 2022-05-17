@@ -1,25 +1,8 @@
 # Lingua Franca Wiki
 
-## Topics
-- [[Overview]]
-- [[Publications and Presentations]]
-- [[Tutorial]]
-- [[Language Specification]]
-  - [[Multiports and Banks of Reactors]]
-- [[Downloading and Building]]
-  - [[Developer Eclipse setup with Oomph]]
-  - [[Developer IntelliJ Setup (for Kotlin)]]
-- [[Writing Reactors in C]]
-- [[Writing Reactors in C++|Writing-Reactors-in-Cpp]]
-- [[Writing Reactors in TypeScript]]
-- [[Writing Reactors in Python]]
-- [[Regression Tests]]
-- [[Contributing]]
+**NOTE:** Please go to the [Lingua Franca web page](https://lf-lang.org) for documentation. This wiki is used for work in progress.
+
 ## Capabilities Under Development
-- [[Distributed Execution]] (preliminary)
-- [[Import System]] (preliminary)
-- [[Tracing]] (preliminary)
-- [[Containerized Execution]] (preliminary)
 - [[Generic Types, Interfaces, and Inheritance]] (preliminary)
 - [[Which features are supported by which target?|support-matrix]] 
 ## Less Developed Topics
@@ -28,4 +11,3 @@
 - [[Timing Analysis]]
 - [[Related Work]]
 - [[A future proof package and import system]]
-- [[RFC: Modal Models (first draft)|Modal-Models-RFC]]
