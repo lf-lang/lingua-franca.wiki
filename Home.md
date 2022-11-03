@@ -3,6 +3,7 @@
 **NOTE:** Please go to the [Lingua Franca web page](https://lf-lang.org) for documentation. This wiki is used for work in progress.
 
 ## Reference
+- [[Supporting a new platform in the C target]]
 - [[Useful External Links]]
 - [[Related Work]]
 
