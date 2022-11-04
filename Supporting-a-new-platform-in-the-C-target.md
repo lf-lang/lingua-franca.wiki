@@ -12,8 +12,8 @@ target C {
 ```
 This should make the LFC define a Cmake flag called CMAKE_SYSTEM_NAME and set it to "Patmos"
 
-2. core/platform/platform.cmake
-This file is included by the CMakeLists.txt and it looks at CMAKE_SYSTEM_NAME and sets the variable LF_PLATFORM_NAME which is added to the sources. Here lf_patmos_support.c should be added.
+2. core/platform/Platform.cmake
+This file is included by the CMakeLists.txt and it looks at CMAKE_SYSTEM_NAME and sets the variable LF_PLATFORM_NAME which is added to the sources. In ```Platform.cmake``` and ```CMkaeLists.txt``` lf_patmos_support.c should be added. _TODO: why is the information here duplicated?_
 
 3. lf_patmos_support.c/h
 The API defined in platform.h must be implemented in lf_patmos_support.c. If you have a pthread implementation you can just `#include "lf_POSIX_threads_support.c"`. This is what lf_linux_support.c does
