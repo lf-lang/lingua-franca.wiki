@@ -18,6 +18,8 @@ This file is included by the CMakeLists.txt and it looks at CMAKE_SYSTEM_NAME an
 3. lf_patmos_support.c/h
 The API defined in platform.h must be implemented in lf_patmos_support.c. If you have a pthread implementation you can just `#include "lf_POSIX_threads_support.c"`. This is what lf_linux_support.c does
 
+4. Add an entry in the ```enum Platforom``` in ```TargetProperty.java```
+
 ## Cross compilation using a build script
 
 If the platform in question does not have cmake support, then you can create a shell script to perform the cross compilation and, if you wish, uploading the compiled code to the board in question.  To specify to use your build script, include in your .lf file the following:
