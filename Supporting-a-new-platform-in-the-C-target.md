@@ -31,3 +31,7 @@ target C {
 Instructions for writing the script can be found here: https://www.lf-lang.org/docs/handbook/target-declaration?target=c#build
 
 An example can be found here: https://github.com/icyphy/lf-buckler/blob/main/scripts/build_nrf_unix.sh
+
+## Examples
+
+ - [[Supporting Patmos]]
