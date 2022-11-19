@@ -15,5 +15,6 @@ target C {
  2. Compile the C code for Patmos with ```make -f patmos.mk```
 
  3. Execute the compiled program in one of the three platforms
-
-* 
+   1. Use the Patmos instruction set simulator: ```pasim a.out```
+   2. Use the hardware-based emulator: ```patemu a.out```
+   3. Execute the program on an FPGA with following steps:
