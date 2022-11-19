@@ -28,5 +28,6 @@ This assumes that Patmos has been synthesized. Synthesis for the default DE2-115
 ```
 make
 ```
+Further information on the build of Patmos is available at https://github.com/t-crest/patmos
 
 Hint on mixed OS work: When running Linux in a virtual machine, one can mount a host folder and ssh into the VM. For example, when working with IntelliJ on a Mac, one can open a terminal into the VM for compilation and FPGA configuration.
