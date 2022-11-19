@@ -18,4 +18,15 @@ target C {
 
    * Use the Patmos instruction set simulator: ```pasim a.out```
    * Use the hardware-based emulator: ```patemu a.out```
-   * Execute the program on an FPGA with following steps:
+   * Execute the program on an FPGA with the following steps:
+```
+make -C .../t-crest/patmos config
+patserdown /dev/ttyUSB0 a.out
+```
+
+This assumes that Patmos has been synthesized. Synthesis for the default DE2-115 FPGA board is simply a
+```
+make
+```
+
+Hint on mixed OS work: When running Linux in a virtual machine, one can mount a host folder and ssh into the VM. For example, when working with IntelliJ on a Mac, one can open a terminal into the VM for compilation and FPGA configuration.
