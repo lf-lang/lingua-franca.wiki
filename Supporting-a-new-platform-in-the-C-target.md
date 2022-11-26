@@ -20,6 +20,8 @@ The API defined in platform.h must be implemented in lf_patmos_support.c. If you
 
 4. Add an entry in the ```enum Platform``` in ```TargetProperty.java```
 
+5. Add an entry in ```pickCompilePlatform``` in ```CGenerator.java```
+
 ## Cross compilation using a build script
 
 If the platform in question does not have cmake support, then you can create a shell script to perform the cross compilation and, if you wish, uploading the compiled code to the board in question.  To specify to use your build script, include in your .lf file the following:
