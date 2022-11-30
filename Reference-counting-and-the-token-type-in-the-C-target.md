@@ -10,5 +10,14 @@ Define an **output** to be either an output port or the record on the self struc
 
 If no destructor is given, then `free` will be used.  If no copy constructor is given, then elements will be copied using assignment `=`. A template token may become detached from an output (see below), at which time the `num_destinations` field will be set to 0.
 
-When a reaction sets an output (or the input of a contained reactor) via `lf_set(name, value)`, it attempts to just update the `value` (and maybe the `length`) of the template token. It can do this if and only if the `ref_count` is 1. If `ref_count > 1`, then the current reference token is detached, meaning that `num_destinations` is set to 0 `ref_count` is decremented. A new token is allocated (or retrieved from the recycle bin, see below), replacing the old. It inherits the `element_size`, `num_destinations`, `destructor`, and `copy_constructor` of the previous template token. Its `length` is set to 1 and the value set to the `value` argument of `lf_set`.
+When a reaction sets an output (or the input of a contained reactor) via `lf_set(name, value)`, it attempts to just update the `value` (and maybe the `length`) of the template token. It can do this if and only if the `ref_count` is 1. If `ref_count > 1`, then the current reference token is detached, meaning that `num_destinations` is set to 0 and `ref_count` is decremented. A new token is allocated (or retrieved from the recycle bin, see below), replacing the old. It inherits the `element_size`, `num_destinations`, `destructor`, and `copy_constructor` of the previous template token. Its `length` is set to 1 and the value set to the `value` argument of `lf_set`.
 
+FIXME:
+
+Mutable inputs
+
+Scheduling tokens
+
+lf_new_array
+
+recycling
