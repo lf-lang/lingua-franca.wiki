@@ -4,7 +4,7 @@ Define an **output** to be either an output port or the record on the self struc
 * `element_size`: the size of each array element (or the total size if not an array). This is determined by the type of the output.
 * `length`: the length of the array of objects of size `element_size` carried by the token or 1 if it is not an array.
 * `num_destinations`: the number of destination input ports that refer to this output.
-* `ref_count`: one plus a count of the number of times this token is currently referenced by an event on the event queue, including events with the current tag. As explained below, a token can be put on the event queue using the `lf_schedule_token` function.
+* `ref_count`: A count of the number of times this token is currently referenced by an event on the event queue, including events with the current tag, plus 1 if the token is a template token. As explained below, a token can be put on the event queue using the `lf_schedule_token` function.
 * `destructor`: a function that frees the memory of each element of size `element_size`.
 * `copy_constructor`: a function that copies an element of size `element_size`.
 
