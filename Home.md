@@ -6,6 +6,7 @@
 - [[Supporting a new platform in the C target]]
 - [[Useful External Links]]
 - [[Related Work]]
+- [[Profiling]]
 
 ## Capabilities Under Development
 - [[Running Benchmarks]]
