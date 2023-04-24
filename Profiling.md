@@ -27,3 +27,4 @@ where `-g` enables call graph, `--user-callchains` only shows activities from us
 Open the Firefox Profiler and upload the human-readable report file (`<report_name>` in the previous step). You should then see something like this.
 <img width="1536" alt="Screen Shot 2023-04-23 at 11 06 25 PM" src="https://user-images.githubusercontent.com/7968955/233912663-2f1fe371-0cbb-4b33-9610-5bed6a73c32b.png">
 
+The `perf` tool can do more things such as profiling the memory performance. We refer the user to the `perf` [man page](https://man7.org/linux/man-pages/man1/perf.1.html) for more info.
